@@ -3,3 +3,8 @@ node_modules/
 .DS_Store
 *.log
 **/.impeccable/hook.cache.json
+
+# Secrets — never commit (testnet dev key, RPC creds, etc.)
+.env
+.env.*
+!.env.example
