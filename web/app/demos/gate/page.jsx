@@ -474,6 +474,7 @@ export default function GateDemoPage() {
                   {receipt ? (
                     <>
                       <p className={s.settledBody}>
+                        <em className={s.recordedLabel}>Recorded testnet transaction</em> &mdash;
                         The <code>beforeSwap</code> hook received a <strong>safe</strong> verdict
                         (score {receipt.bnnScore}, margin {receipt.bnnMargin}). {receipt.amountIn} TokenA swapped
                         for {receipt.amountOut} TokenB through the guarded pool.
@@ -523,6 +524,9 @@ export default function GateDemoPage() {
                   </p>
                   {receipt ? (
                     <>
+                      <p className={s.gasNote} style={{ marginTop: 0, marginBottom: 10 }}>
+                        <em className={s.recordedLabel}>Recorded testnet transaction</em>
+                      </p>
                       <div className={s.errorFields}>
                         <div className={s.errorRow}>
                           <span className={s.errorKey}>tx</span>

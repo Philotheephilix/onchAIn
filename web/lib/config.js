@@ -28,6 +28,8 @@ export const CONTRACTS = {
   contextRegistry: { address: "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5", chain: "sepolia", live: true },
   sepoliaTokenA: { address: "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861", chain: "sepolia", live: true },
   sepoliaTokenB: { address: "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b", chain: "sepolia", live: true },
+  sentinelBnnHedera: { address: "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5", chain: "hedera", live: true },
+  sentinelBnnSepolia: { address: "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67", chain: "sepolia", live: true },
   hederaRiskExecutor: { address: null, chain: "hedera", live: false },
   saucerSwapV2Router: "0.0.1414040",
   hcsTopicId: null,
@@ -93,6 +95,23 @@ export const riskGuardAbi = [
     ]}] },
   { type: "function", stateMutability: "view", name: "activeModelId", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
 ];
+
+export const sentinelBnnAbi = [
+  { type: "function", stateMutability: "view", name: "evaluate",
+    inputs: [{ name: "words", type: "uint64[3]" }],
+    outputs: [{ name: "score", type: "int32" }, { name: "raw", type: "uint16" }] },
+];
+
+export const EVALUATE_FIXTURES = [
+  { label: "Safe (304)", score: 304,
+    words: [6368006572657034882n, 16582487823020838255n, 13141427650510461246n] },
+  { label: "Borderline (520)", score: 520,
+    words: [12809496185393027189n, 16936226200542419914n, 14451268380699357080n] },
+  { label: "Risky (888)", score: 888,
+    words: [12609997595594352507n, 17020347433162852635n, 17446609453454138702n] },
+];
+
+export const BNN_RUNTIME_HASH = "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78";
 
 // Demo registry — drives the hub + per-demo pages.
 export const DEMOS = [

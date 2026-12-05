@@ -5,7 +5,7 @@ import Parallax from "@/components/Parallax";
 import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import AddressRef from "@/components/demo/AddressRef";
-import { predict, zone } from "@/lib/bnn";
+import { predict, zone, evaluateTwin } from "@/lib/bnn";
 import {
   BNN_FEATURE_FIELDS,
   BNN_FIXTURES,
@@ -15,7 +15,8 @@ import {
   DEFAULT_PAIR,
   CONTRACTS,
   EXPLORER,
-  isLive,
+  EVALUATE_FIXTURES,
+  BNN_RUNTIME_HASH,
 } from "@/lib/config";
 import s from "./page.module.css";
 
@@ -266,8 +267,32 @@ export default function ClassifierPage() {
   const displayZone     = result ? (result.valid ? DECISION_ZONE[result.decision] : null) : null;
   const verdictClass = displayZone === "safe" ? s.verdictSafe : displayZone === "defer" ? s.verdictDefer : displayZone === "risky" ? s.verdictRisky : "";
 
-  const hederaLive = isLive(CONTRACTS.riskGuard);
-  const sepoliaLive = isLive(CONTRACTS.riskGuardSepolia);
+  // Twin-chain evaluate state: { [fixtureIndex]: { hedera, sepolia, rawMatch } | "loading" | Error }
+  const [twinResults, setTwinResults] = useState({});
+  const [twinRunning, setTwinRunning] = useState(false);
+  const twinAbortRef = useRef(null);
+
+  const runTwinComparison = useCallback(async () => {
+    if (twinAbortRef.current) twinAbortRef.current.abort();
+    const ac = new AbortController();
+    twinAbortRef.current = ac;
+    setTwinRunning(true);
+    setTwinResults(Object.fromEntries(EVALUATE_FIXTURES.map((_, i) => [i, "loading"])));
+
+    for (let i = 0; i < EVALUATE_FIXTURES.length; i++) {
+      if (ac.signal.aborted) break;
+      try {
+        const res = await evaluateTwin(EVALUATE_FIXTURES[i].words, { signal: ac.signal });
+        setTwinResults((prev) => ({ ...prev, [i]: res }));
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setTwinResults((prev) => ({ ...prev, [i]: err }));
+        }
+      }
+    }
+    setTwinRunning(false);
+    twinAbortRef.current = null;
+  }, []);
 
   return (
     <Parallax as="section" className={`io-container ${s.page}`}>
@@ -515,80 +540,159 @@ export default function ClassifierPage() {
             </div>
           )}
 
-          {/* ---- DETERMINISM PANEL ---- */}
+          {/* ---- DETERMINISM PANEL: Twin-chain evaluate() comparison ---- */}
           <div className={s.determinism}>
             <h3 className={s.determinismTitle}>
               Determinism &mdash; Hedera vs Sepolia
             </h3>
+            <p className={s.twinLead}>
+              The same frozen <code>evaluate(uint64[3])</code> contract deployed on both chains.
+              Three fixture inputs, identical calldata &mdash; raw returns must match byte-for-byte.
+            </p>
 
-            <div className={s.columns}>
-              {/* Hedera column */}
-              <div className={s.column}>
-                <div className={s.colHeader}>
-                  <span className={s.colChain}>Hedera</span>
-                  {hederaLive && result && result.valid && <span className={s.colLive}>live</span>}
-                  {invalid && <span className={s.colPending}>invalid</span>}
-                </div>
-                {result ? (
-                  result.valid ? (
+            <div className={s.twinContracts}>
+              <AddressRef
+                label="SentinelBNN on HashScan"
+                address={CONTRACTS.sentinelBnnHedera.address}
+                href={`${EXPLORER.hedera}/contract/${CONTRACTS.sentinelBnnHedera.address}`}
+              />
+              <AddressRef
+                label="SentinelBNN on Etherscan"
+                address={CONTRACTS.sentinelBnnSepolia.address}
+                href={`${EXPLORER.sepolia}/address/${CONTRACTS.sentinelBnnSepolia.address}`}
+              />
+            </div>
+
+            <button
+              className={s.twinRunBtn}
+              onClick={runTwinComparison}
+              disabled={twinRunning}
+              type="button"
+            >
+              {twinRunning ? (
+                <>
+                  <span className={s.spinner} aria-hidden="true" />
+                  Running twin calls&hellip;
+                </>
+              ) : Object.keys(twinResults).length > 0 ? (
+                "Re-run twin comparison"
+              ) : (
+                "Run twin comparison"
+              )}
+            </button>
+
+            {EVALUATE_FIXTURES.map((fix, i) => {
+              const tr = twinResults[i];
+              const isLoading = tr === "loading";
+              const isError = tr instanceof Error;
+              const isDone = tr && !isLoading && !isError;
+              return (
+                <div key={i} className={s.twinFixture}>
+                  <div className={s.twinFixLabel}>
+                    <span className={s.twinFixName}>{fix.label}</span>
+                    <span className={s.twinFixExpected}>expected score {fix.score}</span>
+                  </div>
+
+                  {isLoading && (
+                    <div className={s.twinLoading}>
+                      <span className={s.spinner} aria-hidden="true" />
+                      <span>Calling both chains&hellip;</span>
+                    </div>
+                  )}
+
+                  {isError && (
+                    <div className={s.twinError}>{tr.message}</div>
+                  )}
+
+                  {isDone && (
                     <>
-                      <div className={s.colScore}>{displayScore}</div>
-                      <div className={`${s.colZone} ${displayZone === "safe" ? s.zoneSafe : displayZone === "defer" ? s.zoneDefer : s.zoneRisky}`}>
-                        {displayZone}
+                      <div className={s.columns}>
+                        <div className={s.column}>
+                          <div className={s.colHeader}>
+                            <span className={s.colChain}>Hedera</span>
+                            <span className={s.colLive}>live</span>
+                          </div>
+                          <div className={s.colScore}>{tr.hedera.raw}</div>
+                          <div className={`${s.colZone} ${zone(tr.hedera.raw) === "safe" ? s.zoneSafe : zone(tr.hedera.raw) === "defer" ? s.zoneDefer : s.zoneRisky}`}>
+                            {zone(tr.hedera.raw)}
+                          </div>
+                          <div className={s.twinRaw}>
+                            <span className={s.twinRawLabel}>Raw return</span>
+                            <code className={s.twinRawHex}>{tr.hedera.rawReturn}</code>
+                          </div>
+                        </div>
+
+                        <div className={s.column}>
+                          <div className={s.colHeader}>
+                            <span className={s.colChain}>Sepolia</span>
+                            <span className={s.colLive}>live</span>
+                          </div>
+                          <div className={s.colScore}>{tr.sepolia.raw}</div>
+                          <div className={`${s.colZone} ${zone(tr.sepolia.raw) === "safe" ? s.zoneSafe : zone(tr.sepolia.raw) === "defer" ? s.zoneDefer : s.zoneRisky}`}>
+                            {zone(tr.sepolia.raw)}
+                          </div>
+                          <div className={s.twinRaw}>
+                            <span className={s.twinRawLabel}>Raw return</span>
+                            <code className={s.twinRawHex}>{tr.sepolia.rawReturn}</code>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={s.matchRow}>
+                        {tr.rawMatch ? (
+                          <span className={s.matchSuccess}>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+                              <path d="M5 8.5l2 2 4-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            Raw returns match &mdash; deterministic
+                          </span>
+                        ) : (
+                          <span className={s.matchFail}>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+                              <path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                            </svg>
+                            Raw mismatch
+                          </span>
+                        )}
                       </div>
                     </>
-                  ) : (
-                    <p className={s.colNote}>Result invalid &mdash; use a preset for an admitted token pair.</p>
-                  )
-                ) : (
-                  <p className={s.colNote}>Classify to see the live verdict.</p>
-                )}
-              </div>
+                  )}
 
-              {/* Sepolia column */}
-              <div className={sepoliaLive ? s.column : s.columnPending}>
-                <div className={s.colHeader}>
-                  <span className={s.colChain}>Sepolia</span>
-                  {sepoliaLive ? (
-                    <span className={s.colLive}>live</span>
-                  ) : (
-                    <span className={s.colPending}>awaiting deploy</span>
+                  {!tr && (
+                    <div className={s.twinPending}>
+                      Hit &ldquo;Run twin comparison&rdquo; to call evaluate() on both chains.
+                    </div>
                   )}
                 </div>
-                {sepoliaLive ? (
-                  /* When Sepolia is wired: show its score/zone here */
-                  <>
-                    <div className={s.colScore}>&mdash;</div>
-                    <div className={s.colZone}>&mdash;</div>
-                  </>
-                ) : (
-                  <p className={s.colNote}>
-                    The frozen evaluate(uint64[3]) wrapper + Sepolia deployment will show the identical-bytes verdict here.
-                  </p>
-                )}
-              </div>
-            </div>
+              );
+            })}
 
-            {/* match badge */}
-            <div className={s.matchRow}>
-              {sepoliaLive && result ? (
-                <span className={s.matchSuccess}>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M5 8.5l2 2 4-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Identical verdict
-                </span>
-              ) : (
-                <span className={s.matchPending}>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
-                    <path d="M6 8h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                  {sepoliaLive ? "Classify to compare" : "Pending Sepolia deploy"}
-                </span>
-              )}
-            </div>
+            {/* summary: all 3 matched? */}
+            {Object.keys(twinResults).length === EVALUATE_FIXTURES.length &&
+              !twinRunning &&
+              EVALUATE_FIXTURES.every((_, i) => twinResults[i] && !(twinResults[i] instanceof Error) && twinResults[i] !== "loading") && (
+              <div className={s.twinSummary}>
+                {EVALUATE_FIXTURES.every((_, i) => twinResults[i].rawMatch) ? (
+                  <span className={s.matchSuccess}>
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+                      <path d="M5 8.5l2 2 4-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    All 3 fixtures: identical raw returns across Hedera &amp; Sepolia
+                  </span>
+                ) : (
+                  <span className={s.matchFail}>
+                    Some fixtures did not match — check individual results above.
+                  </span>
+                )}
+                <div className={s.twinHashRow}>
+                  <span className={s.twinHashLabel}>BNN runtime hash</span>
+                  <code className={s.twinHashVal}>{BNN_RUNTIME_HASH}</code>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

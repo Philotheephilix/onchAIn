@@ -337,6 +337,18 @@
   color: var(--ink-3);
   line-height: 1.5;
 }
+.recordedLabel {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
 
 /* ---- verdict badge ---- */
 .verdict {
