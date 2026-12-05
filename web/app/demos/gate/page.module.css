@@ -1,0 +1,463 @@
+/* ============================================================
+   Gate Demo — Uniswap v4 beforeSwap hook simulation
+   ============================================================ */
+
+.gate {
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+/* ---- header ---- */
+.header {
+  max-width: 680px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.header h2 {
+  margin-top: 10px;
+}
+.headerLead {
+  margin-top: 16px;
+  max-width: 60ch;
+}
+
+/* ---- simulation banner ---- */
+.simBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.simBanner strong {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.simIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+/* ---- contract address ---- */
+.addressRow {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---- two-col layout ---- */
+.body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 820px) {
+  .body { grid-template-columns: 340px 1fr; gap: 40px; }
+}
+
+/* ---- input panel ---- */
+.panel {
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+}
+.panelTitle {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+/* ---- fixture picker ---- */
+.fixtures {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.fixBtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: 500 13.5px/1.2 var(--sans);
+  color: var(--ink-2);
+  transition: all .18s var(--ease);
+}
+.fixBtn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.fixBtnActive {
+  composes: fixBtn;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---- field rows ---- */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.fieldLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.fieldInput {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: 500 14px/1.3 var(--mono);
+  color: var(--ink);
+  transition: border-color .18s var(--ease);
+}
+.fieldInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* ---- swap button ---- */
+.swapBtn {
+  width: 100%;
+  height: 50px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .005em;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--lift-2);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), opacity .18s var(--ease);
+}
+.swapBtn:hover:not(:disabled) {
+  box-shadow: var(--lift-3);
+  transform: translateY(-1px);
+}
+.swapBtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.swapBtn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ---- pipeline viz ---- */
+.pipeWrap {
+  position: relative;
+}
+
+.pipeline {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  opacity: 1;
+  transition: opacity .4s var(--ease);
+}
+.pipelineIdle {
+  composes: pipeline;
+  opacity: .45;
+}
+.pipeline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- stage labels ---- */
+.stageLabels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-top: 12px;
+}
+.stageLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: center;
+  flex: 1;
+}
+.stageLabelActive {
+  composes: stageLabel;
+  color: var(--accent);
+}
+
+/* ---- result cards ---- */
+.resultArea {
+  margin-top: 24px;
+}
+
+.settled {
+  padding: 20px 22px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--green) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+}
+.settledTitle {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--green);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settledBody {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.reverted {
+  padding: 20px 22px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bad) 6%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--bad) 20%, transparent);
+}
+.revertedTitle {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--bad);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.errorFields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.errorRow {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.errorKey {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  min-width: 110px;
+  flex-shrink: 0;
+}
+.errorVal {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  word-break: break-all;
+}
+.placeholder {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.gasNote {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+/* ---- verdict badge ---- */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: .01em;
+  margin-top: 10px;
+}
+.verdictSafe {
+  composes: verdict;
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 25%, transparent);
+}
+.verdictRisky {
+  composes: verdict;
+  color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 25%, transparent);
+}
+.verdictDefer {
+  composes: verdict;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---- score readout ---- */
+.scoreLine {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.scoreVal {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ============================================================
+   SVG Pipeline animations
+   ============================================================ */
+
+/* token dot traveling along the pipe */
+@keyframes tokenForward {
+  0%   { offset-distance: 0%; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes tokenRevert {
+  0%   { offset-distance: 100%; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { offset-distance: 0%; opacity: 0; }
+}
+
+/* gate open/close */
+@keyframes gateOpen {
+  0%   { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+@keyframes gateSlam {
+  0%   { transform: scaleY(0); }
+  40%  { transform: scaleY(1.12); }
+  100% { transform: scaleY(1); }
+}
+
+/* flash on revert */
+@keyframes revertFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: .35; }
+  100% { opacity: 0; }
+}
+
+/* node pulse */
+@keyframes nodePulse {
+  0%, 100% { r: 6; }
+  50%      { r: 9; }
+}
+
+/* score counter roll-up */
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+.fadeUp {
+  animation: fadeUp .4s var(--ease) both;
+}
+
+/* loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* ---- replay button ---- */
+.replayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: 500 13px/1.2 var(--sans);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .18s var(--ease), color .18s var(--ease), background .18s var(--ease);
+}
+.replayBtn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+  background: var(--card-2);
+}
+.replayBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- mobile: stack at 640px ---- */
+@media (max-width: 640px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .panel {
+    padding: 20px 16px 18px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .errorKey {
+    min-width: 90px;
+  }
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fixBtn,
+  .fixBtnActive { transition: none; }
+  .fieldInput { transition: none; }
+  .swapBtn { transition: none; }
+  .swapBtn:hover:not(:disabled) { transform: none; }
+  .fadeUp { animation: none; }
+  .spinner { animation: none; }
+  .replayBtn { transition: none; }
+}
