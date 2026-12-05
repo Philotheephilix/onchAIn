@@ -326,18 +326,20 @@
 
 /* ---- records panel ---- */
 .recordsPanel {
-  padding: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   margin-top: 16px;
   opacity: 0;
-  max-height: 0;
   transform: translateY(12px);
-  transition: opacity .5s var(--ease), transform .5s var(--ease), max-height .5s var(--ease);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), grid-template-rows .5s var(--ease);
   pointer-events: none;
 }
+.recordsPanel > * {
+  overflow: hidden;
+}
 .recordsPanel.visible {
+  grid-template-rows: 1fr;
   opacity: 1;
-  max-height: 2000px;
   transform: translateY(0);
   pointer-events: auto;
 }
