@@ -457,7 +457,7 @@ export default function LessonPreview() {
             <p className={styles.caption}>
               artifact 192→256→96→1 &middot; one STOP-prefixed data contract &middot; integer-only
             </p>
-            <a className={styles.read} href="#start">
+            <a className={styles.read} href="https://github.com/Philotheephilix/onchAIn#readme" target="_blank" rel="noopener noreferrer">
               Read the spec &rarr;
             </a>
           </div>

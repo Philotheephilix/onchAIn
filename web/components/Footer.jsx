@@ -1,6 +1,8 @@
 import Pinwheel from "@/components/Pinwheel";
 import styles from "./Footer.module.css";
 
+const GH = "https://github.com/Philotheephilix/onchAIn";
+
 const columns = [
   {
     heading: "Protocol",
@@ -14,17 +16,17 @@ const columns = [
   {
     heading: "Chains",
     links: [
-      { label: "Ethereum Sepolia", href: "#start" },
-      { label: "Hedera", href: "#start" },
-      { label: "ENS discovery", href: "#more" },
+      { label: "Ethereum Sepolia", href: "/demos/gate" },
+      { label: "Hedera", href: "/demos/classifier" },
+      { label: "ENS discovery", href: "/demos/discovery" },
     ],
   },
   {
     heading: "Resources",
     links: [
-      { label: "The spec", href: "#" },
+      { label: "The spec", href: `${GH}#readme`, external: true },
       { label: "FAQ", href: "#faq" },
-      { label: "GitHub", href: "#" },
+      { label: "GitHub", href: GH, external: true },
     ],
   },
 ];
@@ -43,7 +45,7 @@ export default function Footer() {
                 <span className={styles.brandName}>onch<em>AI</em>n</span>
               </a>
               <p className={styles.tagline}>Models that run on-chain.</p>
-              <a href="#" className={styles.email}>Read the spec</a>
+              <a href={`${GH}#readme`} target="_blank" rel="noopener noreferrer" className={styles.email}>Read the spec</a>
             </div>
 
             {/* link columns */}
@@ -53,7 +55,8 @@ export default function Footer() {
                 <ul className={styles.colList}>
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} className={styles.colLink}>
+                      <a href={l.href} className={styles.colLink}
+                        {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                         {l.label}
                       </a>
                     </li>
@@ -79,8 +82,8 @@ export default function Footer() {
 
           <div className={`io-container ${styles.legalRow}`}>
             <span className={styles.legalItem}>&copy; 2026 onchAIn</span>
-            <a href="#" className={styles.legalLink}>Terms</a>
-            <a href="#" className={styles.legalLink}>Privacy</a>
+            <a href="/terms" className={styles.legalLink}>Terms</a>
+            <a href="/privacy" className={styles.legalLink}>Privacy</a>
           </div>
         </div>
       </div>

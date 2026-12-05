@@ -635,6 +635,7 @@ const cards = [
     ),
     desc: "The Hedera agent is bounded — fixed inventory, per-action and epoch budgets, allowlisted routes, and operator approval for large actions.",
     cta: "Guardrails",
+    ctaHref: "/demos/agent",
   },
   {
     key: "projects",
@@ -648,6 +649,7 @@ const cards = [
     ),
     desc: "Every decision, receipt, and cost is written to Hedera Consensus Service — ordered and tamper-evident, with receipt links, not claims.",
     cta: "The ledger",
+    ctaHref: "/demos/ledger",
   },
   {
     key: "interview",
@@ -661,6 +663,7 @@ const cards = [
     ),
     desc: "Inputs are synthetic and admitted on-chain. This is a testnet prototype, not a trained real-market oracle.",
     cta: "What this isn’t",
+    ctaHref: "#faq",
   },
 ];
 
@@ -684,7 +687,7 @@ export default function MoreThan() {
         {/* Cards */}
         <div className={styles.grid}>
           <div className="io-glow" />
-          {cards.map(({ key, Illus, face, revealClass, title, desc, cta }) => (
+          {cards.map(({ key, Illus, face, revealClass, title, desc, cta, ctaHref }) => (
             <Parallax key={key} className={`${styles.card} ${revealClass}`}>
               {/* Illustration panel */}
               <div className={`${styles.ilPanel} ${styles[face]}`}>
@@ -695,7 +698,7 @@ export default function MoreThan() {
               <div className={styles.body}>
                 <h3>{title}</h3>
                 <p className={styles.desc}>{desc}</p>
-                <a href="#" className={styles.cta}>
+                <a href={ctaHref} className={styles.cta}>
                   {cta} <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>

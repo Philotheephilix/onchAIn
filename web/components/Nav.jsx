@@ -44,8 +44,8 @@ export default function Nav() {
         </nav>
 
         <div className={styles.actions}>
-          <a className={styles.signin} href="#">Docs</a>
-          <a className="io-btn io-btn--primary" href="#">Read the spec</a>
+          <a className={styles.signin} href="https://github.com/Philotheephilix/onchAIn" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a className="io-btn io-btn--primary" href="https://github.com/Philotheephilix/onchAIn#readme" target="_blank" rel="noopener noreferrer">Read the spec</a>
         </div>
 
         <button
@@ -64,8 +64,8 @@ export default function Nav() {
             <a key={l.href} href={l.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{l.label}</a>
           ))}
           <div className={styles.sheetDivide} />
-          <a className={styles.sheetSignin} href="#" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Docs</a>
-          <a className="io-btn io-btn--primary" href="#" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Read the spec</a>
+          <a className={styles.sheetSignin} href="https://github.com/Philotheephilix/onchAIn" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Docs</a>
+          <a className="io-btn io-btn--primary" href="https://github.com/Philotheephilix/onchAIn#readme" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Read the spec</a>
         </div>
       </nav>
     </header>
