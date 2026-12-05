@@ -1,0 +1,59 @@
+{
+  "contractName": "ContextAdapterHarness",
+  "sourceName": "test/ContextAdapterHarness.sol",
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "ForcedRollback",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "registry",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "id",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consume",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "registry",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "id",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consumeThenRevert",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"ForcedRollback\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"registry\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"id\",\"type\":\"bytes32\"}],\"name\":\"consume\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"registry\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"id\",\"type\":\"bytes32\"}],\"name\":\"consumeThenRevert\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"test/ContextAdapterHarness.sol\":\"ContextAdapterHarness\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"none\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"src/SentinelTypes.sol\":{\"keccak256\":\"0x6d1f56f8953c7f4f37e447e25fd6e70d269e47767cf9aef803d7522dba42215e\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://83c8af568a2818b07ee18edb67fc9d0c47ec997e9e770095dff3dcc58a10888c\",\"dweb:/ipfs/QmT5UDq2QsnW2ZR4WocCGg6aq61fwyfSQPYUHGe8W5zKqr\"]},\"src/interfaces/ISentinelContextRegistry.sol\":{\"keccak256\":\"0xde9a6758d6af47b187f4ed2ae12e326b21bf8a89e28d974fb10bf9d6c89a1108\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://20a9920ead4521c14ed99c9e407ba81bfc24f3fce3b15da6c64922c3921780b6\",\"dweb:/ipfs/QmWygwwSX6UD42K2TL8duo16duUzFCHySaB5UAS9QKXEBe\"]},\"test/ContextAdapterHarness.sol\":{\"keccak256\":\"0x3b51ef7540f03951db18d40d287539fa81258683c8d2272db56068c63f613858\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://446e46cfbbc86a40ffdc68c0164c15ad070242546b1bfd7649a15fcce1757d13\",\"dweb:/ipfs/QmPFY29MEdxHsp1c5wAvEr4oV5twgT2duYyUrqXZ3TMcAV\"]}},\"version\":1}",
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  },
+  "bytecode": "0x60808060405234601557610183908161001a8239f35b5f80fdfe6080806040526004361015610012575f80fd5b5f905f3560e01c9081630a9666c1146100a55750636424dff114610034575f80fd5b3461009357806100433661011a565b6001600160a01b0390911690813b156100a157829160248392604051948593849263af6f8c1b60e01b845260048401525af18015610096576100825750f35b8161008c91610140565b6100935780f35b80fd5b6040513d84823e3d90fd5b5050fd5b8234610116576100b43661011a565b906001600160a01b0316803b15610116576024845f8193819563af6f8c1b60e01b845260048401525af1801561010b576100f8575b634c55352d60e01b8152600490fd5b505f61010391610140565b60045f6100e9565b6040513d5f823e3d90fd5b5f80fd5b6040906003190112610116576004356001600160a01b0381168103610116579060243590565b90601f8019910116810190811067ffffffffffffffff82111761016257604052565b634e487b7160e01b5f52604160045260245ffdfea164736f6c634300081e000a",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f905f3560e01c9081630a9666c1146100a55750636424dff114610034575f80fd5b3461009357806100433661011a565b6001600160a01b0390911690813b156100a157829160248392604051948593849263af6f8c1b60e01b845260048401525af18015610096576100825750f35b8161008c91610140565b6100935780f35b80fd5b6040513d84823e3d90fd5b5050fd5b8234610116576100b43661011a565b906001600160a01b0316803b15610116576024845f8193819563af6f8c1b60e01b845260048401525af1801561010b576100f8575b634c55352d60e01b8152600490fd5b505f61010391610140565b60045f6100e9565b6040513d5f823e3d90fd5b5f80fd5b6040906003190112610116576004356001600160a01b0381168103610116579060243590565b90601f8019910116810190811067ffffffffffffffff82111761016257604052565b634e487b7160e01b5f52604160045260245ffdfea164736f6c634300081e000a",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "runtimeHash": "0x547294c72bf28af79732bc5701aeb6c2116e97694135f254cb6713656053cc07"
+}

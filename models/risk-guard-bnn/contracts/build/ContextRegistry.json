@@ -1,0 +1,595 @@
+{
+  "contractName": "ContextRegistry",
+  "sourceName": "src/ContextRegistry.sol",
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "publisher_",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "modelHash_",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "schemaHash_",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address[]",
+          "name": "adapters",
+          "type": "address[]"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "venues",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ContextAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ContextUnavailable",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidConfiguration",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidContext",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NonceAlreadyUsed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotContextAdapter",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotPublisher",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownContext",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ContextConsumed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "actor",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "adapter",
+          "type": "address"
+        }
+      ],
+      "name": "ContextRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ContextRevoked",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consume",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consumed",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getContext",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "actor",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "adapter",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "venueId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bool",
+              "name": "zeroForOne",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountIn",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minAmountOut",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64[3]",
+              "name": "words",
+              "type": "uint64[3]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "schemaHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SentinelTypes.Context",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "actor",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "adapter",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "venueId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bool",
+              "name": "zeroForOne",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountIn",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minAmountOut",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64[3]",
+              "name": "words",
+              "type": "uint64[3]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "schemaHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SentinelTypes.Context",
+          "name": "ctx",
+          "type": "tuple"
+        }
+      ],
+      "name": "register",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "contextId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "revoke",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "revoked",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"publisher_\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash_\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"schemaHash_\",\"type\":\"bytes32\"},{\"internalType\":\"address[]\",\"name\":\"adapters\",\"type\":\"address[]\"},{\"internalType\":\"bytes32[]\",\"name\":\"venues\",\"type\":\"bytes32[]\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"ContextAlreadyExists\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ContextUnavailable\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidConfiguration\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidContext\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NonceAlreadyUsed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotContextAdapter\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotPublisher\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"UnknownContext\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"name\":\"ContextConsumed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"actor\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"adapter\",\"type\":\"address\"}],\"name\":\"ContextRegistered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"name\":\"ContextRevoked\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"name\":\"consume\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"consumed\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"name\":\"getContext\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"chainId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"actor\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"adapter\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"venueId\",\"type\":\"bytes32\"},{\"internalType\":\"bool\",\"name\":\"zeroForOne\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"amountIn\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minAmountOut\",\"type\":\"uint256\"},{\"internalType\":\"uint64\",\"name\":\"expiresAt\",\"type\":\"uint64\"},{\"internalType\":\"uint64\",\"name\":\"nonce\",\"type\":\"uint64\"},{\"internalType\":\"uint64[3]\",\"name\":\"words\",\"type\":\"uint64[3]\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"schemaHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct SentinelTypes.Context\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"chainId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"actor\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"adapter\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"venueId\",\"type\":\"bytes32\"},{\"internalType\":\"bool\",\"name\":\"zeroForOne\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"amountIn\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minAmountOut\",\"type\":\"uint256\"},{\"internalType\":\"uint64\",\"name\":\"expiresAt\",\"type\":\"uint64\"},{\"internalType\":\"uint64\",\"name\":\"nonce\",\"type\":\"uint64\"},{\"internalType\":\"uint64[3]\",\"name\":\"words\",\"type\":\"uint64[3]\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"schemaHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct SentinelTypes.Context\",\"name\":\"ctx\",\"type\":\"tuple\"}],\"name\":\"register\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"}],\"name\":\"revoke\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"revoked\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Publisher, model/schema and supported adapter/venue pairs frozen at construction.      No setters. Each adapter is bound to its configured venue, not a cross-product.\",\"kind\":\"dev\",\"methods\":{\"constructor\":{\"details\":\"Paired arrays configure supported (adapter, venue) bindings. Redeploy to change.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Trusted synthetic-fixture admission; does not authenticate USD/history truth.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"src/ContextRegistry.sol\":\"ContextRegistry\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"none\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"src/ContextRegistry.sol\":{\"keccak256\":\"0x9d06de997afd43afdc2c86c0046939aee97cc843cd00a62b8cd5217fa780fece\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://51ad0d453c777ea4befa39c98bfb81d4ecd49bb8df334207c9aa4049f5ea1317\",\"dweb:/ipfs/QmTjahN75W57nR9gCsowMtYnSYj2btTxHwe7JQmu6PzHHS\"]},\"src/SentinelTypes.sol\":{\"keccak256\":\"0x6d1f56f8953c7f4f37e447e25fd6e70d269e47767cf9aef803d7522dba42215e\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://83c8af568a2818b07ee18edb67fc9d0c47ec997e9e770095dff3dcc58a10888c\",\"dweb:/ipfs/QmT5UDq2QsnW2ZR4WocCGg6aq61fwyfSQPYUHGe8W5zKqr\"]},\"src/interfaces/ISentinelContextRegistry.sol\":{\"keccak256\":\"0xde9a6758d6af47b187f4ed2ae12e326b21bf8a89e28d974fb10bf9d6c89a1108\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://20a9920ead4521c14ed99c9e407ba81bfc24f3fce3b15da6c64922c3921780b6\",\"dweb:/ipfs/QmWygwwSX6UD42K2TL8duo16duUzFCHySaB5UAS9QKXEBe\"]}},\"version\":1}",
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 10,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_publisher",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 12,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_modelHash",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_bytes32"
+      },
+      {
+        "astId": 14,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_schemaHash",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_bytes32"
+      },
+      {
+        "astId": 20,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_supported",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_address,t_mapping(t_bytes32,t_bool))"
+      },
+      {
+        "astId": 25,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_contexts",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_bytes32,t_struct(Context)882_storage)"
+      },
+      {
+        "astId": 29,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_exists",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 33,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "_usedNonce",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 37,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "revoked",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 41,
+        "contract": "src/ContextRegistry.sol:ContextRegistry",
+        "label": "consumed",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_uint64)3_storage": {
+        "base": "t_uint64",
+        "encoding": "inplace",
+        "label": "uint64[3]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_mapping(t_bytes32,t_bool))": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => mapping(bytes32 => bool))",
+        "numberOfBytes": "32",
+        "value": "t_mapping(t_bytes32,t_bool)"
+      },
+      "t_mapping(t_bytes32,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_bytes32,t_struct(Context)882_storage)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => struct SentinelTypes.Context)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Context)882_storage"
+      },
+      "t_struct(Context)882_storage": {
+        "encoding": "inplace",
+        "label": "struct SentinelTypes.Context",
+        "members": [
+          {
+            "astId": 857,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "chainId",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 859,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "actor",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address"
+          },
+          {
+            "astId": 861,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "adapter",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_address"
+          },
+          {
+            "astId": 863,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "venueId",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bytes32"
+          },
+          {
+            "astId": 865,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "zeroForOne",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_bool"
+          },
+          {
+            "astId": 867,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "amountIn",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 869,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "minAmountOut",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 871,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "expiresAt",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_uint64"
+          },
+          {
+            "astId": 873,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "nonce",
+            "offset": 8,
+            "slot": "7",
+            "type": "t_uint64"
+          },
+          {
+            "astId": 877,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "words",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_array(t_uint64)3_storage"
+          },
+          {
+            "astId": 879,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "modelHash",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_bytes32"
+          },
+          {
+            "astId": 881,
+            "contract": "src/ContextRegistry.sol:ContextRegistry",
+            "label": "schemaHash",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_bytes32"
+          }
+        ],
+        "numberOfBytes": "352"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint64": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8"
+      }
+    }
+  },
+  "bytecode": "0x60806040523461024857610cb28038038061001981610264565b928339810160a082820312610248576100318261029d565b6020830151604084015160608501519092906001600160401b0381116102485785019484601f870112156102485785519561007361006e886102b1565b610264565b9660208089838152019160051b8301019187831161024857602001905b82821061024c575050506080810151906001600160401b03821161024857019380601f860112156102485784516100c961006e826102b1565b9560208088848152019260051b82010192831161024857602001905b828210610238575050506001600160a01b031680158015610230575b8015610228575b801561021f575b8015610213575b6101a65760018060a01b03195f5416175f556001556002555f5b8251811015610204576001600160a01b0361014b82856102c8565b51161580156101f2575b80156101b5575b6101a6576001906001600160a01b0361017582866102c8565b51165f52600360205260405f2061018c82856102c8565b515f5260205260405f208260ff1982541617905501610130565b63c52a9bd360e01b5f5260045ffd5b506001600160a01b036101c882856102c8565b51165f52600360205260405f206101df82846102c8565b515f5260205260ff60405f20541661015c565b506101fd81836102c8565b5115610155565b6040516109c190816102f18239f35b50845184511415610116565b5084511561010f565b508215610108565b508115610101565b81518152602091820191016100e5565b5f80fd5b602080916102598461029d565b815201910190610090565b6040519190601f01601f191682016001600160401b0381118382101761028957604052565b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b038216820361024857565b6001600160401b0381116102895760051b60200190565b80518210156102dc5760209160051b010190565b634e487b7160e01b5f52603260045260245ffdfe6080806040526004361015610012575f80fd5b5f3560e01c90816329b2be01146106c457508063328a93e8146106955780634648c9431461066657806376cb3722146101f1578063af6f8c1b146100f85763b75c7dc61461005e575f80fd5b346100f45760203660031901126100f4575f54600435906001600160a01b031633036100e557805f52600560205260ff60405f205416156100d657805f52600760205260405f20600160ff198254161790557f2ea731d2594b19427fbad54e7a8f5d557e38ae9cfa99dbaa34b517f4084411375f80a2005b638dfe951960e01b5f5260045ffd5b633664441d60e11b5f5260045ffd5b5f80fd5b346100f45760203660031901126100f457600435805f52600560205260ff60405f205416156100d6575f81815260046020526040902060028101546001600160a01b031633036101e257815f52600760205260ff60405f2054169081156101ca575b81156101b2575b506101a357805f52600860205260405f20600160ff198254161790557f118c50347907ea614608eb7f3d7e24fd31b1f931b01c5bf7b4b3139d15e031085f80a2005b630a4ad51160e21b5f5260045ffd5b6001600160401b039150600701541642101582610161565b9050815f52600860205260ff60405f2054169061015a565b6363eb96d160e11b5f5260045ffd5b346100f4576101c03660031901126100f4575f546001600160a01b031633036100e55760043546811480159061064e575b801561061b575b801561060c575b80156105fd575b80156105e2575b80156105d8575b80156105ce575b6105bf5761025861095b565b61026061099d565b6001600160401b0360405191602083019333855260018060a01b031660408401521660608201526060815261029660808261093a565b519020805f52600660205260ff60405f2054166105b15760405160208101926101e0845260136102008301527253454e54494e454c5f434f4e544558545f563160681b61022083015280604083015260243560018060a01b0381168091036100f45760608301526044356001600160a01b038116908190036100f45760808301526064358060a08401526084358015158091036100f4578060c085015260a435908160e086015260c435928361010087015260e4356001600160401b0381168091036100f457610120870152610104356001600160401b0381168091036100f4576101408701525f61012461016088015b60038310610588575050506101843597886101c08801526101a43596876101e082015261022081526103bb6102408261093a565b51902096875f52600560205260ff60405f205416610579575f52600660205260405f20600160ff19825416179055865f52600560205260405f20600160ff19825416179055865f52600460205260405f2094855561041761095b565b6001860180546001600160a01b0319166001600160a01b03909216919091179055610440610971565b600286019060018060a01b03166bffffffffffffffffffffffff60a01b8254161790556003850155600484019060ff8019835416911617905560058301556006820155600781016001600160401b03610497610987565b168154906fffffffffffffffff00000000000000006104b461099d565b60401b16916fffffffffffffffffffffffffffffffff191617179055610124935f945f5b6003811061054057505090600a916020956008830155600982015501556104fd61095b565b90610506610971565b604051926001600160a01b039182169116827f7996d9bd6082f6749ff629d95d094c040f8b7bf4ead690412649d85088d8105b5f80a48152f35b909586356001600160401b0381168082036100f457600192602092506001600160401b038560061b92831b921b191617970191016104d8565b63f59b445960e01b5f5260045ffd5b8135906001600160401b0382168092036100f45760208160019382935201920192019190610387565b623f613760e71b5f5260045ffd5b63271a26f160e01b5f5260045ffd5b5060c4351561024c565b5060a43515610245565b506105eb610987565b6001600160401b03429116111561023e565b506002546101a4351415610237565b50600154610184351415610230565b506001600160a01b0361062c610971565b165f52600360205260405f206064355f5260205260ff60405f20541615610229565b506001600160a01b0361065f61095b565b1615610222565b346100f45760203660031901126100f4576004355f526008602052602060ff60405f2054166040519015158152f35b346100f45760203660031901126100f4576004355f526007602052602060ff60405f2054166040519015158152f35b346100f45760203660031901126100f4576004356106e18261090a565b5f82525f60208301525f60408301525f60608301525f60808301525f60a08301525f60c08301525f60e08301525f6101008301525f610160606093604051610729868261093a565b85368237610120820152826101408201520152805f52600560205260ff60405f205416156100d6575f52600460205260405f20906040519061076a8261090a565b82548252600160a01b600190036001840154169060208301918252600160a01b6001900360028501541690604084019182526003850154818501908152600486015460ff16608086019015158152600587015460a0870190815260068801549160c0880192835260078901549460e08901946001600160401b03871686526101008a019660401c6001600160401b031687526040519760088c01546001600160401b0381168a528060401c6001600160401b031660208b015260801c6001600160401b031660408a015261083e838a61093a565b6101208b0198895260098c01549b6101408c019c8d52600a0154996101608c019a8b526040519b518c52600160a01b6001900390511660208c0152600160a01b6001900390511660408b0152519089015251151560808801525160a08701525160c0860152516001600160401b031660e0850152516001600160401b0316610100840152519261012083015f905b600382106108eb5750506101c0935051610180830152516101a0820152f35b6020806001926001600160401b038951168152019601910190946108cc565b61018081019081106001600160401b0382111761092657604052565b634e487b7160e01b5f52604160045260245ffd5b90601f801991011681019081106001600160401b0382111761092657604052565b6024356001600160a01b03811681036100f45790565b6044356001600160a01b03811681036100f45790565b60e4356001600160401b03811681036100f45790565b610104356001600160401b03811681036100f4579056fea164736f6c634300081e000a",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816329b2be01146106c457508063328a93e8146106955780634648c9431461066657806376cb3722146101f1578063af6f8c1b146100f85763b75c7dc61461005e575f80fd5b346100f45760203660031901126100f4575f54600435906001600160a01b031633036100e557805f52600560205260ff60405f205416156100d657805f52600760205260405f20600160ff198254161790557f2ea731d2594b19427fbad54e7a8f5d557e38ae9cfa99dbaa34b517f4084411375f80a2005b638dfe951960e01b5f5260045ffd5b633664441d60e11b5f5260045ffd5b5f80fd5b346100f45760203660031901126100f457600435805f52600560205260ff60405f205416156100d6575f81815260046020526040902060028101546001600160a01b031633036101e257815f52600760205260ff60405f2054169081156101ca575b81156101b2575b506101a357805f52600860205260405f20600160ff198254161790557f118c50347907ea614608eb7f3d7e24fd31b1f931b01c5bf7b4b3139d15e031085f80a2005b630a4ad51160e21b5f5260045ffd5b6001600160401b039150600701541642101582610161565b9050815f52600860205260ff60405f2054169061015a565b6363eb96d160e11b5f5260045ffd5b346100f4576101c03660031901126100f4575f546001600160a01b031633036100e55760043546811480159061064e575b801561061b575b801561060c575b80156105fd575b80156105e2575b80156105d8575b80156105ce575b6105bf5761025861095b565b61026061099d565b6001600160401b0360405191602083019333855260018060a01b031660408401521660608201526060815261029660808261093a565b519020805f52600660205260ff60405f2054166105b15760405160208101926101e0845260136102008301527253454e54494e454c5f434f4e544558545f563160681b61022083015280604083015260243560018060a01b0381168091036100f45760608301526044356001600160a01b038116908190036100f45760808301526064358060a08401526084358015158091036100f4578060c085015260a435908160e086015260c435928361010087015260e4356001600160401b0381168091036100f457610120870152610104356001600160401b0381168091036100f4576101408701525f61012461016088015b60038310610588575050506101843597886101c08801526101a43596876101e082015261022081526103bb6102408261093a565b51902096875f52600560205260ff60405f205416610579575f52600660205260405f20600160ff19825416179055865f52600560205260405f20600160ff19825416179055865f52600460205260405f2094855561041761095b565b6001860180546001600160a01b0319166001600160a01b03909216919091179055610440610971565b600286019060018060a01b03166bffffffffffffffffffffffff60a01b8254161790556003850155600484019060ff8019835416911617905560058301556006820155600781016001600160401b03610497610987565b168154906fffffffffffffffff00000000000000006104b461099d565b60401b16916fffffffffffffffffffffffffffffffff191617179055610124935f945f5b6003811061054057505090600a916020956008830155600982015501556104fd61095b565b90610506610971565b604051926001600160a01b039182169116827f7996d9bd6082f6749ff629d95d094c040f8b7bf4ead690412649d85088d8105b5f80a48152f35b909586356001600160401b0381168082036100f457600192602092506001600160401b038560061b92831b921b191617970191016104d8565b63f59b445960e01b5f5260045ffd5b8135906001600160401b0382168092036100f45760208160019382935201920192019190610387565b623f613760e71b5f5260045ffd5b63271a26f160e01b5f5260045ffd5b5060c4351561024c565b5060a43515610245565b506105eb610987565b6001600160401b03429116111561023e565b506002546101a4351415610237565b50600154610184351415610230565b506001600160a01b0361062c610971565b165f52600360205260405f206064355f5260205260ff60405f20541615610229565b506001600160a01b0361065f61095b565b1615610222565b346100f45760203660031901126100f4576004355f526008602052602060ff60405f2054166040519015158152f35b346100f45760203660031901126100f4576004355f526007602052602060ff60405f2054166040519015158152f35b346100f45760203660031901126100f4576004356106e18261090a565b5f82525f60208301525f60408301525f60608301525f60808301525f60a08301525f60c08301525f60e08301525f6101008301525f610160606093604051610729868261093a565b85368237610120820152826101408201520152805f52600560205260ff60405f205416156100d6575f52600460205260405f20906040519061076a8261090a565b82548252600160a01b600190036001840154169060208301918252600160a01b6001900360028501541690604084019182526003850154818501908152600486015460ff16608086019015158152600587015460a0870190815260068801549160c0880192835260078901549460e08901946001600160401b03871686526101008a019660401c6001600160401b031687526040519760088c01546001600160401b0381168a528060401c6001600160401b031660208b015260801c6001600160401b031660408a015261083e838a61093a565b6101208b0198895260098c01549b6101408c019c8d52600a0154996101608c019a8b526040519b518c52600160a01b6001900390511660208c0152600160a01b6001900390511660408b0152519089015251151560808801525160a08701525160c0860152516001600160401b031660e0850152516001600160401b0316610100840152519261012083015f905b600382106108eb5750506101c0935051610180830152516101a0820152f35b6020806001926001600160401b038951168152019601910190946108cc565b61018081019081106001600160401b0382111761092657604052565b634e487b7160e01b5f52604160045260245ffd5b90601f801991011681019081106001600160401b0382111761092657604052565b6024356001600160a01b03811681036100f45790565b6044356001600160a01b03811681036100f45790565b60e4356001600160401b03811681036100f45790565b610104356001600160401b03811681036100f4579056fea164736f6c634300081e000a",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "runtimeHash": "0xbcdfe0742cf7ca06c07de00d154ac845a157965b69a288cb4dd069ca564938ba"
+}

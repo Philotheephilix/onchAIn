@@ -1,0 +1,99 @@
+{
+  "contractName": "ISentinelEvaluationSource",
+  "sourceName": "src/interfaces/ISentinelEvaluationSource.sol",
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "evidenceId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getEvidence",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "evidenceId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "contextId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "inputHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "schemaHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "policyVersion",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "actor",
+              "type": "address"
+            },
+            {
+              "internalType": "int32",
+              "name": "margin",
+              "type": "int32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "score",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint8",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "provenance",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "sourceTxHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SentinelTypes.EvaluationEvidence",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"evidenceId\",\"type\":\"bytes32\"}],\"name\":\"getEvidence\",\"outputs\":[{\"components\":[{\"internalType\":\"bytes32\",\"name\":\"evidenceId\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"contextId\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"inputHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"schemaHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"policyVersion\",\"type\":\"uint64\"},{\"internalType\":\"address\",\"name\":\"actor\",\"type\":\"address\"},{\"internalType\":\"int32\",\"name\":\"margin\",\"type\":\"int32\"},{\"internalType\":\"uint16\",\"name\":\"score\",\"type\":\"uint16\"},{\"internalType\":\"uint8\",\"name\":\"status\",\"type\":\"uint8\"},{\"internalType\":\"uint8\",\"name\":\"provenance\",\"type\":\"uint8\"},{\"internalType\":\"bytes32\",\"name\":\"sourceTxHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct SentinelTypes.EvaluationEvidence\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"src/interfaces/ISentinelEvaluationSource.sol\":\"ISentinelEvaluationSource\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"none\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"src/SentinelTypes.sol\":{\"keccak256\":\"0x6d1f56f8953c7f4f37e447e25fd6e70d269e47767cf9aef803d7522dba42215e\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://83c8af568a2818b07ee18edb67fc9d0c47ec997e9e770095dff3dcc58a10888c\",\"dweb:/ipfs/QmT5UDq2QsnW2ZR4WocCGg6aq61fwyfSQPYUHGe8W5zKqr\"]},\"src/interfaces/ISentinelEvaluationSource.sol\":{\"keccak256\":\"0x448455cb377c88288fd538095fe570f888c4b69b492b4a5d0e09f7a03bb95b0f\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://c59fedabdeacf18c62098fcd6397f9cf9627b3a284067f320ba52a225da52ebd\",\"dweb:/ipfs/QmWtc3uZBYPXbtuZCzE5f8WxrsmvNyZf46cvMbfmUiis3S\"]}},\"version\":1}",
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  },
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "runtimeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+}

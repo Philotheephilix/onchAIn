@@ -1,0 +1,40 @@
+{
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": true,
+    "evmVersion": "shanghai",
+    "metadata": {
+      "bytecodeHash": "none"
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "metadata",
+          "storageLayout",
+          "evm.bytecode",
+          "evm.deployedBytecode"
+        ]
+      }
+    }
+  },
+  "sourceNames": [
+    "src/bnn/BinaryInference64.sol",
+    "src/bnn/ModelStore.sol",
+    "src/SentinelTypes.sol",
+    "src/interfaces/ISentinelBNN.sol",
+    "src/interfaces/ISentinelContextRegistry.sol",
+    "src/interfaces/ISentinelPolicy.sol",
+    "src/interfaces/ISentinelEvaluationSource.sol",
+    "src/SentinelBNN.sol",
+    "src/ContextRegistry.sol",
+    "test/SentinelTraceHarness.sol",
+    "test/ContextAdapterHarness.sol",
+    "test/RawRuntimeStore.sol"
+  ],
+  "compileCount": 1
+}

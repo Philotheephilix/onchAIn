@@ -1,0 +1,29 @@
+{
+  "contractName": "RawRuntimeStore",
+  "sourceName": "test/RawRuntimeStore.sol",
+  "compilerVersion": "0.8.30+commit.73712a01.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "runtime",
+          "type": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"runtime\",\"type\":\"bytes\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"}],\"devdoc\":{\"details\":\"TEST ONLY: malformed executable-prefix negative without changing ModelStore.\",\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"test/RawRuntimeStore.sol\":\"RawRuntimeStore\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"none\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"test/RawRuntimeStore.sol\":{\"keccak256\":\"0x3626805d1e2526d35ff47bcb2c6c42c0e889339ffc610f7e68321043c6da9e2e\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://9d337c97b11ebf985469819d95c48396d9ae1bdf2ce526c611c48f5205c10361\",\"dweb:/ipfs/QmYzkcz6XwvNkS4w8MaqwBFasEK53d8rj7havH7cbzPTRk\"]}},\"version\":1}",
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  },
+  "bytecode": "0x60806040523460975760dc8038038060158160af565b9283398101906020818303126097578051906001600160401b0382116097570181601f820112156097578051906001600160401b038211609b576060601f8301601f191660200160af565b92828452602083830101116097575f5b828110608357835f6020858301015260d3565b806020809284010151828287010152016070565b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b6040519190601f01601f191682016001600160401b03811183821017609b57604052565b602081519101f3fe",
+  "deployedBytecode": "0x5f80fdfea164736f6c634300081e000a",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "runtimeHash": "0xac46ed82428fddfab9e194e5cba0657f6d22e0cdf4ed2242cbbf5273c866e97b"
+}
