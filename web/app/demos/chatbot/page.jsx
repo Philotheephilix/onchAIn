@@ -163,7 +163,7 @@ function EvidencePanel({ streaming, evidence, step, elapsed }) {
             <span className={s.evidenceLabel}>Contract</span>
             <span className={s.evidenceVal}>
               <AddressRef
-                label="ByteChatV20 on HashScan"
+                label="ByteChat on HashScan"
                 address={CONTRACTS.byteChat.address}
                 href={`${EXPLORER.hedera}/contract/${CONTRACTS.byteChat.address}`}
               />
@@ -443,7 +443,7 @@ export default function ChatbotDemo() {
             Ask something and watch an INT8 transformer generate a reply entirely inside a Solidity smart contract.
           </p>
           <div className={s.banner}>
-            A fully on-chain INT8 transformer (ByteChatV20). Each token is one read-only{" "}
+            A fully on-chain INT8 transformer (ByteChat). Each token is one read-only{" "}
             <code>eth_call</code> — the node runs the forward pass, no server.
             It is tiny (~61K params), so replies are short and often garbled fragments;
             the point is that inference happens entirely inside a Solidity contract.{" "}

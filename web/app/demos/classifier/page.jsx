@@ -434,7 +434,7 @@ export default function ClassifierPage() {
               <summary className={s.explainerSummary}>What just happened?</summary>
               <div className={s.explainerBody}>
                 <p>
-                  Your browser sent an <code>eth_call</code> to the RiskGuardV1 contract on
+                  Your browser sent an <code>eth_call</code> to the RiskGuard contract on
                   Hedera testnet, passing the 11 feature values and a token-pair address.
                   Inside the contract, a binarised neural network scores the input using
                   integer XNOR and popcount &mdash; no floats, no off-chain oracle.
@@ -458,7 +458,7 @@ export default function ClassifierPage() {
                 <span className={s.evidenceKey}>Contract</span>
                 <span className={s.evidenceVal}>
                   <AddressRef
-                    label="RiskGuardV1 on HashScan"
+                    label="RiskGuard on HashScan"
                     address={result.address}
                     href={`${EXPLORER.hedera}/contract/${result.address}`}
                   />
