@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Pinwheel from "@/components/Pinwheel";
+import WalletButton from "@/components/WalletButton";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -45,7 +46,7 @@ export default function Nav() {
 
         <div className={styles.actions}>
           <a className={styles.signin} href="https://github.com/Philotheephilix/onchAIn" target="_blank" rel="noopener noreferrer">Docs</a>
-          <a className="io-btn io-btn--primary" href="https://github.com/Philotheephilix/onchAIn#readme" target="_blank" rel="noopener noreferrer">Read the spec</a>
+          <WalletButton />
         </div>
 
         <button
@@ -65,7 +66,7 @@ export default function Nav() {
           ))}
           <div className={styles.sheetDivide} />
           <a className={styles.sheetSignin} href="https://github.com/Philotheephilix/onchAIn" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Docs</a>
-          <a className="io-btn io-btn--primary" href="https://github.com/Philotheephilix/onchAIn#readme" target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Read the spec</a>
+          <WalletButton variant="mobile" />
         </div>
       </nav>
     </header>
