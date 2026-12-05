@@ -1,0 +1,274 @@
+/* ================================================================
+   LessonPreview — illustration-led "see a lesson" section
+   Enriched: parallax layers, idle float, hover lift, reveal cascade
+   ================================================================ */
+
+.sec {
+  overflow: hidden;
+}
+
+/* ---- parallax root ---- */
+.parallaxRoot {
+  --mx: 0;
+  --my: 0;
+}
+
+/* ---- header ---- */
+.eyebrow {
+  margin-bottom: 6px;
+}
+
+.sec h2 {
+  margin-top: 10px;
+}
+
+.lead {
+  max-width: 580px;
+  margin-inline: auto;
+  margin-top: 14px;
+}
+
+/* ---- prose paragraphs ---- */
+.prose {
+  max-width: 580px;
+  margin-inline: auto;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.prose p {
+  margin: 0;
+}
+
+/* ---- book centrepiece ---- */
+.bookWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 5vw, 52px);
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+  padding-inline: 8px;
+}
+
+.bookGlowParent {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 720px;
+}
+
+.book {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  transform: rotate(-1.5deg);
+  transition: transform 0.55s var(--ease);
+}
+
+.book:hover {
+  transform: rotate(0deg) scale(1.018) translateY(-4px);
+}
+
+/* ---- parallax depth layers ---- */
+/* Cover: slowest movement */
+.layerCover {
+  transition: transform 0.3s var(--ease);
+  transform: translate3d(calc(var(--mx) * 3px), calc(var(--my) * 2px), 0);
+}
+
+/* Pages: medium movement */
+.layerPages {
+  transition: transform 0.25s var(--ease);
+  transform: translate3d(calc(var(--mx) * 5px), calc(var(--my) * 4px), 0);
+}
+
+/* Magnifier: fastest movement */
+.layerMagnifier {
+  transition: transform 0.2s var(--ease);
+  transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 10px), 0);
+}
+
+/* ---- magnifier idle float ---- */
+.magnifier {
+  animation: lp-magFloat 5s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes lp-magFloat {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(2px, -3px) rotate(0.3deg);
+  }
+  66% {
+    transform: translate(-1px, -5px) rotate(-0.2deg);
+  }
+  100% {
+    transform: translate(3px, -4px) rotate(0.5deg);
+  }
+}
+
+/* ---- diagram subtle pulse ---- */
+.diagram {
+  animation: lp-diagramPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes lp-diagramPulse {
+  0% { opacity: 1; }
+  100% { opacity: 0.88; }
+}
+
+/* ---- term chip subtle glow ---- */
+.termChip {
+  animation: lp-termGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes lp-termGlow {
+  0% { filter: none; }
+  100% { filter: drop-shadow(0 0 3px rgba(255, 90, 31, 0.15)); }
+}
+
+/* ---- ribbon micro-sway ---- */
+.ribbon {
+  animation: lp-ribbonSway 7s ease-in-out infinite alternate;
+  transform-origin: 534px 44px;
+}
+
+@keyframes lp-ribbonSway {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(0.6deg); }
+}
+
+/* ---- margin note fade ---- */
+.marginNote {
+  animation: lp-noteReveal 4s ease-in-out infinite alternate;
+}
+
+@keyframes lp-noteReveal {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ---- caption + link ---- */
+.foot {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.caption {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  transition: color 0.18s var(--ease), gap 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.read:hover {
+  color: #D94518;
+  gap: 0.55em;
+}
+
+.read:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  background: rgba(255, 90, 31, 0.06);
+}
+
+/* ---- responsive ---- */
+
+/* tablet */
+@media (max-width: 768px) {
+  .bookGlowParent {
+    max-width: 540px;
+  }
+
+  .lead {
+    max-width: 480px;
+  }
+}
+
+/* mobile */
+@media (max-width: 480px) {
+  .bookGlowParent {
+    max-width: 100%;
+  }
+
+  .bookWrap {
+    padding-inline: 0;
+  }
+
+  .foot {
+    gap: 6px;
+  }
+
+  .caption {
+    font-size: 12px;
+  }
+}
+
+/* ---- prefers-reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
+  .book:hover {
+    transform: rotate(-1.5deg);
+  }
+
+  .layerCover,
+  .layerPages,
+  .layerMagnifier {
+    transition: none;
+    transform: none;
+  }
+
+  .magnifier {
+    animation: none;
+  }
+
+  .diagram {
+    animation: none;
+  }
+
+  .termChip {
+    animation: none;
+  }
+
+  .ribbon {
+    animation: none;
+  }
+
+  .marginNote {
+    animation: none;
+  }
+
+  .read {
+    transition: none;
+  }
+}
