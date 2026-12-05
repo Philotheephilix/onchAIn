@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 64" width="212" height="64" fill="none">
+  <g stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 35 13.8 L 51 23 L 51 41.5" />
+    <path d="M 48 46.8 L 32 56 L 16 46.8" />
+    <path d="M 13 41.5 L 13 23 L 29 13.8" />
+  </g>
+  <g stroke="#18181B" stroke-width="2.5">
+    <circle cx="32" cy="12" r="3.5" />
+    <circle cx="51" cy="45" r="3.5" />
+    <circle cx="13" cy="45" r="3.5" />
+  </g>
+  <g stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 5">
+    <line x1="13" y1="23" x2="22.5" y2="28.5" />
+    <line x1="51" y1="23" x2="41.5" y2="28.5" />
+    <line x1="32" y1="56" x2="32" y2="45" />
+  </g>
+  <circle cx="32" cy="34" r="6" fill="#F04E23" />
+
+  <text x="68" y="42" fill="#18181B" font-family="'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="600" letter-spacing="-0.03em">onch<tspan fill="#F04E23">AI</tspan>n</text>
+</svg>
