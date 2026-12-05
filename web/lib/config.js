@@ -20,10 +20,14 @@ export const CONTRACTS = {
   modelStore: { address: "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770", chain: "hedera", live: true },
   modelId: "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
 
-  // Not yet deployed — flip `live` + set `address` when peers confirm.
-  riskGuardSepolia: { address: null, chain: "sepolia", live: false },
+  // Sepolia live deployments (from verified manifest 2026-12-05)
+  riskGuardSepolia: { address: "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67", chain: "sepolia", live: true },
   poolManagerSepolia: { address: "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543", chain: "sepolia", live: true },
-  guardedSwapRouter: { address: null, chain: "sepolia", live: false },
+  guardedSwapRouter: { address: "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE", chain: "sepolia", live: true },
+  riskGuardHook: { address: "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080", chain: "sepolia", live: true },
+  contextRegistry: { address: "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5", chain: "sepolia", live: true },
+  sepoliaTokenA: { address: "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861", chain: "sepolia", live: true },
+  sepoliaTokenB: { address: "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b", chain: "sepolia", live: true },
   hederaRiskExecutor: { address: null, chain: "hedera", live: false },
   saucerSwapV2Router: "0.0.1414040",
   hcsTopicId: null,
@@ -96,7 +100,7 @@ export const DEMOS = [
     blurb: "An INT8 transformer that generates text entirely in a Solidity contract — one token per eth_call." },
   { slug: "classifier", tag: "A", kicker: "Determinism proof", title: "BNN risk classifier", chain: "Hedera", status: "live",
     blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
-  { slug: "gate", tag: "B", kicker: "beforeSwap hook", title: "Uniswap v4 gate", chain: "Sepolia", status: "soon",
+  { slug: "gate", tag: "B", kicker: "beforeSwap hook", title: "Uniswap v4 gate", chain: "Sepolia", status: "live",
     blurb: "The classifier allows a swap or atomically reverts it — opt-in LP toxic-flow protection." },
   { slug: "agent", tag: "C", kicker: "SaucerSwap", title: "Risk-gated agent", chain: "Hedera", status: "soon",
     blurb: "A bounded agent executes a protective SaucerSwap trade only when the verdict allows." },
