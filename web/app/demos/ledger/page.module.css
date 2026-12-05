@@ -1,0 +1,545 @@
+/* ============================================================
+   HCS Audit Ledger demo — append-only record stream
+   Uses global design tokens; never redefines them.
+   ============================================================ */
+
+/* ---- layout ---- */
+.page {
+  min-height: 100vh;
+  padding-bottom: var(--section-y);
+}
+
+.header {
+  text-align: center;
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
+
+.header h2 {
+  margin-top: 12px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lead {
+  max-width: 56ch;
+  margin-inline: auto;
+  margin-top: 16px;
+}
+
+.banner {
+  max-width: 640px;
+  margin: 20px auto 0;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-align: center;
+}
+.bannerStrong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bannerCode {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--inset);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.bannerLink {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bannerLink:hover {
+  color: var(--blue);
+}
+
+/* ---- ledger container ---- */
+.ledger {
+  margin-top: clamp(28px, 4vw, 48px);
+  position: relative;
+}
+
+.ledgerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ledgerTitle {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: -0.015em;
+}
+
+.ledgerActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.replayBtn {
+  height: 38px;
+  font-size: 13px;
+}
+
+.streamIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 600 12px/1.2 var(--sans);
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+.streamDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  transform-box: fill-box;
+  animation: streamPulse 2s var(--ease) infinite;
+}
+
+@keyframes streamPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .4; transform: scale(.7); }
+}
+
+/* ---- hash chain spine ---- */
+.spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.spineConnector {
+  width: 2px;
+  height: 32px;
+  margin-left: 28px;
+  position: relative;
+  overflow: visible;
+}
+
+.spineConnectorLine {
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+  position: relative;
+}
+
+.spineConnectorLine::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+/* animated hash link */
+.hashLink {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 0;
+  background: var(--accent);
+  opacity: .6;
+  transition: height .6s var(--ease);
+}
+.hashLink.linked {
+  height: 100%;
+}
+
+/* ---- record card ---- */
+.record {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  animation: recordSlideIn .6s var(--ease) both;
+  position: relative;
+}
+
+@keyframes recordSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* stagger delay applied inline */
+
+.recordInner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+@media (min-width: 768px) {
+  .recordInner {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+/* left side: event meta */
+.recordMeta {
+  padding: 14px 16px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media (min-width: 768px) {
+  .recordMeta {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+
+.eventId {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.eventType {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: .02em;
+  width: fit-content;
+}
+.eventTypeDecision {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 25%, transparent);
+}
+.eventTypeReceipt {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 25%, transparent);
+}
+.eventTypeCost {
+  color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 25%, transparent);
+}
+
+.eventTimestamp {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* right side: record fields */
+.recordFields {
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+@media (min-width: 500px) {
+  .recordFields {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 0;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.fieldVal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+/* Truncate long hashes with ellipsis instead of break-all */
+.hashText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fieldValMuted {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* decision colors */
+.decisionSafe {
+  color: var(--green);
+  font-weight: 600;
+}
+.decisionDefer {
+  color: var(--accent);
+  font-weight: 600;
+}
+.decisionRisky {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* chain hash row (full width) */
+.hashRow {
+  grid-column: 1 / -1;
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+
+.hashLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+.hashVal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+/* ---- chain SVG link icon between cards ---- */
+.linkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  position: relative;
+}
+
+.linkIconSvg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+.linkIconSvg.visible {
+  opacity: 1;
+}
+
+/* ---- explanation card ---- */
+.explainCard {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.explainTitle {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+.explainText {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.explainText code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--inset);
+  color: var(--ink);
+}
+.explainText a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.explainText a:hover {
+  color: var(--blue);
+}
+
+/* ---- controls ---- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* ---- empty state ---- */
+.emptyState {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--ink-3);
+  font-size: 14.5px;
+}
+
+/* ---- footnote ---- */
+.footnote {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 64ch;
+}
+
+/* ---- hash chain SVG between records ---- */
+.chainSvgWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 28px;
+  position: relative;
+}
+
+.chainSvg {
+  width: 28px;
+  height: 28px;
+}
+
+.chainLineAnim {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawChainLine .5s var(--ease) forwards;
+}
+
+@keyframes drawChainLine {
+  to { stroke-dashoffset: 0; }
+}
+
+.chainDotCenter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chainDotPop .3s var(--ease) .4s both;
+}
+
+@keyframes chainDotPop {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- hash copy button ---- */
+.hashCopyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .15s var(--ease), border-color .15s var(--ease);
+}
+.hashCopyBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+.hashCopyBtn svg {
+  display: block;
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .record { animation: none; }
+  .streamDot { animation: none; }
+  .hashLink { transition: none; }
+  .linkIconSvg { transition: none; }
+  .chainLineAnim { animation: none; stroke-dashoffset: 0; }
+  .chainDotCenter { animation: none; opacity: 1; }
+}
+
+/* ---- mobile ---- */
+@media (max-width: 640px) {
+  .ledgerHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .recordFields {
+    grid-template-columns: 1fr;
+    padding: 10px 12px;
+  }
+  .recordMeta {
+    padding: 10px 12px;
+  }
+  .explainCard {
+    padding: 16px;
+  }
+  .chainSvgWrap {
+    height: 20px;
+  }
+  .chainSvg {
+    width: 20px;
+    height: 20px;
+  }
+}
