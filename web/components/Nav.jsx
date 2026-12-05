@@ -5,12 +5,12 @@ import Pinwheel from "@/components/Pinwheel";
 import styles from "./Nav.module.css";
 
 const LINKS = [
-  { label: "Overview", href: "#top" },
-  { label: "How it works", href: "#how" },
-  { label: "Surfaces", href: "#start" },
+  { label: "Overview", href: "/#top" },
+  { label: "How it works", href: "/#how" },
+  { label: "Surfaces", href: "/#start" },
   { label: "Demos", href: "/demos" },
-  { label: "Audit", href: "#more" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Audit", href: "/#more" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Nav() {
@@ -32,7 +32,7 @@ export default function Nav() {
   return (
     <header className={styles.wrap}>
       <div className={styles.bar}>
-        <a className={styles.logo} href="#top" aria-label="onchAIn — home">
+        <a className={styles.logo} href="/" aria-label="onchAIn — home">
           <Pinwheel size={24} />
           <span className={styles.word}>onch<em>AI</em>n</span>
         </a>

@@ -7,10 +7,10 @@ const columns = [
   {
     heading: "Protocol",
     links: [
-      { label: "Overview", href: "#top" },
-      { label: "How it works", href: "#how" },
-      { label: "Surfaces", href: "#start" },
-      { label: "Audit", href: "#more" },
+      { label: "Overview", href: "/#top" },
+      { label: "How it works", href: "/#how" },
+      { label: "Surfaces", href: "/#start" },
+      { label: "Audit", href: "/#more" },
     ],
   },
   {
@@ -25,7 +25,7 @@ const columns = [
     heading: "Resources",
     links: [
       { label: "The spec", href: `${GH}#readme`, external: true },
-      { label: "FAQ", href: "#faq" },
+      { label: "FAQ", href: "/#faq" },
       { label: "GitHub", href: GH, external: true },
     ],
   },
@@ -40,7 +40,7 @@ export default function Footer() {
           <div className={styles.grid}>
             {/* brand blurb */}
             <div className={styles.brandCol}>
-              <a href="#top" className={styles.brand}>
+              <a href="/" className={styles.brand}>
                 <Pinwheel size={26} />
                 <span className={styles.brandName}>onch<em>AI</em>n</span>
               </a>
