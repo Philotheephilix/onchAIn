@@ -154,6 +154,7 @@
 .pulseActive {
   animation: pulseActive 2s ease-in-out infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 
 @keyframes pulseGlow {
@@ -164,6 +165,7 @@
 .pulseGlow {
   animation: pulseGlow 2s ease-in-out infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 
 /* ---- Tile 1: Flame bobbing ---- */
@@ -176,6 +178,7 @@
 .flameBob {
   animation: flameBob 1.8s ease-in-out infinite;
   transform-origin: center bottom;
+  transform-box: fill-box;
 }
 
 /* ---- Tile 2: Connector motion dots (vertical) ---- */
@@ -239,6 +242,7 @@
 .roundPulse {
   animation: roundPulse 2.2s ease-in-out infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 
 /* ---- Tile 3: Active round ring expanding ---- */

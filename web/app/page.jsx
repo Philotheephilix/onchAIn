@@ -6,6 +6,7 @@ import MoreThan from "@/components/MoreThan";
 import TrustedBy from "@/components/TrustedBy";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -14,6 +15,22 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <div
+          style={{
+            textAlign: "center",
+            paddingBlock: "0 var(--section-y)",
+            marginTop: "-24px",
+          }}
+        >
+          <Link
+            href="/demos"
+            className="io-btn io-btn--ghost"
+            style={{ gap: "8px" }}
+          >
+            Explore live demos
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
         <CourseStart />
         <LessonPreview />
         <MoreThan />

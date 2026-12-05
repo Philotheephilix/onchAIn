@@ -165,10 +165,12 @@
 .pinwheelSpin {
   animation: hxSpin 10s linear infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 .dialHand {
   animation: hxDialTick 6s var(--ease) infinite;
   transform-origin: 75px 82px;
+  transform-box: view-box;
 }
 .sheenBar {
   animation: hxSheen 5s var(--ease) infinite;

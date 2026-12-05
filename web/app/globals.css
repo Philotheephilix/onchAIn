@@ -108,6 +108,24 @@ h1 em, h2 em, h3 em, .io-em { font-style: italic; }
 .io-center { text-align: center; }
 .io-heading-lead { max-width: 54ch; margin-inline: auto; }
 
+/* standard demo back link */
+.io-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  padding: 6px 10px 6px 2px;
+  border-radius: 8px;
+  transition: color .18s var(--ease);
+}
+.io-back:hover { color: var(--ink); }
+.io-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.io-back svg { width: 14px; height: 14px; display: block; }
+
 /* paper grain overlay */
 body::before {
   content: "";

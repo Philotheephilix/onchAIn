@@ -100,6 +100,7 @@
 .magnifier {
   animation: lp-magFloat 5s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
   transform-origin: center;
+  transform-box: fill-box;
 }
 
 @keyframes lp-magFloat {
@@ -141,6 +142,7 @@
 .ribbon {
   animation: lp-ribbonSway 7s ease-in-out infinite alternate;
   transform-origin: 534px 44px;
+  transform-box: view-box;
 }
 
 @keyframes lp-ribbonSway {

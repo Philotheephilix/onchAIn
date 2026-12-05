@@ -7,7 +7,7 @@
         "rule": "overused-font",
         "value": "fraunces",
         "createdAt": "2026-12-05T12:12:02.589Z",
-        "reason": "design-fidelity: recreating insideout.sh, whose identity is built on Fraunces as the display face; substituting would break the clone's look"
+        "reason": "design-fidelity: onchAIn's design system is built on Fraunces as the display face across the whole site and demos; intentional"
       }
     ]
   }
