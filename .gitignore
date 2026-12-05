@@ -2,4 +2,4 @@ node_modules/
 .next/
 .DS_Store
 *.log
-.impeccable/hook.cache.json
+**/.impeccable/hook.cache.json
