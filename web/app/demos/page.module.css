@@ -1,0 +1,258 @@
+/* ============================================================
+   Demos Hub — grid of live / upcoming demo cards
+   ============================================================ */
+
+.hub {
+  padding-top: clamp(32px, 5vw, 56px);
+}
+
+/* ---- back link ---- */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  margin-bottom: 20px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: color .18s var(--ease), background .18s var(--ease);
+}
+.back:hover {
+  color: var(--ink);
+  background: rgba(29, 28, 26, .04);
+}
+.back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.backArrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ---- header ---- */
+.header {
+  max-width: 640px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.header h1 {
+  margin-top: 10px;
+}
+.header h1 em {
+  font-style: italic;
+}
+.lead {
+  margin-top: 16px;
+}
+
+/* ---- grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 580px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 920px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- card ---- */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  border: 1px solid var(--line);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lift-3);
+}
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- motif SVG area ---- */
+.motif {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  overflow: hidden;
+  position: relative;
+}
+.motif svg {
+  display: block;
+}
+
+/* ---- meta row: tag chip + kicker ---- */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---- title ---- */
+.title {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.title em {
+  font-style: italic;
+}
+
+/* ---- badge row: chain pill + status ---- */
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.chainPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  font: 500 12px/1.2 var(--sans);
+  letter-spacing: .01em;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, .6);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.chainDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.statusLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  font: 600 12px/1.2 var(--sans);
+  letter-spacing: .01em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.statusSoon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  font: 500 12px/1.2 var(--sans);
+  letter-spacing: .01em;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.liveIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: livePulse 2s var(--ease) infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .4; }
+}
+
+/* ---- blurb ---- */
+.blurb {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  flex: 1;
+}
+
+/* ---- card link (stretches over whole card) ---- */
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- open affordance ---- */
+.openLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap .2s var(--ease);
+}
+.card:hover .openLink {
+  gap: 10px;
+}
+.openArrow {
+  transition: transform .2s var(--ease);
+}
+.card:hover .openArrow {
+  transform: translateX(2px);
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+  .openLink { transition: none; }
+  .openArrow { transition: none; }
+  .card:hover .openLink { gap: 6px; }
+  .card:hover .openArrow { transform: none; }
+  .liveIndicator { animation: none; }
+}
