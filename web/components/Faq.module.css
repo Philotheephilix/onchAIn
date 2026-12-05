@@ -1,0 +1,162 @@
+.sec {
+  background: var(--paper);
+}
+
+.wrap {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.header h2 {
+  margin-top: 10px;
+}
+
+/* ---- accordion ---- */
+.list {
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+/* question heading wrapper — reset h3 to inline so button fills row */
+.questionHeading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: 0;
+  line-height: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 4px 22px 0;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+  outline: none;
+  /* comfortable tap target: min 44px height */
+  min-height: 44px;
+}
+
+.trigger:hover {
+  color: var(--accent);
+}
+
+/* focus-visible ring for keyboard users */
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.questionText {
+  flex: 1;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--card-2);
+  transition: transform 0.3s var(--ease), background 0.18s var(--ease);
+}
+
+.iconOpen {
+  transform: rotate(180deg);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.18s var(--ease);
+}
+
+.iconOpen svg {
+  stroke: var(--accent);
+}
+
+.trigger:hover .icon svg {
+  stroke: var(--accent);
+}
+
+.trigger:hover .icon {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* ---- collapsible panel ---- */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s var(--ease), opacity 0.3s var(--ease);
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.answer {
+  padding-bottom: 24px;
+  padding-right: 48px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 480px) {
+  .trigger {
+    padding: 18px 0;
+    font-size: 15.5px;
+  }
+
+  .answer {
+    padding-right: 0;
+    font-size: 15px;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .panel,
+  .trigger,
+  .icon svg {
+    transition: none;
+  }
+}
