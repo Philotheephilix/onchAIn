@@ -1,0 +1,109 @@
+// onchAIn demo config — single source of truth. Verified-live contracts are filled;
+// not-yet-deployed pieces are null and render as "awaiting deploy" stubs until peers send addresses.
+
+export const RPC = {
+  hedera: "https://testnet.hashio.io/api",
+  sepolia: "https://ethereum-sepolia-rpc.publicnode.com",
+};
+
+export const CHAIN_ID = { hedera: 296, sepolia: 11155111 };
+
+export const EXPLORER = {
+  hedera: "https://hashscan.io/testnet",
+  sepolia: "https://sepolia.etherscan.io",
+};
+
+// LIVE (verified on-chain) + TBD (null) contracts.
+export const CONTRACTS = {
+  byteChat: { address: "0x25AbC2998595DE6C465934fd315D57bD89077891", chain: "hedera", live: true },
+  riskGuard: { address: "0xA47Fb91738ACb5cDFadB7522FD197F45F96409b2", chain: "hedera", live: true },
+  modelStore: { address: "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770", chain: "hedera", live: true },
+  modelId: "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+
+  // Not yet deployed — flip `live` + set `address` when peers confirm.
+  riskGuardSepolia: { address: null, chain: "sepolia", live: false },
+  poolManagerSepolia: { address: "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543", chain: "sepolia", live: true },
+  guardedSwapRouter: { address: null, chain: "sepolia", live: false },
+  hederaRiskExecutor: { address: null, chain: "hedera", live: false },
+  saucerSwapV2Router: "0.0.1414040",
+  hcsTopicId: null,
+  ensName: null, // sentinel.eth taken; awaiting chosen name + model-directory design
+};
+
+// BNN score zones (model manifest cutoffs). score<=lower Allow(safe); score>=upper Risk(risky); else Defer.
+export const BNN_CUTOFFS = { lower: 488, upper: 552 };
+
+export const BNN_FEATURE_FIELDS = [
+  "account_age_days", "tx_amount_usd", "historical_avg_usd", "tx_count_24h",
+  "tx_count_30d", "historical_total_usd_24h", "balance_usd_before",
+  "unique_recipients_30d", "recipient_age_days", "prior_pair_count_30d", "minutes_since_last_tx",
+];
+
+// Verified live fixtures (tested on Hedera RiskGuardV1). Each carries the real token pair
+// (synthetic address(1..8)) that resolves to an admitted category, so predict() returns valid=true.
+export const BNN_FIXTURES = [
+  { key: "allow", label: "Safe", score: 160, decision: 0,
+    tokenIn: "0x0000000000000000000000000000000000000001", tokenOut: "0x0000000000000000000000000000000000000002",
+    numeric: [1024, 32, 64, 2, 20, 128, 4096, 5, 512, 3, 1024] },
+  { key: "defer", label: "Borderline", score: 496, decision: 2,
+    tokenIn: "0x0000000000000000000000000000000000000001", tokenOut: "0x0000000000000000000000000000000000000007",
+    numeric: [8, 256, 64, 2, 8, 128, 4096, 5, 512, 3, 1024] },
+  { key: "risk", label: "Risky", score: 888, decision: 1,
+    tokenIn: "0x0000000000000000000000000000000000000001", tokenOut: "0x0000000000000000000000000000000000000004",
+    numeric: [4, 16384, 32, 1, 5, 32, 256, 2, 32, 1, 64] },
+];
+
+// default admitted pair (category 0) for custom/tuned inputs so the live call returns valid=true
+export const DEFAULT_PAIR = {
+  tokenIn: "0x0000000000000000000000000000000000000001",
+  tokenOut: "0x0000000000000000000000000000000000000002",
+};
+
+// Decision enum is Allow=0, Risk=1, Defer=2. Zone (gauge colour) per decision:
+export const DECISION_LABEL = ["Allow", "Risk", "Defer"];
+export const DECISION_ZONE = ["safe", "risky", "defer"];
+
+export const byteChatAbi = [
+  { type: "function", stateMutability: "view", name: "nextToken",
+    inputs: [{ name: "history", type: "bytes" }],
+    outputs: [{ name: "token", type: "uint16" }, { name: "winningLogit", type: "int32" }] },
+  { type: "function", stateMutability: "view", name: "chat",
+    inputs: [{ name: "history", type: "bytes" }, { name: "maxNewTokens", type: "uint256" }],
+    outputs: [{ name: "replyTokens", type: "bytes" }, { name: "reason", type: "uint8" }] },
+];
+
+export const riskGuardAbi = [
+  { type: "function", stateMutability: "view", name: "predict",
+    inputs: [{ name: "input", type: "tuple", components: [
+      { name: "numeric", type: "uint16[11]" },
+      { name: "tokenIn", type: "address" },
+      { name: "tokenOut", type: "address" },
+    ]}],
+    outputs: [{ name: "", type: "tuple", components: [
+      { name: "modelId", type: "bytes32" },
+      { name: "score", type: "uint16" },
+      { name: "margin", type: "int16" },
+      { name: "valid", type: "bool" },
+      { name: "decision", type: "uint8" },
+      { name: "reason", type: "uint8" },
+    ]}] },
+  { type: "function", stateMutability: "view", name: "activeModelId", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
+];
+
+// Demo registry — drives the hub + per-demo pages.
+export const DEMOS = [
+  { slug: "chatbot", tag: "F", kicker: "On-chain transformer", title: "ByteChat", chain: "Hedera", status: "live",
+    blurb: "An INT8 transformer that generates text entirely in a Solidity contract — one token per eth_call." },
+  { slug: "classifier", tag: "A", kicker: "Determinism proof", title: "BNN risk classifier", chain: "Hedera", status: "live",
+    blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
+  { slug: "gate", tag: "B", kicker: "beforeSwap hook", title: "Uniswap v4 gate", chain: "Sepolia", status: "soon",
+    blurb: "The classifier allows a swap or atomically reverts it — opt-in LP toxic-flow protection." },
+  { slug: "agent", tag: "C", kicker: "SaucerSwap", title: "Risk-gated agent", chain: "Hedera", status: "soon",
+    blurb: "A bounded agent executes a protective SaucerSwap trade only when the verdict allows." },
+  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Sepolia", status: "soon",
+    blurb: "ENS resolves the live model + contract records at runtime — nothing hardcoded." },
+  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "soon",
+    blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
+];
+
+export const isLive = (c) => Boolean(c && c.live && c.address);

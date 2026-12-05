@@ -1,0 +1,50 @@
+// RiskGuardV1 client — integer BNN risk model, live on Hedera testnet.
+// Uses the live `predict(tuple)` ABI for a real on-chain verdict. The frozen
+// `evaluate(uint64[3])` two-chain determinism path is TBD (wrapper + Sepolia deploy).
+
+import { encodeFunctionData, decodeFunctionResult } from "viem";
+import { RPC, CONTRACTS, riskGuardAbi, BNN_CUTOFFS } from "@/lib/config";
+
+// default to a valid admitted pair (category 0 = synthetic tokens 1/2) so predict() returns valid=true
+const A1 = "0x0000000000000000000000000000000000000001";
+const A2 = "0x0000000000000000000000000000000000000002";
+
+export function zone(score) {
+  if (score <= BNN_CUTOFFS.lower) return "safe"; // Allow
+  if (score >= BNN_CUTOFFS.upper) return "risky"; // Risk
+  return "defer";
+}
+
+// numeric: 11 uint16 features (see BNN_FEATURE_FIELDS). Returns the decoded verdict + raw evidence.
+export async function predict(numeric, { tokenIn = A1, tokenOut = A2, chain = "hedera", signal } = {}) {
+  const c = CONTRACTS.riskGuard;
+  if (!c || !c.address) throw new Error("RiskGuard not deployed on " + chain);
+  const data = encodeFunctionData({
+    abi: riskGuardAbi,
+    functionName: "predict",
+    args: [{ numeric: numeric.map((n) => Number(n) & 0xffff), tokenIn, tokenOut }],
+  });
+  const res = await fetch(RPC[chain], {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal,
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: c.address, data }, "latest"] }),
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message || "RPC error");
+  const out = decodeFunctionResult({ abi: riskGuardAbi, functionName: "predict", data: json.result });
+  const score = Number(out.score);
+  return {
+    modelId: out.modelId,
+    score,
+    margin: Number(out.margin),
+    valid: Boolean(out.valid),
+    decision: Number(out.decision),
+    reason: Number(out.reason),
+    zone: zone(score),
+    calldata: data,
+    raw: json.result,
+    address: c.address,
+    chain,
+  };
+}
