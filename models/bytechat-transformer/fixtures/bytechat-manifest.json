@@ -1,0 +1,19 @@
+{
+  "modelId": "bytechat-32-v1",
+  "runtimeKeccak": "0x448698f389e23e0648ecaf63a13981cd7603ce7edea2e4d7081251fe4dc10620",
+  "payloadSha256": "7f4bb9ee06288e12e3bac4ca89104ab6a95b2819ee956ffcb0d57a77452819e2",
+  "payloadLength": 4288,
+  "runtimeLength": 4289,
+  "architecture": {
+    "type": "byte_transformer_decoder",
+    "layers": 1,
+    "embedDim": 32,
+    "vocabSize": 256,
+    "maxSeqLen": 64,
+    "ffDim": 64,
+    "numHeads": 1,
+    "binaryParams": 26624,
+    "thresholdParams": 480,
+    "totalScalarParams": 27104
+  }
+}
