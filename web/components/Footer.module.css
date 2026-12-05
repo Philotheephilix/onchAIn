@@ -1,0 +1,259 @@
+/* ============================================================
+   Footer — link columns on paper + deep wordmark band
+   ============================================================ */
+
+.footer {
+  /* no padding — each band manages its own */
+}
+
+/* ==== TOP BAND: paper with link columns ==== */
+.topBand {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+}
+
+.topInner {
+  padding-block: clamp(40px, 6vw, 72px) clamp(36px, 5vw, 56px);
+}
+
+/* ---- grid: brand + 3 link cols ---- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px 28px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 36px 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 36px 40px;
+  }
+}
+
+/* ---- brand column ---- */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  transition: opacity .15s var(--ease);
+}
+
+.brand:hover {
+  opacity: .72;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.brandName {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brandName em {
+  font-style: italic;
+}
+
+.tagline {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.email {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: color .15s var(--ease);
+  display: inline-flex;
+  width: fit-content;
+}
+
+.email:hover {
+  color: var(--ink-2);
+}
+
+.email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- link columns ---- */
+.linkCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.colHeading {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0;
+  line-height: 1;
+}
+
+.colList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.colLink {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: color .15s var(--ease);
+}
+
+.colLink:hover {
+  color: var(--ink);
+}
+
+.colLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* stack brand col full-width on small screens */
+@media (max-width: 639px) {
+  .brandCol {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==== DEEP BAND: dark surface with giant wordmark ==== */
+.deepBand {
+  background: #1E2230;
+  overflow: hidden;
+}
+
+.deepInner {
+  padding-block: clamp(48px, 7vw, 80px) clamp(28px, 3.5vw, 40px);
+}
+
+/* ---- giant wordmark ---- */
+.wordmarkRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 20px);
+  padding-inline: 24px;
+  margin-bottom: clamp(28px, 4.5vw, 56px);
+  user-select: none;
+  overflow: hidden;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(64px, 16vw, 220px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, .92);
+  white-space: nowrap;
+}
+
+.wordmark em {
+  font-style: italic;
+}
+
+.wordmarkPin {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* align visually with the x-height of the wordmark */
+  align-self: center;
+}
+
+.wordmarkPinwheel {
+  color: var(--accent);
+  opacity: .9;
+  /* scale proportionally to the wordmark text */
+  width: clamp(28px, 5.5vw, 64px);
+  height: clamp(28px, 5.5vw, 64px);
+}
+
+/* ---- legal row ---- */
+.legalRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-top: clamp(18px, 2.4vw, 28px);
+  border-top: 1px solid rgba(255, 255, 255, .10);
+  flex-wrap: wrap;
+}
+
+.legalItem {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .55);
+}
+
+.legalLink {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .55);
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: color .15s var(--ease);
+}
+
+.legalLink:hover {
+  color: rgba(255, 255, 255, .82);
+}
+
+.legalLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .colLink,
+  .email,
+  .legalLink {
+    transition: none !important;
+  }
+}
