@@ -534,7 +534,7 @@ export default function GateDemoPage() {
           {/* PoolManager address */}
           <div className={s.addressRow}>
             <AddressRef
-              label="PoolManager"
+              label="PoolManager on Etherscan"
               address={CONTRACTS.poolManagerSepolia.address}
               href={`${EXPLORER.sepolia}/address/${CONTRACTS.poolManagerSepolia.address}`}
             />

@@ -163,7 +163,7 @@ function EvidencePanel({ streaming, evidence, step, elapsed }) {
             <span className={s.evidenceLabel}>Contract</span>
             <span className={s.evidenceVal}>
               <AddressRef
-                label="ByteChatV20"
+                label="ByteChatV20 on HashScan"
                 address={CONTRACTS.byteChat.address}
                 href={`${EXPLORER.hedera}/contract/${CONTRACTS.byteChat.address}`}
               />

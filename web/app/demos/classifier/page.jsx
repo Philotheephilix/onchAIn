@@ -458,7 +458,7 @@ export default function ClassifierPage() {
                 <span className={s.evidenceKey}>Contract</span>
                 <span className={s.evidenceVal}>
                   <AddressRef
-                    label="RiskGuardV1"
+                    label="RiskGuardV1 on HashScan"
                     address={result.address}
                     href={`${EXPLORER.hedera}/contract/${result.address}`}
                   />

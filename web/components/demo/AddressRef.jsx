@@ -2,6 +2,15 @@
 
 import { useState } from "react";
 
+function ExplorerIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M6 3H4.5A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5V10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M8 8l5-5M10 3h3v3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function CopyIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -10,6 +19,7 @@ function CopyIcon() {
     </svg>
   );
 }
+
 function CheckIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -17,20 +27,29 @@ function CheckIcon() {
     </svg>
   );
 }
-function LinkIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M6.5 9.5l3.5-3.5M7.5 5h3V8M9.5 11.5H5A.5.5 0 0 1 4.5 11V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
-/**
- * AddressRef — shows a friendly label + copy + explorer-link icons for an on-chain
- * address. Never renders the raw hex as display text.
- */
-export default function AddressRef({ label = "Contract", address, href }) {
+const btnStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "7px",
+  padding: "6px 14px",
+  borderRadius: "999px",
+  border: "1px solid var(--line)",
+  background: "var(--card)",
+  fontFamily: "var(--mono)",
+  fontSize: "12.5px",
+  fontWeight: "600",
+  letterSpacing: ".02em",
+  color: "var(--ink-2)",
+  cursor: "pointer",
+  textDecoration: "none",
+  transition: "color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease)",
+  whiteSpace: "nowrap",
+};
+
+export default function AddressRef({ label = "View on explorer", address, href }) {
   const [copied, setCopied] = useState(false);
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(address);
@@ -38,38 +57,40 @@ export default function AddressRef({ label = "Contract", address, href }) {
       setTimeout(() => setCopied(false), 1200);
     } catch {}
   };
-  const iconBtn = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "30px",
-    height: "30px",
-    borderRadius: "8px",
-    border: "1px solid var(--line)",
-    background: "var(--card)",
-    color: "var(--ink-2)",
-    cursor: "pointer",
-    textDecoration: "none",
-    transition: "color .15s var(--ease), border-color .15s var(--ease)",
-  };
+
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-      {label && (
-        <span style={{ fontFamily: "var(--mono)", fontSize: "13px", color: "var(--ink)", letterSpacing: ".01em" }}>{label}</span>
-      )}
-      <button
-        type="button"
-        onClick={copy}
-        title={copied ? "Copied" : "Copy address"}
-        aria-label={copied ? "Address copied" : "Copy address"}
-        style={{ ...iconBtn, color: copied ? "var(--green)" : "var(--ink-2)" }}
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </button>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
       {href && (
-        <a href={href} target="_blank" rel="noopener noreferrer" title="View on explorer" aria-label="View on explorer" style={iconBtn}>
-          <LinkIcon />
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`View ${label} on explorer`}
+          aria-label={`View ${label} on explorer`}
+          style={btnStyle}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.color = "var(--accent)"; }}
+          onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--line)"; e.currentTarget.style.color = "var(--ink-2)"; }}
+        >
+          <ExplorerIcon />
+          {label}
         </a>
+      )}
+      {address && (
+        <button
+          type="button"
+          onClick={copy}
+          title={copied ? "Copied!" : "Copy address"}
+          aria-label={copied ? "Address copied" : "Copy contract address"}
+          style={{
+            ...btnStyle,
+            color: copied ? "var(--green)" : "var(--ink-3)",
+            borderColor: copied ? "var(--green)" : "var(--line)",
+            padding: "6px 10px",
+          }}
+        >
+          {copied ? <CheckIcon /> : <CopyIcon />}
+          {copied ? "Copied" : "Copy"}
+        </button>
       )}
     </span>
   );

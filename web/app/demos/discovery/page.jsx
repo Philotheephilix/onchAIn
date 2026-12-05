@@ -378,7 +378,7 @@ export default function DiscoveryPage() {
                             <td>
                               {c.address ? (
                                 <AddressRef
-                                  label={c.chain}
+                                  label={`View on ${c.chain === "hedera" ? "HashScan" : "Etherscan"}`}
                                   address={c.address}
                                   href={`${EXPLORER[c.chain]}/contract/${c.address}`}
                                 />

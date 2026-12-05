@@ -675,7 +675,7 @@ export default function AgentDemo() {
                             <span className={s.receiptVal}>
                               SaucerSwap V2 &middot;{" "}
                               <AddressRef
-                                label="Router"
+                                label="Router on HashScan"
                                 address={CONTRACTS.saucerSwapV2Router}
                                 href={`${EXPLORER.hedera}/contract/${CONTRACTS.saucerSwapV2Router}`}
                               />
@@ -726,14 +726,10 @@ export default function AgentDemo() {
                           <div className={s.receiptRow}>
                             <span className={s.receiptLabel}>Explorer</span>
                             <span className={s.receiptVal}>
-                              <a
+                              <AddressRef
+                                label="View on HashScan"
                                 href={EXPLORER.hedera}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 2 }}
-                              >
-                                hashscan.io/testnet
-                              </a>
+                              />
                             </span>
                           </div>
                         </div>
