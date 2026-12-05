@@ -1,0 +1,1 @@
+{"v":1,"outputs":[{"internalType":"uint16","name":"token","type":"uint16"},{"internalType":"int32","name":"winningLogit","type":"int32"}],"outputJsonSchema":{"type":"array","minItems":2,"maxItems":2},"codec":"uint16le-history-v1","units":["token-id","uncalibrated-logit"],"usage":"advisory"}

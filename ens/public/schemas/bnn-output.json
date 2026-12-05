@@ -1,0 +1,1 @@
+{"v":1,"outputs":[{"internalType":"int32","name":"margin","type":"int32"},{"internalType":"uint16","name":"score","type":"uint16"}],"outputJsonSchema":{"type":"array","minItems":2,"maxItems":2},"codec":"uint64x3-v1","units":["integer-margin","risk-score-0-1000"],"usage":"enforcement"}
