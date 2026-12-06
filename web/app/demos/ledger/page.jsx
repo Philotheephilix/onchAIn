@@ -275,9 +275,9 @@ export default function LedgerPage() {
             Each record links to the previous via a hash chain — an immutable audit trail.
           </p>
           <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerStrong}>Preview</span> — when the topic deploys, records are read live
-            via Mirror Node <code className={s.bannerCode}>GET /api/v1/topics/&#123;id&#125;/messages</code>{" "}
-            and linked on <a href="https://hashscan.io/testnet" target="_blank" rel="noopener noreferrer" className={s.bannerLink}>HashScan</a>.
+            <span className={s.bannerStrong}>Preview</span> — simulated records. Live data via{" "}
+            <a href="https://hashscan.io/testnet" target="_blank" rel="noopener noreferrer" className={s.bannerLink}>HashScan</a>{" "}
+            when the HCS topic deploys.
           </div>
         </header>
 
@@ -441,9 +441,7 @@ export default function LedgerPage() {
         </div>
 
         <p className={s.footnote}>
-          Simulated records use deterministic pseudo-hashes for demonstration.
-          No real transaction hashes are shown. When the HCS topic is deployed,
-          this page will read live data from the Mirror Node API.
+          Simulated records use deterministic pseudo-hashes. No real transaction hashes are shown.
         </p>
       </div>
     </Parallax>

@@ -12,7 +12,7 @@ import s from "./page.module.css";
 const CONTRACT = CONTRACTS.byteChat.address;
 const EXPLORER_URL = EXPLORER.hedera + "/contract/" + CONTRACT;
 
-const PRESETS = ["Hi", "Hello", "Bitcoin", "DeFi", "Hedera", "ETH", "staking", "NFT"];
+const PRESETS = ["Hello", "Bitcoin", "DeFi", "Hedera", "staking"];
 
 const REASON_LABELS = {
   eos: "end-of-sequence",
@@ -117,9 +117,6 @@ function StreamProgress({ step, elapsed }) {
         </span>
         <span className={s.progressElapsed}>{elapsedStr}s</span>
       </div>
-      <div className={s.progressNote}>
-        ~2-4 s per token (real on-chain forward pass)
-      </div>
     </div>
   );
 }
@@ -147,11 +144,6 @@ function EvidencePanel({ streaming, evidence, step, elapsed }) {
       <div className={s.evidenceTitle}>On-chain evidence</div>
 
       {/* One-line summary always visible when evidence exists */}
-      {evidence && (
-        <div className={s.evidenceSummary}>
-          Step {evidence.step} · Token #{evidence.tokenId} · Logit {evidence.logit} · History {evidence.historyLen}
-        </div>
-      )}
 
       {!evidence && !streaming && (
         <div className={s.idleState}>Send a message to begin inference</div>
@@ -440,17 +432,13 @@ export default function ChatbotDemo() {
           </div>
           <h2>ByteChat runs <em>on-chain</em>.</h2>
           <p className={`${s.lead} io-lead`}>
-            Ask something and watch an INT8 transformer generate a reply entirely inside a Solidity smart contract.
-          </p>
-          <div className={s.banner}>
-            A fully on-chain INT8 transformer (ByteChat). Each token is one read-only{" "}
-            <code>eth_call</code> — the node runs the forward pass, no server.
-            It is tiny (~61K params), so replies are short and often garbled fragments;
-            the point is that inference happens entirely inside a Solidity contract.{" "}
+            A tiny INT8 transformer (~61K params) that runs entirely inside a Solidity contract.
+            Each token is one read-only <code>eth_call</code> — no server. Replies are short and
+            often garbled; the point is on-chain inference.{" "}
             <a href={EXPLORER_URL} target="_blank" rel="noopener noreferrer">
               View contract on HashScan
             </a>
-          </div>
+          </p>
         </header>
 
         {/* two-column layout */}

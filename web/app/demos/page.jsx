@@ -363,7 +363,6 @@ function DemoCard({ demo, index }) {
 
         {/* tag + kicker */}
         <div className={`${styles.meta} io-reveal io-reveal-2`}>
-          <span className={styles.tagChip}>{demo.tag}</span>
           <span className={styles.kicker}>{demo.kicker}</span>
         </div>
 
@@ -428,7 +427,7 @@ export default function DemosHub() {
               <h1>See it run <em>on-chain</em>.</h1>
               <p className={`io-lead ${styles.lead}`}>
                 Six surfaces of onchAIn — the live ones call real contracts;
-                the rest are animated previews that light up as they deploy.
+                the rest are previews of upcoming deployments.
               </p>
             </div>
 

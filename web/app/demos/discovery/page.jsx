@@ -380,13 +380,12 @@ export default function DiscoveryPage() {
           </div>
           <h2 className="io-reveal io-reveal-2"><em>ENS</em> Discovery</h2>
           <p className={`io-lead ${s.lead} io-reveal io-reveal-3`}>
-            <code style={{fontFamily:"var(--mono)",fontSize:"0.9em",background:"var(--inset)",padding:"2px 6px",borderRadius:"4px"}}>{rootName}</code>{" "}
+            <code className={s.rootName}>{rootName}</code>{" "}
             holds model subnames. The Universal Resolver resolves each subname to its multichain address
             and I/O schema record — then calls the resolved contract for inference.
           </p>
           <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerStrong}>Live on Sepolia</span> — ENS records resolved on-chain
-            via Universal Resolver; inference calls are real eth_call.
+            <span className={s.bannerStrong}>Live on Sepolia</span> — all calls are real eth_call, not simulated.
             {!EAC_EXECUTED && (
               <> Self-edit grants pending — models cannot autonomously update their own records yet.</>
             )}
@@ -411,7 +410,7 @@ export default function DiscoveryPage() {
         {directory && (
           <section className={s.directory}>
             <h3 className={s.dirTitle}>
-              <code className={s.rootName}>{rootName}</code> — Model Directory
+              <code className={s.rootName}>{rootName}</code>
             </h3>
             <div className={s.rootMeta}>
               <span className={s.rootMetaItem}>
@@ -429,10 +428,6 @@ export default function DiscoveryPage() {
               <span className={s.rootMetaItem}>
                 <span className={s.rootMetaLabel}>data scope</span>
                 <span>{directory.context.data_scope || "unknown"}</span>
-              </span>
-              <span className={s.rootMetaItem}>
-                <span className={s.rootMetaLabel}>source</span>
-                <span>on-chain (Sepolia UR)</span>
               </span>
             </div>
 
@@ -615,7 +610,7 @@ export default function DiscoveryPage() {
             {/* Call resolved contract */}
             <div className={`${s.callSection} ${showCall && model ? s.visible : ""}`}>
               <div className={s.callLabel}>
-                Resolution complete — call the resolved contract for real on-chain inference.
+                Call the resolved contract for on-chain inference.
               </div>
               <div className={s.callControls}>
                 {model?.chains.length > 1 && (
@@ -678,12 +673,7 @@ export default function DiscoveryPage() {
             )}
 
             <p className={s.footnote}>
-              {EAC_EXECUTED
-                ? "Each subname can update its own records via its resolver's EAC grant."
-                : "EAC grants not yet executed — models cannot autonomously update their own records. Root owner retains control."
-              }
-              {" "}All inputs are synthetic; no production-market data.
-              {" "}All records resolved live from Sepolia Universal Resolver — no manifest fallback.
+              All inputs are synthetic; no production-market data.
             </p>
           </section>
         )}

@@ -786,8 +786,7 @@ export default function Hero() {
               </h1>
 
               <p className={`io-lead io-center io-reveal io-reveal-3 ${styles.sub}`}>
-                onchAIn runs an integer-only binary neural network inside the
-                contract itself, reading authenticated model bytes from chain.
+                onchAIn runs a binary neural network inside the contract.
                 The same verdict gates a Uniswap&nbsp;v4 swap on Sepolia and a
                 risk-gated agent action on Hedera.
               </p>
@@ -807,7 +806,7 @@ export default function Hero() {
 
               <p className={`io-small io-center io-reveal io-reveal-4 ${styles.sub}`}
                 style={{ marginTop: '-8px', opacity: 0.7 }}>
-                Testnet prototype &middot; synthetic admitted inputs &middot; off-chain agent for signing, scheduling &amp;&nbsp;audit
+                Testnet prototype &middot; synthetic inputs &middot; off-chain agent for signing &amp;&nbsp;audit
               </p>
             </div>
 

@@ -450,7 +450,7 @@ export default function AgentDemo() {
         {/* ---- header ---- */}
         <header className={s.header}>
           <div className={`${s.headerRow} io-reveal`}>
-            <p className="io-eyebrow">Risk-gated agent &middot; Hedera testnet</p>
+            <p className="io-eyebrow">Risk-gated agent</p>
             <NetworkBadge status="sim" />
           </div>
           <h2 className="io-reveal io-reveal-2">
@@ -471,8 +471,8 @@ export default function AgentDemo() {
               </svg>
             </span>
             <span>
-              <strong>HederaRiskExecutor</strong> awaiting deploy — this simulates
-              the agent loop; the verdict is the real on-chain BNN.
+              <strong>HederaRiskExecutor</strong> awaiting deploy — simulated
+              loop, real on-chain BNN verdict.
             </span>
           </div>
         </header>
@@ -650,14 +650,6 @@ export default function AgentDemo() {
                       <div className={`io-card ${s.receiptCard}`}>
                         <div className={s.receiptHeader}>
                           <span className={s.receiptTitle}>Trade receipt</span>
-                          <span className={s.simBadge}>
-                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                              <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2" />
-                              <path d="M6 3.5v3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                              <circle cx="6" cy="9" r=".7" fill="currentColor" />
-                            </svg>
-                            Simulated
-                          </span>
                         </div>
 
                         <div className={s.receiptBody}>
@@ -697,30 +689,6 @@ export default function AgentDemo() {
                             <span className={s.receiptLabel}>Amount Out</span>
                             <span className={s.receiptVal}>
                               <code>~3.42 USDC</code> (illustrative)
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Balance Delta</span>
-                            <span className={s.receiptVal}>
-                              <code>-50.00 HBAR / +3.42 USDC</code>
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Tx Hash</span>
-                            <span className={s.receiptVal}>
-                              <code>0.0.XXXX@sim</code> (placeholder)
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Executor</span>
-                            <span className={s.receiptVal}>
-                              HederaRiskExecutor (not deployed)
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Guardrails</span>
-                            <span className={s.receiptVal}>
-                              {GUARDRAILS.map((g) => g.label).join(", ")}
                             </span>
                           </div>
                           <div className={s.receiptRow}>

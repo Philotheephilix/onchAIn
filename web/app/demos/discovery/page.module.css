@@ -159,22 +159,6 @@
   padding: 0;
 }
 
-.resolveHeader {
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.resolveHeaderLabel {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
 
 /* input row */
 .resolveInput {
@@ -456,13 +440,6 @@
 }
 
 /* ---- idle / resolving states ---- */
-.idlePrompt {
-  color: var(--ink-3);
-  text-align: center;
-  padding: 40px 20px;
-  font-size: 14.5px;
-}
-
 .resolvingState {
   display: flex;
   flex-direction: column;

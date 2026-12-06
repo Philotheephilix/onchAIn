@@ -354,9 +354,8 @@ export default function GateDemoPage() {
               <path d="M6.5 10.5l2 2 5-5" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <p>
-              <strong>Live on Sepolia</strong> &mdash; GuardedSwapRouter, RiskGuardHook,
-              and ContextRegistry are deployed. The receipts below are from verified
-              on-chain swaps through the BNN-gated Uniswap v4 pool.
+              <strong>Live on Sepolia</strong> &mdash; contracts deployed.
+              Receipts below are from verified on-chain swaps through the BNN-gated pool.
             </p>
           </div>
 
@@ -422,7 +421,7 @@ export default function GateDemoPage() {
               ))}
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18, color: "var(--ink-3)", fontSize: 13, fontFamily: "var(--mono)" }}>
+            <div className={s.tokenPair}>
               <TokenPairIcon />
               <span>TokenA &rarr; TokenB&ensp;(Sepolia pool)</span>
             </div>

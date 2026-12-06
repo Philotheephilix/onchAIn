@@ -69,32 +69,6 @@
   border-color: var(--blue);
 }
 
-/* ---- simulation banner (kept for compatibility) ---- */
-.simBanner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px 20px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--accent) 7%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-  margin-top: 20px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.simBanner strong {
-  color: var(--accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.simIcon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  color: var(--accent);
-}
 
 /* ---- contract address ---- */
 .addressRow {
@@ -120,6 +94,16 @@
   padding: 28px 24px 24px;
   border: 1px solid var(--line);
 }
+.tokenPair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
 .panelTitle {
   font-family: var(--serif);
   font-size: 18px;
@@ -241,27 +225,6 @@
   height: auto;
 }
 
-/* ---- stage labels ---- */
-.stageLabels {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 4px;
-  margin-top: 12px;
-}
-.stageLabel {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  text-align: center;
-  flex: 1;
-}
-.stageLabelActive {
-  composes: stageLabel;
-  color: var(--accent);
-}
 
 /* ---- result cards ---- */
 .resultArea {

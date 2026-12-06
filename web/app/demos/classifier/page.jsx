@@ -302,12 +302,12 @@ export default function ClassifierPage() {
       {/* header */}
       <header className={`${s.header} io-reveal io-reveal-2`}>
         <div className={s.headerTop}>
-          <p className="io-eyebrow">Integer BNN &middot; Hedera testnet</p>
+          <p className="io-eyebrow">Integer BNN</p>
           <NetworkBadge status="live" chain="Hedera testnet" />
         </div>
         <h2>The same bytes, one <em>verdict</em>.</h2>
         <p className={`io-lead ${s.lead}`}>
-          Integer XNOR+popcount inference, inside the contract. Pick a preset or tune the features, then classify on live Hedera.
+          Pick a preset or tune the features, then classify on live Hedera.
         </p>
         <span className={s.honest}>
           Synthetic admitted inputs, testnet &mdash; a deterministic prototype, not a real-market oracle.
@@ -436,16 +436,8 @@ export default function ClassifierPage() {
               {/* facts */}
               <div className={s.facts}>
                 <div className={s.fact}>
-                  <div className={s.factValue}>{displayScore != null ? displayScore : "—"}</div>
-                  <div className={s.factLabel}>Score</div>
-                </div>
-                <div className={s.fact}>
                   <div className={s.factValue}>{result.valid ? `${result.margin >= 0 ? "+" : ""}${result.margin}` : "—"}</div>
                   <div className={s.factLabel}>Margin</div>
-                </div>
-                <div className={s.fact}>
-                  <div className={s.factValue}>{displayZone || "—"}</div>
-                  <div className={s.factLabel}>Zone</div>
                 </div>
               </div>
             </div>
@@ -660,11 +652,7 @@ export default function ClassifierPage() {
                     </>
                   )}
 
-                  {!tr && (
-                    <div className={s.twinPending}>
-                      Hit &ldquo;Run twin comparison&rdquo; to call evaluate() on both chains.
-                    </div>
-                  )}
+                  {!tr && null}
                 </div>
               );
             })}

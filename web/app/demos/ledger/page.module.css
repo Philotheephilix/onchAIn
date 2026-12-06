@@ -131,50 +131,6 @@
   gap: 0;
 }
 
-.spineConnector {
-  width: 2px;
-  height: 32px;
-  margin-left: 28px;
-  position: relative;
-  overflow: visible;
-}
-
-.spineConnectorLine {
-  width: 2px;
-  height: 100%;
-  background: var(--line);
-  position: relative;
-}
-
-.spineConnectorLine::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0;
-}
-
-/* animated hash link */
-.hashLink {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%) scaleY(0);
-  transform-origin: top;
-  width: 2px;
-  height: 100%;
-  background: var(--accent);
-  opacity: .6;
-  transition: transform .6s var(--ease);
-}
-.hashLink.linked {
-  transform: translateX(-50%) scaleY(1);
-}
 
 /* ---- record card ---- */
 .record {
@@ -364,26 +320,6 @@
   min-width: 0;
 }
 
-/* ---- chain SVG link icon between cards ---- */
-.linkIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 32px;
-  position: relative;
-}
-
-.linkIconSvg {
-  width: 20px;
-  height: 20px;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity .4s var(--ease);
-}
-.linkIconSvg.visible {
-  opacity: 1;
-}
 
 /* ---- explanation card ---- */
 .explainCard {
@@ -425,14 +361,6 @@
   color: var(--blue);
 }
 
-/* ---- controls ---- */
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
 
 /* ---- empty state ---- */
 .emptyState {
