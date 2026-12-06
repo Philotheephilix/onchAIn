@@ -102,14 +102,6 @@ const NODES = {
   result:  { x: 780, y: 120 },
 };
 
-// Map step index to node keys for edge coloring
-function getEdgeState(fromStep, toStep, currentStep, scenario) {
-  // Returns 'done', 'active', or 'future'
-  if (toStep < currentStep) return "done";
-  if (toStep === currentStep) return "active";
-  return "future";
-}
-
 function getNodeState(stepIndex, currentStep) {
   if (stepIndex < currentStep) return "done";
   if (stepIndex === currentStep) return "active";
@@ -121,9 +113,6 @@ function getNodeState(stepIndex, currentStep) {
 /* ------------------------------------------------------------------ */
 function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy }) {
   const scenarioDisabled = busy || currentStep < 2 || currentStep > 3;
-
-  // Map scenario keys to step equivalence for coloring
-  const scenarioStepMap = { safe: 2, risk: 2, defer: 2 };
 
   function nodeClass(state) {
     if (state === "done") return s.nodeCircleDone;
