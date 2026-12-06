@@ -1,0 +1,12 @@
+Compiling 4 files with Solc 0.8.30
+Solc 0.8.30 finished in 3.44s
+Compiler run successful!
+
+Ran 4 tests for test/solidity/LayerZero.t.sol:LayerZeroTest
+[PASS] testAdditionalPeerEidCannotApplyPolicyWhileSetupUnchanged() (gas: 1228898)
+[PASS] testAdditionalPeerEidCannotStoreEvidenceWhileSetupUnchanged() (gas: 11911955)
+[PASS] testApplicationGraceUsesBlockNumberExpiryAndExactRestore() (gas: 1224335)
+[PASS] testInheritedDefaultGraceUsesEffectiveTimeoutAndRestore() (gas: 957344)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 63.81ms (18.54ms CPU time)
+
+Ran 1 test suite in 95.91ms (63.81ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

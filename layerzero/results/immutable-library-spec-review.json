@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "reviewerModel": "fable",
+  "reviewerModelId": "claude-fable-5-2",
+  "role": "independent-spec-review",
+  "reviewedAt": "2026-12-06T07:29:54.481820Z",
+  "scope": "Independent docs-only review of the immutable-library amendment against the unchanged modular amendment, SPEC, IMPLEMENTATION, saved original ABI, stopped facade and relevant packaged dependencies. PASS covers spec implementability and acceptance requirements only; not a successful build, gas feasibility, implementation approval, broadcast authorization or live acceptance.",
+  "hashAlgorithm": "SHA-256",
+  "amendment": {
+    "path": "/Users/I740422/projects/onchAIn/layerzero/IMMUTABLE-LIBRARY-AMENDMENT.md",
+    "sha256": "e6183f6909c91f374d63d42c6ce9d6314fa7462713a5ef7cb2a1f1066c31264c"
+  },
+  "parents": [
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/MODULAR-MIRROR-AMENDMENT.md",
+      "sha256": "8d0394a8fccf8d620e5e5cbdd17b04bae109f0f04fbb3559e1962829ac335c28"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/SPEC.md",
+      "sha256": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/IMPLEMENTATION.md",
+      "sha256": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179"
+    }
+  ],
+  "reviewedSourcePins": [
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/SepoliaPolicyMirrorOApp.sol",
+      "sha256": "ab7027cd174f7c635b9ae21f17bb763fe475d95dadc5eba2c056f41b445128c6",
+      "status": "STOPPED STATICCALL candidate; not approved implementation"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/SentinelOApp.sol",
+      "sha256": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/PolicyState.sol",
+      "sha256": "1f226469943c8fa9ca368ad4fb4b2a74b20f2b02d9665f84b029fdcd7f549459"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/modular/MirrorTransportView.sol",
+      "sha256": "797e4decb5693979ecb063bc3adc2ef687adb6125fa47e5b2785ab6aa14f2394"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/modular/MirrorPolicyCodec.sol",
+      "sha256": "3dfac29489fbd92def27911bef03c0eb2fe8e781403ffab2952a14c73cc04745"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/modular/MirrorEvidenceView.sol",
+      "sha256": "c19396cc35f54e40b3c0d50b4734be40da8ca8a614cb46b7c4051a219487b60e"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/models/risk-guard-bnn/contracts/src/SentinelTypes.sol",
+      "sha256": "3adea1b79c8a6c410a309417f2a6785fe68bb9b9ee882e652a209230a3a40330"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/scripts/compile-modular.mjs",
+      "sha256": "bf5eb0a938508bb154b7d4075283b4ffeb57c86f721192d384f94e79021efa34",
+      "status": "Inspected only; not executed and not approved for library deployment"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppCore.sol",
+      "sha256": "b0a3e30618f5d4c71732a2048d7c2928be399508d6ec622c9345915c92b3dd0a"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppSender.sol",
+      "sha256": "276f5d551ae7e478fb0c56002acf5476e628748c1f5ba0d63ea051e93813a137"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppReceiver.sol",
+      "sha256": "8d1dd4a6a74c3d9704a078e6404dcf7aab688b750ea64e8331f873e253862bc0"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/libs/OAppOptionsType3.sol",
+      "sha256": "7414ab6a173705ac741772684d2bda00a0ed044c5e9faa3339a2dfe10ec867f3"
+    }
+  ],
+  "savedArtifacts": {
+    "originalFacade": {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/build/SepoliaPolicyMirrorOApp.json",
+      "sha256": "4b8da3d48600310d0779abfd72269fa33249cafc2d0ae9d4e8abe298bfda4ac5",
+      "role": "Original facade ABI regression baseline"
+    },
+    "stoppedFacade": {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/build/modular/SepoliaPolicyMirrorOApp.json",
+      "sha256": "236b298c77f4acc30d84683ebab8b83a818aaf3845a629a8a2029160cf0d56a1",
+      "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+      "evmVersion": "shanghai",
+      "viaIR": true,
+      "optimizerRuns": 200,
+      "runtimeBytes": 14458,
+      "initcodeBytes": 15852,
+      "sourcePinMatchesCurrentStoppedFacade": true,
+      "wireAbiMatchesOriginal": true,
+      "abiComparison": "70 entries each; retained constructor/function/event/error names, argument and return types, event indexed flags and state mutability; excluded parameter names and internalType labels",
+      "baseStorageSlots": { "_owner": "0", "peers": "1", "enforcedOptions": "2" }
+    },
+    "priorReview": {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/results/modular-mirror-spec-review.json",
+      "sha256": "4a4faf659fcd759144f5a4f1e72c1cad50e07a9487a3b01704de8f780a48718f",
+      "role": "Historical prior architecture review, not this amendment approval"
+    }
+  },
+  "blockingFindings": [],
+  "unresolvedMaterialDecisions": [],
+  "reviewObservations": [
+    {
+      "amendmentLines": "17-53, 65-90",
+      "conclusion": "Exactly three named external Solidity libraries can hold the specified namespace operations and helper logic. The facade retains official OApp inheritance, authentication and administration, readiness entry boundaries, quote/send/native payment/refund and original external ABI. Named compiler-generated library calls do not require a fallback, proxy, arbitrary dispatch target, upgrade hook or local policy setter. All ten library entry points are covered by the call-site table. Per-target codehash checks and all-pin validation on write/readiness paths are explicit. The seven facade callback getters can remain leaf STATICCALL reads, avoiding recursive readiness or delegated access to compiler-allocated base slots. Calls to external dependencies remain the explicitly permitted typed static reads; the private/internal-helper-only rule is an intra-library callgraph restriction, not a prohibition on those required dependency reads."
+    },
+    {
+      "amendmentLines": "57-71, 88, 120-121",
+      "conclusion": "External library view functions are legally invoked by DELEGATECALL from Solidity view functions. They are not themselves runtime STATICCALL enforcers. A caller's STATICCALL propagates its static flag through DELEGATECALL. Compiler view checks, reviewed reachable opcode/callgraph restrictions and static dependency reads cover non-static callers; the acceptance tests expressly require contract STATICCALL execution. Pinned solc 0.8.30 viaIR generation suppresses library ABI-wrapper callvalue checks, so view helpers can run under fee-bearing sendEvidence without rejecting inherited msg.value. Direct view calls need the explicit SELF guard because the compiler's non-view library guard alone does not reject them."
+    },
+    {
+      "amendmentLines": "57-63, 108-112, 119",
+      "conclusion": "A private address constant SELF containing the predicted CREATE address is legal and needs no user-defined library constructor or prohibited immutable state variable. CREATE address prediction depends on sender/nonce, not initcode hash, so embedding SELF does not introduce an address/hash fixed-point problem. SELF is a compile-time constant, not an immutableReferences entry: its emitted occurrences belong to exact compiled runtime. Separately reconstruct the compiler's deployed-library self-address patch and facade immutableReferences using exact artifacts for the pinned viaIR compiler; do not assume legacy runtime offsets or normalize them away. Each library's exact creation/initcode hash and patched runtime must be manifest-pinned through inherited staging requirements and receipt verification. Nonce drift invalidates the predicted build. Final facade address/hash constants and actual solc links must agree after verified library receipts."
+    },
+    {
+      "amendmentLines": "32-51, 59-61, 73-90",
+      "conclusion": "Generated selectors must come from compiler method identifiers or Solidity .selector, including the compiler's library-specific signature treatment of the official Origin struct; ordinary contract tuple-signature guesses are not equivalent evidence. The amendment requires publishing generated selectors and verifying named call sites and exact links. Direct-call guards only distinguish library-local execution from delegation; they are not a universal caller whitelist. The document correctly places authority in the immutable-linked facade, with owner/reporter/Endpoint/peer/fixed-EID checks before relevant delegated work, and acknowledges that a foreign delegate operates in its own storage, not the legitimate facade."
+    },
+    {
+      "amendmentLines": "94-104, 118-127, 133-135",
+      "conclusion": "Exact namespace roots 0-17 and dynamic/mapping derivations are retained. Setup bind writes only 2-5; setup finalize only 0-1; policy apply only 6-13 and 15-17; rejected evidence only root 14 derivatives. Read entries cannot write/log. Base owner/peer/options storage cannot be addressed directly by libraries. Atomicity, cached snapshot consistency, no external calls within commit loops, monotonic full replacement, duplicate/conflicting GUID handling, stale structural validation and no policy resurrection remain required. Fixed EIDs, once-only binding/finalization, current readiness/version0 behavior, unchanged facade-keyed digest, canonical evidence IDs and historical transport semantics remain preserved rather than replaced by the stopped implementation's behavior."
+    },
+    {
+      "amendmentLines": "9-13, 108-129",
+      "conclusion": "Saved artifacts substantiate the stopped 14458-byte facade and 6078/2570/7094-byte module sizes. Its stated facade code-state floor is 22120740 gas. The 9760-byte boundary experiment is explicitly a stub-body experiment, not independently reproduced here and not full implementation or gas proof. At the stated 1530 gas/byte, its code-state floor alone is 14932800, leaving 892200 below the raw 15825000 ceiling for all other creation costs. Full-unit compilation and exact current-network estimates remain stop gates. No additional library, weaker checks, settings change or cap increase can silently recover a failure."
+    },
+    {
+      "amendmentLines": "108-114, 125-135",
+      "conclusion": "The margin arithmetic is exact: floor(15825000*6/5)+10000 equals 19000000. Every complete creation must meet it separately and independently of EIP byte limits. Provisional facade state overrides cannot authorize its broadcast. Successful library receipts count as paid even if final facade deployment fails. Actual final source, initcode/from/value, address, runtime, nonce, configuration and canonical ledger gates precede each relevant stage. All prior spent/held/reserved obligations, unchanged Hedera source and remaining mission costs remain within 0.04 ETH/60 HBAR; no independent ledger or release/reset is authorized. Worst receive gas, real fork X/Y integration, delivery, provenance, HCS and headless original acceptance remain separate obligations."
+    }
+  ],
+  "pendingImplementationGates": [
+    "Compile complete facade and all three real libraries with pinned solc 0.8.30, Shanghai, viaIR and optimizer 200; honor inherited size target and stop on any complete-unit estimate failure.",
+    "Publish source/settings/creation-initcode/runtime hashes, compiler-derived library selectors, exact linkReferences, SELF occurrences, compiler library-address patch locations and facade immutableReferences; reconstruct exact expected deployed bytes without wildcard normalization.",
+    "Verify original full facade ABI, constructor and event/error behavior against the saved original artifact, not merely the stopped candidate.",
+    "Exercise each direct library entry rejection, payable send helpers, contract STATICCALL read paths, selector misuse, foreign delegate isolation, pin absence/drift/reverts/malformed returns and leaf callback whitelist; prove no reachable write/log/value path from view entries.",
+    "Prove exact namespace roots and dynamic derivatives, permitted write sets and preserved base roots plus mapping payloads around success and failure; prove atomic snapshot/cache replacement and all stale/duplicate/conflict regressions.",
+    "Retain exact transport/digest/binding/readiness/grace/DVN/options/cap and historical evidence checks, native exact-payment/refund and worker-attested provenance; measure receive gas including library and namespace overhead.",
+    "Pass independent implementation review and fresh local/pinned-fork verification using actual BNN and unchanged v4 artifacts before implementation PASS or funded stages.",
+    "Obtain fresh exact per-creation network estimates with margin at most 19000000 and cumulative canonical spent/held/remaining reservations within 0.04 ETH/60 HBAR. Provisional overrides are never final facade affordability evidence.",
+    "Verify each sequential library receipt and exact runtime, freeze actual final pins/links, rebuild and review final facade, then obtain its non-overridden actual estimate before broadcast. Preserve later routerN/factory-hookN+1/registryN+2 sequence and no automatic retries.",
+    "All original SPEC section 9 live acceptance remains required; spec PASS alone proves neither build feasibility nor packet delivery, policy-only denial, HCS completion or frontend correctness."
+  ],
+  "referencesChecked": [
+    {
+      "url": "https://docs.soliditylang.org/en/v0.8.30/contracts.html",
+      "scope": "Library view DELEGATECALL semantics, direct-call protection, state restrictions and library selector conventions; read in two bounded sections"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ethereum/solidity/v0.8.30/libsolidity/codegen/ir/IRGenerator.cpp",
+      "scope": "Pinned viaIR library callvalue-check suppression, non-view direct-call guard and compiler self-address deployment patch"
+    }
+  ],
+  "verification": {
+    "documentReview": "PASS",
+    "exactRequestedAndParentHashes": "PASS",
+    "stoppedFacadeHashAndSavedArtifactSourcePin": "PASS",
+    "savedBaselineStoppedWireAbiComparison": "PASS - not a new implementation ABI test",
+    "statedGasArithmetic": "PASS",
+    "runtimeTests": "N/A - docs-only review; no compile, tests or fork run",
+    "candidate9760Experiment": "NOT REPRODUCED; accepted only as stated boundary-attribution evidence, never feasibility proof",
+    "rpcProbes": "NOT RUN",
+    "publicReferenceFetches": "Three bounded fetch calls; no repeated RPC/network feasibility probes",
+    "broadcasts": "NONE",
+    "gitOperations": "NONE",
+    "secretAccess": "NONE",
+    "implementationEdits": "NONE",
+    "delegation": "NONE",
+    "onlyOutputFileWritten": "/Users/I740422/projects/onchAIn/layerzero/results/immutable-library-spec-review.json",
+    "trackingTicket": "ONCHAIN-12"
+  }
+}

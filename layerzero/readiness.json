@@ -1,0 +1,136 @@
+{
+  "assessment": "layerzero_crosschain_readiness",
+  "date": "2026-12-06",
+  "status": "AUTHORED_SCOPE_NOT_PASS",
+  "readOnly": true,
+  "noSigningOrBroadcast": true,
+  "endpoints": {
+    "hedera": {
+      "address": "0xbD672D1562Dd32C23B563C989d8140122483631d",
+      "nativeId": "0.0.4339808",
+      "eid": 40285,
+      "codeBytes": 24005,
+      "hasCode": true,
+      "isSupportedEid_40161": true,
+      "rpc": "https://testnet.hashio.io/api",
+      "defaultSendLibrary_40161": "0x1707575F7cEcdC0Ad53fde9ba9bda3Ed5d4440f4",
+      "defaultReceiveLibrary_40161": "0xc0c34919A04d69415EF2637A3Db5D637a7126cd0",
+      "sendLibCodeBytes": 22995,
+      "recvLibCodeBytes": 11010,
+      "observedDVN": "0xEc7Ee1f9e9060e08dF969Dc08EE72674AfD5E14D",
+      "observedExecutor": "0xe514D331c54d7339108045bF4794F8d71cad110e"
+    },
+    "sepolia": {
+      "address": "0x6EDCE65403992e310A62460808c4b910D972f10f",
+      "eid": 40161,
+      "codeBytes": 24005,
+      "hasCode": true,
+      "isSupportedEid_40285": true,
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+      "defaultSendLibrary_40285": "0xcc1ae8Cf5D3904Cef3360A9532B477529b177cCE",
+      "defaultReceiveLibrary_40285": "0xdAf00F5eE2158dD58E0d3857851c432E34A3A851",
+      "sendLibCodeBytes": 22995,
+      "recvLibCodeBytes": 11010,
+      "observedDVN": "0x8eebf8b423B73bFCa51a1Db4B7354AA0bFCA9193",
+      "observedExecutor": "0x718B92b5CB0a5552039B593faF724D182A881eDA"
+    }
+  },
+  "observedConfig": {
+    "hederaToSepoliaConfirmations": 1,
+    "sepoliaToHederaConfirmations": 2,
+    "requiredDVNCount": 1,
+    "optionalDVNCount": 0,
+    "executorMaxMessageSize": 10000,
+    "note": "Observed via getConfig at time of core-bnn-crosschain.md research; re-query required at deploy time"
+  },
+  "existingContracts": {
+    "hedera": {
+      "SentinelBNN": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+      "LocalDemoPolicy": "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+      "LocalDemoPolicy_publisher": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+      "LocalDemoPolicy_publisherType": "immutable_EOA",
+      "ContextRegistry": "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+      "ModelStore": "0x49FE68f54FDcdB4E55f982a85d069CdC4fb881ae"
+    },
+    "sepolia": {
+      "RiskGuardHook": "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080",
+      "RiskGuardHook_policyBinding": "immutable_to_LocalDemoPolicy",
+      "LocalDemoPolicy": "0x925601417709546c1DDA853da9cea5f20a4f0cc2",
+      "LocalDemoPolicy_publisher": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "LocalDemoPolicy_publisherType": "immutable_EOA",
+      "SentinelBNN": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+      "ContextRegistry": "0x51DbdD52d336Ef6E83A43Cf9a047b885923868a5",
+      "GuardedSwapRouter": "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE",
+      "ModelStore": "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF"
+    }
+  },
+  "rootBlocker": {
+    "id": "B1",
+    "summary": "RiskGuardHook.policy is immutable, bound to LocalDemoPolicy address. LZ OApp cannot replace it without new hook deployment.",
+    "detail": "ISentinelPolicy public immutable policy (line 29 of RiskGuardHook.sol). No setter exists. LocalDemoPolicy.publisher is also immutable EOA, so LZ OApp cannot call installLocalPolicy either.",
+    "shortestPath": "Deploy standalone OApp pair proving bidirectional LZ delivery without modifying existing hook/policy/pool. Connecting to actual hook enforcement requires new hook deployment (spec change + Fable re-PASS).",
+    "requiresSpecChange": true,
+    "requiresNewHookDeployment": true,
+    "canDemoLZIndependently": true
+  },
+  "policyEnvelopeSizing": {
+    "maxBlockedSubjects": 64,
+    "estimatedFullSnapshotBytes": 6528,
+    "estimatedLZEnvelopeBytes": 6600,
+    "withinExecutorMaxMessageSize": true,
+    "withinDefensiveReceiveCap": true
+  },
+  "budget": {
+    "hederaTotalCap": "60 HBAR",
+    "hederaCommitted": "20.44 HBAR",
+    "hederaRemaining": "~39.6 HBAR",
+    "sepoliaCap": "0.04 ETH",
+    "estimatedLZSpecificHbar": "~9.5 HBAR",
+    "estimatedLZSpecificEth": "~0.01 ETH",
+    "withinBudget": true
+  },
+  "modelIdentity": {
+    "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+    "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+    "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+    "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78"
+  },
+  "implementationTasks": [
+    {"id": "T1", "task": "Create sentinel-crosschain workspace, install+compile OApp deps", "blockedBy": [], "gasNeeded": false},
+    {"id": "T2", "task": "Implement PolicyState.sol with local Ganache tests", "blockedBy": ["T1"], "gasNeeded": false},
+    {"id": "T3", "task": "Implement HederaPolicySourceOApp + SepoliaPolicyMirrorOApp with EndpointStub", "blockedBy": ["T1", "T2"], "gasNeeded": false},
+    {"id": "T4", "task": "Deploy both OApps to testnet (dry-run first)", "blockedBy": ["T3"], "gasNeeded": true},
+    {"id": "T5", "task": "Wire peers + optional config pinning", "blockedBy": ["T4"], "gasNeeded": true},
+    {"id": "T6", "task": "Live policy send Hedera->Sepolia, verify delivery", "blockedBy": ["T5"], "gasNeeded": true},
+    {"id": "T7", "task": "Live evidence send Sepolia->Hedera", "blockedBy": ["T5", "T6"], "gasNeeded": true},
+    {"id": "T8", "task": "HCS relay of received evidence", "blockedBy": ["T7"], "gasNeeded": true}
+  ],
+  "hardBlockers": [
+    {"id": "B1", "blocker": "Existing hook immutably bound to LocalDemoPolicy", "resolution": "Standalone OApp demo (Option 3) or new hook deployment (Option 1, spec change)"},
+    {"id": "B2", "blocker": "LocalDemoPolicy publisher is immutable EOA", "resolution": "Same as B1"},
+    {"id": "B3", "blocker": "OApp workspace not created, deps not installed", "resolution": "T1"},
+    {"id": "B4", "blocker": "DVN operator liveness unconfirmed", "resolution": "Only verifiable by actual packet send (T6)"},
+    {"id": "B5", "blocker": "No successful LZ packet ever sent", "resolution": "T6"}
+  ],
+  "notClaimed": [
+    "No LZ packet sent or received",
+    "No OApp deployed",
+    "DVN/Executor health unverified",
+    "No actual quote/fee obtained",
+    "No spec review gate passed",
+    "Existing contracts unmodified"
+  ],
+  "candidateDeps": {
+    "@layerzerolabs/oapp-evm": "0.4.1",
+    "@layerzerolabs/lz-evm-protocol-v2": "3.0.168",
+    "@openzeppelin/contracts": "5.0.2",
+    "solc": "0.8.30",
+    "ethers": "6.13.5",
+    "status": "candidate_pins_not_installed"
+  },
+  "existingLZDirectories": {
+    "sentinel-crosschain": false,
+    "layerzero": false,
+    "note": "No existing LZ code directories found in onchAIn project prior to this assessment"
+  }
+}

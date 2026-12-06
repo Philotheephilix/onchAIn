@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "reviewer": "fable",
+  "role": "independent-spec-review",
+  "timestamp": "2026-12-06T07:51:27.543916Z",
+  "scope": "Focused independent review of the testnet authority and original-monolith selection amendment; not implementation, final-source, financial-plan, network-acceptance or broadcast approval.",
+  "document": "/Users/I740422/projects/onchAIn/layerzero/TESTNET-AUTHORITY-MONOLITH-AMENDMENT.md",
+  "sha256": "31d1bf0270c7c1aa0a8d8b33e60cac1c594b33210cb2cd4d34fd80a9e8191bb4",
+  "anchors": {
+    "SPEC.md": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55",
+    "IMPLEMENTATION.md": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179"
+  },
+  "blockers": [],
+  "verified": [
+    "Exact amendment and original SPEC/IMPLEMENTATION SHA256 hashes match.",
+    "Preserved mirror artifact SHA256 4b8da3d48600310d0779abfd72269fa33249cafc2d0ae9d4e8abe298bfda4ac5 matches; creation 24285 bytes, runtime 23359 bytes, empty creation/runtime library links, compiler 0.8.30, Shanghai, viaIR and optimizer 200 match.",
+    "Preserved mirror source SHA256 b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a matches the amendment and artifact sourceHashes. Hedera artifact and Hedera/SentinelOApp/PolicyState source pins also match.",
+    "Current mirror source is a different split candidate, SHA256 8b4a11ca77616c1b1e50f0485e0f747fbe30283cb41ce244bbd9ebff98abca7c. Amendment explicitly requires inspection and metadata/dependency verification before restoring reviewed bytes, quarantines failed candidates and prohibits compiling the failed facade over the preserved artifact.",
+    "Original monolith introduces no library/module trust or namespaced-storage requirement; original functional/security and evidence acceptance clauses remain controlling.",
+    "36855304 * 6 / 5 floored plus 10000 equals 44236364; multiplying that envelope by 1981298 wei gives 87645419520472 wei.",
+    "Read-only creation-call success is explicitly not transaction-pool acceptance or deployment proof. Fresh actual network envelope, execution-versus-total-gas limits, provider acceptance, chain identity and block-limit checks remain mandatory; inability stops without blind fallback/retry.",
+    "Explicit user-authorized uncapped testnet authority does not remove balances, protocol limits, ledger identity, spent/pending/held history or reservations. Separately reviewed source/interface/session migration and freshly reviewed plans are required; old plans are invalidated.",
+    "Exact source, financial plan, account/chain/nonce, deployment data, fee/value units, balances, durable intent and single-wire checks remain pre-broadcast gates.",
+    "Old gate/pool/LP preservation, genuine bidirectional delivery, same-X policy-only causality, distinct real-Y allowed evidence, denied recomputation provenance, single-owner HCS and headless acceptance remain unchanged."
+  ],
+  "remaining_gates": [
+    "Verify all metadata dependency hashes against preserved sources and installed pinned packages before source restoration; then verify restored source/artifact/runtime identity and rerun required semantics and adapter/session/wire tests with independent implementation review.",
+    "Consume only separately reviewed shared financial-authority migration retaining all history and liabilities; independently review a fresh exact source and financial plan before signing.",
+    "Re-estimate, reprice, rebalance and establish actual supported network transaction-envelope acceptance immediately before signing. Historical RPC observations were reviewed as assertions, not independently rerun in this review.",
+    "Complete original staged live receipt, delivery, policy/evidence, old-lane preservation, HCS and headless acceptance gates."
+  ],
+  "runtime_tests": "N/A — documentation/spec review only; no compilation, runtime tests or live RPC calls performed.",
+  "final_source_approved": false,
+  "financial_plan_approved": false,
+  "broadcast_approved": false,
+  "actions": "Read-only document/artifact/source inspection and hash/arithmetic verification; only this requested review JSON written. No code edits, source restoration, Git operations, keys, live journals, signing, broadcasts or agent spawning."
+}

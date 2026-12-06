@@ -1,0 +1,9 @@
+{
+  "chainId": 11155111,
+  "network": "testnet",
+  "gasLimit": "200000000",
+  "observedAt": "2026-12-06T10:08:20.664Z",
+  "blockNumber": 12281646,
+  "blockHash": "0xa7f87fd326fa9fdd4888b86a88b7465fc933c48898b0079c5f55c284ac024c05",
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com"
+}

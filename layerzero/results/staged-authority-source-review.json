@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "scope": "layerzero-staged-authority-source",
+  "reviewer": "Fable",
+  "reviewedAt": "2026-12-06T08:18:51Z",
+  "timestamp": "2026-12-06T08:18:51Z",
+  "source": "PASS",
+  "decision": "PASS",
+  "liveApproved": false,
+  "sharedApproval": false,
+  "sourceSha256": {
+    "layerzero/scripts/authority-adapter.mjs": "d69e7a4f1c2a3bc58a90356b56da4f313033d816519699ba7b10a6b4a7b01b44",
+    "layerzero/scripts/run-staged.mjs": "47be7f7ec98ee09e364cd6c8a0f24b52fdcc6814cf0b5e2bf06af023dbfd9e76",
+    "layerzero/scripts/scenario.mjs": "16338b86d78139dd433c5de4b5c5fa140bc3ba4c5c4e65ef6b65dbdb39a01873",
+    "layerzero/scripts/deploy-optional-gate.mjs": "c224e4f581f66167373c11f9346c7a4a0f6548cd86d86f7cc7ac0487875bc681"
+  },
+  "sharedDependency": {
+    "path": "scripts/live-demo-coordinator.mjs",
+    "sha256": "4b4bc5b2848fc56968a0f0eeb9aa191ca96f3635219aecf70b8e6d95da33af70",
+    "approval": false,
+    "scope": "Compatibility and actual LayerZero call paths checked only; shared authority remains under separate review."
+  },
+  "originalMonolithPins": {
+    "layerzero/contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+    "layerzero/contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+    "layerzero/contracts/SepoliaPolicyMirrorOApp.sol": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a"
+  },
+  "resolvedBlockers": [
+    "Swap approval is exactly twice amountIn, leaving X baseline allowance after Y; ordered final swap_revoke checks zero allowance.",
+    "Shared descriptor includes the exact initial record hash, fixed asynchronous lane source manifest and protocol evidence filename; genuine shared validator accepts the builder output.",
+    "Current LayerZero source snapshot checks wrap and retain both mandatory pre-sign and pre-broadcast hooks through shared journal opening and execution.",
+    "Actual staged gate execution calls verifyGateDeployment before stage completion: exact constructor transaction, CREATE/CREATE2 address, normalized artifact runtime, artifact pin, immutable getters and registry constructor storage/support pair are checked."
+  ],
+  "verification": {
+    "mode": "bounded offline targeted tests and direct source inspection",
+    "tests": [
+      "layerzero/test/authority-adapter.test.mjs",
+      "layerzero/test/authority-lifecycle.test.mjs",
+      "layerzero/test/focused-fixes.test.mjs",
+      "layerzero/test/optional-gate.test.mjs",
+      "layerzero/test/scenario.test.mjs",
+      "layerzero/test/staged-run.test.mjs",
+      "layerzero/test/scenario-fork.test.mjs"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "skipped": 1,
+    "fork": "Explicitly disabled via env -u LZ_FORK_URL; no live RPC calls.",
+    "lifecycle": "Temporary isolated fixture: genuine builder/open/rebind/fresh-review/retained-session execution; one loopback raw transaction wire; mined journal record; both retained hooks reject simulated source drift.",
+    "authorReportedBroaderRuns": "45 package passes, 16 Solidity tests and fork Y/X sequence not independently rerun or adopted as this review's test evidence.",
+    "additionalAdHocGateProbe": "Not executed: command rejected by worktree isolation guard. Gate runtime/getter/storage verification assessed by source inspection."
+  },
+  "remainingSeparateGates": [
+    "Independent shared coordinator approval",
+    "Fresh exact financial and execution plans and reviews",
+    "Current protocol evidence and actual network gas limits",
+    "Current chain, nonce, balance, inventory and canonical receipt evidence",
+    "Live pathway, delivery and payment/refund reconciliation"
+  ],
+  "limitations": "Source-only PASS for these exact LayerZero pins, not live execution authorization, journal migration approval, shared authority approval or fork/live-delivery proof. No production source, keys or journal migration changed."
+}

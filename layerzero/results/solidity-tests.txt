@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+
+Ran 16 tests for test/solidity/LayerZero.t.sol:LayerZeroTest
+[PASS] testAdditionalPeerEidCannotApplyPolicyWhileSetupUnchanged() (gas: 1228898)
+[PASS] testAdditionalPeerEidCannotStoreEvidenceWhileSetupUnchanged() (gas: 11911955)
+[PASS] testApplicationGraceUsesBlockNumberExpiryAndExactRestore() (gas: 1224335)
+[PASS] testAuthExactPaymentAndOptions() (gas: 785948)
+[PASS] testBootstrapRealV4YThenPolicyOnlyXDeniedReverse() (gas: 40771928)
+[PASS] testExactFlatSetupDigestAndExpiredHigherPacketNoAdvance() (gas: 948585)
+[PASS] testExpiredPolicyUnexpiredContextCannotRecomputeAndHistoricalCanSend() (gas: 11018287)
+[PASS] testFinalizeOwnerExactlyOnceDigestDriftRestoreGetterFailure() (gas: 1144933)
+[PASS] testFullReplacementStaleNoResurrectionAndGolden6528() (gas: 15984060)
+[PASS] testInheritedDefaultGraceUsesEffectiveTimeoutAndRestore() (gas: 957344)
+[PASS] testInvalid65DuplicateBadIdentityCutoffTtl() (gas: 121953)
+[PASS] testRecomputeWrongVersionZeroHashRevokedBlocked() (gas: 4893642)
+[PASS] testReverseDedupConflictingGuidAndMalformedProvenance() (gas: 12061339)
+[PASS] testTransportUlnExecutorOptionsDriftAndWrongBindingNegative() (gas: 5760819)
+[PASS] testUnfinalizedPrematureDeliveryAndMissingReverseFailClosed() (gas: 397337)
+[PASS] testWorstCase64Old64NewReceiveGas() (gas: 10702877)
+Logs:
+  local_64_old_64_new_receive_gas: 6231816
+
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 87.78ms (148.18ms CPU time)
+
+Ran 1 test suite in 90.60ms (87.78ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)

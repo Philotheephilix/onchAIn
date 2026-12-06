@@ -1,0 +1,8 @@
+{
+  "chainId": 11155111,
+  "blockNumber": 12281055,
+  "blockHash": "0x04ee99b5200b4141b4eaae5330aeabe1272101ad05e37d351d0524fa37414a2c",
+  "totalGasLimit": "200000000",
+  "kind": "observed_block_total_limit_not_txpool_acceptance",
+  "gasAccounting": "execution/state split; exact creation eth_call required"
+}

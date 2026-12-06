@@ -1,0 +1,10 @@
+{
+  "chainId": 11155111,
+  "network": "testnet",
+  "gasLimit": "199999619",
+  "observedAt": "2026-12-06T08:34:37.648Z",
+  "blockNumber": 12281227,
+  "blockHash": "0x4cc936ca1b63512c1eebf50e30bf5ee6db1cd8e6ab8fbdaac956d2b03a37dc83",
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "accounting": "observed total state-plus-execution block envelope; not txpool acceptance"
+}

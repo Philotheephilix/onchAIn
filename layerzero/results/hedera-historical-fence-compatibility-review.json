@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "reviewer": "Fable 5.2",
+  "role": "independent-source-review",
+  "reviewedAt": "2026-12-06T10:50:12.495Z",
+  "scope": "Focused LayerZero chain296 canonical historical operator-hold compatibility and exact current-operation boundary fix; not broader shared authority audit",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "5d1405a57109209993168a864780e59ec2727747681df9c6b6e667cf2b7c4a33",
+    "scripts/testnet-authority.test.mjs": "7769a38952a889fa45d724ab040b23143845c29f01334e1a7c0aee57a21d1d6e"
+  },
+  "findings": [],
+  "verified": [
+    "Fixed Hedera nonce-fence checkpoint, checkpoint and reconciliation files required by LayerZero chain296 authority evidence manifest and pinned by existing manifest/boundary checks.",
+    "Canonical original operator hold at index6 and known fence/association transaction identities verified using live read-only provider by regression; altered hold and unrelated unresolved row rejected.",
+    "authorityBoundary validates exact original-prefix hash and separately checks current suffix against private frozen reviewed authority operations, then supplies only original prefix to canonical historical-fence verification. This removes rejection of the legitimate new reserved/submitted operation without a generic unresolved-row exemption.",
+    "Suffix validation binds operation count/order/label/address/nonce/gas/value/worst-case liability, recognized fields and states; submitted requires broadcast_attempted, prepared hash if present matches exact request, prior rows must be mined successfully. Production journal transitions and durable sender provide additional exact intent/transition enforcement.",
+    "Private fenceHold exempts only captured exact index6 row from unresolved nonce block. Historical prefix remains mutation-protected; totals still retain full 6866822460000000000 weibar operator hold.",
+    "Both pre-reservation and repeated send nonce/solvency checks internally select owner plus operator heldAddresses for this private Hedera fence capability, retaining conservative owner-balance coverage.",
+    "Existing bound source/signing/broadcast/receipt hooks and original session capability/mutation checks remain on actual send path."
+  ],
+  "verification": {
+    "command": "node --test scripts/testnet-authority.test.mjs scripts/durable-sender.test.mjs",
+    "authorityTestsPassed": 6,
+    "durableSenderTestsPassed": 12,
+    "totalPassed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "sourcePinsRechecked": true,
+    "coverageLimitation": "New crosslane current-suffix regression is validator-level. Full crosslane authority open/reserve/sign/broadcast integration was not executed. Generic durable sender tests independently passed, including source drift, intent binding and no-blind-retry cases."
+  },
+  "financialPlanApproval": false,
+  "deploymentAuthorization": false,
+  "limitations": "Source-only focused PASS for exact pins. Fresh actual source plan must include operator hold in solvency metadata and current complete evidence; pre-open and actual retained-session rebound review still required. No production journal write, signer, broadcast, keys or Git operation by reviewer. Tests use isolated local fixtures and read-only canonical RPC evidence."
+}

@@ -1,0 +1,145 @@
+{
+  "mode": "unsigned_read_only_cost_capture",
+  "noJournalOpen": true,
+  "errors": [
+    "gas/value/fee cap"
+  ],
+  "inventory": {
+    "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861": {
+      "balance": "899000000000000000000",
+      "permit2Allowance": "0"
+    },
+    "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b": {
+      "balance": "900996706326940953793",
+      "permit2Allowance": "0"
+    }
+  },
+  "sharedBudget": {
+    "296": {
+      "ceilingWei": "60000000000000000000",
+      "spentWei": "21965070160000000000",
+      "pendingWei": "6866822460000000000",
+      "availableWei": "31168107380000000000",
+      "unresolved": [
+        {
+          "label": "operator:associate",
+          "address": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+          "nonce": 0,
+          "state": "fenced_superseded",
+          "worstCaseWei": "6866822460000000000"
+        }
+      ]
+    },
+    "11155111": {
+      "ceilingWei": "40000000000000000",
+      "spentWei": "868297617025625",
+      "pendingWei": "23902420868",
+      "availableWei": "39131678480553507",
+      "unresolved": [
+        {
+          "label": "ens:url-rebind:15",
+          "address": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+          "nonce": 51,
+          "state": "reserved",
+          "worstCaseWei": "23902420868"
+        }
+      ]
+    }
+  },
+  "actualDeploymentMeasurements": [
+    {
+      "name": "HederaPolicySourceOApp",
+      "chainId": 296,
+      "estimateGas": "4232004",
+      "marginGas": "5088404",
+      "gasPrice": "1830000000000",
+      "maxFeePerGas": "3660000000000",
+      "latestNonce": 72,
+      "pendingNonce": 72
+    },
+    {
+      "name": "SepoliaPolicyMirrorOApp",
+      "chainId": 11155111,
+      "estimateGas": "36855304",
+      "marginGas": "44236364",
+      "gasPrice": "1030889",
+      "maxFeePerGas": "2061776",
+      "latestNonce": 65,
+      "pendingNonce": 65
+    }
+  ],
+  "sourceSnapshot": {
+    "sources": {
+      "contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+      "contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+      "contracts/SepoliaPolicyMirrorOApp.sol": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a"
+    },
+    "adapterHashes": {
+      "scripts/scenario.mjs": "426f23cc98180a65420ab4256fb4947dffe9c6f860b0ac79ca9aea644d6e9f72",
+      "scripts/ethers.mjs": "5f1502c63cba0be6e8950b9d02451b2a117b11ca66fe5f79efc1976f615f6467",
+      "scripts/lib/ledger-identity.mjs": "f95f595214be8edd2351546dcd2c8c96e100afcb2a0092823c3bf22f1b7d656a",
+      "scripts/live-adapter.mjs": "15b96e81d6ccc9d2720156e07b05a44221e8fa9b848b021473525b7c35d53ebe",
+      "scripts/preflight.mjs": "35c93c864b57951fd186d6d4fe1821bd78e9ebca1dc84c8ec98d0e4c27e555ad",
+      "scripts/deploy-oapps.mjs": "73383019eac13e9b68814f1cd58c0b28195d2cd1c57c6ec9b19c4be84826a855",
+      "scripts/deploy-optional-gate.mjs": "0cf92282bc4217e7580fc2fbf399d4adf90cb1ef44475008555bd81b04d02573",
+      "scripts/wire.mjs": "84f5fd6f5efaed19818d61774e64b6caf9d8b98d90b63a1ea8ebc678bfcf0f71",
+      "scripts/policy-demo.mjs": "1039b7f6f5b69897db2fb9d34ebde31bdf75a044f43fd612eba417ef1f7ddbff",
+      "scripts/lib/budget-adapter.mjs": "8001b190c6ac836d5801bde8dc5906fcab806b61233c03be7f5b1d5097ce5a0a",
+      "scripts/lib/hbar-units.mjs": "68099f29c1db99f17e43479dadb9629d19c3fcd000c2b7b47a9a2fa64ad542e9"
+    },
+    "coordinatorHash": "25e086c3113fcf898c272fed750bcaa9c29a76aae72334277e21e85a5b39fdba",
+    "specHash": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55",
+    "implementationHash": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179"
+  },
+  "ledgerBinding": {
+    "stateNamespace": ".state/live-demo",
+    "directoryDevice": "16777233",
+    "directoryInode": "45889557",
+    "budgetDevice": "16777233",
+    "budgetInode": "46081683",
+    "budgetSha256": "49cd8ff1859a34f64d25db180c59073aa0c1a8a8edb0798179aa6faf9353858e",
+    "liabilitiesSha256": "a64c0ff01af4bed5f9cb039fb0ab863ed91c641d9c117e6daefd3882f328af7b",
+    "nonceLockNamespace": ".state/live-demo/nonce-{chainId}-{checksummedAddress}.lock"
+  },
+  "deploymentLiabilities": [
+    {
+      "chainId": 296,
+      "estimateGas": "4232004",
+      "marginGas": "5088404",
+      "worstCaseWei": "9311779320000000000",
+      "blocked": false
+    },
+    {
+      "chainId": 11155111,
+      "estimateGas": "36855304",
+      "marginGas": "44236364",
+      "worstCaseWei": "91205473622464",
+      "blocked": true
+    }
+  ],
+  "readiness": "BLOCKED_SEPOLIA_MIRROR_ACTUAL_GAS_ESTIMATE_EXCEEDS_SHARED_19M_CAP",
+  "tests": {
+    "package": {
+      "passed": 35,
+      "skippedFork": 1
+    },
+    "explicitFork": {
+      "passed": 1,
+      "delivery": "fork-only endpoint impersonation",
+      "inventory": "fork-only balance slot override",
+      "actualNewPoolYTrade": true,
+      "actualDurableEvidenceQuote": true,
+      "oldPoolLpUnchanged": true
+    },
+    "solidity": {
+      "passed": 16
+    }
+  },
+  "stageLifecycle": "explicit openSession before plan/review; reuse same handle; after any external ledger change discard plan and fresh review; no reopen after review",
+  "exactFiles": {
+    "scripts/scenario.mjs": "426f23cc98180a65420ab4256fb4947dffe9c6f860b0ac79ca9aea644d6e9f72",
+    "scripts/live-adapter.mjs": "15b96e81d6ccc9d2720156e07b05a44221e8fa9b848b021473525b7c35d53ebe",
+    "test/scenario.test.mjs": "9d99517a427ae1c81ee4889f8c98a70e0874567cb3bb99fdefd592e8caa72d58",
+    "test/scenario-fork.test.mjs": "2003646ad0cafea764094ba506bfe99dfe33d0a0f958d79b030f9f059dbc42e0"
+  }
+}

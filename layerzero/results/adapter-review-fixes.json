@@ -1,0 +1,105 @@
+{
+  "status": "SOURCE_FIXES_FROZEN_FRESH_FABLE_REVIEW_REQUIRED",
+  "broadcast": false,
+  "sharedSourceModified": false,
+  "sourceSnapshot": {
+    "sources": {
+      "contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+      "contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+      "contracts/SepoliaPolicyMirrorOApp.sol": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a"
+    },
+    "adapterHashes": {
+      "scripts/ethers.mjs": "5f1502c63cba0be6e8950b9d02451b2a117b11ca66fe5f79efc1976f615f6467",
+      "scripts/lib/ledger-identity.mjs": "f95f595214be8edd2351546dcd2c8c96e100afcb2a0092823c3bf22f1b7d656a",
+      "scripts/live-adapter.mjs": "b4e10b3b402d7876fd097002a8b399abc5bf01225bd63d5ade796e32425e0c33",
+      "scripts/preflight.mjs": "35c93c864b57951fd186d6d4fe1821bd78e9ebca1dc84c8ec98d0e4c27e555ad",
+      "scripts/deploy-oapps.mjs": "73383019eac13e9b68814f1cd58c0b28195d2cd1c57c6ec9b19c4be84826a855",
+      "scripts/deploy-optional-gate.mjs": "0cf92282bc4217e7580fc2fbf399d4adf90cb1ef44475008555bd81b04d02573",
+      "scripts/wire.mjs": "84f5fd6f5efaed19818d61774e64b6caf9d8b98d90b63a1ea8ebc678bfcf0f71",
+      "scripts/policy-demo.mjs": "1039b7f6f5b69897db2fb9d34ebde31bdf75a044f43fd612eba417ef1f7ddbff",
+      "scripts/lib/budget-adapter.mjs": "8001b190c6ac836d5801bde8dc5906fcab806b61233c03be7f5b1d5097ce5a0a",
+      "scripts/lib/hbar-units.mjs": "68099f29c1db99f17e43479dadb9629d19c3fcd000c2b7b47a9a2fa64ad542e9"
+    },
+    "coordinatorHash": "25e086c3113fcf898c272fed750bcaa9c29a76aae72334277e21e85a5b39fdba",
+    "specHash": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55",
+    "implementationHash": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179"
+  },
+  "fileHashes": {
+    "scripts/ethers.mjs": "5f1502c63cba0be6e8950b9d02451b2a117b11ca66fe5f79efc1976f615f6467",
+    "scripts/live-adapter.mjs": "b4e10b3b402d7876fd097002a8b399abc5bf01225bd63d5ade796e32425e0c33",
+    "scripts/lib/ledger-identity.mjs": "f95f595214be8edd2351546dcd2c8c96e100afcb2a0092823c3bf22f1b7d656a",
+    "scripts/lib/budget-adapter.mjs": "8001b190c6ac836d5801bde8dc5906fcab806b61233c03be7f5b1d5097ce5a0a",
+    "scripts/preflight.mjs": "35c93c864b57951fd186d6d4fe1821bd78e9ebca1dc84c8ec98d0e4c27e555ad",
+    "scripts/deploy-oapps.mjs": "73383019eac13e9b68814f1cd58c0b28195d2cd1c57c6ec9b19c4be84826a855",
+    "scripts/deploy-optional-gate.mjs": "0cf92282bc4217e7580fc2fbf399d4adf90cb1ef44475008555bd81b04d02573",
+    "scripts/wire.mjs": "84f5fd6f5efaed19818d61774e64b6caf9d8b98d90b63a1ea8ebc678bfcf0f71",
+    "scripts/policy-demo.mjs": "1039b7f6f5b69897db2fb9d34ebde31bdf75a044f43fd612eba417ef1f7ddbff",
+    "test/reviewer-regressions.test.mjs": "cfe3efa5260e220b3caf8effcfbbf54b21b2c703cae4a9dbcdf2d5a420460e4e",
+    "test/durable-execution.test.mjs": "a2a2f9dddfe7e7f37fc458f4adff890e12dc5500f32c1577e50b72922aa981d4",
+    "test/pathway.test.mjs": "f01b6a6215af7b51aff34148fbd66d1804e0ed792b1e8f8e856b8a294dfbb919"
+  },
+  "ledgerBinding": {
+    "stateNamespace": ".state/live-demo",
+    "directoryDevice": "16777233",
+    "directoryInode": "45889557",
+    "budgetDevice": "16777233",
+    "budgetInode": "46073067",
+    "budgetSha256": "c67ace011cdd4d19ae84da8f7f63cd8667253c88338ba0fda3374373e97e408e",
+    "liabilitiesSha256": "06f17496b90186d68714ad4a73c6c9f40c0cea01993cdcde80b77c657dfb0c71",
+    "nonceLockNamespace": ".state/live-demo/nonce-{chainId}-{checksummedAddress}.lock"
+  },
+  "sharedBudgetReadOnly": {
+    "296": {
+      "ceilingWei": "60000000000000000000",
+      "spentWei": "19410271660000000000",
+      "pendingWei": "10300233690000000000",
+      "availableWei": "30289494650000000000",
+      "unresolved": [
+        {
+          "label": "operator:associate",
+          "address": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+          "nonce": 0,
+          "state": "fenced_superseded",
+          "worstCaseWei": "6866822460000000000"
+        },
+        {
+          "label": "operator:associate:post-fence",
+          "address": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+          "nonce": 1,
+          "state": "submitted",
+          "worstCaseWei": "3433411230000000000"
+        }
+      ]
+    },
+    "11155111": {
+      "ceilingWei": "40000000000000000",
+      "spentWei": "868297617025625",
+      "pendingWei": "23902420868",
+      "availableWei": "39131678480553507",
+      "unresolved": [
+        {
+          "label": "ens:url-rebind:15",
+          "address": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+          "nonce": 51,
+          "state": "reserved",
+          "worstCaseWei": "23902420868"
+        }
+      ]
+    }
+  },
+  "red": {
+    "http429RawWireAttempts": 2,
+    "failedRegressions": 4,
+    "passedRegressions": 2
+  },
+  "green": {
+    "http429RawWireAttempts": 1,
+    "http503RawWireAttempts": 1,
+    "disconnectRawWireAttempts": 1
+  },
+  "scopeRemaining": [
+    "optional gate evidence binding/liquidity/trading not implemented end to end",
+    "deployed OApp actual quotes/configs/receipts pending",
+    "HCS single sink dependency pending"
+  ]
+}

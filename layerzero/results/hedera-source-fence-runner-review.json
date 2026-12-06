@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "reviewer": "Fable 5.2",
+  "role": "independent-source-review",
+  "reviewedAt": "2026-12-06T10:50:49.917Z",
+  "scope": "Focused Hedera historical-fence coordinator, LayerZero solvency adapter and new nonce80-fence retained-session runner review",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "5d1405a57109209993168a864780e59ec2727747681df9c6b6e667cf2b7c4a33",
+    "scripts/testnet-authority.test.mjs": "7769a38952a889fa45d724ab040b23143845c29f01334e1a7c0aee57a21d1d6e",
+    "layerzero/scripts/authority-adapter.mjs": "a8891407fcf29bdf76c86ec8789fb7cb37f115f87340118a90f6f3621628c902",
+    ".state/live-demo/run-source-nonce80-fence.mjs": "05f4e58dd31a9fd9a0ad40f211c1474d754785a4d242c7064ff407ada619dc36"
+  },
+  "findings": [],
+  "priorFocusedReview": {
+    "path": "layerzero/results/hedera-historical-fence-compatibility-review.json",
+    "sha256": "921c42d1ad58dcab6628ba259da9ebcb0abb5b21e675e52feb3b62711cf926c7"
+  },
+  "verified": [
+    "Coordinator historical-prefix/current-suffix boundary fix and retained exact operator hold reviewed; see prior focused evidence.",
+    "Adapter stageSolvency is wired into actual prepareAuthorityTransaction and fixes chain296 heldAddresses to owner plus exact historical operator; Sepolia remains owner-only. No caller-selected exemption. Combined liability 16178601780000000000 weibar (16.17860178 HBAR) equals 6.86682246 HBAR retained hold plus 9.31177932 HBAR deployment envelope.",
+    "Builder derives full chain-specific fixed evidence manifest from coordinator; canonical provider and source-bound hooks retained through one-stage session opening.",
+    "New runner independently hash-pins preopen handoff and waits for distinct fence rebound/main-approval filenames. Main approval binds exact rebound plan and independently supplied handoff hash; validateReview runs before loadRootEnv/key construction.",
+    "Same opened session reused; callbacks preserve chain296/nonce/empty CREATE target/15M gas/fee/source/current owner+operator solvency checks, plus canonical RPC/Mirror transaction/runtime/getter receipt checks."
+  ],
+  "verification": {
+    "authorityPassed": 6,
+    "durableSenderPassed": 12,
+    "adapterPassed": 3,
+    "hederaSolvencyPassed": 1,
+    "failed": 0,
+    "runnerSyntaxCheck": "PASS",
+    "sourcePinsRechecked": true,
+    "coverageLimitation": "Current-suffix regression is validator-level, not a full crosslane open/reserve/sign integration. Generic durable sender tests independently passed. No actual deployment/production signing was executed by reviewer."
+  },
+  "financialPlanApproval": false,
+  "deploymentAuthorization": false,
+  "limitations": "Focused source/runtime-review PASS only. Fresh exact candidate, current full evidence/budget/nonce/balance and three-scope preopen review required; actual retained-session rebound requires separate exact review. Main alone creates exclusive rebound approval from independent handoff hash. No production journal writes, keys, Git or broadcasting by reviewer."
+}

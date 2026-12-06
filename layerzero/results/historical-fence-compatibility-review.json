@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "reviewer": "Fable 5.2",
+  "role": "independent-source-review",
+  "reviewedAt": "2026-12-06T10:31:21Z",
+  "scope": "LayerZero Sepolia exact 57-record historical ENS nonce-51 hold compatibility and adapter evidence/provider plumbing only",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "cd9a024a023b8866863b47eadc52ace4d90decc6d42b78cfd39d72b20bbfb826",
+    "scripts/testnet-authority.test.mjs": "40f95fabe4b0168e8123842fa35862698cc9b357fffd13376a80ecc915f2f72e",
+    "layerzero/scripts/authority-adapter.mjs": "e895cb6ec3ee4a9a03c96bf704640929a36cf5d10bd8e39306b7aba7bbda299e"
+  },
+  "findings": [],
+  "verified": [
+    "Exception restricted to layerzero-authority on chain 11155111 and existing validateEnsEacFence exact historical prefix/hold identity.",
+    "Fixed ens-nonce-recovery-checkpoint.json required by lane evidence manifest, hashed by adapter builder, pinned at open and rechecked at authority boundaries.",
+    "Canonical chain, transaction, receipt and block hash checks bind the pinned nonce-51 fence intent; provider required when unresolved historical hold exists.",
+    "Adapter requires JsonRpcProvider and supplies the same session provider to the authority factory.",
+    "Only one exact hold row and index privately captured; authority boundaries reverify fence and journal mutations enforce original prefix hash.",
+    "Full 23902420868 wei hold remains reserved and included in pending totals and owner solvency; other unresolved reservations remain blocked.",
+    "No caller-supplied ignore flag or general unresolved-row exemption added."
+  ],
+  "verification": {
+    "coordinatorTargetedTests": "PASS: crosslane ENS fence and balance-bound plan, 2 tests",
+    "adapterTests": "PASS: layerzero/test/authority-adapter.test.mjs, 3 tests",
+    "sourcePinsRechecked": true,
+    "fullSuiteRun": false
+  },
+  "financialPlanApproval": false,
+  "deploymentAuthorization": false,
+  "limitations": "Source-only focused gate, not financial-plan approval or broader authority audit. No production journal mutation, reservation, signing, broadcast, keys, raw intents or Git operations performed. Nonce 71 was not independently queried by this review."
+}

@@ -1,0 +1,23 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.71s
+Compiler run successful!
+
+Ran 4 tests for test/solidity/LayerZero.t.sol:LayerZeroTest
+[FAIL: next call did not revert as expected] testAdditionalPeerEidCannotApplyPolicyWhileSetupUnchanged() (gas: 1077538)
+[FAIL: next call did not revert as expected] testAdditionalPeerEidCannotStoreEvidenceWhileSetupUnchanged() (gas: 11896519)
+[FAIL: assertion failed] testApplicationGraceUsesBlockNumberExpiryAndExactRestore() (gas: 899375)
+[FAIL: assertion failed] testInheritedDefaultGraceUsesEffectiveTimeoutAndRestore() (gas: 626050)
+Suite result: FAILED. 0 passed; 4 failed; 0 skipped; finished in 102.66ms (20.57ms CPU time)
+
+Ran 1 test suite in 105.27ms (102.66ms CPU time): 0 tests passed, 4 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/solidity/LayerZero.t.sol:LayerZeroTest
+[FAIL: next call did not revert as expected] testAdditionalPeerEidCannotApplyPolicyWhileSetupUnchanged() (gas: 1077538)
+[FAIL: next call did not revert as expected] testAdditionalPeerEidCannotStoreEvidenceWhileSetupUnchanged() (gas: 11896519)
+[FAIL: assertion failed] testApplicationGraceUsesBlockNumberExpiryAndExactRestore() (gas: 899375)
+[FAIL: assertion failed] testInheritedDefaultGraceUsesEffectiveTimeoutAndRestore() (gas: 626050)
+
+Encountered a total of 4 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests

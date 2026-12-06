@@ -1,0 +1,33 @@
+{
+  "stage": "deploy_mirror",
+  "nonce": 65,
+  "predicted": "0xD270CC56c0484306478102c3dfC634A6D0603299",
+  "gasLimit": "44236364",
+  "feeCeiling": "1189018",
+  "solvency": {
+    "heldWei": "23902420868",
+    "remainingWei": "52597833050552",
+    "requiredWei": "52621735471420"
+  },
+  "protocolEvidenceSha256": "0a5a94a28cd73d0d7b0cf6aafdc184d3e1ef711cc799e0714e0aba05f4b9e0e5",
+  "sharedPlanSha256": "0x15b01bde8f44b8e2efbeccea0410596bd18cd3158725316f15e73fd82b4b1b24",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "0xea770f6eaa1574dbec120f6ecc30a7d061757f5c6f3a2fa50ef1a09fbed245f5",
+    "scripts/testnet-authority.test.mjs": "0x6abd13e0c6f6ebf7567f7f6e3bbf809e4400c7a688b691b16a02b3f6265258f7",
+    "docs/testnet-authority-amendment.md": "0x4ae15d33199210ca97cc3bd1c6b362543523febeef6155ad451b93826a27a79c",
+    "docs/testnet-authority-spec-review.json": "0x606eec27bfe8f8ab43e018dd5efa7587df75757e71281cde737c1d91dffa7f64",
+    "layerzero/scripts/authority-adapter.mjs": "0xd69e7a4f1c2a3bc58a90356b56da4f313033d816519699ba7b10a6b4a7b01b44",
+    "layerzero/scripts/live-adapter.mjs": "0x22bc55fbb079a85d1e45c1ca8b42ba79bd3667f529be91e21b3ad9bf1af40e9a",
+    "layerzero/scripts/lib/ledger-identity.mjs": "0xf95f595214be8edd2351546dcd2c8c96e100afcb2a0092823c3bf22f1b7d656a",
+    "layerzero/scripts/ethers.mjs": "0x5f1502c63cba0be6e8950b9d02451b2a117b11ca66fe5f79efc1976f615f6467",
+    "layerzero/package.json": "0xa6c67a36c838c7a6756e33d2e1d120f2a1e44e97bd22e73de123a009b29635fc",
+    "layerzero/package-lock.json": "0xdcfa4047ca2266bc0f11ba4f5b2669c0d60c21a4a3b79e8172ec39110a90d563"
+  },
+  "evidenceSha256": {
+    "budget.json": "0xc571f3c7981e0bd7bcb109b5cf4b85d3e0bea6ca7c9e9146942db415454dd183",
+    "sepolia-protocol-evidence.json": "0x0a5a94a28cd73d0d7b0cf6aafdc184d3e1ef711cc799e0714e0aba05f4b9e0e5"
+  },
+  "initialRecordsSha256": "0x9c24b1b320f36365f68b950850c872a280f553cd12ebe8d2400ce8994a33df69",
+  "privatePlanFile": "/Users/I740422/projects/onchAIn/.state/live-demo/lz-mirror-plan.json",
+  "sourceGateStatus": "pending shared source extension; refresh manifests before review/open"
+}

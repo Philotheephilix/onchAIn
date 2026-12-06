@@ -1,0 +1,11 @@
+{
+  "chainId": 296,
+  "network": "testnet",
+  "gasLimit": "15000000",
+  "observedAt": "2026-12-06T10:38:39.589Z",
+  "blockNumber": 44001146,
+  "blockHash": "0xe582825863706951173d2caadc043f36438482d9ce15c226884903bb0cfba69f",
+  "rpc": "https://testnet.hashio.io/api",
+  "observedBlockGasLimit": "150000000",
+  "basis": "existing Hedera15M per-contract-operation bound;150M block gas is not asserted per-tx"
+}

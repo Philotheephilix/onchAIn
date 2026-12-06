@@ -1,0 +1,86 @@
+{
+  "mode": "local_only",
+  "broadcast": false,
+  "signing": false,
+  "liveAcceptance": false,
+  "sourceReview": "PENDING",
+  "solidityTests": {
+    "pass": 16,
+    "fail": 0,
+    "transport": "EndpointStub LOCAL ONLY",
+    "gate": "unchanged real v4 artifacts; local fixed-address token state fixtures; frozen BNN"
+  },
+  "nodeTests": {
+    "pass": 6,
+    "fail": 0
+  },
+  "worstCaseReceiveGas": 6231816,
+  "localForwardOptionsGas": 8000000,
+  "artifacts": {
+    "HederaPolicySourceOApp": {
+      "initBytes": 18788,
+      "runtimeBytes": 17975,
+      "evmVersion": "shanghai"
+    },
+    "SepoliaPolicyMirrorOApp": {
+      "initBytes": 24285,
+      "runtimeBytes": 23359,
+      "evmVersion": "shanghai"
+    }
+  },
+  "hashes": {
+    "IMPLEMENTATION.md": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179",
+    "SPEC-REVIEW.md": "91c483d5254c46cbc05b8ed98ba8e5fb901df2f4830cea602e0666128ebff818",
+    "SPEC.md": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55",
+    "foundry.toml": "890cf9668608dfa2109f298f9db6241fc2d70e5540c42a92e1b16dbd881249ea",
+    "package-lock.json": "dcfa4047ca2266bc0f11ba4f5b2669c0d60c21a4a3b79e8172ec39110a90d563",
+    "package.json": "a6c67a36c838c7a6756e33d2e1d120f2a1e44e97bd22e73de123a009b29635fc",
+    "contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+    "contracts/PolicyState.sol": "1f226469943c8fa9ca368ad4fb4b2a74b20f2b02d9665f84b029fdcd7f549459",
+    "contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+    "contracts/SepoliaPolicyMirrorOApp.sol": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a",
+    "scripts/compile.mjs": "ee48a7b396e04e045eb63b9e53879fcd7ca802f7ee054b38a639ccfc4aaf9b1b",
+    "scripts/deploy-oapps.mjs": "c0d338dfb41b40fc4e42fad0455997c3f2cc7c07431f89fa8cc330a96e25ebed",
+    "scripts/deploy-optional-gate.mjs": "efb78b922c4ceab9fa1ce21862988b797c8c7343bd56d4319ae6100e2aa2c8ea",
+    "scripts/wire.mjs": "919c698be99ca723c9b426426d922d2512745fb3e440a79649c174f95f6fe1c4",
+    "test/api.test.mjs": "8afe316767d5ac241a9e1fd2c55848cc80165d60894d86e5c68a7c6d12148012",
+    "test/optional-gate.test.mjs": "934315b8f09f1b266a44cd36f5a466ad2fd2bbabae06145f889aaa25bcd4d707",
+    "test/preflight.test.mjs": "fff5709025c5978eb7a1b1e37ebdcb66d78177f0b278db3d88ab141d8a1c255d",
+    "contracts/test/EndpointStub.sol": "eab953407ec166c107e8614c04aff6316cdb04ba55d42fca6be5e9cc71bc9719",
+    "scripts/lib/budget-adapter.mjs": "8531ad4baf06cf6c3882a346479de41c1e4f18a121a4ee2bb9721a1c5ce7a600",
+    "scripts/lib/hbar-units.mjs": "68099f29c1db99f17e43479dadb9629d19c3fcd000c2b7b47a9a2fa64ad542e9",
+    "scripts/lib/manifest.mjs": "d612f2ee6a16d12cd6d79b8963f3046a6d452c826e987bceceedb0e3c7119c60",
+    "test/solidity/LayerZero.t.sol": "91dbd2b6b47118c05daba7d8334a83de8d1716cff634707f88ce8d27e00b032a"
+  },
+  "sharedState": "untouched; no funds sufficiency claim",
+  "remaining": [
+    "independent Fable source gate and Sonnet implementation review",
+    "fresh network fork/pinned live readbacks",
+    "pathway DVN operator readiness actual quotes native endpoint units",
+    "single existing HCS queue/sink compatibility not established; no second relay",
+    "actual coordinator budget reservation integration and current holds",
+    "live coordinator deployments packets receipts HCS"
+  ],
+  "tdd": "API and operational assertions witnessed red before implementation; Solidity behavior tests added after initial production draft, not full contract TDD",
+  "fableFixes": {
+    "review": "fresh independent re-review pending",
+    "red": {
+      "pass": 0,
+      "fail": 4,
+      "file": "results/fable-fixes-red.txt"
+    },
+    "green": {
+      "pass": 4,
+      "fail": 0,
+      "file": "results/fable-fixes-green.txt"
+    },
+    "changedSources": {
+      "/Users/I740422/projects/evm-risk-guard/.claude/worktrees/agent-a55774aad990520d0/layerzero/contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+      "/Users/I740422/projects/evm-risk-guard/.claude/worktrees/agent-a55774aad990520d0/layerzero/contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+      "/Users/I740422/projects/evm-risk-guard/.claude/worktrees/agent-a55774aad990520d0/layerzero/contracts/SepoliaPolicyMirrorOApp.sol": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a",
+      "/Users/I740422/projects/evm-risk-guard/.claude/worktrees/agent-a55774aad990520d0/layerzero/contracts/test/EndpointStub.sol": "eab953407ec166c107e8614c04aff6316cdb04ba55d42fca6be5e9cc71bc9719",
+      "/Users/I740422/projects/evm-risk-guard/.claude/worktrees/agent-a55774aad990520d0/layerzero/test/solidity/LayerZero.t.sol": "91dbd2b6b47118c05daba7d8334a83de8d1716cff634707f88ce8d27e00b032a"
+    },
+    "choice": "Honor inherited effective default timeout; use vendor block.number expiry; fixed remoteEid guard in both authenticated handlers"
+  }
+}

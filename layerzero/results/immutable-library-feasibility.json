@@ -1,0 +1,49 @@
+{
+  "status": "STOP_EARLY_FEASIBILITY_FAILED",
+  "broadcast": false,
+  "measurements": [
+    {
+      "name": "MirrorPolicyStateLib",
+      "runtime": 4680,
+      "raw": "7504774",
+      "margin": "9015728"
+    },
+    {
+      "name": "MirrorSetupLib",
+      "runtime": 9489,
+      "raw": "15001009",
+      "margin": "18011210"
+    },
+    {
+      "name": "MirrorEvidenceLib",
+      "runtime": 7189,
+      "raw": "11415934",
+      "margin": "13709120"
+    },
+    {
+      "name": "SepoliaPolicyMirrorOApp",
+      "runtime": 10066,
+      "raw": "16154297",
+      "margin": "19395156",
+      "provisionalLibraryCodeAndNonceOverrides": true
+    }
+  ],
+  "sourceHashes": {
+    "contracts/SepoliaPolicyMirrorOApp.sol": "8b4a11ca77616c1b1e50f0485e0f747fbe30283cb41ce244bbd9ebff98abca7c",
+    "contracts/libraries/MirrorStorage.sol": "110ae42c37b2202ec9021f46c3c0b9d4643dbd0089eeacff821e536a0a508c8c",
+    "contracts/libraries/MirrorPolicyStateLib.sol": "cc46812930e06d8982a47aa9330446c4d363bbc939d669a94731fab2bdacaea6",
+    "contracts/libraries/MirrorSetupLib.sol": "ab1900e931f0f117a96a05ff59cca91b7708d802a23c925c028bd697b991b39d",
+    "contracts/libraries/MirrorEvidenceLib.sol": "6348bf916034fb859af79d27c162700a2accc793128e7a59dd498b19a5377327",
+    "scripts/compile-libraries.mjs": "3156c2897d73042fc2410f91f273b656130ff639f3821f100a252dfc18c7369c",
+    "test/immutable-libraries.test.mjs": "369a98931dd8d6171b145059453612a9859fbfd6e6de28cdcbfc490ffc6a62aa",
+    "contracts/HederaPolicySourceOApp.sol": "35f8e1d4c01d350c7a93c2b253095f33bf7a86fb4ed85f611cf7a569758344c6",
+    "contracts/SentinelOApp.sol": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622",
+    "contracts/PolicyState.sol": "1f226469943c8fa9ca368ad4fb4b2a74b20f2b02d9665f84b029fdcd7f549459"
+  },
+  "abiEquivalent": true,
+  "semanticTests": "not run after required early feasibility stop",
+  "tests": {
+    "earlySizeGate": "FAIL facade10066B",
+    "originalSourcePreserved": true
+  }
+}

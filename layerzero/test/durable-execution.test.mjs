@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import crypto from 'node:crypto';
+import {ethers} from 'ethers6';
+import {executeTransaction,sourceSnapshot,planHash,validateReview,prepareTransaction} from '../scripts/live-adapter.mjs';
+import {openBudgetJournal,withNonceLane,durableSignedIntent} from '../../scripts/live-demo-coordinator.mjs';
+function fixture(chainId=296){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lz-durable-test-'));const wallet=ethers.Wallet.createRandom();let broadcasts=0,nonce=4;
+ const blockHash='0x'+'44'.repeat(32);const provider={send:async()=>ethers.toBeHex(chainId),getTransactionCount:async()=>nonce,getBalance:async()=>100000000000000000000n,getFeeData:async()=>({gasPrice:1n,maxFeePerGas:1n,maxPriorityFeePerGas:0n}),estimateGas:async()=>21000n,getBlock:async()=>({hash:blockHash}),broadcastTransaction:async raw=>{broadcasts++;const tx=ethers.Transaction.from(raw);const hash=ethers.keccak256(raw);return {hash,wait:async()=>({hash,status:1,gasUsed:21000n,gasPrice:1n,blockNumber:5,blockHash})};}};
+ // Ephemeral test-only signer. No deployed or user key access.
+ const signer={provider,getAddress:async()=>wallet.address,populateTransaction:async tx=>({...tx,from:wallet.address}),signTransaction:tx=>wallet.signTransaction(tx)};
+ const journal=openBudgetJournal({stateDir:dir,chainId,address:wallet.address,maxFeePerGas:1n,maxGasPerTx:15000000n});
+ const plan={chainId,address:wallet.address,nonce:4,type:chainId===296?0:2,to:wallet.address,data:'0x',value:chainId===296?'70000000000':'7',gasLimit:'21000',maxFeePerGas:'1',label:'lz:test',expectedRevert:false,sourceSnapshot:sourceSnapshot(),nativeFee:'7'};if(chainId!==296)plan.maxPriorityFeePerGas='0';
+ const review={files:{},expectedHashes:{},trustedReviewers:['independent-local-test-reviewer'],author:'test-author'};
+ for(const scope of ['spec','implementation','financialsourcegate']){const file=path.join(dir,scope+'.json');const raw=JSON.stringify({scope,decision:'PASS',reviewer:'independent-local-test-reviewer',planHash:planHash(plan),sourceSnapshot:plan.sourceSnapshot,issuedAt:new Date(Date.now()-1000).toISOString(),expiresAt:new Date(Date.now()+60000).toISOString()});fs.writeFileSync(file,raw);review.files[scope]=file;review.expectedHashes[scope]=crypto.createHash('sha256').update(raw).digest('hex');}
+ return {dir,provider,signer,journal,plan,review,verifyState:async()=>{},broadcasts:()=>broadcasts,drift:()=>nonce++};
+}
+// Shared primitive/accounting isolation tests only. Adapter now correctly rejects these temporary ledgers.
+async function executeSharedFixture(f){return withNonceLane(f.journal,async send=>send({provider:f.provider,signer:f.signer,journal:f.journal,label:f.plan.label,request:{to:f.plan.to,data:'0x',value:BigInt(f.plan.value)},gasLimit:21000n,expectedNonce:4}));}
+for(const chainId of [296,11155111])test('shared durable primitive temporary-ledger type2 accounting chain '+chainId+' (not adapter execution)',async()=>{
+ const f=fixture(chainId);try{await executeSharedFixture(f);assert.equal(f.broadcasts(),1);const r=f.journal.public().records[0];assert.equal(r.state,'mined');assert.equal(r.sendStage,'broadcast_attempted');assert.equal(r.valueWei,chainId===296?'70000000000':'7');assert.equal(r.actualWei,String(21000n+BigInt(f.plan.value)));assert.equal(r.transactionHash,r.signedIntentHash);const intent=JSON.parse(fs.readFileSync(path.join(f.dir,'signed-intents',r.transactionHash+'.json')));assert.equal(ethers.Transaction.from(intent.raw).type,2);}finally{fs.rmSync(f.dir,{recursive:true});}
+});
+test('overbudget existing other-account liability blocks reservation before signing',async()=>{const f=fixture();try{const state=JSON.parse(fs.readFileSync(path.join(f.dir,'budget.json')));state.chains[296].records.push({address:ethers.Wallet.createRandom().address,state:'submitted',worstCaseWei:'60000000000000000000'});fs.writeFileSync(path.join(f.dir,'budget.json'),JSON.stringify(state));await assert.rejects(executeSharedFixture(f),/budget/);assert.equal(f.broadcasts(),0);assert.equal(f.journal.public().records.length,1);}finally{fs.rmSync(f.dir,{recursive:true});}});
+test('nonce drift aborts before any new reserve or wire call',async()=>{const f=fixture();try{f.drift();await assert.rejects(executeSharedFixture(f),/nonce/);assert.equal(f.broadcasts(),0);assert.equal(f.journal.public().records.length,0);}finally{fs.rmSync(f.dir,{recursive:true});}});
+test('review JSON edits fail independently pinned hash gate',()=>{const f=fixture();try{fs.appendFileSync(f.review.files.financialsourcegate,' ');assert.throws(()=>validateReview(f.review,f.plan),/hash/);}finally{fs.rmSync(f.dir,{recursive:true});}});
+test('review must bind adapter source too, not just unchanged Solidity',()=>{const snapshot=sourceSnapshot();assert.ok(snapshot.adapterHashes?.['scripts/live-adapter.mjs'],'adapter review binding required');});
+test('unsigned preflight rejects pending nonce and does not create journals',async()=>{const f=fixture();try{f.provider.getTransactionCount=async(_,tag)=>tag==='latest'?4:5;await assert.rejects(prepareTransaction({provider:f.provider,address:f.plan.address,chainId:296,label:'lz:unsigned',request:{to:f.plan.address,data:'0x'}}),/nonce/);assert.equal(f.journal.public().records.length,0);}finally{fs.rmSync(f.dir,{recursive:true});}});

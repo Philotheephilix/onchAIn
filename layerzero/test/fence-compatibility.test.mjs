@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+test('builder consumes shared fixed evidence file list and bound capability includes exact provider',()=>{const s=fs.readFileSync(new URL('../scripts/authority-adapter.mjs',import.meta.url),'utf8');assert.ok(s.includes('authorityEvidenceFiles(descriptor)'),'shared evidence helper must drive all pins');assert.ok(s.includes('...capability,provider,'),'exact canonical provider must reach shared fence verifier');});
