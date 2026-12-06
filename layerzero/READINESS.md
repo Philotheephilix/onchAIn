@@ -1,8 +1,8 @@
 # LayerZero Cross-Chain Readiness Assessment
 
-**Date:** 2026-12-06 (read-only, no signing/broadcast/deploy)
+**Date:** 2026-12-06 (originally read-only assessment; updated with confirmed delivery evidence)
 **Scope:** Bidirectional Hedera testnet <-> Sepolia policy/evidence relay via LayerZero V2
-**Status:** AUTHORED ASSESSMENT, NOT A GATE PASS
+**Status:** FORWARD DELIVERY CONFIRMED (Hedera -> Sepolia). Reverse path wired, not yet exercised.
 
 ---
 
@@ -40,7 +40,7 @@ DVN and Executor addresses from the core-bnn-crosschain.md plan (observed via `g
 
 **Observed config:** H->S confirmations=1; S->H confirmations=2; requiredDVNCount=1; optionalDVNs=0; ExecutorConfig maxMessageSize=10,000 bytes.
 
-**NOT confirmed by this assessment:** DVN operator identity, DVN service health/liveness, actual packet delivery end-to-end. These are live-only verifiable.
+**UPDATE:** DVN service health and end-to-end packet delivery have since been confirmed by the actual forward policy send (see delivery evidence below in section 10a).
 
 ---
 
@@ -202,34 +202,58 @@ Ordered by dependency. Each requires separate review.
 
 ---
 
-## 10. Blockers Summary
+## 10. Blockers Summary (Updated)
 
-### Hard Blockers (Must Resolve Before LZ Demo)
+### Hard Blockers -- Original Assessment
 
-| ID | Blocker | Resolution Path |
-|---|---|---|
-| **B1** | Existing hook immutably bound to LocalDemoPolicy; cannot point to LZ OApp | Deploy standalone OApp pair for LZ demo (Option 3); connecting to hook requires new hook deployment (Option 1, needs spec change) |
-| **B2** | LocalDemoPolicy publisher is immutable EOA; LZ OApp cannot call `installLocalPolicy` | Same as B1 -- cannot retrofit LZ into existing policy/hook chain |
-| **B3** | OApp workspace not created; candidate deps not installed/compiled | T1 |
-| **B4** | DVN operator liveness not confirmed | Only verifiable by sending actual packet |
-| **B5** | No successful LZ packet ever sent on this pathway | T6 is the first real test |
+The following blockers were identified before OApp deployment and delivery. Their current resolution status is noted.
 
-### Soft Blockers (Can Proceed Without)
+| ID | Blocker | Original Resolution Path | Current Status |
+|---|---|---|---|
+| **B1** | Existing hook immutably bound to LocalDemoPolicy; cannot point to LZ OApp | Deploy standalone OApp pair for LZ demo (Option 3) | **RESOLVED** -- standalone OApp pair deployed and operational |
+| **B2** | LocalDemoPolicy publisher is immutable EOA; LZ OApp cannot call `installLocalPolicy` | Same as B1 | **RESOLVED** -- standalone approach bypasses this constraint |
+| **B3** | OApp workspace not created; candidate deps not installed/compiled | T1 | **RESOLVED** -- both OApps compiled, deployed, and finalized |
+| **B4** | DVN operator liveness not confirmed | Only verifiable by sending actual packet | **RESOLVED** -- DVN delivered policy v1 successfully |
+| **B5** | No successful LZ packet ever sent on this pathway | T6 is the first real test | **RESOLVED** -- policy v1 sent and received (see 10a) |
 
-| ID | Item | Note |
-|---|---|---|
-| S1 | HCS topic not yet created (dry-run only) | Independent of LZ; can create separately |
-| S2 | Hedera executor paused, HTS associations incomplete | Hedera DeFi lane separate from LZ |
-| S3 | Constructor-cycle choreography for new hook+OApp | Only needed for Option 1 (full integration), not Option 3 (standalone demo) |
+### Soft Blockers
+
+| ID | Item | Note | Current Status |
+|---|---|---|---|
+| S1 | HCS topic not yet created (dry-run only) | Independent of LZ; can create separately | **RESOLVED** -- HCS topic 0.0.11760170 live |
+| S2 | Hedera executor paused, HTS associations incomplete | Hedera DeFi lane separate from LZ | **RESOLVED** -- protective trade executed |
+| S3 | Constructor-cycle choreography for new hook+OApp | Only needed for Option 1 (full integration), not Option 3 (standalone demo) | Deferred (Option 3 path taken) |
+
+---
+
+## 10a. Confirmed Forward Delivery Evidence
+
+Policy v1 was committed on Hedera and delivered to Sepolia over LayerZero V2.
+
+| Item | Value |
+|---|---|
+| **Source OApp** | `0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0` (Hedera EID 40285) |
+| **Mirror OApp** | `0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA` (Sepolia EID 40161) |
+| **setupReady** | `true` on both OApps |
+| **Peers wired** | Yes (bidirectional) |
+| **Policy send tx** | `0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b` |
+| **GUID** | `0x9321cb0a059a18ff2496091258716de2645df0c5c11444d86daa8c30b4543d3d` |
+| **Mirror receive tx** | `0x2840587f33c1714c61f4119ad6c1b8c34538c34f1e0dfec3f68a3f76ee57a2d4` |
+| **Mirror policyState()** | version=1, matching modelHash and schemaHash |
+
+**Honest scope:** Forward delivery (Hedera -> Sepolia) is confirmed. Reverse delivery (Sepolia -> Hedera evidence return) is wired but not yet exercised.
 
 ---
 
 ## 11. What This Assessment Does NOT Claim
 
-- No LZ packet has been sent or received
-- No OApp contracts have been deployed
-- DVN/Executor service health is unverified
-- No actual quote/fee has been obtained
-- No spec review gate has been passed
+*Updated to reflect confirmed delivery:*
+
+- ~~No LZ packet has been sent or received~~ **RESOLVED: forward policy delivery confirmed**
+- ~~No OApp contracts have been deployed~~ **RESOLVED: both deployed, setupReady=true**
+- ~~DVN/Executor service health is unverified~~ **RESOLVED: DVN delivered policy v1**
+- ~~No actual quote/fee has been obtained~~ **RESOLVED: actual send executed**
+- No spec review gate has been passed (for the remaining optional-gate integration plan)
 - The existing hook/pool/swap pipeline is NOT affected by this assessment
 - Budget estimates are approximations, not approved spending
+- Reverse delivery (Sepolia -> Hedera) has not been exercised

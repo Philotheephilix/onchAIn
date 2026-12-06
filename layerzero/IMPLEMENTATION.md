@@ -8,7 +8,7 @@
 
 **Tech Stack:** Candidate pinned LayerZero V2 OApp0.4.1 / protocol, messagelib, v1 peers3.0.168 / OZ5.0.2 / solc0.8.30 / ethers6.13.5 / Ganache7.9.2 / Hiero SDK2.90.1; existing v4 Foundry dependency locks/Cancun artifacts; OApps Shanghai; Playwright headless.
 
-**Spec:** `/Users/I740422/projects/onchAIn/layerzero/SPEC.md` is the material architecture authority. Status AUTHORED / FABLE PENDING. Docs-only verification now; runtime tests N/A. No commit/broadcast/code work during this amendment.
+**Spec:** `/Users/I740422/projects/onchAIn/layerzero/SPEC.md` is the material architecture authority. Status AUTHORED / FABLE PENDING. Forward policy delivery (Hedera -> Sepolia) is CONFIRMED (send tx 0x77fc412b, receive tx 0x2840587f, mirror policyState version=1). The optional-gate enforcement integration described below is a future plan. Docs-only verification now; runtime tests N/A. No commit/broadcast/code work during this amendment.
 
 ## Global Constraints
 
