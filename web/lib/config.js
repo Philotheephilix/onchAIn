@@ -23,9 +23,10 @@ export const CONTRACTS = {
   // Sepolia live deployments (from verified manifest 2026-12-05)
   riskGuardSepolia: { address: "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67", chain: "sepolia", live: true },
   poolManagerSepolia: { address: "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543", chain: "sepolia", live: true },
-  guardedSwapRouter: { address: "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE", chain: "sepolia", live: true },
-  riskGuardHook: { address: "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080", chain: "sepolia", live: true },
-  contextRegistry: { address: "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5", chain: "sepolia", live: true },
+  guardedSwapRouter: { address: "0x9b269bFea0517CF6576237943C03F53d36Dd1304", chain: "sepolia", live: true },
+  riskGuardHook: { address: "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080", chain: "sepolia", live: true },
+  contextRegistry: { address: "0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1", chain: "sepolia", live: true },
+  sepoliaPolicyMirror: { address: "0xB90bC95C7BD6AcaA54b7958F6b3485759901D6Ab", chain: "sepolia", live: true },
   sepoliaTokenA: { address: "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861", chain: "sepolia", live: true },
   sepoliaTokenB: { address: "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b", chain: "sepolia", live: true },
   sentinelBnnHedera: { address: "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5", chain: "hedera", live: true },

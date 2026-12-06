@@ -1,12 +1,12 @@
-// POST /api/gate/faucet — drip 1e18 TokenA to a user address (server-side, key never exposed)
-// PAUSED: owner-wallet writes disabled for nonce serialization coordination
-const ROUTE_PAUSED = true;
+// POST /api/gate/faucet — drip 2e18 TokenA (DSA) to a user address (server-side, key never exposed)
+const ROUTE_PAUSED = false;
 
 import { readFileSync } from "fs";
 import { resolve } from "path";
 import { createWalletClient, createPublicClient, http, parseAbi, isAddress } from "viem";
 import { sepolia } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
+import { withTxLock } from "@/lib/tx-lock";
 
 /* ------------------------------------------------------------------ */
 /*  Load secrets from project-root .env (never browser-exposed)        */
@@ -39,7 +39,7 @@ function rootEnv() {
 }
 
 const TOKEN_A = "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861";
-const DRIP_AMOUNT = 1_000_000_000_000_000_000n; // 1e18
+const DRIP_AMOUNT = 2_000_000_000_000_000_000n; // 2e18
 const RATE_LIMIT_MS = 10 * 60 * 1000; // 10 minutes
 
 const rateLimits = new Map();
@@ -100,15 +100,16 @@ export async function POST(request) {
       transport: http(env.SEPOLIA_RPC_URL),
     });
 
-    const txHash = await walletClient.writeContract({
-      address: TOKEN_A,
-      abi: erc20Abi,
-      functionName: "transfer",
-      args: [address, DRIP_AMOUNT],
+    const { txHash } = await withTxLock(async () => {
+      const hash = await walletClient.writeContract({
+        address: TOKEN_A,
+        abi: erc20Abi,
+        functionName: "transfer",
+        args: [address, DRIP_AMOUNT],
+      });
+      await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+      return { txHash: hash };
     });
-
-    // Wait for receipt to confirm
-    await publicClient.waitForTransactionReceipt({ hash: txHash, confirmations: 1 });
 
     rateLimits.set(address.toLowerCase(), Date.now());
 

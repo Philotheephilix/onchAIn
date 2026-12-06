@@ -1,6 +1,5 @@
 // POST /api/gate/admit — register a BNN context on ContextRegistry (server-side)
-// PAUSED: owner-wallet writes disabled for nonce serialization coordination
-const ROUTE_PAUSED = true;
+const ROUTE_PAUSED = false;
 
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -15,6 +14,7 @@ import {
 } from "viem";
 import { sepolia } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
+import { withTxLock } from "@/lib/tx-lock";
 
 /* ------------------------------------------------------------------ */
 /*  Load secrets from project-root .env (never browser-exposed)        */
@@ -47,9 +47,9 @@ function rootEnv() {
 /* ------------------------------------------------------------------ */
 /*  Contract addresses + constants                                     */
 /* ------------------------------------------------------------------ */
-const CONTEXT_REGISTRY = "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5";
-const GUARDED_SWAP_ROUTER = "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE";
-const RISK_GUARD_HOOK = "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080";
+const CONTEXT_REGISTRY = "0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1";
+const GUARDED_SWAP_ROUTER = "0x9b269bFea0517CF6576237943C03F53d36Dd1304";
+const RISK_GUARD_HOOK = "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080";
 const TOKEN_A = "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861";
 const TOKEN_B = "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b";
 const MODEL_HASH = "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001";
@@ -122,10 +122,10 @@ export async function POST(request) {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const { address, fixture } = body;
+  const { actor, fixture } = body;
 
-  if (!address || !isAddress(address)) {
-    return Response.json({ error: "Invalid Ethereum address" }, { status: 400 });
+  if (!actor || !isAddress(actor)) {
+    return Response.json({ error: "Invalid actor address" }, { status: 400 });
   }
 
   if (!fixture || !FIXTURE_WORDS[fixture]) {
@@ -137,7 +137,7 @@ export async function POST(request) {
 
   // Rate limiting
   const now = Date.now();
-  const lastAdmit = rateLimits.get(address.toLowerCase());
+  const lastAdmit = rateLimits.get(actor.toLowerCase());
   if (lastAdmit && now - lastAdmit < RATE_LIMIT_MS) {
     const retryIn = Math.ceil((RATE_LIMIT_MS - (now - lastAdmit)) / 1000);
     return Response.json(
@@ -170,9 +170,11 @@ export async function POST(request) {
     const expiresAt = BigInt(Math.floor(Date.now() / 1000) + 3600); // 1 hour
     const nonce = BigInt(Date.now()) * 1000n + BigInt(Math.floor(Math.random() * 1000));
 
+    const words = FIXTURE_WORDS[fixture];
+
     const ctx = {
       chainId: 11155111n,
-      actor: address,
+      actor,
       adapter: GUARDED_SWAP_ROUTER,
       venueId: VENUE_ID,
       zeroForOne: true,
@@ -180,7 +182,7 @@ export async function POST(request) {
       minAmountOut: 1n,
       expiresAt,
       nonce,
-      words: FIXTURE_WORDS[fixture],
+      words,
       modelHash: MODEL_HASH,
       schemaHash: SCHEMA_HASH,
     };
@@ -193,19 +195,21 @@ export async function POST(request) {
       args: [ctx],
     });
 
-    const txHash = await walletClient.writeContract({
-      address: CONTEXT_REGISTRY,
-      abi: contextRegistryAbi,
-      functionName: "register",
-      args: [ctx],
+    const { txHash } = await withTxLock(async () => {
+      const hash = await walletClient.writeContract({
+        address: CONTEXT_REGISTRY,
+        abi: contextRegistryAbi,
+        functionName: "register",
+        args: [ctx],
+      });
+      await publicClient.waitForTransactionReceipt({
+        hash,
+        confirmations: 1,
+      });
+      return { txHash: hash };
     });
 
-    await publicClient.waitForTransactionReceipt({
-      hash: txHash,
-      confirmations: 1,
-    });
-
-    rateLimits.set(address.toLowerCase(), Date.now());
+    rateLimits.set(actor.toLowerCase(), Date.now());
 
     return Response.json({
       contextId,
