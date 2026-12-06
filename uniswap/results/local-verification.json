@@ -1,0 +1,16 @@
+{
+  "scope":"local_core_synthetic_only",
+  "verificationCommand":"sh tools/verify-local.sh",
+  "verificationExitCode":0,
+  "forgeBuildSizes":"PASS",
+  "forgeTest":{"passed":49,"failed":0,"skipped":0,"suites":3},
+  "pythonFixtureTest":{"passed":1,"failed":0},
+  "pythonDifferential":{"vectors":1542,"compared":"margin,score,hidden0,hidden1,outputDot","result":"PASS"},
+  "realBNNFixtureResults":{"safe":{"margin":-52,"score":304,"swap":"positive output, exact input consumed"},"risk":{"margin":94,"score":888,"swap":"WrappedError containing exact RiskDenied; atomic rollback"},"defer":{"margin":2,"score":520,"swap":"WrappedError containing exact RiskDenied; atomic rollback"}},
+  "localHook":{"address":"0x765541ccD74D677401B19E96a8986FC054a2c080","salt":"0x000000000000000000000000000000000000000000000000000000000000189f","lower14Bits":"0x80","deployer":"0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496","provenance":"Foundry test CREATE2; not network deployment"},
+  "runtimeBytes":{"RiskGuardHook":7511,"GuardedSwapRouter":6915,"LocalDemoPolicy":2236,"DemoToken":1723,"SentinelBNN":2025,"localPoolManager":19725},
+  "compiler":{"product":"0.8.30","localPoolManager":"0.8.26","reason":"Pinned exact upstream pragma; canonical sources unchanged, dependency artifact deployed in actual local EVM"},
+  "warnings":["Forge lint naming/hash/cast warnings remain; not a lint-clean claim","Copied test trace harness emits two shift-width compiler warnings","Core artifact build reports AST source not found for import-only CoreBuild.sol"],
+  "pending":["Separate implementation review","Fable review","Explicitly authorized real deployment experience","Final live chain-scoped token mapping/schema","README/FEEDBACK/license/submission steps deferred"],
+  "notPerformed":["testnet deployment","network transactions","spending","ENS",".env access","commit","push"]
+}
