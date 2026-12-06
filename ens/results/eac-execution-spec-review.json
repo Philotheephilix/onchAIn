@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "reviewer": "fable",
+  "reviewerModel": "fable",
+  "role": "independent-spec-review",
+  "scope": "ens-eac-execution-specification-only",
+  "reviewedAt": "2026-12-06T07:22:20.921319Z",
+  "specPath": "ens/EAC-EXECUTION-SPEC.md",
+  "specSha256": "0xc997bd2c35750318135031abac7d4b163da67616b34fd2a775550f20764e72c8",
+  "candidateSha256": "0x85799f2a311e2b75734ff853408892c0813192d2f5a32f9132478699a8e02082",
+  "authorization": {
+    "specificationGateOnly": true,
+    "implementationSourceApproved": false,
+    "exactCandidateFinancialExecutionApproved": false,
+    "liveExecutionAuthorized": false,
+    "keyLoadingAuthorized": false,
+    "broadcastAuthorized": false
+  },
+  "scopedSourcePins": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x04caedce38b9fc1afb645d546e3e6e423f319e031fb5a4b662c0d766d2aeb553",
+    "ens/test/prepare-exact-live-eac.test.mjs": "0x4eb07df734a5aa42316384390d83811fdbd6182195785c4ecc6e537b07a88fe7",
+    "ens/scripts/prepare-live-eac.mjs": "0x52e20d5ffe3ccd666aac76ce29b87f58ea2d6f1ff202b33d58466f25a9dd2112",
+    "ens/vendor/PermissionedResolverImpl.json": "0x2e24a831e9180f9b5051dc8ac07afc2b2bc504a63a289ef9e1fcbfff07bc8486",
+    "ens/vendor/PermissionedResolverLib.sol": "0x9c7532cdcdb4b8957269072979d8afb438ee593f050f573fba301881d6df6564",
+    "scripts/ens-nonce-recovery.mjs": "0xfca35c02de88810f91875b575e06f6eedbd87295194d7b53ff233f5e60b9f855"
+  },
+  "additionalCandidatePinConsistencyOnly": {
+    "ens/src/publish.mjs": "0x3f88977e9eaa5f854eaf6b197931631abacba561800745bbb54b3669bc97068d",
+    "ens/src/resolve.mjs": "0x0db6b9c8f41fabbf5c0e235f9428d0f924387ffa3de57a467027916ef8599744",
+    "ens/src/infrastructure.mjs": "0x50a234cb52644adddecc9acd784243631d8462c30403758c2f32bad9a60bca0f",
+    "ens/vendor/ETHRegistry.json": "0xd8f3b9d68cbd8346468972692a3f37edc6cbe4ea962e0c0718a161d5a6f74766",
+    "uniswap/deploy/live-demo.mjs": "0x02eb83b1655e9bdab92a56f0ba5a6ac94d7ceef5be184ae8dfd4d164b44dc56f"
+  },
+  "sharedDependencyObservation": {
+    "path": "scripts/live-demo-coordinator.mjs",
+    "observedSha256": "0x521f341c3b3df20dcdae666a5f8eb6657c614e40efad4e19cd01349247e21844",
+    "approvalPin": false,
+    "activelyChanging": true,
+    "finalSharedHashIndependentReviewRequired": true,
+    "currentApiInsufficient": true,
+    "requiredAdditions": [
+      "Narrow openEnsEacJournal capability validating candidate, envelope, source/evidence, immutable Sepolia prefix and canonical owner nonce-51 fence; preserve the 23902420868-wei liability.",
+      "Capability-scoped exact type-2 priority fee support preserving 2 wei, not the current maxFeePerGas/10 default; retain all other lanes' behavior.",
+      "Exact next-operation authorization, stage-aware prefix/suffix checks, shared nonce locks and whole-mission accounting without stale Hedera-subtree overwrite."
+    ]
+  },
+  "verifiedSpecificationRequirements": [
+    "Exactly 12 fixed operations and 30 read-only negative checks, with 14 checks after each grant and one after each revoke before advancing.",
+    "Deterministic three-account nonce-lane locking held across the complete mission, with mutable preflight repeated after acquisition.",
+    "Pinned source/evidence and exact state-transition enforcement, with both pre-signing and pre-broadcast checks and canonical receipt validation before journal finalization.",
+    "Role bitmap 16; version resource keccak256(bytes(version)); exact ABI-decoded EACUnauthorizedAccountRoles(uint256,uint256,address), selector 0x4b27a133; unrelated errors are not denial evidence.",
+    "Canonical restoration to versions 1 and 20, final effective regrants, and independent final protected/root/address-record and permission verification.",
+    "Exact type-2 maxFeePerGas 4023160 and priority 2 wei for the initial candidate; staged fork gas measurements and fresh exact-candidate review required before execution.",
+    "Mission cap 40000000000000000 wei includes spent, retained historical hold, current reservations and remaining unreserved operations without repeated candidate-budget or funding counting.",
+    "Ambiguous or unresolved outcomes stop with intents, checkpoints and liabilities retained; no automatic retry, replacement, fencing or emergency restoration.",
+    "Separate implementation review plus local verification, finalized shared dependency review, fresh financial candidate review and user authorization remain mandatory."
+  ],
+  "staticVerification": {
+    "specByteHashMatchesRequested": true,
+    "candidateByteHashMatchesSpec": true,
+    "allEightPreparationSourcePinsMatch": true,
+    "operationCalldataDecodeReencode": "PASS: all twelve operations checked, including grants, revokes and restoration values",
+    "timedCheckCalldata": "PASS: thirty checks decoded and checked against actors, resources and grant/revoke timing",
+    "totalGasCeiling": "2042000",
+    "candidateMaxFeesWei": "8215292720000",
+    "candidateFundingWei": "1609264000000",
+    "historicalHeldWei": "23902420868",
+    "initialSpentWei": "868297617025625",
+    "initialProjectedWei": "878146076166493",
+    "budgetArithmetic": "PASS",
+    "runtimeTests": "N/A: docs-only specification review; no runtime suite, fork replay, live RPC verification or execution performed"
+  },
+  "blockingFindings": [],
+  "limitations": [
+    "Source hashes here identify the bounded review inputs; this is not a preparation-source or implementation-source PASS.",
+    "Candidate freshness, actual on-chain negative proofs, staged gas suitability and canonical fence evidence remain future execution gates, not established by this artifact.",
+    "No credentials, private keys or signed-intent files were read; no Git operations or broadcasts were performed."
+  ]
+}
