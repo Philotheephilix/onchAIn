@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-hedera-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "verify": "npm run compile && npm test"
+  },
+  "devDependencies": {"ethers": "6.13.5", "ganache": "7.9.2", "solc": "0.8.30"}
+}

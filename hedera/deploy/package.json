@@ -1,0 +1,1 @@
+{"name":"onchain-hedera-live-native","private":true,"type":"module","dependencies":{"@hashgraph/sdk":"2.81.0"},"overrides":{"protobufjs":"8.8.1","@grpc/grpc-js":"1.14.7"}}
