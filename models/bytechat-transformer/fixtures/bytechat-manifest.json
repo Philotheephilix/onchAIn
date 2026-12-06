@@ -1,19 +1,44 @@
 {
-  "modelId": "bytechat-32-v1",
-  "runtimeKeccak": "0x448698f389e23e0648ecaf63a13981cd7603ce7edea2e4d7081251fe4dc10620",
-  "payloadSha256": "7f4bb9ee06288e12e3bac4ca89104ab6a95b2819ee956ffcb0d57a77452819e2",
-  "payloadLength": 4288,
-  "runtimeLength": 4289,
+  "modelId": "bytechat-v20",
+  "payloadSha256": "8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+  "payloadLength": 64000,
+  "runtimeKeccak": "0xf707cd71958bcf6f8cb0499795dcf9ce79e621d8dc98359ac5e21297b5356661",
   "architecture": {
-    "type": "byte_transformer_decoder",
-    "layers": 1,
-    "embedDim": 32,
-    "vocabSize": 256,
-    "maxSeqLen": 64,
-    "ffDim": 64,
-    "numHeads": 1,
-    "binaryParams": 26624,
-    "thresholdParams": 480,
-    "totalScalarParams": 27104
-  }
+    "D": 40,
+    "L": 2,
+    "H": 2,
+    "HD": 20,
+    "FF": 80,
+    "CTX": 96,
+    "VOCAB": 384
+  },
+  "dataChunks": [
+    {
+      "address": "0x3c5b83a852D0Bf94E3E9e7c68CD65424c65E4218",
+      "runtimeHash": "0xa898dc6bf9302bf45cbe82a22597b476f7dc267114546bb6da1a46ba8075a076",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk0",
+      "hashGetter": "chunk0Hash"
+    },
+    {
+      "address": "0x0A63a9E74E280a7f5895550A4379Ee4bEeEe404c",
+      "runtimeHash": "0xf06021721a9bbaedfa272b769638a50ee5e02892aa01c779aba6ae5f5e627413",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk1",
+      "hashGetter": "chunk1Hash"
+    },
+    {
+      "address": "0xFB23ed8197D0D0408f4ed5E7c05788F3eD182584",
+      "runtimeHash": "0xf91b6b1b8f45ef8d672a6499e6f6bbad8b5950b9e04e020a23a645840bf00526",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk2",
+      "hashGetter": "chunk2Hash"
+    }
+  ],
+  "tokenizerSha256": "0x9140b171a6a01d84d488b0c4e6bd8bf30d42ee2e009d8ce962aaba7b5e2876c0",
+  "advisoryOnly": true,
+  "legacyD32Excluded": true
 }

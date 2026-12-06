@@ -41,3 +41,5 @@ deployments/sepolia-independent-verification.json:generic-api-key:125
 deployments/sepolia-independent-verification.json:generic-api-key:126
 deployments/sepolia-independent-verification.json:generic-api-key:146
 deployments/sepolia-independent-verification.json:generic-api-key:152
+# ByteChat manifest tokenizer SHA256 integrity hash (not a secret)
+models/bytechat-transformer/fixtures/bytechat-manifest.json:generic-api-key:41

@@ -18515,8 +18515,8 @@
     }
   ],
   "blockNumber": 3,
-  "blockHash": "0xb6c226eabadd09d02183fdd5026a485fe43f45a69f154caa659fb05b16f8854c",
-  "dataContract": "0xA0f5208A2688188b31a0A266078CF0B5E2038618",
-  "bnn": "0x30226fEdD602d5588110f8F10C4cC4fD4c806d40",
+  "blockHash": "0xa42d0b39a5af21308beefcf2bdb2292f7f8df6ccaee491f9f101b8bedcfbe31e",
+  "dataContract": "0x2DaF762C5b995c6aa69415eFa6775f9Aa2A89E83",
+  "bnn": "0x28ce3B203d829dCD1F1e1e7fA675DeB757A5a1a8",
   "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78"
 }
