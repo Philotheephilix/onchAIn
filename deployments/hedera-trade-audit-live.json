@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "observedAt": "2026-12-06T10:08:14.128Z",
+  "syntheticModelInputs": true,
+  "trade": {
+    "transactionHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+    "blockNumber": 43999315,
+    "status": 1,
+    "executor": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+    "input": {
+      "tokenId": "0.0.15058",
+      "rawAmount": "10000000",
+      "decimals": 8
+    },
+    "output": {
+      "tokenId": "0.0.5449",
+      "rawAmount": "137535",
+      "decimals": 6
+    },
+    "chargedFeeTinybars": "1530130700",
+    "observationScore": 888,
+    "tradeScore": 304
+  },
+  "audit": {
+    "topicId": "0.0.11760170",
+    "restrictedSubmitKey": {
+      "_type": "ECDSA_SECP256K1",
+      "key": "03587804b8c9713475e3fc71d05fb25d065797b2fbd54cd2d13376ebba3a0d7392"
+    },
+    "deleted": false,
+    "messages": [
+      {
+        "sequence": 1,
+        "consensusTimestamp": "1796550374.289620334",
+        "payer": "0.0.5877428",
+        "record": {
+          "agentAccountId": "0.0.5877428",
+          "chainId": "296",
+          "eventId": "911971b669fdf842",
+          "prevRecordHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "timestamp": "2026-12-06T09:36:07.998Z",
+          "type": "decision",
+          "v": 1,
+          "contextId": "0xa2573ed67e8a12d23276b3a0d094c595dcf0c6d29c2bdd655b28a735686b1fe1",
+          "planHash": "0x941d1c73c6f78cf2c3ddeaafece9f94a7990541027ea1264c183bfb895d1e76c",
+          "policyVersion": "1",
+          "receiptHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+          "score": "888",
+          "status": "risk",
+          "tradeContextId": "0xca47d9f2dece4457bf6286de355028691a468bfccca2d5097c5f11443d155d7a",
+          "tradeScore": "304",
+          "recordHash": "0x4df625b5e0ef177624abb80ea1dd0cf228cf050ecba26e2121e3ee0223df3f47"
+        }
+      },
+      {
+        "sequence": 2,
+        "consensusTimestamp": "1796550805.269542720",
+        "payer": "0.0.5877428",
+        "record": {
+          "agentAccountId": "0.0.5877428",
+          "chainId": "296",
+          "eventId": "911971b669fdf842-result",
+          "prevRecordHash": "0x4df625b5e0ef177624abb80ea1dd0cf228cf050ecba26e2121e3ee0223df3f47",
+          "timestamp": "2026-12-06T09:36:07.998Z",
+          "type": "action_result",
+          "v": 1,
+          "actionDigest": "0x957dc29d3748aabbefef79a506189fba137c74b8a5256673455707c4afe306e5",
+          "amountIn": "10000000",
+          "amountOut": "137535",
+          "observationId": "0xa2573ed67e8a12d23276b3a0d094c595dcf0c6d29c2bdd655b28a735686b1fe1",
+          "planHash": "0x941d1c73c6f78cf2c3ddeaafece9f94a7990541027ea1264c183bfb895d1e76c",
+          "receiptHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+          "status": "confirmed",
+          "topicReceiptId": "0.0.5877428@1796549789.269873668",
+          "tradeContextId": "0xca47d9f2dece4457bf6286de355028691a468bfccca2d5097c5f11443d155d7a",
+          "recordHash": "0xebfc60b25db9fa5a6394f30fc521de3317d0e5e4b073061aa813e280bbaa0872"
+        }
+      },
+      {
+        "sequence": 3,
+        "consensusTimestamp": "1796551269.729673131",
+        "payer": "0.0.5877428",
+        "record": {
+          "agentAccountId": "0.0.5877428",
+          "chainId": "296",
+          "eventId": "911971b669fdf842-expense",
+          "prevRecordHash": "0xebfc60b25db9fa5a6394f30fc521de3317d0e5e4b073061aa813e280bbaa0872",
+          "timestamp": "2026-12-06T09:36:07.998Z",
+          "type": "expense",
+          "v": 1,
+          "amount": "1530130700",
+          "asset": "HBAR",
+          "category": "network_fee",
+          "historicalHoldWei": "6866822460000000000",
+          "planHash": "0x941d1c73c6f78cf2c3ddeaafece9f94a7990541027ea1264c183bfb895d1e76c",
+          "receiptHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+          "receiptId": "0.0.7314364-1796549764-010226151",
+          "scope": "protective_swap_only",
+          "unit": "tinybar",
+          "recordHash": "0x13b590d491613f8832dcbde56c591687a7705cbe2370b4606e89ec75de2311d1"
+        }
+      }
+    ],
+    "scope": "Retrospective receipt-linked audit; expense covers protective swap only"
+  },
+  "independentVerification": {
+    "trade": "Independent public RPC/Mirror PASS; source-ABI caveat",
+    "audit": "Independent public Mirror/hash-chain/fees PASS"
+  },
+  "completion": {
+    "protectiveTrade": true,
+    "auditMessages": true,
+    "publicHosting": false,
+    "ensEac": false,
+    "layerZero": false
+  }
+}

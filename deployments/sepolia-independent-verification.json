@@ -1,0 +1,319 @@
+{
+  "verification": {
+    "type": "independent_live_chain_verification",
+    "verifier": "fresh_readonly_agent_no_author_context",
+    "chain": "sepolia",
+    "chainId": 11155111,
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "timestamp": "2026-12-06T00:00:00Z",
+    "verdict": "PASS"
+  },
+  "contracts": {
+    "ModelStore": {
+      "address": "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF",
+      "codeBytes": 9939,
+      "codeBytesExpected": 9939,
+      "codeBytesMatch": true,
+      "keccak256": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "keccak256Expected": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "hashMatch": true,
+      "deployTxHash": "0x40453357a2261caf2077b75afa26ba62b3abfe81ba0fdb97df0b32e0ae009aa0",
+      "deployTxStatus": 1,
+      "deployBlock": 12277831,
+      "contractAddressInReceipt": "0xc3a6d81bc314b23687b3af05a59ceb96761383ff",
+      "receiptMatch": true
+    },
+    "SentinelBNN": {
+      "address": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+      "codeBytes": 2239,
+      "codeBytesExpected": 2239,
+      "codeBytesMatch": true,
+      "keccak256": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "keccak256Expected": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "hashMatch": true,
+      "deployTxHash": "0xf22ff47c1749d1c3a06a8ab7329f90eb87094549eff398a442ec40d8643e37dd",
+      "deployTxStatus": 1,
+      "deployBlock": 12277832,
+      "contractAddressInReceipt": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67",
+      "receiptMatch": true
+    },
+    "RiskGuardHook": {
+      "address": "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080",
+      "codeBytes": 7511,
+      "codeBytesExpected": 7511,
+      "codeBytesMatch": true,
+      "lower14Bits": "0x0080",
+      "beforeSwapFlag": true,
+      "addressFlagsCorrect": true,
+      "deployTxHash": "0x4bcb5538cbc0fd9ffeb8ac3bdd3a255c5ee2814e0e5411a3da9020fd5bd2849f",
+      "deployTxStatus": 1,
+      "deployBlock": 12277836,
+      "deployedViaCREATE2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "receiptMatch": true
+    },
+    "tokenA": {
+      "address": "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861",
+      "codeBytes": 1723,
+      "codeBytesExpected": 1723,
+      "codeBytesMatch": true
+    },
+    "tokenB": {
+      "address": "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b",
+      "codeBytes": 1723,
+      "codeBytesExpected": 1723,
+      "codeBytesMatch": true
+    },
+    "LocalDemoPolicy": {
+      "address": "0x925601417709546c1DDA853da9cea5f20a4f0cc2",
+      "codeBytes": 2236,
+      "codeBytesExpected": 2236,
+      "codeBytesMatch": true
+    },
+    "GuardedSwapRouter": {
+      "address": "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE",
+      "codeBytes": 6915,
+      "codeBytesExpected": 6915,
+      "codeBytesMatch": true
+    },
+    "ContextRegistry": {
+      "address": "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5",
+      "codeBytes": 2497,
+      "codeBytesExpected": 2497,
+      "codeBytesMatch": true
+    }
+  },
+  "infrastructure": {
+    "PoolManager": {
+      "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "codeBytes": 24009,
+      "hasCode": true
+    },
+    "PositionManager": {
+      "address": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+      "codeBytes": 23877,
+      "hasCode": true
+    },
+    "Permit2": {
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "codeBytes": 9152,
+      "hasCode": true
+    }
+  },
+  "binds": {
+    "routerBind": {
+      "txHash": "0x4c77445374f4adf3bccb104a425e51696e44ad28f113a4d077a3d428efa37725",
+      "status": 1,
+      "block": 12277838,
+      "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "to": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "targetIsGuardedSwapRouter": true
+    },
+    "policyInstall": {
+      "txHash": "0x8f361235e7f8e6ad1a181ac4c5222e0ec234b9c3703fd20067058081e85f3407",
+      "status": 1,
+      "block": 12277834,
+      "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "to": "0x925601417709546c1dda853da9cea5f20a4f0cc2",
+      "targetIsLocalDemoPolicy": true
+    }
+  },
+  "pool": {
+    "initAndMintTxHash": "0xf367bff3fac1464b1659ef5c59f9433430d6577b0495ba1554256f9f82d888e3",
+    "status": 1,
+    "block": 12277843,
+    "poolId": "0x7b602136def5d31c965bdac94e2a1ff3a43192cb710b1e5fcf85a580fc1844f1",
+    "token0": "0xc04f6190345e1bf74f357cb5623d1d7a4e378861",
+    "token1": "0xfb4b7352a8dd8034370ff1387a34fdee6bdd764b",
+    "fee": 3000,
+    "tickSpacing": 60,
+    "hooks": "0xe9476a04c88bfec1c14bf1d17d7cbe858dc0c080",
+    "hooksIsRiskGuardHook": true,
+    "lpNftTokenId": 42982,
+    "lpNftOwner": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+    "lpNftOwnerMatchesActor": true,
+    "lpNftMintedFromZeroAddress": true
+  },
+  "swaps": {
+    "safe": {
+      "txHash": "0x82d34b56bc2bc737a9b4f5818bd4aa53481eb5bebe9bcc07e3515e2450a7a096",
+      "status": 1,
+      "block": 12277850,
+      "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "to": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "logsCount": 4,
+      "tokenTransfers": {
+        "tokenAIn": {
+          "token": "0xc04f6190345e1bf74f357cb5623d1d7a4e378861",
+          "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+          "to": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+          "amount": "1000000000000000000"
+        },
+        "tokenBOut": {
+          "token": "0xfb4b7352a8dd8034370ff1387a34fdee6bdd764b",
+          "from": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+          "to": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+          "amount": "996706326940953793"
+        }
+      },
+      "swapEventAmounts": {
+        "amount0": "-1000000000000000000",
+        "amount1": "996706326940953793",
+        "fee": 3000
+      },
+      "contextConsumedEvent": true,
+      "contextId": "0xf2dcdcc9f1d4c6c2f50025d44cc065ca8a5d303d0659bb65dea545a0b24e0c31",
+      "deltasMatchManifest": true,
+      "verdict": "PASS"
+    },
+    "risk": {
+      "txHash": "0x8c2ec9da132152cd297444caa8cf5af3e6b75fe418fc54ca88d3e7d41e982f42",
+      "status": 0,
+      "block": 12277852,
+      "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "to": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "logsCount": 0,
+      "revertedCleanly": true,
+      "balanceDeltasAllZero": true,
+      "errorProvenance": "prior_block_eth_call_replay at block 12277851",
+      "errorProvenanceLimitation": "replay not receipt-contained revert data; same-block intervening state not reconstructed",
+      "revertDecodedInner": {
+        "name": "RiskDenied",
+        "contextId": "0xe3729aadeef8ea0071b2899c1cfb9e5ef0b9396baece13101386259a38e595d0",
+        "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+        "score": 888,
+        "policyVersion": 1
+      },
+      "verdict": "PASS"
+    },
+    "defer": {
+      "txHash": "0x039d818eda115ac46e65662bcaa3dae2eea216e5b7bb044425ec1ddcca894ea0",
+      "status": 0,
+      "block": 12277854,
+      "from": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "to": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "logsCount": 0,
+      "revertedCleanly": true,
+      "balanceDeltasAllZero": true,
+      "errorProvenance": "prior_block_eth_call_replay at block 12277853",
+      "errorProvenanceLimitation": "replay not receipt-contained revert data; same-block intervening state not reconstructed",
+      "revertDecodedInner": {
+        "name": "RiskDenied",
+        "contextId": "0x868e80ecb70f5734f82c2a4fc70272ca216f0befed71e94b8df0e4d0a2bd9d1b",
+        "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+        "score": 520,
+        "policyVersion": 1
+      },
+      "verdict": "PASS"
+    }
+  },
+  "contextRegistrations": {
+    "safe": {
+      "txHash": "0x7c54336168bac49517969853743773b9f919b07ce9463924adbc4c5053e2f9d8",
+      "status": 1,
+      "block": 12277849,
+      "contextId": "0xf2dcdcc9f1d4c6c2f50025d44cc065ca8a5d303d0659bb65dea545a0b24e0c31",
+      "actor": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "router": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "emitter": "0x51dbdd52d336ef6e83a43cf9a047b885923868a5",
+      "emitterIsContextRegistry": true,
+      "contextIdMatch": true
+    },
+    "risk": {
+      "txHash": "0xeb8a3f39b42f7c6444207b9a522a55933e79f0fed14ab45cbfcdd5e1d01fde7a",
+      "status": 1,
+      "block": 12277851,
+      "contextId": "0xe3729aadeef8ea0071b2899c1cfb9e5ef0b9396baece13101386259a38e595d0",
+      "actor": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "router": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "contextIdMatch": true
+    },
+    "defer": {
+      "txHash": "0x8eebcd95f72e06f66c7d957b9d86a27956ba59497f9423f2f26500840f4bd8cc",
+      "status": 1,
+      "block": 12277853,
+      "contextId": "0x868e80ecb70f5734f82c2a4fc70272ca216f0befed71e94b8df0e4d0a2bd9d1b",
+      "actor": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305",
+      "router": "0x81be1368f3140edfe87d3be1a735b84d6f8db9ae",
+      "contextIdMatch": true
+    }
+  },
+  "bnnLiveEthCall": {
+    "contract": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+    "functionSelector": "0xf998e65c",
+    "note": "Selector discovered by bytecode analysis; returns (int256 margin, int256 score)",
+    "safe": {
+      "words": [844970407691263, 4239712558448671, 1130293658845695],
+      "margin": -52,
+      "score": 304,
+      "marginExpected": -52,
+      "scoreExpected": 304,
+      "match": true
+    },
+    "risk": {
+      "words": [281747707068423, 846619662548999, 1126445367754815],
+      "margin": 94,
+      "score": 888,
+      "marginExpected": 94,
+      "scoreExpected": 888,
+      "match": true
+    },
+    "defer": {
+      "words": [844970407691263, 846619675131911, 1126445368148479],
+      "margin": 2,
+      "score": 520,
+      "marginExpected": 2,
+      "scoreExpected": 520,
+      "match": true
+    }
+  },
+  "runtimeIdentity": {
+    "inferenceRuntimeHash": {
+      "claimed": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "verified": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "source": "keccak256(eth_getCode(SentinelBNN))",
+      "match": true
+    },
+    "dataRuntimeHash": {
+      "claimed": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "verified": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "source": "keccak256(eth_getCode(ModelStore))",
+      "match": true
+    },
+    "dataRuntimeLength": {
+      "claimed": 9939,
+      "verified": 9939,
+      "match": true
+    },
+    "modelHash": {
+      "value": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "presentInRiskDeniedErrors": true,
+      "note": "modelHash is a content hash of model weights stored in ModelStore; not independently reconstructable without reading all storage slots"
+    },
+    "schemaHash": {
+      "value": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+      "presentInContextRegistrations": true,
+      "note": "schemaHash present in context tuples; not independently reconstructable without ABI"
+    }
+  },
+  "unknowns": [
+    "modelHash and schemaHash are content-addressed identifiers present in on-chain error data and context tuples but cannot be independently reconstructed without reading all ModelStore storage slots and verifying the hash algorithm",
+    "Risk/defer revert data obtained via prior-block eth_call replay, not from receipt (Ethereum receipts do not contain revert data); same-block intervening state not fully reconstructed",
+    "1542 total live calls not all verified; this verification covers all 8 deployed contracts, 3 swap txs, 3 context txs, pool init+mint, router bind, policy install, and 3 fresh BNN eth_calls",
+    "Concurrent pool activity between before/after snapshots could theoretically invalidate rollback comparison (acknowledged in manifest provenance field)"
+  ],
+  "summary": {
+    "contractsDeployed": "8/8 verified with matching code sizes",
+    "canonicalHashes": "ModelStore keccak256 MATCH (0x52e0dacd...), SentinelBNN keccak256 MATCH (0x2dbf9d8e...)",
+    "hookAddressFlags": "RiskGuardHook lower 14 bits = 0x0080 (BEFORE_SWAP), correct for Uniswap v4",
+    "poolInitialized": "poolId matches, fee=3000, tickSpacing=60, hooks=RiskGuardHook",
+    "lpNft": "tokenId 42982 minted to actor, still owned by actor",
+    "safeSwap": "status=1, correct token deltas, context consumed, BNN score 304 margin -52",
+    "riskSwap": "status=0 (reverted), 0 logs, 0 token movement, RiskDenied(score=888)",
+    "deferSwap": "status=0 (reverted), 0 logs, 0 token movement, RiskDenied(score=520)",
+    "bnnLiveScores": "304/888/520 all independently reproduced via fresh eth_call",
+    "routerBind": "Verified: tx to GuardedSwapRouter, status=1",
+    "policyInstall": "Verified: tx to LocalDemoPolicy, status=1",
+    "infrastructure": "PoolManager, PositionManager, Permit2 all have code at claimed addresses",
+    "overallVerdict": "PASS"
+  }
+}

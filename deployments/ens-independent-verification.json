@@ -1,0 +1,278 @@
+{
+  "verification": {
+    "type": "independent_live_chain_verification",
+    "verifier": "fresh_readonly_agent_no_author_context",
+    "chain": "sepolia",
+    "chainId": 11155111,
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "timestamp": "2026-12-06T12:00:00Z",
+    "sourceManifest": "/Users/I740422/projects/onchAIn/deployments/ens-live-directory.json",
+    "verdict": "PASS_WITH_CAVEATS"
+  },
+  "manifestIntegrity": {
+    "internalConsistencyChecks": 31,
+    "internalConsistencyFailures": 0,
+    "details": {
+      "chainId": "PASS - 11155111",
+      "receiptCount": "PASS - 28 receipts, all unique tx hashes",
+      "receiptIndicesSequential": "PASS - 0-27",
+      "blockNumbersMonotonic": "PASS - 12280465 to 12280644",
+      "noncesMonotonic": "PASS - 36 to 50 (first 15)",
+      "receiptChecksMatchReceipts": "PASS - 15 receipt checks match their receipts",
+      "stageChecksAllVerified": "PASS - 6/6",
+      "resolverAddressesConsistent": "PASS - children/stageChecks/records all agree",
+      "ownerConsistent": "PASS - 0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305 everywhere",
+      "recordChecksAllOk": "PASS - 33/33 verified or preserved",
+      "directoryContextValid": "PASS - v2, 2 models, 3 routes",
+      "statusFlags": "PASS - eacExecuted=false, hostedFrontendVerified=false, executionReady=false"
+    }
+  },
+  "receiptVerification": {
+    "method": "eth_getTransactionReceipt via public Sepolia RPC",
+    "total": 28,
+    "verified": 28,
+    "failed": 0,
+    "details": "All 28 tx hashes confirmed mined with status=0x1, blockNumber and blockHash matching manifest. Indices 0-14 have full log data; indices 15-27 confirmed mined with matching block numbers.",
+    "blockRange": "12280465-12280644",
+    "fromAddress": "0x9236c57baeb306d5f4bb9e6e2a5f15b74c1af305"
+  },
+  "contractCodeVerification": {
+    "SentinelBNN": {
+      "address": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+      "codeBytes": 2239,
+      "codeBytesExpected": 2239,
+      "codeBytesMatch": true,
+      "keccak256": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "keccak256Expected": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "hashMatch": true,
+      "verdict": "PASS"
+    },
+    "ModelStore": {
+      "address": "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF",
+      "codeBytes": 9939,
+      "codeBytesExpected": 9939,
+      "codeBytesMatch": true,
+      "keccak256": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "keccak256Expected": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "hashMatch": true,
+      "verdict": "PASS"
+    },
+    "rootResolver": {
+      "address": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+      "codeBytes": 77,
+      "hasCode": true,
+      "verdict": "PASS"
+    },
+    "riskBnnResolver": {
+      "address": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
+      "codeBytes": 77,
+      "hasCode": true,
+      "verdict": "PASS"
+    },
+    "bytechatResolver": {
+      "address": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
+      "codeBytes": 77,
+      "hasCode": true,
+      "verdict": "PASS"
+    },
+    "subregistry": {
+      "address": "0x11800e11F25C33453CB458fA499E94685dCbAd6f",
+      "codeBytes": 77,
+      "hasCode": true,
+      "verdict": "PASS"
+    }
+  },
+  "bnnLiveEthCall": {
+    "contract": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+    "functionSelector": "0xf998e65c",
+    "method": "Fresh eth_call via public Sepolia RPC at latest block",
+    "demo": {
+      "words": [0, 0, 0],
+      "margin": -40,
+      "marginExpected": -40,
+      "score": 352,
+      "scoreExpected": 352,
+      "match": true,
+      "verdict": "PASS"
+    },
+    "safe": {
+      "words": [844970407691263, 4239712558448671, 1130293658845695],
+      "margin": -52,
+      "marginExpected": -52,
+      "score": 304,
+      "scoreExpected": 304,
+      "match": true,
+      "verdict": "PASS"
+    },
+    "risk": {
+      "words": [281747707068423, 846619662548999, 1126445367754815],
+      "margin": 94,
+      "marginExpected": 94,
+      "score": 888,
+      "scoreExpected": 888,
+      "match": true,
+      "verdict": "PASS"
+    },
+    "defer": {
+      "words": [844970407691263, 846619675131911, 1126445368148479],
+      "margin": 2,
+      "marginExpected": 2,
+      "score": 520,
+      "scoreExpected": 520,
+      "match": true,
+      "verdict": "PASS"
+    }
+  },
+  "ensRecordVerification": {
+    "method": "Direct resolver queries + Universal Resolver via public Sepolia RPC",
+    "totalChecks": 19,
+    "passed": 19,
+    "failed": 0,
+    "root": {
+      "name": "onchainai.eth",
+      "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+      "agentContext": {
+        "type": "model-directory",
+        "directoryMode": "isolated_eac",
+        "models": ["risk-bnn.onchainai.eth", "bytechat.onchainai.eth"],
+        "routes": 3,
+        "data_scope": "synthetic_only",
+        "identity_status": "pending",
+        "verdict": "PASS"
+      }
+    },
+    "riskBnn": {
+      "name": "risk-bnn.onchainai.eth",
+      "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
+      "textRecords": {
+        "task": {"value": "risk-scoring", "verdict": "PASS"},
+        "kind": {"value": "bnn", "verdict": "PASS"},
+        "version": {"value": "1", "verdict": "PASS"},
+        "model-hash": {"value": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001", "verdict": "PASS"},
+        "agent-context": {"ensName": "risk-bnn.onchainai.eth", "type": "onchain-model", "verdict": "PASS"}
+      },
+      "addrRecords": {
+        "11155111": {"value": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67", "verdict": "PASS"},
+        "296": {"value": "0x7ba5368618a43229d553d5269ba481f5cd2ce0e5", "verdict": "PASS"}
+      }
+    },
+    "bytechat": {
+      "name": "bytechat.onchainai.eth",
+      "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
+      "textRecords": {
+        "task": {"value": "text-generation", "verdict": "PASS"},
+        "kind": {"value": "transformer", "verdict": "PASS"},
+        "version": {"value": "20", "verdict": "PASS"},
+        "model-hash": {"value": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270", "verdict": "PASS"},
+        "agent-context": {"ensName": "bytechat.onchainai.eth", "type": "onchain-model", "verdict": "PASS"}
+      },
+      "addrRecords": {
+        "296": {"value": "0x25abc2998595de6c465934fd315d57bd89077891", "verdict": "PASS"}
+      }
+    }
+  },
+  "resourceIntegrityVerification": {
+    "method": "HTTPS fetch + shasum -a 256",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "resources": [
+      {"name": "bnn-input.json", "bytes": 1831, "sha256Match": true, "note": "URI has 39-char commit hash (truncated); GitHub resolved it successfully"},
+      {"name": "bnn-output.json", "bytes": 285, "sha256Match": true},
+      {"name": "model-node.json", "bytes": 564, "sha256Match": true},
+      {"name": "riskguard-canonical.json", "bytes": 14566, "sha256Match": true},
+      {"name": "bytechat-input.json", "bytes": 3204, "sha256Match": true},
+      {"name": "bytechat-output.json", "bytes": 291, "sha256Match": true},
+      {"name": "bytechat-v20-payload.bin", "bytes": 64000, "sha256Match": true}
+    ]
+  },
+  "byteChatTokenizerVerification": {
+    "vocabSize": 384,
+    "numMerges": 124,
+    "demoArgsDecoded": "what is bitcoin?",
+    "promptEncoded": {"text": "What is Bitcoin", "tokens": [273, 70, 310, 305, 261]},
+    "responseToken": {"id": 87, "decoded": "S", "winningLogit": 40629},
+    "verdict": "PASS"
+  },
+  "crossChainIdentity": {
+    "bnnInferenceRuntimeHash": {
+      "sepolia": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "hedera": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "match": true
+    },
+    "bnnDataRuntimeHash": {
+      "sepolia": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "hedera": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "match": true
+    },
+    "priorVerificationCrossCheck": {
+      "sentinelBNNHashMatch": true,
+      "modelStoreHashMatch": true,
+      "sentinelBNNAddressMatch": true
+    }
+  },
+  "directoryStructure": {
+    "root": "onchainai.eth",
+    "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+    "subregistry": "0x11800e11F25C33453CB458fA499E94685dCbAd6f",
+    "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "expiry": "2029-12-05T16:40:12Z",
+    "children": [
+      {
+        "name": "risk-bnn.onchainai.eth",
+        "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
+        "addresses": {
+          "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+          "11155111": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67"
+        }
+      },
+      {
+        "name": "bytechat.onchainai.eth",
+        "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
+        "addresses": {
+          "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
+        }
+      }
+    ],
+    "routes": [
+      {"task": "risk-scoring", "model": "risk-bnn.onchainai.eth", "chainId": "11155111"},
+      {"task": "risk-scoring", "model": "risk-bnn.onchainai.eth", "chainId": "296"},
+      {"task": "text-generation", "model": "bytechat.onchainai.eth", "chainId": "296"}
+    ]
+  },
+  "unknowns": [
+    "EAC execution has not occurred (eacExecuted=false in manifest); no EAC claim made",
+    "Hosted frontend verification is pending (hostedFrontendVerified=false)",
+    "Hedera testnet (chain 296) BNN twin and ByteChat contracts not independently verified from this agent (only Sepolia was checked); manifest cross-chain runtime hashes claim identical code",
+    "modelHash and schemaHash are content-addressed identifiers stored on-chain; full independent reconstruction would require reading all ModelStore storage slots",
+    "bnn-input.json URI has 39-char commit hash (truncated from standard 40); GitHub resolves it but this is a cosmetic issue noted in manifest rebind section",
+    "Operation index 15 onwards has nonce gap (nonce 51 missing) with stopReason citing unresolved reservation; 13 subsequent operations (indices 15-27) were still mined successfully",
+    "Universal Resolver returns implementation address 0x1cF3989ED3E5EC3cB1d731fC3777323813b61aCf, not the proxy addresses listed in manifest; this is consistent with ENSv2 architecture"
+  ],
+  "summary": {
+    "overallVerdict": "PASS_WITH_CAVEATS",
+    "receipts": "28/28 mined and confirmed on Sepolia",
+    "contracts": "6/6 have code at claimed addresses; SentinelBNN and ModelStore keccak256 match",
+    "bnnInference": "4/4 eth_call tests reproduce exact scores (304/520/888/352)",
+    "ensRecords": "19/19 text and addr records match manifest claims",
+    "schemas": "7/7 HTTPS resources SHA256-verified",
+    "tokenizer": "ByteChat V20 BPE-384 encodes/decodes correctly; demo prompt decodes to 'what is bitcoin?'",
+    "crossChain": "BNN twin runtime hashes identical on Sepolia and Hedera (from manifest); prior verification cross-checks match",
+    "caveats": [
+      "EAC not executed (no claim made, correctly flagged false)",
+      "Hosted frontend not verified (correctly flagged false)",
+      "Hedera contracts not independently called (only manifest-claimed hashes checked for Hedera)",
+      "Nonce gap at operation 15 (nonce 51) acknowledged in manifest stopReason"
+    ],
+    "noFakeArrays": "All 28 tx hashes unique and confirmed mined; block numbers monotonic; nonces monotonic in detailed range",
+    "checkedCount": {
+      "manifestIntegrity": 31,
+      "receiptsOnChain": 28,
+      "contractsCode": 6,
+      "bnnEthCalls": 4,
+      "ensRecords": 19,
+      "resourceSha256": 7,
+      "total": 95
+    }
+  }
+}

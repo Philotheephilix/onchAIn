@@ -1,0 +1,39 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "contract": "HederaPolicySourceOApp",
+  "address": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
+  "transactionHash": "0xd93f46787f9f1c2dfc3222cd27b670e9b9174a886fcf592e277f9f6a4b33f904",
+  "status": 1,
+  "blockNumber": 44001566,
+  "nonce": 80,
+  "gasUsed": "3997585",
+  "rpcReceiptFeeWei": "6955797900000000000",
+  "runtimeBytes": 17975,
+  "runtimeKeccak256": "0x4d90fae0f5f8d068b78dc9abb1f45acd448694b1179b8e8c6c7a05a5646d48b4",
+  "owner": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+  "endpoint": "0xbD672D1562Dd32C23B563C989d8140122483631d",
+  "bnn": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+  "localEid": 40285,
+  "remoteEid": 40161,
+  "setupReadyAtVerification": false,
+  "verification": {
+    "canonicalRpcReceiptAndBlock": true,
+    "exactConstructorTransaction": true,
+    "mirrorResultAndIdentity": true,
+    "immutableNormalizedRuntime": true,
+    "constructorAndEidGetters": true,
+    "method": "Retained reviewed deployment session verified canonical RPC and Mirror result identities; separate fresh post-deployment RPC receipt/runtime/getter check."
+  },
+  "completion": {
+    "sourceDeployment": true,
+    "peerWiring": false,
+    "bidirectionalDelivery": false,
+    "deliveredPolicyEnforcement": false
+  },
+  "limitations": [
+    "OApp deployment alone is not LayerZero packet delivery.",
+    "setupReady was false at verification; transport configuration remains incomplete.",
+    "Historical operator fee hold remains accounted; it was not reset by deployment."
+  ]
+}

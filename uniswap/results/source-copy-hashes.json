@@ -1,0 +1,19 @@
+{
+  "src/SentinelBNN.sol": "bea35371aee7e0a66ced33c74b2ae1c8e3d7b1977f478f8640bbcccd945cf2fa",
+  "src/ContextRegistry.sol": "6c7ee782bfc45cfdcb87e4a681150168f3f633d89dbe740f15a103394445597f",
+  "src/SentinelTypes.sol": "3adea1b79c8a6c410a309417f2a6785fe68bb9b9ee882e652a209230a3a40330",
+  "src/bnn/BinaryInference64.sol": "32e9a664998102e5ed36101c8c2906d9cb9e2b89781a3967f4fd75461605db8f",
+  "src/bnn/ModelStore.sol": "01d09c7bc5989fa596424ccff9f5e67edb31565638508f4e4ac3dd64f1ff72d3",
+  "src/interfaces/ISentinelBNN.sol": "612e2de914dea976ff3ea1e44204e3c6e5b36982f86831dea2e8160a11f7e84d",
+  "src/interfaces/ISentinelContextRegistry.sol": "13f2d58a1f6f06df0e771ccf763a83010960dfc90ca8299068792f6e8393942b",
+  "src/interfaces/ISentinelEvaluationSource.sol": "3ab7693e6b84ad45d942ef27de8576599d7655a0820bc7de837a194a9861d952",
+  "src/interfaces/ISentinelPolicy.sol": "1424ea15cf3f6ac212ce41950b240cac4548423a4bef536d04c9930f35e40426",
+  "model/model.json": "bb703bbfb41e544caeacbcb283d98d1317165a9c6c5150123944a4437a4c6aee",
+  "model/sentinel_export.py": "bdb5351cbb9a74644d134e2a69e364c01f02523f5a5b3b7888d733a7a0a83391",
+  "model/schema.json": "51c128a1312ff23c1dbf536dd39203f14f2c1db4e9ea52ba13478ef8d7082ff3",
+  "model/export_solidity_v1.py": "e7f5972aa04f874873a4617b243ad413874d5bedb2e37d5dc80013328e4ab4bd",
+  "model/riskguard/artifact.py": "7bfb0439f62cfbf74df2b50bee5835c7d8c37f21561aaba4f9aeb445ab347ac0",
+  "model/riskguard/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model/riskguard/features.py": "3284d4bd8c253f2fea52f9aa5bc4a7e33232e578644378724d5bf89a5d183af6",
+  "model/riskguard/inference.py": "a411af9cfcb17651d2bf4715933fceede346ec8318c8cb5eeddceb0267d14175"
+}

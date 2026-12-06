@@ -1,0 +1,81 @@
+{
+  "scope": "local_core_synthetic_only",
+  "mappingStatus": "provisional_local_only_not_live_schema",
+  "fixtures": {
+    "safe": {
+      "raw": {
+        "account_age_days": 512,
+        "tx_amount_usd": 128,
+        "historical_avg_usd": 64,
+        "tx_count_24h": 3,
+        "tx_count_30d": 30,
+        "historical_total_usd_24h": 200,
+        "balance_usd_before": 2048,
+        "unique_recipients_30d": 8,
+        "recipient_age_days": 256,
+        "prior_pair_count_30d": 5,
+        "minutes_since_last_tx": 512,
+        "token_in": "0x0000000000000000000000000000000000000001",
+        "token_out": "0x0000000000000000000000000000000000000004"
+      },
+      "pairCategory": 2,
+      "words": [
+        "844970407691263",
+        "4239712558448671",
+        "1130293658845695"
+      ],
+      "margin": -52,
+      "score": 304
+    },
+    "risk": {
+      "raw": {
+        "account_age_days": 4,
+        "tx_amount_usd": 16384,
+        "historical_avg_usd": 32,
+        "tx_count_24h": 1,
+        "tx_count_30d": 5,
+        "historical_total_usd_24h": 32,
+        "balance_usd_before": 256,
+        "unique_recipients_30d": 2,
+        "recipient_age_days": 32,
+        "prior_pair_count_30d": 1,
+        "minutes_since_last_tx": 64,
+        "token_in": "0x0000000000000000000000000000000000000001",
+        "token_out": "0x0000000000000000000000000000000000000004"
+      },
+      "pairCategory": 2,
+      "words": [
+        "281747707068423",
+        "846619662548999",
+        "1126445367754815"
+      ],
+      "margin": 94,
+      "score": 888
+    },
+    "defer": {
+      "raw": {
+        "account_age_days": 512,
+        "tx_amount_usd": 128,
+        "historical_avg_usd": 64,
+        "tx_count_24h": 3,
+        "tx_count_30d": 5,
+        "historical_total_usd_24h": 200,
+        "balance_usd_before": 256,
+        "unique_recipients_30d": 2,
+        "recipient_age_days": 256,
+        "prior_pair_count_30d": 5,
+        "minutes_since_last_tx": 64,
+        "token_in": "0x0000000000000000000000000000000000000001",
+        "token_out": "0x0000000000000000000000000000000000000004"
+      },
+      "pairCategory": 2,
+      "words": [
+        "844970407691263",
+        "846619675131911",
+        "1126445368148479"
+      ],
+      "margin": 2,
+      "score": 520
+    }
+  }
+}

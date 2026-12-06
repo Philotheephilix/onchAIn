@@ -1,0 +1,311 @@
+{
+  "chainId": 296,
+  "mode": "hedera_live_attempt",
+  "complete": false,
+  "deployments": {
+    "ModelStore": {
+      "address": "0x49FE68f54FDcdB4E55f982a85d069CdC4fb881ae",
+      "codeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "transactionHash": "0x5ce76a9a27fb00e26e81f6b87536b62eb03ca9689a29bec476b67550bfbb6188"
+    },
+    "SentinelBNN": {
+      "address": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+      "codeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "transactionHash": "0xbcf99fb6e4c02dc7f66260ed50133483985374ac7ec3c60e7ba6c97925ca7526"
+    },
+    "LocalDemoPolicy": {
+      "address": "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+      "codeHash": "0xe4b819f13fa9fe7811145c4ea66cfe9230d1f0906ec2443a6f2e2845dfd6a3f3",
+      "transactionHash": "0xc9e7d19a0715ed4634f8d11366fe360360e495a7f85d48d658c14f8020167e4b"
+    },
+    "ContextRegistry": {
+      "address": "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+      "codeHash": "0xbcdfe0742cf7ca06c07de00d154ac845a157965b69a288cb4dd069ca564938ba",
+      "transactionHash": "0x5181707677017ff5b27ed9b91a942931b2beecc5cc071893258ba19f6f831673"
+    },
+    "HederaRiskExecutor": {
+      "address": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+      "codeHash": "0x78b80bea233c29646894151907979238d18418594a6d76de233cd3248d8e5205",
+      "transactionHash": "0x4b96fbc9f957f1194d37331f19589cdec80aedcaf0cb44a3f17160af9cd8100a"
+    }
+  },
+  "receipts": [
+    {
+      "label": "deploy:ModelStore",
+      "transactionHash": "0x5ce76a9a27fb00e26e81f6b87536b62eb03ca9689a29bec476b67550bfbb6188",
+      "status": 1,
+      "gasUsed": "2244304",
+      "blockNumber": 43975366,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "4107076320000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500448-503479670",
+          "result": "SUCCESS",
+          "chargedTinybars": 410707632,
+          "consensusTimestamp": "1796500451.913175104",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500451.913175104",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750981",
+        "gasUsed": 2244304,
+        "gasLimit": 2861738,
+        "transactionHash": "0x5ce76a9a27fb00e26e81f6b87536b62eb03ca9689a29bec476b67550bfbb6188",
+        "errorMessage": null
+      }
+    },
+    {
+      "label": "deploy:SentinelBNN",
+      "transactionHash": "0xbcf99fb6e4c02dc7f66260ed50133483985374ac7ec3c60e7ba6c97925ca7526",
+      "status": 1,
+      "gasUsed": "831300",
+      "blockNumber": 43975371,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "1521279000000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500457-028766429",
+          "result": "SUCCESS",
+          "chargedTinybars": 152127900,
+          "consensusTimestamp": "1796500461.513468764",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500461.513468764",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750984",
+        "gasUsed": 831300,
+        "gasLimit": 1067224,
+        "transactionHash": "0xbcf99fb6e4c02dc7f66260ed50133483985374ac7ec3c60e7ba6c97925ca7526",
+        "errorMessage": null
+      }
+    },
+    {
+      "label": "deploy:LocalDemoPolicy",
+      "transactionHash": "0xc9e7d19a0715ed4634f8d11366fe360360e495a7f85d48d658c14f8020167e4b",
+      "status": 1,
+      "gasUsed": "479987",
+      "blockNumber": 43975375,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "878376210000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500467-008115530",
+          "result": "SUCCESS",
+          "chargedTinybars": 87837621,
+          "consensusTimestamp": "1796500471.413481104",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500471.413481104",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750985",
+        "gasUsed": 479987,
+        "gasLimit": 621055,
+        "transactionHash": "0xc9e7d19a0715ed4634f8d11366fe360360e495a7f85d48d658c14f8020167e4b",
+        "errorMessage": null
+      }
+    },
+    {
+      "label": "deploy:ContextRegistry",
+      "transactionHash": "0x5181707677017ff5b27ed9b91a942931b2beecc5cc071893258ba19f6f831673",
+      "status": 1,
+      "gasUsed": "722614",
+      "blockNumber": 43975381,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "1322383620000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500475-787674311",
+          "result": "SUCCESS",
+          "chargedTinybars": 132238362,
+          "consensusTimestamp": "1796500482.626521308",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500482.626521308",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750987",
+        "gasUsed": 722614,
+        "gasLimit": 929191,
+        "transactionHash": "0x5181707677017ff5b27ed9b91a942931b2beecc5cc071893258ba19f6f831673",
+        "errorMessage": null
+      }
+    },
+    {
+      "label": "deploy:HederaRiskExecutor",
+      "transactionHash": "0x4b96fbc9f957f1194d37331f19589cdec80aedcaf0cb44a3f17160af9cd8100a",
+      "status": 1,
+      "gasUsed": "1986081",
+      "blockNumber": 43975386,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "3634528230000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500487-638903826",
+          "result": "SUCCESS",
+          "chargedTinybars": 363452823,
+          "consensusTimestamp": "1796500493.436284104",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500493.436284104",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750993",
+        "gasUsed": 1986081,
+        "gasLimit": 2533795,
+        "transactionHash": "0x4b96fbc9f957f1194d37331f19589cdec80aedcaf0cb44a3f17160af9cd8100a",
+        "errorMessage": null
+      }
+    },
+    {
+      "label": "fund:operator",
+      "transactionHash": "0x00bd41e53fa6c0073ade0ee9b678de63d7a24c9d87b90c63395cbe82c7f236c0",
+      "status": 1,
+      "gasUsed": "607856",
+      "blockNumber": 43975391,
+      "gasPrice": "1830000000000",
+      "feeWeibar": "1112376480000000000",
+      "nativeTransactions": [
+        {
+          "transactionId": "0.0.7314364-1796500499-395302051",
+          "result": "SUCCESS",
+          "chargedTinybars": 111237648,
+          "consensusTimestamp": "1796500502.786591104",
+          "type": "ETHEREUMTRANSACTION"
+        }
+      ],
+      "nativeContractReceipt": {
+        "timestamp": "1796500502.786591104",
+        "result": "SUCCESS",
+        "contractId": "0.0.11750995",
+        "gasUsed": 607856,
+        "gasLimit": 783449,
+        "transactionHash": "0x00bd41e53fa6c0073ade0ee9b678de63d7a24c9d87b90c63395cbe82c7f236c0",
+        "errorMessage": null
+      }
+    }
+  ],
+  "model": {
+    "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+    "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+    "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+    "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78"
+  },
+  "route": {
+    "name": "WHBAR_USDC",
+    "id": "WHBAR_USDC_3000",
+    "routeId": "0x7367b2181c7bc3c663f4d1252748d6dd6575d7ed5ff13e7ba1e0f08a046e41e3",
+    "observationVenueId": "0x3c16cb8f7c1e17e0dfd34cf1aa5e28e255dcea86ead3bf2b5cadf8970b5fb265",
+    "tokenIn": "0x0000000000000000000000000000000000003ad2",
+    "tokenOut": "0x0000000000000000000000000000000000001549",
+    "fee": 3000,
+    "amountIn": "10000000",
+    "actionCap": "50000000",
+    "epochCap": "200000000",
+    "approvalThreshold": "30000000",
+    "epochDuration": "3600"
+  },
+  "modelExecutionReady": false,
+  "syntheticOnly": true,
+  "verifiedAt": "2026-12-05T19:55:57.988Z",
+  "differential": [
+    {
+      "score": 304,
+      "words": [
+        "6368006572657034882",
+        "16582487823020838255",
+        "13141427650510461246"
+      ],
+      "hederaRaw": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcc0000000000000000000000000000000000000000000000000000000000000130",
+      "sepoliaRaw": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcc0000000000000000000000000000000000000000000000000000000000000130",
+      "rawMatch": true,
+      "margin": "-52",
+      "actualScore": 304
+    },
+    {
+      "score": 520,
+      "words": [
+        "12809496185393027189",
+        "16936226200542419914",
+        "14451268380699357080"
+      ],
+      "hederaRaw": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000208",
+      "sepoliaRaw": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000208",
+      "rawMatch": true,
+      "margin": "2",
+      "actualScore": 520
+    },
+    {
+      "score": 888,
+      "words": [
+        "12609997595594352507",
+        "17020347433162852635",
+        "17446609453454138702"
+      ],
+      "hederaRaw": "0x000000000000000000000000000000000000000000000000000000000000005e0000000000000000000000000000000000000000000000000000000000000378",
+      "sepoliaRaw": "0x000000000000000000000000000000000000000000000000000000000000005e0000000000000000000000000000000000000000000000000000000000000378",
+      "rawMatch": true,
+      "margin": "94",
+      "actualScore": 888
+    }
+  ],
+  "executorPaused": true,
+  "immutableRoles": {
+    "agent": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+    "operator": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+    "bnn": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+    "registry": "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+    "policy": "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+    "router": "0x0000000000000000000000000000000000159398"
+  },
+  "budget": {
+    "capWeibar": "60000000000000000000",
+    "spentWeibar": "13576019860000000000",
+    "pendingWeibar": "6866822460000000000",
+    "committedWeibar": "20442842320000000000"
+  },
+  "stop": {
+    "label": "operator:associate",
+    "operatorBalanceWeibar": "1000000000000000000",
+    "pendingNonce": 0,
+    "latestNonce": 0,
+    "reservation": {
+      "label": "operator:associate",
+      "address": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+      "nonce": 0,
+      "gasLimit": "1876181",
+      "valueWei": "0",
+      "worstCaseWei": "6866822460000000000",
+      "state": "reserved"
+    },
+    "balanceBelowReservedFee": true,
+    "transactionHash": null,
+    "receipt": null,
+    "reason": "Bounded sender returned unknown outcome. Current 1 HBAR operator balance is below reserved maximum gas liability. No replay, top-up, checkpoint deletion or reservation release performed.",
+    "operatorAccountId": "0.0.11750995",
+    "mirrorAccountTransactions": [
+      {
+        "transactionId": "0.0.7314364-1796500499-395302051",
+        "result": "SUCCESS",
+        "chargedTinybars": 111237648,
+        "type": "ETHEREUMTRANSACTION"
+      }
+    ]
+  },
+  "missing": [
+    "HTS association confirmation",
+    "Local policy installation",
+    "WHBAR bootstrap",
+    "risk/defer context admission",
+    "protected swap receipt and deltas",
+    "native restricted HCS topic and decision/result/fee messages"
+  ]
+}

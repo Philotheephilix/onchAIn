@@ -1,0 +1,61 @@
+{
+  "verificationType": "independent_read_only_live_testnet_recheck",
+  "date": "2026-12-06",
+  "scope": ["BNN twins", "Hedera protective swap", "HCS audit", "Sepolia mirror deployment"],
+  "bnn": {
+    "hedera": "0x7BA5368618a43229d553d5269bA481f5cD2CE0e5",
+    "sepolia": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+    "signature": "evaluate(uint64[3])",
+    "selector": "0xf998e65c",
+    "input": ["0", "0", "0"],
+    "calldataBytes": 100,
+    "margin": -40,
+    "score": 352,
+    "rawReturnsIdentical": true,
+    "inferenceRuntimeBytes": 2239,
+    "inferenceRuntimeKeccak256": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+    "dataRuntimeBytes": 9939,
+    "dataRuntimeKeccak256": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+    "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+    "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+    "correction": "Earlier verifier dynamic-array calldata was invalid for this fixed-array ABI. Its -24/416 result is retracted as an evaluate([0,0,0]) test. Correct fixed-array results are -40/352 on both chains.",
+    "dataVerificationMethod": "Full data-contract runtime retrieved through eth_getCode; model payload is STOP-prefixed bytecode, not storage slots."
+  },
+  "hederaTrade": {
+    "transactionHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+    "status": "SUCCESS",
+    "blockNumber": 43999315,
+    "executor": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+    "inputToken": "0.0.15058",
+    "inputRaw": "10000000",
+    "outputToken": "0.0.5449",
+    "outputRaw": "137535",
+    "chargedTinybars": "1530130700",
+    "method": "Public Mirror Node contract result, child transactions and HTS transfers."
+  },
+  "hcs": {
+    "topicId": "0.0.11760170",
+    "messages": 3,
+    "types": ["decision", "action_result", "expense"],
+    "hashChainVerified": true,
+    "recordHashMethod": "SHA256 of compact lexicographically sorted JSON excluding recordHash",
+    "expenseReceiptHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+    "expenseTinybars": "1530130700"
+  },
+  "sepoliaMirror": {
+    "address": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+    "transactionHash": "0x07b081c84fd696ade8756ecf5ca8b87d57854f3760d5a13137d52e90b1986e88",
+    "status": 1,
+    "runtimeBytes": 23359,
+    "bnnGetterVerified": true,
+    "endpointGetterVerified": true,
+    "deliveryVerified": false
+  },
+  "limitations": [
+    "Finite inference conformance, not all-input equivalence proof.",
+    "Read-only recheck of existing transactions; no new trade was submitted.",
+    "Mirror deployment does not prove LayerZero delivery.",
+    "No public-hosting or end-to-end browser inference claim is made by this report.",
+    "Independent verifier report was corrected before publication; no signer, key or private transaction state was accessed."
+  ]
+}

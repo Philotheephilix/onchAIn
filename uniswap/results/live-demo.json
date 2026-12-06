@@ -1,0 +1,109 @@
+{
+  "executionReady": true,
+  "actor": "0x1000000000000000000000000000000000000001",
+  "artifactFingerprint": "0x8295d977294bb56e212239c3a4bd006def4d7aa1ad1085e4b55b6d019e462eba",
+  "infrastructure": {},
+  "caps": {
+    "initialSupply": "1000",
+    "amount0Max": "100",
+    "amount1Max": "100",
+    "amountIn": "1",
+    "minAmountOut": "1"
+  },
+  "mapping": {
+    "approvedSyntheticVenueScope": {
+      "version": 1,
+      "scopeSha256": "0x29607df1e642e5cf9ac6385ef452ed0280ccd60bcc08f8d23bba336ac91d9d39",
+      "mode": "synthetic_admitted_venue",
+      "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+      "modelExecutionReady": false,
+      "testnetExecutionReady": true,
+      "actor": "0x1000000000000000000000000000000000000001",
+      "hederaAgent": "0x1000000000000000000000000000000000000001",
+      "hederaOperator": "0x1000000000000000000000000000000000000002",
+      "chainIds": [
+        11155111,
+        296
+      ],
+      "maxSepoliaWei": "40000000000000000",
+      "maxHederaTinybars": "6000000000",
+      "reviewEvidencePath": "/var/folders/f3/bq7_vlx936g3p4kxxrc6wh1m0000gn/T/uniswap-retry-dxfukA/TEST-ONLY-REVIEW.json"
+    }
+  },
+  "mode": "sepolia_live_attempt",
+  "complete": false,
+  "deployments": {},
+  "receipts": [
+    {
+      "label": "deploy:tokenA",
+      "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "blockNumber": 1,
+      "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "status": 1,
+      "gasUsed": "100000",
+      "gasPrice": "1",
+      "feeWei": "100000",
+      "contractAddress": "0x2AB44B89e1Ef62b3ae7B0c6bd50688311dFfae13",
+      "logs": [],
+      "explorer": "https://sepolia.etherscan.io/tx/0x0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  ],
+  "swaps": [],
+  "model": {
+    "artifactFileSha256": "bb703bbfb41e544caeacbcb283d98d1317165a9c6c5150123944a4437a4c6aee",
+    "artifactSha256": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+    "corpusCount": 1542,
+    "corpusSha256": "d9ee2460d961bbc6be5cddf559ecf85d92f1e7ec145843cfb5d005924fdf5367",
+    "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+    "dataRuntimeLength": 9939,
+    "dataScope": "synthetic_only",
+    "executionBlockers": [
+      "Reviewed real chain-scoped venue-token mapping unavailable"
+    ],
+    "executionReady": false,
+    "payloadKeccak": "0xb2b1ecb47b624f9d8d3ee3382a0c55d448d6820bbbf3d74b316ba3c005243cd2",
+    "payloadLength": 9938,
+    "payloadOffsets": [
+      0,
+      6144,
+      9216,
+      9232,
+      9744,
+      9936,
+      9938
+    ],
+    "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+    "version": 1,
+    "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78"
+  },
+  "journal": {
+    "chainId": 11155111,
+    "maxTotalWei": "40000000000000000",
+    "maxFeePerGas": "1",
+    "maxGasPerTx": "12000000",
+    "allowExpectedReverts": true,
+    "spentWei": "100000",
+    "pendingWei": "0",
+    "reservedWei": "100000",
+    "records": [
+      {
+        "label": "deploy:tokenA",
+        "address": "0x1000000000000000000000000000000000000001",
+        "nonce": 10,
+        "gasLimit": "130000",
+        "valueWei": "0",
+        "worstCaseWei": "130000",
+        "state": "mined",
+        "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "actualWei": "100000",
+        "status": 1,
+        "blockNumber": "1"
+      }
+    ]
+  },
+  "failure": {
+    "message": "Deployment stopped; inspect redacted checkpoint and reconcile journal before retry",
+    "code": null
+  }
+}

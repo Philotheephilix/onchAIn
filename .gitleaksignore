@@ -35,3 +35,9 @@ layerzero/results/local-proof.json:generic-api-key:46
 layerzero/scripts/deploy-optional-gate.mjs:generic-api-key:7
 layerzero/test/solidity/LayerZero.t.sol:generic-api-key:42
 layerzero/test/solidity/LayerZero.t.sol:generic-api-key:43
+# Deployments/uniswap: public token addresses + HCS topic public submit key (ECDSA_SECP256K1, not a secret)
+deployments/hedera-trade-audit-live.json:generic-api-key:30
+deployments/sepolia-independent-verification.json:generic-api-key:125
+deployments/sepolia-independent-verification.json:generic-api-key:126
+deployments/sepolia-independent-verification.json:generic-api-key:146
+deployments/sepolia-independent-verification.json:generic-api-key:152
