@@ -318,6 +318,12 @@
   100% { stroke-dashoffset: 0; }
 }
 
+.activeNode { animation: pulse 2s ease-in-out infinite; }
+.activeNodeDelay1 { animation: pulse 2s ease-in-out infinite; animation-delay: 0.3s; }
+.activeNodeDelay2 { animation: pulse 2s ease-in-out infinite; animation-delay: 0.6s; }
+.activeNodeDelay3 { animation: pulse 2s ease-in-out infinite; animation-delay: 0.9s; }
+.activeFlow { animation: flowRight 1.5s linear infinite; }
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .track {

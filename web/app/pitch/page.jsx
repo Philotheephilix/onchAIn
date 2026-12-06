@@ -337,9 +337,9 @@ function BNNDiagramSVG() {
           key={`active-${i}`}
           x1={seg.from.x} y1={seg.from.y} x2={seg.to.x} y2={seg.to.y}
           stroke="var(--accent)" strokeWidth="2.5"
-          strokeDasharray="8 8"
+          strokeDasharray="10 10"
           strokeLinecap="round" strokeLinejoin="round"
-          style={{ animation: "flowRight 1.5s linear infinite" }}
+          className={styles.activeFlow}
         />
       ))}
 
@@ -359,12 +359,12 @@ function BNNDiagramSVG() {
               fill="var(--il-kraft)"
               stroke="var(--il-stroke)" strokeWidth="1.3"
               opacity={active ? 1 : 0.85}
-              style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0s" } : undefined}
+              className={active ? styles.activeNode : undefined}
             />
             <text
               x={node.x} y={node.y + 4} fontSize="9" textAnchor="middle"
               fill="var(--il-stroke)" fontFamily="var(--mono), monospace"
-            >u64</text>
+            >uint64</text>
           </g>
         );
       })}
@@ -380,7 +380,7 @@ function BNNDiagramSVG() {
                 cx={node.x} cy={node.y} r={10}
                 fill="var(--il-lav)"
                 opacity={active ? 1 : 0.6}
-                style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0.4s" } : undefined}
+                className={active ? styles.activeNodeDelay1 : undefined}
               />
             </g>
           );
@@ -411,7 +411,7 @@ function BNNDiagramSVG() {
               cx={node.x} cy={node.y} r={10}
               fill="var(--il-mint)"
               opacity={active ? 1 : 0.6}
-              style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0.8s" } : undefined}
+              className={active ? styles.activeNodeDelay2 : undefined}
             />
           </g>
         );
@@ -425,7 +425,7 @@ function BNNDiagramSVG() {
           cx={outputNode.x} cy={outputNode.y} r={24}
           fill="var(--accent)" fillOpacity="0.15"
           stroke="var(--accent)" strokeWidth="2"
-          style={{ animation: "pulse 2s ease-in-out infinite", animationDelay: "1.2s" }}
+          className={styles.activeNodeDelay3}
         />
         <text
           x={outputNode.x} y={outputNode.y + 4} fontSize="11" textAnchor="middle"
