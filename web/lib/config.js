@@ -15,7 +15,7 @@ export const EXPLORER = {
 
 // LIVE (verified on-chain) + TBD (null) contracts.
 export const CONTRACTS = {
-  byteChat: { address: "0x25AbC2998595DE6C465934fd315D57bD89077891", chain: "hedera", live: true },
+  byteChat: { address: "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c", chain: "hedera", live: true },
   riskGuard: { address: "0xA47Fb91738ACb5cDFadB7522FD197F45F96409b2", chain: "hedera", live: true },
   modelStore: { address: "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770", chain: "hedera", live: true },
   modelId: "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",

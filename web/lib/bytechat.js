@@ -92,26 +92,43 @@ export function decodeResult(hex) {
   return { tokenId, logit: Number(logit) };
 }
 
+const HEDERA_RPCS = [
+  RPC.hedera,
+  "https://296.rpc.thirdweb.com",
+];
+let rpcIdx = 0;
+
 async function ethCall(data, signal) {
   const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call",
     params: [{ to: CONTRACTS.byteChat.address, data }, "latest"] });
   let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < HEDERA_RPCS.length; attempt++) {
+    const rpc = HEDERA_RPCS[(rpcIdx + attempt) % HEDERA_RPCS.length];
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 12000);
       if (signal) signal.addEventListener("abort", () => ctrl.abort(), { once: true });
-      const res = await fetch(RPC.hedera, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctrl.signal });
+      const res = await fetch(rpc, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctrl.signal });
       clearTimeout(timer);
-      if (!res.ok) { if ((res.status === 429 || res.status >= 500) && attempt < 2) { await wait((attempt + 1) * 800); continue; } throw new Error("HTTP " + res.status); }
+      if (!res.ok) {
+        if (res.status === 429 || res.status >= 500) {
+          rpcIdx = (rpcIdx + attempt + 1) % HEDERA_RPCS.length;
+          continue;
+        }
+        throw new Error("HTTP " + res.status);
+      }
       const json = await res.json();
-      if (json.error) throw new Error(json.error.message || "RPC error");
+      if (json.error) {
+        const msg = json.error.message || "";
+        if (/rate|limit|throttl/i.test(msg)) { rpcIdx = (rpcIdx + attempt + 1) % HEDERA_RPCS.length; continue; }
+        throw new Error(msg || "RPC error");
+      }
+      rpcIdx = (rpcIdx + attempt) % HEDERA_RPCS.length;
       return json.result;
     } catch (e) {
       if (e.name === "AbortError") throw new Error("CANCELLED");
       lastErr = e;
-      if (attempt >= 2) throw e;
-      await wait((attempt + 1) * 800);
+      if (attempt >= HEDERA_RPCS.length - 1) throw e;
     }
   }
   throw lastErr;
