@@ -42,6 +42,63 @@ const delay = (ms, signal) =>
   });
 
 /* ------------------------------------------------------------------ */
+/*  Latest trade from the Hedera audit log (HCS via Mirror Node)       */
+/*  Same topic + decoding as /demos/ledger.                            */
+/* ------------------------------------------------------------------ */
+
+const TOPIC_ID = CONTRACTS.hcsTopicId ?? "0.0.11760170";
+const MIRROR_URL = `https://testnet.mirrornode.hedera.com/api/v1/topics/${TOPIC_ID}/messages`;
+
+/* Token decimals for the HBAR -> USDC route shown in the receipt. */
+const HBAR_DECIMALS = 8;
+const USDC_DECIMALS = 6;
+
+/** Format an integer base-unit string with the given decimals (no float rounding). */
+function formatUnits(raw, decimals) {
+  if (raw == null || !/^\d+$/.test(String(raw))) return null;
+  const s = String(raw).padStart(decimals + 1, "0");
+  const whole = s.slice(0, -decimals).replace(/^0+(?=\d)/, "");
+  const frac = s.slice(-decimals).replace(/0+$/, "");
+  return frac ? `${whole}.${frac}` : whole;
+}
+
+/** Truncate a hex hash for display: first 10 chars ... last 8 chars */
+function truncHash(h) {
+  if (!h || h.length <= 22) return h ?? "n/a";
+  return h.slice(0, 10) + "..." + h.slice(-8);
+}
+
+/** Fetch the most recent action_result (executed trade) from the HCS audit log. */
+async function fetchLatestTrade(signal) {
+  const res = await fetch(`${MIRROR_URL}?order=desc&limit=100`, { signal });
+  if (!res.ok) throw new Error(`Mirror Node returned ${res.status}`);
+  const data = await res.json();
+
+  for (const m of data.messages ?? []) {
+    let decoded;
+    try {
+      decoded = JSON.parse(atob(m.message));
+    } catch {
+      continue; // not a JSON audit record
+    }
+    if (decoded?.type !== "action_result") continue;
+
+    return {
+      status: decoded.status ?? "n/a",
+      amountIn: formatUnits(decoded.amountIn, HBAR_DECIMALS),
+      amountOut: formatUnits(decoded.amountOut, USDC_DECIMALS),
+      rawAmountIn: decoded.amountIn ?? null,
+      rawAmountOut: decoded.amountOut ?? null,
+      receiptHash: decoded.receiptHash ?? null,
+      timestamp: decoded.timestamp ?? null,
+      consensusTimestamp: m.consensus_timestamp,
+      sequenceNumber: m.sequence_number,
+    };
+  }
+  throw new Error("No executed trade found in the audit log yet");
+}
+
+/* ------------------------------------------------------------------ */
 /*  Original SVG artwork: idle shield motif                            */
 /* ------------------------------------------------------------------ */
 
@@ -309,6 +366,8 @@ export default function AgentDemo() {
   const [verdict, setVerdict] = useState(null);
   const [guardrailsPassed, setGuardrailsPassed] = useState([]);
   const [error, setError] = useState(null);
+  const [trade, setTrade] = useState(null);
+  const [tradeError, setTradeError] = useState(null);
   const abortRef = useRef(null);
   const reducedMotion = useRef(false);
   const hasAutoPlayed = useRef(false);
@@ -328,6 +387,8 @@ export default function AgentDemo() {
     setError(null);
     setVerdict(null);
     setGuardrailsPassed([]);
+    setTrade(null);
+    setTradeError(null);
     const ac = new AbortController();
     abortRef.current = ac;
 
@@ -386,8 +447,16 @@ export default function AgentDemo() {
 
       /* 5 -- trade */
       setStep(STEPS.TRADING);
-      await wait(1200, ac.signal);
+      const [latest] = await Promise.all([
+        fetchLatestTrade(ac.signal).catch((e) => {
+          if (e.name === "AbortError") throw e;
+          return { error: e.message || "Failed to load the latest trade" };
+        }),
+        wait(1200, ac.signal),
+      ]);
       if (ac.signal.aborted) return;
+      if (latest.error) setTradeError(latest.error);
+      else setTrade(latest);
 
       /* 6 -- done */
       setStep(STEPS.DONE);
@@ -405,6 +474,8 @@ export default function AgentDemo() {
     setVerdict(null);
     setGuardrailsPassed([]);
     setError(null);
+    setTrade(null);
+    setTradeError(null);
   }, []);
 
   const replay = useCallback(() => {
@@ -451,7 +522,7 @@ export default function AgentDemo() {
         <header className={s.header}>
           <div className={`${s.headerRow} io-reveal`}>
             <p className="io-eyebrow">Risk-gated agent</p>
-            <NetworkBadge status="sim" />
+            <NetworkBadge status="live" chain="Hedera" />
           </div>
           <h2 className="io-reveal io-reveal-2">
             The agent protects the <em>book</em>.
@@ -461,20 +532,6 @@ export default function AgentDemo() {
             SaucerSwap trade only when the verdict allows.
           </p>
 
-          {/* simulation banner */}
-          <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerIcon} aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M9 5v4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="9" cy="13" r="1" fill="currentColor" />
-              </svg>
-            </span>
-            <span>
-              <strong>HederaRiskExecutor</strong> awaiting deploy — simulated
-              loop, real on-chain BNN verdict.
-            </span>
-          </div>
         </header>
 
         {/* ---- interaction panel ---- */}
@@ -646,7 +703,6 @@ export default function AgentDemo() {
                         </p>
                       </div>
                     ) : (
-                      /* risky -- simulated trade receipt */
                       <div className={`io-card ${s.receiptCard}`}>
                         <div className={s.receiptHeader}>
                           <span className={s.receiptTitle}>Trade receipt</span>
@@ -679,31 +735,62 @@ export default function AgentDemo() {
                               {verdict.score} ({verdictZone})
                             </span>
                           </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Amount In</span>
-                            <span className={s.receiptVal}>
-                              <code>50.00 HBAR</code>
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Amount Out</span>
-                            <span className={s.receiptVal}>
-                              <code>~3.42 USDC</code> (illustrative)
-                            </span>
-                          </div>
-                          <div className={s.receiptRow}>
-                            <span className={s.receiptLabel}>Explorer</span>
-                            <span className={s.receiptVal}>
-                              <AddressRef
-                                label="View on HashScan"
-                                href={EXPLORER.hedera}
-                              />
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className={s.receiptFooter}>
-                          Simulated &mdash; awaiting executor deploy. No real transaction was broadcast.
+                          {tradeError ? (
+                            <div className={s.receiptRow}>
+                              <span className={s.receiptLabel}>Latest trade</span>
+                              <span className={s.receiptVal} style={{ color: "var(--bad)" }}>
+                                Couldn&rsquo;t load from the audit log: {tradeError}
+                              </span>
+                            </div>
+                          ) : trade ? (
+                            <>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Amount In</span>
+                                <span className={s.receiptVal}>
+                                  <code title={`${trade.rawAmountIn} base units`}>
+                                    {trade.amountIn ?? trade.rawAmountIn ?? "n/a"} HBAR
+                                  </code>
+                                </span>
+                              </div>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Amount Out</span>
+                                <span className={s.receiptVal}>
+                                  <code title={`${trade.rawAmountOut} base units`}>
+                                    {trade.amountOut ?? trade.rawAmountOut ?? "n/a"} USDC
+                                  </code>
+                                </span>
+                              </div>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Status</span>
+                                <span className={s.receiptVal}>{trade.status}</span>
+                              </div>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Executed</span>
+                                <span className={s.receiptVal}>
+                                  {trade.timestamp
+                                    ? new Date(trade.timestamp).toLocaleString()
+                                    : trade.consensusTimestamp}
+                                </span>
+                              </div>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Receipt hash</span>
+                                <span className={s.receiptVal}>
+                                  <code title={trade.receiptHash ?? undefined}>
+                                    {truncHash(trade.receiptHash)}
+                                  </code>
+                                </span>
+                              </div>
+                              <div className={s.receiptRow}>
+                                <span className={s.receiptLabel}>Audit log</span>
+                                <span className={s.receiptVal}>
+                                  <AddressRef
+                                    label={`HCS ${TOPIC_ID} #${trade.sequenceNumber}`}
+                                    href={`${EXPLORER.hedera}/topic/${TOPIC_ID}`}
+                                  />
+                                </span>
+                              </div>
+                            </>
+                          ) : null}
                         </div>
                       </div>
                     )}
