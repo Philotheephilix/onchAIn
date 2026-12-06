@@ -35,20 +35,18 @@
       }
     },
     "3_uniswap_guarded_swap": {
-      "status": "DEPLOYED_BYTECODE_VERIFIED",
+      "status": "VERIFIED_3_OUTCOMES",
       "hook": "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080",
       "router": "0x9b269bFea0517CF6576237943C03F53d36Dd1304",
       "tokenA": "see config.js sepoliaTokenA",
       "tokenB": "see config.js sepoliaTokenB",
       "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
-      "bytecode_sizes": {
-        "hook": 7511,
-        "router": 6915,
-        "tokenA": 1723,
-        "tokenB": 1723,
-        "poolManager": 24009
+      "swaps": {
+        "safe": {"tx": "0x82d34b56bc2bc737a9b4f5818bd4aa53481eb5bebe9bcc07e3515e2450a7a096", "status": 1, "block": 12277850, "score": 304},
+        "risk": {"tx": "0x8c2ec9da132152cd297444caa8cf5af3e6b75fe418fc54ca88d3e7d41e982f42", "status": 0, "block": 12277852, "score": 888},
+        "defer": {"tx": "0x039d818eda115ac46e65662bcaa3dae2eea216e5b7bb044425ec1ddcca894ea0", "status": 0, "block": 12277854, "score": 520}
       },
-      "note": "Bytecode verified by independent agent. Fresh swap test still pending."
+      "note": "All 3 outcomes verified on-chain: safe=pass, risk=RiskDenied, defer=RiskDenied"
     },
     "4_hedera_protective_trade": {
       "status": "VERIFIED",
@@ -60,7 +58,7 @@
       "root": "klarityy.eth",
       "subnames": ["risk-bnn.klarityy.eth", "davinci.klarityy.eth"],
       "eac_executed": true,
-      "resolve_test": "pending"
+      "resolve_test": "PASS — 2 models (risk-bnn, davinci), valid directory structure"
     },
     "6_hcs_audit_ledger": {
       "status": "LIVE",
@@ -89,9 +87,12 @@
   },
   "independent_verifications_this_tick": [
     "BNN frozen twins: 3 inputs, identical raw bytes cross-chain, bytecode match",
-    "Uniswap v4: all 5 contracts have deployed bytecode",
+    "Uniswap v4: all 5 contracts have deployed bytecode + 3 swap tx confirmed on-chain",
     "HCS audit: 3 messages, valid JSON, hash-chain present",
-    "LZ OApps: both setupReady=true, validateLocalSetup=true, peers correct"
+    "LZ OApps: both setupReady=true, validateLocalSetup=true, peers correct",
+    "LZ delivery: policy v1 confirmed on Sepolia mirror (tx 0x2840587f)",
+    "ENS: klarityy.eth resolves 2 models, valid directory, model-hash matches BNN",
+    "Guarded swap: safe=pass(0x82d34b56), risk=deny(0x8c2ec9da), defer=deny(0x039d818e)"
   ],
   "commits_this_tick": [
     "e4a7290 — Revert byteChat to V15 (BPE-268 compat), add RPC failover"
@@ -103,10 +104,8 @@
     "Created lz-deliver.mjs script for LayerZero delivery"
   ],
   "next_priorities": [
-    "Verify LZ delivery confirmation on Sepolia mirror (DVN relay pending)",
-    "ENS resolve→schema→inference end-to-end verification",
-    "Fresh Sepolia guarded swap test (actual swap, not just bytecode)",
     "Frontend browser test of all demo pages",
-    "Update stale layerzero-source-live.json and layerzero-mirror-live.json"
+    "Reverse LZ delivery (evidence Sepolia→Hedera) — nice-to-have",
+    "Health-check mode: all demos verified, continue read-only checks"
   ]
 }
