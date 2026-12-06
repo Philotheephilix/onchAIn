@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "role": "independent-ens-url-rebind-review",
+  "reviewer": "Fable 5.2 independent reviewer",
+  "reviewedAt": "2026-12-06T05:39:00Z",
+  "scope": "One input-schema URI rebind within the previously reviewed 28-operation Sepolia ENS record-publication plan. Not a new broad source review or approval of agent EAC execution.",
+  "priorReviewReference": "ad48c80b6b3209ba5, supplied by caller; prior review scope and remaining execution conditions inherited, not independently re-reviewed here",
+  "reportPath": "/Users/I740422/projects/onchAIn/docs/ens-url-rebind-review.md",
+  "approvedPlan": {
+    "chainId": 11155111,
+    "operationCount": 28,
+    "oldOperationsSha256": "0933af1ccb9f8945645c6955cd4efad7b07a0af86f6491144cab4dcccec818d7",
+    "operationsSha256": "f7cc08781601c2ebc698db0f63977a3acb441134e9359726685580a2e1fbae30",
+    "hashRecipe": "SHA256 of UTF-8 JSON.stringify(operations), each ordered operation {index,to:lowercaseAddress,data:ABIEncodedRequest,valueWei:'0'}; topologyRequests then flattened recordPlans requests then rootRequest",
+    "candidatePath": "/Users/I740422/projects/onchAIn/.state/live-demo/ens-publication-candidate-url-rebind.json",
+    "candidateSha256": "0902fd4cb60e4ae609fc135d34938a88e4804b4084c69f614df6872336f3d63e",
+    "originalCandidateSha256": "a6efabd0dd43649e93dc81761f23c91a723a720ef074879e2a9eb21f1474519e",
+    "operationsFileSha256": "85c2a70e61a0520a336a7f7911a7f8f8674f8265a105ca518a5d8e8060810507",
+    "proofFileSha256": "d6626ecff3927ea28303cd39f4e90921f7a0ad35e3f4aef91c164ee52cfb898b",
+    "sourceCoordinatorPath": "/Users/I740422/projects/onchAIn/scripts/live-demo-coordinator.mjs",
+    "sourceCoordinatorSha256": "38b20f3fd7c47ae60d034b884d6b12b5ebaa022ff8549b2a63285a3676c1c995"
+  },
+  "independentVerification": {
+    "method": "Re-encoded both candidate operation arrays using viem encodeFunctionData without executing preparation or broadcaster scripts; compared all operations and decoded changed multicall/setText with independently declared ABI; exact anonymous fetches with redirects rejected; GitHub API exact commit and ref checks.",
+    "changedOperationIndexes": [10],
+    "unchangedOperations": 27,
+    "allTargetsAndValuesUnchanged": true,
+    "onlyCandidateChanges": ["recordPlans[0].records.input-schema", "recordPlans[0].requests[4].args[0][0]"],
+    "changedCall": {
+      "outerFunction": "multicall",
+      "innerFunction": "setText",
+      "innerCallCount": 1,
+      "to": "0x5290fc6cb495bc03a91fc2e5b4a1bf18362d9080",
+      "valueWei": "0",
+      "name": "risk-bnn.onchainai.eth",
+      "dnsNameHex": "0x087269736b2d626e6e096f6e636861696e61690365746800",
+      "key": "input-schema",
+      "oldCommitComponent": "2ae902a4e6477293508c7d8d5dd8dfc4240384a0",
+      "newCommitComponent": "2ae902a4e6477293508c7d8d5dd8dfc4240384a",
+      "descriptorSha256": "7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399"
+    },
+    "all14CandidateSourcePinsMatch": true,
+    "githubCommitResolution": {
+      "endpoint": "https://api.github.com/repos/Philotheephilix/onchAIn/commits/2ae902a4e6477293508c7d8d5dd8dfc4240384a",
+      "httpStatus": 200,
+      "resolvedCommit": "2ae902a4e6477293508c7d8d5dd8dfc4240384a0",
+      "exactHeadsRefHttpStatus": 404,
+      "exactTagsRefHttpStatus": 404,
+      "finding": "Successfully resolves unique commit abbreviation at review time, not an existing branch or tag. Descriptor content SHA256 remains mandatory; no claim of permanent hosting availability."
+    },
+    "anonymousFetchStartedAt": "2026-12-06T05:37:13.628Z",
+    "allSevenExactResourceUrisFetched": true,
+    "resourceUriSource": "/Users/I740422/projects/onchAIn/.state/live-demo/ens-url-rebind-proof.json resources[].uri, bound by proofFileSha256 above",
+    "resources": [
+      {"file":"bnn-input.json","status":200,"bytes":1831,"sha256":"7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399"},
+      {"file":"bnn-output.json","status":200,"bytes":285,"sha256":"efd6bfa1e1a38dfd64c5e6d8db107c47f680fa02d3920d1415b57ebddadf613c"},
+      {"file":"model-node.json","status":200,"bytes":564,"sha256":"41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e"},
+      {"file":"riskguard-canonical.json","status":200,"bytes":14566,"sha256":"c7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001"},
+      {"file":"bytechat-input.json","status":200,"bytes":3204,"sha256":"8759b612716aad58157f65f534de85606ddca8306ac67721e8eea2e82b119828"},
+      {"file":"bytechat-output.json","status":200,"bytes":291,"sha256":"a50c78083c0619c72fb3900bc5a0ef368bec1a02d56856dfb1b8db128f327557"},
+      {"file":"bytechat-v20-payload.bin","status":200,"bytes":64000,"sha256":"8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270"}
+    ],
+    "allResourcesNoRedirectAndExactLocalBytes": true,
+    "retainedDirectory": "risk-bnn.onchainai.eth on Sepolia and Hedera testnet; bytechat.onchainai.eth V20 on Hedera testnet",
+    "agentEacGrantsIn28Operations": 0
+  },
+  "mandatoryBroadcasterPreSendChecks": [
+    "Rehash candidate, ordered operation plan and coordinator against this certificate; retain all 14 source pins. Only the exact 28 ordered zero-value operations are covered.",
+    "Fresh chainId 11155111 and root owner/authorized role reads; signer address derived privately must equal actual owner 0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305. Reviewer did not read or verify any key.",
+    "Fresh latest and pending nonce both 36 before first operation; hold exclusive owner nonce lane and durable ENS checkpoint. Any unexplained nonce, pending reservation, checkpoint or receipt stops rather than retries.",
+    "Fresh root resolver remains 0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD, root subregistry absent, root ownership/expiry/authority valid; planned proxy addresses 0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080, 0x8f6De5735C32458D8560BCceC249f0F42dC357ab and 0x11800e11F25C33453CB458fA499E94685dCbAd6f have no deployed code before initial deployment. No root resolver replacement or root registration.",
+    "Reuse existing shared .state/live-demo budget journal, never reset. Reconcile spent plus pending liabilities against cumulative maxTotalWei 40000000000000000; fresh fee/gas/balance checks and bounded reservation before every send, receipt persistence before next send.",
+    "Preserve operation ordering and post-deployment owner/role/address checks. On changed state or hash stop and reconcile, do not broaden this gate or silently regenerate calldata."
+  ],
+  "restrictions": [
+    "PASS clears only the URI-rebind/hosting review condition. It is factual independent review evidence, not a cryptographic signature or proof of completed broadcast.",
+    "Original candidate readiness flags and resource 404 observations are historical and intentionally unchanged; fresh independent HTTP evidence here supersedes only that hosting observation, not live authority, nonce or budget checks.",
+    "No agent funding, permission grant/revoke, EAC exercise, production-readiness, hosted-browser or post-publication inference success is certified. Missing EAC/browser phase does not fail this narrow record-publication gate.",
+    "No source edit, signing, broadcast, Git operation or secret read was performed."
+  ]
+}
