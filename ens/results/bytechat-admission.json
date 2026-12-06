@@ -1,0 +1,51 @@
+{
+  "broadcasts": false,
+  "model": "ByteChatV20",
+  "address": "0x25AbC2998595DE6C465934fd315D57bD89077891",
+  "artifactSha256": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+  "artifactRecipe": "64-byte validated export header + three STOP-stripped immutable chunks",
+  "runtimeHash": "0xf707cd71958bcf6f8cb0499795dcf9ce79e621d8dc98359ac5e21297b5356661",
+  "chunks": [
+    {
+      "address": "0x3c5b83a852D0Bf94E3E9e7c68CD65424c65E4218",
+      "runtimeHash": "0xa898dc6bf9302bf45cbe82a22597b476f7dc267114546bb6da1a46ba8075a076",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk0",
+      "hashGetter": "chunk0Hash"
+    },
+    {
+      "address": "0x0A63a9E74E280a7f5895550A4379Ee4bEeEe404c",
+      "runtimeHash": "0xf06021721a9bbaedfa272b769638a50ee5e02892aa01c779aba6ae5f5e627413",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk1",
+      "hashGetter": "chunk1Hash"
+    },
+    {
+      "address": "0xFB23ed8197D0D0408f4ed5E7c05788F3eD182584",
+      "runtimeHash": "0xf91b6b1b8f45ef8d672a6499e6f6bbad8b5950b9e04e020a23a645840bf00526",
+      "payloadOffset": 1,
+      "payloadLength": 21312,
+      "addressGetter": "chunk2",
+      "hashGetter": "chunk2Hash"
+    }
+  ],
+  "tokenizerSource": "export training tokenizer.json (symlink target), not tokenizer_v11_crypto",
+  "tokenizerSha256": "0x9140b171a6a01d84d488b0c4e6bd8bf30d42ee2e009d8ce962aaba7b5e2876c0",
+  "headerBinding": "Header validated at construction but not stored; historical successful constructor and source required for full code provenance",
+  "schemasHosted": false,
+  "call": {
+    "status": "success",
+    "chainId": 296,
+    "blockNumber": "43972776",
+    "blockHash": "0xee6c76681099cc4ba997c59ba7560346ed3ff0ded9c7e34d1d654ac848a0f392",
+    "calldata": "0x4779afa6000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000100100110146003601310105014300020000000000000000000000000000000000",
+    "rawReturn": "0x0000000000000000000000000000000000000000000000000000000000000164000000000000000000000000000000000000000000000000000000000000b8c5",
+    "token": "356",
+    "logit": "47301",
+    "text": "The ",
+    "prompt": "What is Bitcoin?",
+    "history": "0x01001101460036013101050143000200"
+  }
+}
