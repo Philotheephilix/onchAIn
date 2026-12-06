@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as prep from '../scripts/prepare-exact-live-eac.mjs';
+test('recognized mirror append recovery accepts only both72 and rejects matching73',()=>{assert.equal(typeof prep.validateMirrorRecoveryNonce,'function');prep.validateMirrorRecoveryNonce(72,72);assert.throws(()=>prep.validateMirrorRecoveryNonce(73,73));assert.throws(()=>prep.validateMirrorRecoveryNonce(72,73));});

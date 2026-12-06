@@ -1,0 +1,34 @@
+{
+  "scope": "ens-eac-combined-mirror-recovery-source",
+  "reviewerModel": "fable",
+  "verdict": "FAIL",
+  "reviewedAt": "2026-12-06T10:58:23.403Z",
+  "sourceHashes": {
+    "scripts/live-demo-coordinator.mjs": "0xf3fa0ecee47103ff4d339dbfece64027e3395ecb3a062cb6c89fb2c022ac6a34",
+    "scripts/testnet-authority.test.mjs": "0x14942f84bfb704908771459fd241e040ec63671cd4b374dd95f2baa11c60f935",
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x4ec61a2d0ca4806ef9883593f2a770334ee5cadbb2391009d23d662191197bd5",
+    "ens/scripts/execute-live-eac.mjs": "0xf0146bdf1e226b7cf11432622f93eccf53b9d8840ab657355428f49325bb5d34"
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "file": "ens/scripts/execute-live-eac.mjs",
+      "line": 168,
+      "title": "Production initial preflight still rejects the required58 baseline",
+      "detail": "Initial preflight enforces need(records.length===57,'Initial prefix length') after matching the reviewed prefix. executeReviewedEac calls this preflight before openEnsEacJournal and again before loading model signers; CLI also calls it. Thus an exact valid58 mirror recovery candidate cannot reach the new shared57/58 interface.",
+      "requiredChange": "Replace obsolete fixed57 execution-baseline guard with validation of the exact reviewed57/recognized58 execution prefix, keeping original fence57 identity separate. Add executable preflight coverage for valid58 and rejection of arbitrary58/59."
+    }
+  ],
+  "verification": {
+    "focusedTestsPassed": 5,
+    "focusedTestsFailed": 0,
+    "reproduction": "Actual source guard located and rejection of length58 independently reproduced offline; caller regression only checks source field strings and misses this condition."
+  },
+  "limitations": [
+    "Active full10 manifest attestation withheld.",
+    "No financial/execution approval, production keys, journals or live actions.",
+    "Full author suites not independently rerun."
+  ],
+  "financialApproved": false,
+  "executionApproved": false
+}

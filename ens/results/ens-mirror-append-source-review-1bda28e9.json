@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "ens-eac-recognized-mirror-append-source",
+  "reviewerModel": "fable",
+  "verdict": "PASS",
+  "independent": true,
+  "reviewedAt": "2026-12-06T10:49:14.547Z",
+  "sourceHashes": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x1bda28e9ed606be0682b0c18a4e5ad066bcbfd750616115abfd8a97cc4ac9013",
+    "ens/test/eac-mirror-nonce.test.mjs": "0x3eea483b01f4db94ff19e050407985c79b8ac9659303a71754a035fad41395cc",
+    "ens/test/eac-mirror-append.test.mjs": "0xcbc670fb6c861584712a4b11a512154b6dee57f522a1a0dea03612aadd5a3075"
+  },
+  "findings": [],
+  "resolvedFinding": "Recognized append owner nonce guard now requires latest===72 and pending===72 before assigning startingNonces and constructing authority envelopes.",
+  "reviewBoundary": "Bounded ENS mirror-append source rereview, not a complete active manifest attestation.",
+  "verified": [
+    "Original57 prefix hash retained; only one recognized mined nonce71 mirror row yields baseline58.",
+    "Actual proposeCandidateRevision append-path owner loop invokes validateMirrorRecoveryNonce before envelope construction.",
+    "Matching73 and mixed72/73 reject; both72 accepts."
+  ],
+  "localVerification": {
+    "verdict": "PASS",
+    "testsPassed": 4,
+    "testsFailed": 0,
+    "tests": [
+      "ens/test/eac-mirror-nonce.test.mjs",
+      "ens/test/eac-mirror-append.test.mjs",
+      "ens/test/eac-source-only-clone.test.mjs",
+      "ens/test/eac-revision-source-binding.test.mjs"
+    ]
+  },
+  "supersedesFindingIn": "ens/results/ens-mirror-append-source-review-a4a73370.json",
+  "financialApproved": false,
+  "executionApproved": false,
+  "exactCandidateApproved": false,
+  "limitations": [
+    "No final ten-source attestation; shared coordinator changes remain outside this bounded rereview.",
+    "No live proposal, eligibility or production-state verification.",
+    "Author full99/typecheck results not independently rerun.",
+    "No source edits, production keys, candidate/journal mutation, signing or broadcasts."
+  ]
+}

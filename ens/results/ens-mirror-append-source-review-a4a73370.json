@@ -1,0 +1,34 @@
+{
+  "scope": "ens-eac-recognized-mirror-append-source",
+  "reviewerModel": "fable",
+  "verdict": "FAIL",
+  "reviewedAt": "2026-12-06T10:47:10.209Z",
+  "sourceHashes": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0xa4a73370afb19f125d1b4fd31873c51f7a08fdc2a970e9d3a0573469fa70bc3a",
+    "ens/test/eac-mirror-append.test.mjs": "0xcbc670fb6c861584712a4b11a512154b6dee57f522a1a0dea03612aadd5a3075",
+    "ens/test/eac-capability.test.mjs": "0xabb5edce654956710ff85d7ade36414cf6d72dc4e4aaa707bc00ccde93dc91fb"
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "ens/scripts/prepare-exact-live-eac.mjs",
+      "line": 120,
+      "title": "Recognized mirror append does not enforce next owner nonce72",
+      "detail": "Append validation constrains the newly recognized row to nonce71, but proposal accepts any equal latest/pending owner nonce and passes it into authorityEnvelopePlan. A live owner nonce73 or later is accepted with the same 58-row journal. This does not enforce the requested exact new58 baseline plus nonce72 bound.",
+      "requiredChange": "For the recognized append path, require owner latest and pending nonce72 before producing the revised candidate; add a rejection regression for matching nonce73."
+    }
+  ],
+  "verification": {
+    "focusedTestsPassed": 3,
+    "focusedTestsFailed": 0,
+    "additionalOfflineChecks": "Five membership/status/chain/fee/gas mutations rejected. Authority plan binds 58 rows and supplied nonce72, but also accepts nonce73; source trace confirms no proposal guard."
+  },
+  "limitations": [
+    "Bounded ENS-only source review; no final ten-source attestation while shared sources change.",
+    "Financial and execution approval withheld.",
+    "No source edits, keys, candidate/journal writes, signing or broadcasts.",
+    "Capability test inspected, not run: full file includes temporary journal writes and production journal reads. Author full-suite/typecheck results not independently claimed."
+  ],
+  "financialApproved": false,
+  "executionApproved": false
+}

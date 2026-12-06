@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "ens-eac-authority-finalization-source",
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "financialBinding": "pending",
+  "reviewer": "Fable 5.2",
+  "reviewerModel": "fable",
+  "role": "independent-implementation-review",
+  "reviewedAt": "2026-12-06T08:59:50.701Z",
+  "sourceSha256": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x18a7a8c9f7126d536d061a1ebf34c6ae012d907541e91002fec046d70561acdf",
+    "ens/test/eac-preparation-recovery.test.mjs": "0x3fddf47861f63df094299dc07657965b46ff40ed765b5f5a3a3ca54d163e0e44"
+  },
+  "authoritySourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "0x4b1406fbecb6fa44bfaa5dbbecb924b6dca0617df60aaa924eeb4baecdf4f913",
+    "scripts/testnet-authority.test.mjs": "0x6abd13e0c6f6ebf7567f7f6e3bbf809e4400c7a688b691b16a02b3f6265258f7",
+    "docs/testnet-authority-amendment.md": "0x4ae15d33199210ca97cc3bd1c6b362543523febeef6155ad451b93826a27a79c",
+    "docs/testnet-authority-spec-review.json": "0x606eec27bfe8f8ab43e018dd5efa7587df75757e71281cde737c1d91dffa7f64",
+    "ens/scripts/execute-live-eac.mjs": "0x48c9d5c59231271fb602301a85f24a1f222762cb54d4c3e780617c88738a279d",
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x18a7a8c9f7126d536d061a1ebf34c6ae012d907541e91002fec046d70561acdf",
+    "ens/src/eac-execution-core.mjs": "0x9fa6008113eb501e2085158228c0047a23a3557641d999bfe2655288d091d1a5",
+    "ens/src/publish.mjs": "0x3f88977e9eaa5f854eaf6b197931631abacba561800745bbb54b3669bc97068d",
+    "ens/package.json": "0x4006764b13e8c72c624966443587d09bd300684e92afd20a49265a20574cb26a",
+    "ens/package-lock.json": "0x81032c577fd3314d2374b0706e6ac090e1b21fe85589e0f7caf68b5acec85ae4"
+  },
+  "findings": [],
+  "verification": {
+    "pinnedRecoveryTests": { "passed": 2, "failed": 0 },
+    "isolatedTemporaryChecks": { "passed": 20, "failed": 0 },
+    "checked": [
+      "Recovery defaults read-only and preserves candidate bytes.",
+      "Finalization permits only the missing authority-plan filename, uses exclusive create with mode 0600, and retains an existing output.",
+      "Recovery checks exact candidate, protocol, preparer source, authority source manifest, review identity/scope/verdict, and current accounting hashes.",
+      "Recovery never invokes modelKeys or generates keys.",
+      "Protocol validator rejects wrong chain/network/gas, invalid timestamps, future timestamps, and stale evidence.",
+      "Fresh preparation validates protocol, obtains authority source pins, and rejects an existing authority output before writing candidate bytes."
+    ]
+  },
+  "executionApproved": false,
+  "candidateFinancialStateApproved": false,
+  "productionStateRead": false,
+  "limitations": [
+    "Bounded source-only recovery review; authority manifest entries are current pins, not a broad re-review of all listed sources.",
+    "No live budget, keys, production candidate/intents, or journal read or changed; no Git commands, broadcasts, or delegated work.",
+    "Temporary synthetic fixtures only; successful fixture finalization does not authorize production finalization.",
+    "After Hedera completes, an exact recovery request requires a separate independent candidate/protocol/current-accounting binding gate. This source review cannot satisfy the ens-eac-authority-finalization gate.",
+    "Existing stale candidate financial state is not approved. Accounting drift requires a fresh reviewed rebind."
+  ]
+}

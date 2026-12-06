@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "reviewer": "Fable",
+  "reviewerModel": "fable",
+  "role": "independent-implementation-review",
+  "independent": true,
+  "reviewedAt": "2026-12-06T09:58:28Z",
+  "scope": "ens-eac-revision-one-source-integration",
+  "verdict": "PASS",
+  "sourcePASS": true,
+  "financialPending": true,
+  "liveFinancialApproved": false,
+  "sourceHashes": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0xe73833a9854f145bef516a6a86255989451ca9ff1177985f1dd17e36b19fa8a2",
+    "ens/scripts/execute-live-eac.mjs": "0xdcf74f827708d6f707330a67bb07e3ab7cc5ef0501591751ccba22118dff6a1f",
+    "ens/test/eac-candidate-revision.test.mjs": "0x7073d2681809b22a90469e15ee0788baf72093ffa57eaa0ac4c71e2f55cd3f40",
+    "ens/test/eac-revision-source-binding.test.mjs": "0x4a4a074cbb76f2a1d7f547cb01a721af0bfc4d15928ffa38add294a3da7c4434"
+  },
+  "findings": [],
+  "closure": [
+    "Prior stale preparation-pin blocker closed: revision proposal binds the current authority source manifest to a separately reviewed ens-eac-revision-source artifact and its exact byte hash.",
+    "Original preparation source pins and review remain nested historicalPreparation evidence; active sourceHashes and revisionSourceHashes use current pins, and the production evidence domain is recomputed.",
+    "Production validateExecutionBinding calls validateRevisionSourceBinding for the active schema, review byte hash, matching manifests and actual source files, with no historical-review fallback.",
+    "Earlier focused revision review checked refreshed fee/funding arithmetic, fixed revision-1 filenames, exclusive 0600 creation, historical candidate preservation and separately gated authority finalization. This recheck is limited to the prior binding blocker and positive regression coverage."
+  ],
+  "localVerification": "PASS",
+  "verification": {
+    "currentPositiveBindingTestsRun": 1,
+    "currentPositiveBindingTestsPassed": 1,
+    "priorRevisionMissingInputTestsPassed": 3,
+    "positiveCoverage": "Actual new preparer/executor file hashes accepted; old pins preserved as history; stale active candidate or review pins rejected.",
+    "fullSuiteAndTypecheck": "Author reports 95 tests and typecheck PASS; not independently rerun.",
+    "fullFinancialBindingOrLiveProposalRun": false
+  },
+  "limitations": [
+    "Source integration approval only; not an ens-eac-revision-source active full-manifest attestation and not exact-proposal, authority-plan or financial execution approval.",
+    "Shared coordinator/Hedera filename contract and changing HCS sources remain outside this gate. Fresh independent combined review and a fixed complete source manifest are still required.",
+    "No stale proposal, including the previously identified f330 proposal, is approved.",
+    "No production keys or live journal accessed; no Git operations, source fixes, delegation or broadcasts performed."
+  ]
+}

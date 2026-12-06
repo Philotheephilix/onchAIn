@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import crypto from 'node:crypto';
+import {ethers} from '../../uniswap/deploy/live-demo.mjs';import {createOfflineHarness} from './eac-offline-harness.mjs';import {createEacCore,createEacRuntime,runtimeContextId} from '../src/eac-execution-core.mjs';
+const sha=x=>'0x'+crypto.createHash('sha256').update(x).digest('hex');
+test('sealed domain validates real fixture bytes and rejects foreign clone/proxy/drift without PASS',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'ens-domain-')),state=path.join(root,'state');fs.mkdirSync(state,{mode:0o700});
+ try{const wallet=n=>new ethers.Wallet(ethers.toBeHex(n,32)),owner=wallet(101n),agents=[wallet(102n),wallet(103n)];const options={temporaryRepositoryRoot:root,temporaryStateDir:state,localProvider:{},resolutionClient:{},clock:()=>100000,syntheticOwnerSigner:owner,syntheticAgentSigners:agents,resolvers:[wallet(104n).address,wallet(105n).address],rootResolver:wallet(106n).address,subregistry:wallet(107n).address};
+ const harness=createOfflineHarness(options);fs.writeFileSync(path.join(root,'source.mjs'),'offline source');fs.writeFileSync(path.join(state,'evidence.offline-fixture.json'),'offline evidence');
+ const gate={evidenceDomain:harness.evidenceDomain,fixtureOnly:true,expectedGateOutcome:'AUTHORIZED_FIXTURE',reviewedAt:new Date(100000).toISOString(),sourceHashes:{'source.mjs':sha('offline source')},evidenceHashes:{'evidence.offline-fixture.json':sha('offline evidence')}};const file=path.join(state,'gate.offline-fixture.json');fs.writeFileSync(file,JSON.stringify(gate),{mode:0o600});
+ assert.throws(()=>harness.runReviewShapedFixture(file),/Exact candidate shape/);assert.throws(()=>createEacCore({}));assert.throws(()=>createEacCore(new Proxy({},{})));
+ for(const changed of [{...gate,verdict:'PASS'},{...gate,evidenceDomain:{...gate.evidenceDomain,kind:'PRODUCTION'}},{...gate,evidenceDomain:{...gate.evidenceDomain,contextId:'0x'+'00'.repeat(32)}}]){fs.writeFileSync(file,JSON.stringify(changed));assert.throws(()=>harness.runReviewShapedFixture(file));}
+ fs.writeFileSync(file,JSON.stringify(gate));fs.writeFileSync(path.join(root,'source.mjs'),'changed');assert.throws(()=>harness.runReviewShapedFixture(file),/Source drift/);
+ await assert.rejects(harness.runBoundedFixture({}));
+ const fields={evidenceDomain:{kind:'PRODUCTION'},repositoryRoot:root,stateDir:state,chainId:11155111,owner:owner.address,modelAgents:agents.map(s=>s.address),modelNames:['risk-bnn.onchainai.eth','bytechat.onchainai.eth'],resolvers:options.resolvers,rootResolver:options.rootResolver,subregistry:options.subregistry,rpcProvider:{},resolutionClient:{},clock:()=>100000,credentials:()=>{throw Error('keys inaccessible');}};fields.evidenceDomain.contextId=runtimeContextId(fields);assert.throws(()=>createEacRuntime(fields),/Fixed production actors/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "reviewer": "Fable",
+  "reviewerModel": "fable",
+  "independent": true,
+  "reviewedAt": "2026-12-06T08:38:23Z",
+  "scope": "ens-eac-execution-source-canonical-restoration-preservation-gap-closure",
+  "verdict": "PASS",
+  "sourcePASS": true,
+  "liveFinancialApproved": false,
+  "sourceHashes": {
+    "ens/scripts/execute-live-eac.mjs": "0x48c9d5c59231271fb602301a85f24a1f222762cb54d4c3e780617c88738a279d",
+    "ens/src/eac-execution-core.mjs": "0x9fa6008113eb501e2085158228c0047a23a3557641d999bfe2655288d091d1a5",
+    "ens/test/eac-offline-harness.mjs": "0xb025bf29577006065650df8cb1b5764445716c31a98945cf35c61bbce1f99445",
+    "ens/test/eac-accepted-signing.acceptance.mjs": "0xcdf2b9063be29e52859d68d8e0774bfe5203c3a53c4f00760585e15cd6b9f88e",
+    "ens/test/execute-live-eac.test.mjs": "0xd7b4716c5a668c10a1fbdad79c034206466de50b43cf9dcc210d80a5edf17837",
+    "ens/test/eac-review-regressions.test.mjs": "0x455c3766904ad4f07d679d278a15adcad80fcc0d729bfd344153f243870164a6",
+    "ens/test/eac-domain.test.mjs": "0xf9717fb62e0eb4932a761a1e8b84af525e31d455ffc98d7e47957d28cb810612",
+    "ens/test/eac-capability.test.mjs": "0x8ac75b58b1551c5c8d7ccec6c7587dba02a59d3c5581a47610d03a1ec9882a8a"
+  },
+  "findings": [],
+  "closure": [
+    "Production recordsAndAuthority and synthetic fixture now call the same verifyModelState implementation from the same executeEacMission loop.",
+    "Shared validator checks exact canonical/test version transitions before restoration can be marked verified; reads effective own version role and exact raw roles for all specified resources across root and both model resolvers.",
+    "Shared preservation equality validator reads fixture root ten text records, nine non-version text records per child and both chain address records per child. Fixture supplies actual resolver RPC reads, not predetermined success.",
+    "Synthetic actor/topology substitutions remain explicit and do not require production secrets. Production financial binding and fresh candidate approval remain separate."
+  ],
+  "localVerification": "PASS",
+  "verification": {
+    "independentlyRunFocusedRegressionTests": 17,
+    "passed": 17,
+    "failed": 0,
+    "currentForkAcceptanceIndependentlyRerun": false,
+    "forkRerunOmissionReason": "Current fixture reads the live budget journal; this review explicitly forbids accessing production journal state.",
+    "coordinatorReportedNotIndependentlyReproduced": "Same-loop twelve signed transactions/thirty checks acceptance, 89 tests and typecheck PASS."
+  },
+  "limitations": [
+    "Narrow source review closes the previously identified canonical-version/preservation callback gap, not a new broad audit or blanket equivalence certification of every synthetic gate predicate.",
+    "Shared coordinator and its separately changing funding extension are excluded from this approval; fresh independent combined dependency review is still required.",
+    "No production keys, signed intents or journal read; no Git operation or network broadcast performed by this review.",
+    "No live execution authorization, fresh staged-evidence certification, exact-candidate financial approval or final on-chain proof is granted."
+  ]
+}

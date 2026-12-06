@@ -2,6 +2,17 @@
 
 Status: specification for independent Fable review; NOT broadcast approval. No executor implementation authorized until spec PASS.
 
+## Authority addendum — user-authorized uncapped testnet continuation
+
+This addendum supersedes prior self-imposed **0.04 ETH mission**, **1 gwei fee**, **200000 setter gas** and similar administrative spending/gas ceilings in this specification. Historical figures and candidate hashes below remain audit evidence, not renewed limits. User explicitly authorized testnet continuation without these spend caps. Testnet-only chain11155111, network gas limits, finite exact transaction envelopes, balance solvency, secrets, source/intent identity, one wire attempt and no blind retry remain mandatory.
+
+A fresh reviewed twelve-operation plan supplies finite gasLimit/maxFee/maxPriority/value for each actor, measured in current staged canonical state. Setters use ceil(estimate*1.2)+10000 within current network block/transaction constraints; empty-calldata funding to an independently verified EOA is exactly21000 gas, no setter buffer. Funding equals the agent's exact reviewed write-fee liability minus available balance where positive. All actor balances must cover remaining exact liabilities, including owner's restoration; fee/gas/value changes require fresh candidate/envelope/source review, never silent increases. No infinity/sentinel budget or arbitrary transaction authority.
+
+Whole-mission accounting is retained: all historical spent, unresolved bounds (including nonce51 hold23902420868wei), current reservations and remaining unreserved exact-plan fees/values count. Any migration of persisted maxTotalWei must be explicit, separately reviewed and atomic under the existing budget lock: preserve every chain/history record verbatim, bind old/new finite ledger ceiling, plan/source/evidence hashes and migration reason. New finite ledger ceiling is historical liabilities plus the finite approved remaining plan, supported by actor balances/network bounds; it is an accounting envelope, not a reinstated user spend cap. Never reset ledger, release holds, overwrite another chain's concurrent state or count funding twice. Shared authority migration belongs to the coordinated shared-sender owner; ENS must wait for handoff and reviewed API.
+
+Gate limited to material financial authority and concrete correctness/security: narrow independent Fable addendum/test-boundary review -> implementation and focused independent source/local verification -> fresh exact candidate/source checks -> authorized testnet execution. Cosmetic changes do not add gates. Existing user's execution authorization is retained; review artifacts cannot fabricate it or claim success without receipts/checks/restoration proof.
+
+
 ## Goal and scope
 
 Execute only the exact reviewed Sepolia EAC candidate's 12 transactions and 30 state-timed read-only negative checks. Produce independently verifiable receipts, effective permissions, protected-record preservation and canonical version restoration. No deployments, root resolver grants, registry changes, model/web edits, native transactions, arbitrary calls or generic signing interface.

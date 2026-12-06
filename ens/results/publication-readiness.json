@@ -1,0 +1,181 @@
+{
+  "generated": "2026-12-06T00:30:00.000Z",
+  "broadcasts": false,
+  "publicationReady": true,
+  "sourceReady": true,
+  "assetCommit": "3be921dd419a3e5fffae84039c7b3199f8b4e299",
+  "assetBase": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/3be921dd419a3e5fffae84039c7b3199f8b4e299/ens/public/schemas",
+  "descriptorCommit": "{DESCRIPTOR_COMMIT}",
+  "descriptorBase": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas",
+  "models": {
+    "riskguard-bnn": {
+      "artifactSha256": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+      "executionReady": false,
+      "executionBlocker": "Reviewed real chain-scoped venue-token mapping unavailable",
+      "codec": "uint64x3-v1",
+      "functionName": "evaluate",
+      "twins": {
+        "11155111": {
+          "label": "Sepolia",
+          "inferenceAddress": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+          "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+          "dataAddress": "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF",
+          "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+          "dataPayloadLength": 9938,
+          "deployTxHash": "0xf22ff47c1749d1c3a06a8ab7329f90eb87094549eff398a442ec40d8643e37dd",
+          "dataTxHash": "0x40453357a2261caf2077b75afa26ba62b3abfe81ba0fdb97df0b32e0ae009aa0",
+          "modelHashGetter": "modelHash",
+          "schemaHashGetter": "schemaHash",
+          "codeVerified": true
+        },
+        "296": {
+          "label": "Hedera Testnet",
+          "inferenceAddress": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+          "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+          "dataAddress": "0x49FE68f54FDcdB4E55f982a85d069CdC4fb881ae",
+          "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+          "dataPayloadLength": 9938,
+          "deployTxHash": "0xbcf99fb6e4c02dc7f66260ed50133483985374ac7ec3c60e7ba6c97925ca7526",
+          "dataTxHash": "0x5ce76a9a27fb00e26e81f6b87536b62eb03ca9689a29bec476b67550bfbb6188",
+          "modelHashGetter": "modelHash",
+          "schemaHashGetter": "schemaHash",
+          "codeVerified": true
+        }
+      },
+      "descriptors": {
+        "bnn-input.json": {
+          "sha256": "7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399",
+          "artifactUri": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/3be921dd419a3e5fffae84039c7b3199f8b4e299/ens/public/schemas/riskguard-canonical.json#sha256=c7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+          "selfUrl": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bnn-input.json"
+        },
+        "bnn-output.json": {
+          "sha256": "efd6bfa1e1a38dfd64c5e6d8db107c47f680fa02d3920d1415b57ebddadf613c",
+          "selfUrl": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bnn-output.json"
+        }
+      },
+      "assets": {
+        "bnn-abi.json": "7627bf6ffa89c2f4165a8fdc6c965fdbd64d1b50ae28eda924ffd850147e2328",
+        "bnn-feature-schema.json": "51c128a1312ff23c1dbf536dd39203f14f2c1db4e9ea52ba13478ef8d7082ff3",
+        "riskguard-canonical.json": "c7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001"
+      }
+    },
+    "bytechat-v20": {
+      "artifactSha256": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+      "runtimeHash": "0xf707cd71958bcf6f8cb0499795dcf9ce79e621d8dc98359ac5e21297b5356661",
+      "tokenizerSha256": "0x9140b171a6a01d84d488b0c4e6bd8bf30d42ee2e009d8ce962aaba7b5e2876c0",
+      "codec": "uint16le-history-v1",
+      "functionName": "nextToken",
+      "deployedChain": 296,
+      "address": "0x25AbC2998595DE6C465934fd315D57bD89077891",
+      "chunks": [
+        {
+          "index": 0,
+          "address": "0x3c5b83a852D0Bf94E3E9e7c68CD65424c65E4218",
+          "runtimeHash": "0xa898dc6bf9302bf45cbe82a22597b476f7dc267114546bb6da1a46ba8075a076",
+          "payloadLength": 21312
+        },
+        {
+          "index": 1,
+          "address": "0x0A63a9E74E280a7f5895550A4379Ee4bEeEe404c",
+          "runtimeHash": "0xf06021721a9bbaedfa272b769638a50ee5e02892aa01c779aba6ae5f5e627413",
+          "payloadLength": 21312
+        },
+        {
+          "index": 2,
+          "address": "0xFB23ed8197D0D0408f4ed5E7c05788F3eD182584",
+          "runtimeHash": "0xf91b6b1b8f45ef8d672a6499e6f6bbad8b5950b9e04e020a23a645840bf00526",
+          "payloadLength": 21312
+        }
+      ],
+      "descriptors": {
+        "bytechat-input.json": {
+          "sha256": "8759b612716aad58157f65f534de85606ddca8306ac67721e8eea2e82b119828",
+          "artifactUri": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/3be921dd419a3e5fffae84039c7b3199f8b4e299/ens/public/schemas/bytechat-v20-payload.bin#sha256=8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+          "selfUrl": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bytechat-input.json"
+        },
+        "bytechat-output.json": {
+          "sha256": "a50c78083c0619c72fb3900bc5a0ef368bec1a02d56856dfb1b8db128f327557",
+          "selfUrl": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bytechat-output.json"
+        }
+      },
+      "assets": {
+        "bytechat-abi.json": "cbedf387bf236113f8ff1218bb0852da7157d62ab9f2309c1b6598da34315bb1",
+        "bytechat-v20-payload.bin": "8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+        "bytechat-tokenizer.json": "9140b171a6a01d84d488b0c4e6bd8bf30d42ee2e009d8ce962aaba7b5e2876c0"
+      }
+    }
+  },
+  "shared": {
+    "model-node.json": "41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e"
+  },
+  "ens": {
+    "root": "onchainai.eth",
+    "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+    "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+    "children": ["risk-bnn.onchainai.eth", "bytechat.onchainai.eth"],
+    "roleMutation": false
+  },
+  "directoryPublishPlan": {
+    "note": "ENS text records referencing descriptor URLs. Replace {DESCRIPTOR_COMMIT} with actual 40-char hex commit after main commits the 4 descriptor files.",
+    "records": {
+      "risk-bnn.onchainai.eth": {
+        "task": "risk-scoring",
+        "kind": "bnn",
+        "version": "1",
+        "model-hash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+        "input-schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bnn-input.json#sha256=7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399",
+        "output-schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bnn-output.json#sha256=efd6bfa1e1a38dfd64c5e6d8db107c47f680fa02d3920d1415b57ebddadf613c",
+        "schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/3be921dd419a3e5fffae84039c7b3199f8b4e299/ens/public/schemas/bnn-feature-schema.json#sha256=51c128a1312ff23c1dbf536dd39203f14f2c1db4e9ea52ba13478ef8d7082ff3",
+        "class": "enforcement"
+      },
+      "bytechat.onchainai.eth": {
+        "task": "text-generation",
+        "kind": "transformer",
+        "version": "20",
+        "model-hash": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+        "input-schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bytechat-input.json#sha256=8759b612716aad58157f65f534de85606ddca8306ac67721e8eea2e82b119828",
+        "output-schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/bytechat-output.json#sha256=a50c78083c0619c72fb3900bc5a0ef368bec1a02d56856dfb1b8db128f327557",
+        "schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/model-node.json#sha256=41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e",
+        "class": "advisory"
+      },
+      "onchainai.eth": {
+        "agent-context": "{directory-context-json-to-be-set-by-publisher}"
+      }
+    },
+    "addresses": {
+      "risk-bnn.onchainai.eth": {
+        "11155111": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+        "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5"
+      },
+      "bytechat.onchainai.eth": {
+        "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
+      }
+    }
+  },
+  "secondCommitFiles": [
+    "ens/public/schemas/bnn-input.json",
+    "ens/public/schemas/bnn-output.json",
+    "ens/public/schemas/bytechat-input.json",
+    "ens/public/schemas/bytechat-output.json"
+  ],
+  "secondCommitDescriptorHashes": {
+    "bnn-input.json": "7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399",
+    "bnn-output.json": "efd6bfa1e1a38dfd64c5e6d8db107c47f680fa02d3920d1415b57ebddadf613c",
+    "bytechat-input.json": "8759b612716aad58157f65f534de85606ddca8306ac67721e8eea2e82b119828",
+    "bytechat-output.json": "a50c78083c0619c72fb3900bc5a0ef368bec1a02d56856dfb1b8db128f327557"
+  },
+  "provenance": {
+    "gitRemote": "git@github.com:Philotheephilix/onchAIn.git",
+    "repoPrivate": true,
+    "note": "artifactUri integrity hashes embedded in URL fragment; repo must be public or authenticated for runtime verification"
+  },
+  "tests": {
+    "suite": "ens/test/*.test.mjs",
+    "totalPassed": 33,
+    "totalFailed": 0,
+    "secretsScan": "clean",
+    "assetBytesUnchanged": true
+  }
+}

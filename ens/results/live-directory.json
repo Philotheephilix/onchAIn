@@ -1,0 +1,280 @@
+{
+  "timestamp": "2026-12-05T18:20:22.093Z",
+  "broadcasts": false,
+  "authority": {
+    "chainId": 11155111,
+    "root": "onchainai.eth",
+    "blockNumber": "12277458",
+    "blockHash": "0x4d21c64e50fbfb4a124f6c36c491c2fe7b06fcc085b3431bd36d77cb9764ad9f",
+    "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+    "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "expectedOwner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "tokenId": "56705691592723219362571808227967917675793007650582702820214033621873923719168",
+    "expiry": "1891183212",
+    "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+    "subregistry": "0x0000000000000000000000000000000000000000",
+    "roles": "97409655027181761882228017414928043058140282880",
+    "authorized": true,
+    "reason": null
+  },
+  "universalResolver": "0xeeeeeeee14d718c2b47d9923deab1335e144eeee",
+  "roots": [
+    "onchainai.eth"
+  ],
+  "children": [],
+  "records": [],
+  "receipts": [],
+  "roles": [],
+  "blockers": [
+    "No ENS transactions broadcast in this lane",
+    "Public HTTPS schema hosting not yet supplied",
+    "BNN live twin deployments not yet supplied",
+    "Dedicated child registration/live EAC grants not executed",
+    "Hosted headless directory end-to-end not run",
+    "Current root agent-context is absent or not a valid v2 model directory"
+  ],
+  "currentContext": null,
+  "probeBlock": {
+    "number": "12277501",
+    "hash": "0x3c6544dbd4c4e59b3b9027b2473864dca40215bbaa64d152e6791b7e4abd4c12"
+  },
+  "probes": [
+    {
+      "name": "onchainai.eth",
+      "records": [
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "agent-context",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "task",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "kind",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "version",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "model-hash",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "input-schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "onchainai.eth",
+          "kind": "text",
+          "key": "output-schema",
+          "blockNumber": "12277501"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "risk-bnn.onchainai.eth",
+      "records": [
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "agent-context",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "task",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "kind",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "version",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "model-hash",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "input-schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "risk-bnn.onchainai.eth",
+          "kind": "text",
+          "key": "output-schema",
+          "blockNumber": "12277501"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "bytechat.onchainai.eth",
+      "records": [
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "agent-context",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "task",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "kind",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "version",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "model-hash",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "input-schema",
+          "blockNumber": "12277501"
+        },
+        {
+          "value": "",
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+          "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+          "name": "bytechat.onchainai.eth",
+          "kind": "text",
+          "key": "output-schema",
+          "blockNumber": "12277501"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "rootResolverCodeHash": "0xf9c9b8b6591bc348e229b88d9f21d29368525b111e702203885c0f9bcaa78338",
+  "rootResolverOwnerRoles": "7719472615821079694904732333912527190217998977709370935963838933860875309329",
+  "directoryContextValid": false
+}

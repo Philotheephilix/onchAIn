@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS",
+  "reviewer": "fable",
+  "role": "independent-spec-review",
+  "reviewedAt": "2026-12-06T07:49:55Z",
+  "scope": "Bounded resumed-authority and offline-test-boundary specification gate; concrete financial correctness/security blockers only.",
+  "documents": [
+    {
+      "path": "ens/EAC-EXECUTION-SPEC.md",
+      "sha256": "db24a9a6a60336891cadc2ee1a2f49fc985c79dd977ef9955af5a0166d9071be"
+    },
+    {
+      "path": "ens/TEST-BOUNDARY-AMENDMENT.md",
+      "sha256": "c73a1d9f5eaa596d018f466ea86e706d09364a123e7958899f57f525cbfa4eda"
+    }
+  ],
+  "blockingFindings": [],
+  "verifiedRequirements": [
+    "The explicit authority addendum supersedes historical fixed mission, fee and setter-gas caps; fresh plans remain finite, exact, testnet-only and network/balance-bound.",
+    "Historical records, spent amounts and unresolved nonce-51 liability remain intact; finite ceiling migration requires separate review and atomic existing-lock preservation across chains, with no reset or infinity sentinel.",
+    "Fee, gas and value changes require fresh candidate/envelope/source review; exact registered signing authority and no direct-signing fallback remain mandatory.",
+    "The estimate buffer applies only to setters; empty-data funding to a verified EOA uses exactly 21000 gas and the exact reviewed agent fee shortfall.",
+    "Private sealed context and capability registration, foreign/offline-domain rejection before mutation/signing/wire, and genuine accepted-path tests remain required. Tests cannot mock authorization, registration or the sender."
+  ],
+  "runtime": "N/A",
+  "verification": "Read both specifications and independently verified their SHA-256 hashes. Documentation-only gate; no source review, runtime tests or network activity performed.",
+  "approvalBoundary": {
+    "specificationBuildGate": "PASS",
+    "sharedAuthorityImplementation": "Remains owned by the coordinated Hedera/shared-sender worker and is not approved by this artifact.",
+    "sourceApproval": false,
+    "exactPlanApproval": false,
+    "liveExecutionApproval": false,
+    "requiredBeforeLive": "Independent implementation/source review and local verification PASS, finalized dependency handoff, and fresh exact production candidate/source/financial checks under the genuine user's retained testnet authorization."
+  }
+}

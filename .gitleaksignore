@@ -46,3 +46,6 @@ models/bytechat-transformer/fixtures/bytechat-manifest.json:generic-api-key:41
 # Hedera: HCS public submit key + source-hash SHA256 (not secrets)
 hedera/deploy/post-association.mjs:generic-api-key:225
 hedera/results/source-hashes.json:generic-api-key:5
+# ENS publication-readiness: bytechat tokenizer SHA256 integrity hash (not a secret)
+ens/results/publication-readiness.json:generic-api-key:105
+ens/results/publication-readiness.json:generic-api-key:66
