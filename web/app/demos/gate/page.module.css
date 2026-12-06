@@ -534,4 +534,330 @@
   .fadeUp { animation: none; }
   .spinner { animation: none; }
   .replayBtn { transition: none; }
+  .liveSwapBtn { transition: none; }
+  .scenarioBtn,
+  .scenarioBtnActive { transition: none; }
+  .stepDot,
+  .stepDotActive,
+  .stepDotDone { transition: none; }
+}
+
+/* ============================================================
+   Live Swap section
+   ============================================================ */
+
+.liveSwapSection {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.liveSwapHeader {
+  max-width: 680px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.liveSwapHeader h3 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin-top: 10px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.liveSwapLead {
+  margin-top: 12px;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---- stepper ---- */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 28px;
+  padding: 0 4px;
+  overflow-x: auto;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.stepDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 12px/1 var(--mono);
+  color: var(--ink-3);
+  background: var(--paper);
+  flex-shrink: 0;
+  transition: all .25s var(--ease);
+}
+.stepDotActive {
+  composes: stepDot;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.stepDotDone {
+  composes: stepDot;
+  border-color: var(--green);
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+}
+.stepLabel {
+  font: 500 12px/1.2 var(--sans);
+  color: var(--ink-3);
+}
+.stepLabelActive {
+  composes: stepLabel;
+  color: var(--accent);
+  font-weight: 600;
+}
+.stepLabelDone {
+  composes: stepLabel;
+  color: var(--green);
+}
+.stepLine {
+  width: 32px;
+  height: 2px;
+  background: var(--line);
+  flex-shrink: 0;
+  margin: 0 6px;
+}
+.stepLineDone {
+  composes: stepLine;
+  background: var(--green);
+}
+
+/* ---- live swap card ---- */
+.liveCard {
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  max-width: 560px;
+}
+.liveCardTitle {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+/* ---- wallet connect in card ---- */
+.connectRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.walletAddr {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--paper);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.walletConnected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/1.2 var(--sans);
+  color: var(--green);
+}
+.walletConnected svg {
+  flex-shrink: 0;
+}
+
+/* ---- scenario buttons ---- */
+.scenarioGroup {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.scenarioBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: 500 13.5px/1.2 var(--sans);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .18s var(--ease);
+}
+.scenarioBtn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.scenarioBtn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.scenarioBtnActive {
+  composes: scenarioBtn;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.scenarioScore {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: .7;
+  margin-left: 4px;
+}
+
+/* ---- action button ---- */
+.liveSwapBtn {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .005em;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: var(--lift-1);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), opacity .18s var(--ease);
+}
+.liveSwapBtn:hover:not(:disabled) {
+  box-shadow: var(--lift-2);
+  transform: translateY(-1px);
+}
+.liveSwapBtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.liveSwapBtn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ---- step status messages ---- */
+.stepStatus {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.stepStatusItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+}
+.stepStatusIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+.stepStatusText {
+  font-family: var(--mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ---- live result card ---- */
+.liveResult {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.liveResultSuccess {
+  composes: liveResult;
+  background: color-mix(in srgb, var(--green) 6%, var(--card));
+  border-color: color-mix(in srgb, var(--green) 20%, transparent);
+}
+.liveResultRevert {
+  composes: liveResult;
+  background: color-mix(in srgb, var(--bad) 6%, var(--card));
+  border-color: color-mix(in srgb, var(--bad) 20%, transparent);
+}
+.liveResultTitle {
+  font: 600 14px/1.3 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.liveResultGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+.liveResultRow {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.liveResultKey {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+.liveResultVal {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  word-break: break-all;
+}
+.liveResultLink {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  word-break: break-all;
+  transition: color .18s var(--ease);
+}
+.liveResultLink:hover {
+  color: var(--accent);
+}
+
+/* ---- divider ---- */
+.sectionDivider {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- mobile overrides for live swap ---- */
+@media (max-width: 640px) {
+  .liveCard {
+    padding: 20px 16px 18px;
+  }
+  .stepper {
+    gap: 0;
+  }
+  .stepLine {
+    width: 16px;
+    margin: 0 2px;
+  }
+  .stepLabel,
+  .stepLabelActive,
+  .stepLabelDone {
+    display: none;
+  }
+  .liveResultKey {
+    min-width: 80px;
+  }
 }
