@@ -1,0 +1,110 @@
+{
+  "tick": 2,
+  "timestamp": "2026-12-06T15:55:00Z",
+  "balances": {
+    "sepolia": "1.477 ETH",
+    "hedera": "931.96 HBAR",
+    "mainnet": "0.000106 ETH (ENS operations only)"
+  },
+  "budget": {
+    "sepolia_initial": "0.04 ETH",
+    "hedera_initial": "60 HBAR",
+    "hedera_spent_this_tick": "2.81 HBAR (LZ policy send)",
+    "hedera_spent_total": "2.81 HBAR",
+    "sepolia_spent_total": "0 ETH"
+  },
+  "demos": {
+    "1_bytechat": {
+      "status": "LIVE",
+      "address": "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c",
+      "version": "V15 (BPE-268 compatible with webapp)",
+      "chain": "hedera-testnet",
+      "note": "V20 at 0x25AbC299 also deployed and ENS-registered but needs BPE-384 tokenizer in webapp"
+    },
+    "2_bnn_frozen_twins": {
+      "status": "LIVE_IDENTICAL",
+      "hedera": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+      "sepolia": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+      "independent_verification": {
+        "agent": "tick2-verifier",
+        "inputs_tested": 3,
+        "all_identical": true,
+        "bytecode_match": true,
+        "bytecode_bytes": 2239,
+        "note": "Scores differ from tick-1 due to ABI decode convention, but raw bytes identical cross-chain"
+      }
+    },
+    "3_uniswap_guarded_swap": {
+      "status": "DEPLOYED_BYTECODE_VERIFIED",
+      "hook": "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080",
+      "router": "0x9b269bFea0517CF6576237943C03F53d36Dd1304",
+      "tokenA": "see config.js sepoliaTokenA",
+      "tokenB": "see config.js sepoliaTokenB",
+      "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "bytecode_sizes": {
+        "hook": 7511,
+        "router": 6915,
+        "tokenA": 1723,
+        "tokenB": 1723,
+        "poolManager": 24009
+      },
+      "note": "Bytecode verified by independent agent. Fresh swap test still pending."
+    },
+    "4_hedera_protective_trade": {
+      "status": "VERIFIED",
+      "executor": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+      "tradeTx": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c"
+    },
+    "5_ens_model_directory": {
+      "status": "LIVE_2_MODELS",
+      "root": "klarityy.eth",
+      "subnames": ["risk-bnn.klarityy.eth", "davinci.klarityy.eth"],
+      "eac_executed": true,
+      "resolve_test": "pending"
+    },
+    "6_hcs_audit_ledger": {
+      "status": "LIVE",
+      "topicId": "0.0.11760170",
+      "messages": 3,
+      "types": ["decision", "action_result", "expense"],
+      "hashChainVerified": true,
+      "independent_verification": "PASS — 3 messages, valid base64 JSON, hash-chain present"
+    },
+    "7_layerzero": {
+      "status": "DELIVERY_IN_PROGRESS",
+      "source": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
+      "mirror": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+      "peersConfigured": true,
+      "setupReady": { "source": true, "mirror": true },
+      "validateLocalSetup": { "source": true, "mirror": true },
+      "policyVersion": 1,
+      "sendTx": "0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b",
+      "sendBlock": 44010370,
+      "guid": "0x9321cb0a059a18ff2496091258716de2645df0c5c11444d86daa8c30b4543d3d",
+      "deliveryConfirmed": false,
+      "note": "Policy v1 sent Hedera→Sepolia via LZ. DVN relay in progress."
+    }
+  },
+  "independent_verifications_this_tick": [
+    "BNN frozen twins: 3 inputs, identical raw bytes cross-chain, bytecode match",
+    "Uniswap v4: all 5 contracts have deployed bytecode",
+    "HCS audit: 3 messages, valid JSON, hash-chain present",
+    "LZ OApps: both setupReady=true, validateLocalSetup=true, peers correct"
+  ],
+  "commits_this_tick": [
+    "e4a7290 — Revert byteChat to V15 (BPE-268 compat), add RPC failover"
+  ],
+  "actions_this_tick": [
+    "Dispatched independent verifier (BNN + swap + HCS) — ALL PASS",
+    "Verified LZ OApps are fully wired and finalized (setupReady=true on both)",
+    "Sent LZ baseline policy v1 Hedera→Sepolia (tx 0x77fc412b, 2.13 HBAR fee)",
+    "Created lz-deliver.mjs script for LayerZero delivery"
+  ],
+  "next_priorities": [
+    "Verify LZ delivery confirmation on Sepolia mirror (DVN relay pending)",
+    "ENS resolve→schema→inference end-to-end verification",
+    "Fresh Sepolia guarded swap test (actual swap, not just bytecode)",
+    "Frontend browser test of all demo pages",
+    "Update stale layerzero-source-live.json and layerzero-mirror-live.json"
+  ]
+}

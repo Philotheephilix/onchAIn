@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-06T15:54:53.433Z",
+  "commitTx": "already committed",
+  "sendTx": "0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b",
+  "sendBlock": 44010370,
+  "sendStatus": 1,
+  "policyVersion": "1",
+  "nativeFee": "212594403",
+  "nativeFeeHBAR": "2.1259",
+  "guid": "0x9321cb0a059a18ff2496091258716de2645df0c5c11444d86daa8c30b4543d3d",
+  "policyHash": "0xafdeb1344bbc9adf7a652ccc96180fcbff35688b28f63838436ea9c8170f61e8",
+  "gasUsed": "401997"
+}
