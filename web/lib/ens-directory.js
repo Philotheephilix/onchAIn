@@ -121,6 +121,27 @@ const TEXT_KEYS = [
   "agent-context",
 ];
 
+/**
+ * resolveModel — Live ENS-based model discovery and routing.
+ *
+ * Given a directory (resolved from klarityy.eth's agent-context record) and a
+ * model subname (e.g. "risk-bnn.klarityy.eth"), resolves all of the model's
+ * ENSv2 text records (task, kind, version, model-hash, input/output schema,
+ * agent-context) and per-chain addr records from Ethereum mainnet via the
+ * Universal Resolver. Validates that every record comes from a single consistent
+ * child resolver, parses the model's deployment context, and returns a fully
+ * resolved model object with chain addresses, schema descriptors, and metadata
+ * sufficient to call on-chain inference.
+ *
+ * This function is the reason the app contains zero hard-coded model addresses:
+ * discovery IS the routing mechanism. Swap or upgrade a model by editing its
+ * ENS records; the next resolution picks up the change automatically.
+ *
+ * @param {object} directory - Resolved directory from resolveDirectory()
+ * @param {string} modelName - ENS subname to resolve (e.g. "risk-bnn.klarityy.eth")
+ * @param {AbortSignal} [signal] - Optional abort signal for fetch cancellation
+ * @returns {Promise<object>} Resolved model with chains, text records, schema, and addresses
+ */
 export async function resolveModel(directory, modelName, signal) {
   if (!directory.context.models.includes(modelName))
     throw new Error(`${modelName} not listed in directory`);

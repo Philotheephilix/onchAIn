@@ -1,3 +1,22 @@
+/**
+ * ens/src/eac-execution-core.mjs — Enhanced Access Control (EAC) execution runtime.
+ *
+ * Implements the sealed runtime for executing ENSv2 Enhanced Access Control
+ * operations on klarityy.eth's model subnames. EAC delegates per-model record
+ * editing rights to each model's own agent key via grantSetterRoles (scoped to
+ * a single text key with bitmap 16), allowing the agent fleet to self-register
+ * and self-update without the root name owner being a bottleneck.
+ *
+ * The runtime validates every operation against a reviewed candidate (12
+ * transactions and 30 state checks for the two canonical models:
+ * risk-bnn.klarityy.eth and davinci.klarityy.eth), enforces exact from/to
+ * actors, resolver addresses, gas envelopes, and nonce sequencing, and pins
+ * source file SHA-256 hashes to prevent drift between review and execution.
+ *
+ * EAC was executed on Ethereum mainnet:
+ *   Grant tx: 0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732
+ *   Revoke tx: 0x27e27c482e93bc96d2b3b2961427a26799975e740b6cc646f99a9ad86411a1e7
+ */
 // Internal sealed EAC runtime. Production CLI does not accept runtime/context overrides.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 import {ethers} from '../../uniswap/deploy/live-demo.mjs';

@@ -1,3 +1,17 @@
+/**
+ * ens/src/resolve.mjs — ENS model-directory resolution with strict validation.
+ *
+ * This is the full-fidelity resolution path used by tests and the CI/CD pipeline
+ * (as distinct from web/lib/ens-directory.js which is the browser-facing live
+ * resolution). It resolves klarityy.eth's agent-context record and each model
+ * subname's text/addr records via the ENSv2 Universal Resolver, then validates
+ * record consistency, model-context constraints (BNN twins must both be deployed
+ * on Hedera and Sepolia with usage "enforcement"), schema integrity (SHA-256
+ * verified fetch of ENSIP-27 node/input/output schemas), and descriptor/model-hash
+ * agreement. The exported resolveModel, routeTask, and verifyDirectory functions
+ * are the authoritative proof that the ENS directory is well-formed and that the
+ * on-chain model addresses match the frozen model-hash published in ENS records.
+ */
 import {parseAbi,encodeFunctionData,decodeFunctionResult,isAddress,zeroAddress} from 'viem';import {normalize,namehash,packetToBytes} from 'viem/ens';import {bytesToHex} from 'viem';
 import {coinType,universalResolver} from './infrastructure.mjs';import {parseDirectoryContext,parseModelContext,validateDirectoryModels,HASH} from './context.mjs';import {loadIntegrityJson,validateDescriptors,callResolvedModel} from './model.mjs';
 const ABI=parseAbi(['function resolve(bytes name,bytes data) view returns (bytes result,address resolver)','function text(bytes32 node,string key) view returns (string)','function data(bytes32 node,string key) view returns (bytes)','function addr(bytes32 node,uint256 coinType) view returns (bytes)']);
