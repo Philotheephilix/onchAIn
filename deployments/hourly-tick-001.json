@@ -1,0 +1,84 @@
+{
+  "tick": 1,
+  "timestamp": "2026-12-06T15:31:00Z",
+  "balances": {
+    "sepolia": "1.477 ETH",
+    "hedera": "934.76 HBAR",
+    "mainnet": "0.000106 ETH (ENS operations only)"
+  },
+  "budget": {
+    "sepolia_initial": "0.04 ETH",
+    "hedera_initial": "60 HBAR",
+    "sepolia_spent_this_tick": "0.000111 ETH (3 ENS setText mainnet)",
+    "hedera_spent_this_tick": "0 HBAR"
+  },
+  "demos": {
+    "1_bytechat_v20": {
+      "status": "LIVE",
+      "address": "0x25AbC2998595DE6C465934fd315D57bD89077891",
+      "chain": "hedera-testnet",
+      "bytecodeBytes": 7491,
+      "configUpdated": true,
+      "action": "Updated config.js to point to V20 (was V15)"
+    },
+    "2_bnn_frozen_twins": {
+      "status": "LIVE_IDENTICAL",
+      "hedera": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+      "sepolia": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+      "evaluate_zero": { "margin": -40, "score": 352, "identical": true },
+      "runtimeBytes": 2239,
+      "runtimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78"
+    },
+    "3_uniswap_guarded_swap": {
+      "status": "DEPLOYED",
+      "hook": "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080",
+      "router": "0x9b269bFea0517CF6576237943C03F53d36Dd1304",
+      "tokenA": "see config.js sepoliaTokenA",
+      "tokenB": "see config.js sepoliaTokenB",
+      "note": "All have bytecode. Fresh swap verification pending next tick."
+    },
+    "4_hedera_protective_trade": {
+      "status": "VERIFIED",
+      "executor": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+      "tradeTx": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+      "evidence": "hedera-trade-audit-live.json"
+    },
+    "5_ens_model_directory": {
+      "status": "LIVE_2_MODELS",
+      "root": "klarityy.eth",
+      "subnames": ["risk-bnn.klarityy.eth", "davinci.klarityy.eth"],
+      "records_published_this_tick": [
+        "risk-bnn ai.hedera.address → 0x7BA536 (tx 0x579f875e)",
+        "risk-bnn ai.sepolia.address → 0xb4f72A (tx 0xaf325e0c)",
+        "davinci ai.hedera.address → 0x25AbC2 (tx 0x22b5096f)"
+      ],
+      "eac_executed": true,
+      "eac_evidence": "ens/results/eac-mainnet-demo.json"
+    },
+    "6_hcs_audit_ledger": {
+      "status": "LIVE",
+      "topicId": "0.0.11760170",
+      "messages": 3,
+      "types": ["decision", "action_result", "expense"],
+      "hashChainVerified": true
+    },
+    "7_layerzero": {
+      "status": "DEPLOYED_PEERS_SET",
+      "source": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
+      "mirror": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+      "peersConfigured": true,
+      "deliveryEvidence": false,
+      "blocker": "No actual cross-chain message sent yet"
+    }
+  },
+  "commits_this_tick": [
+    "2081093 — Review fixes: reconcile claims with live evidence",
+    "78c8a43 — Point byteChat to V20, publish ENS per-chain addresses"
+  ],
+  "next_priorities": [
+    "Fresh Sepolia guarded swap verification",
+    "LayerZero delivery test (Hedera→Sepolia)",
+    "Independent verification of ENS resolve→schema→inference chain",
+    "Frontend browser test of all demo pages"
+  ]
+}
