@@ -8,3 +8,11 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Durable private testnet accounting and nonce locks
+.state/
+hedera/deploy/.operator-key.json
+
+# Playwright
+web/test-results/
+web/tests/*.png
