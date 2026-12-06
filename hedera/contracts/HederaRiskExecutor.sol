@@ -217,6 +217,37 @@ contract HederaRiskExecutor {
     }
 
     // ── Core execution ─────────────────────────────────────────────────
+
+    /// @notice Runs the full decide-gate-execute-audit loop for a BNN-gated protective swap.
+    ///
+    /// Flow:
+    ///   1. DECIDE  — Load two admitted contexts (observation + trade) from the registry.
+    ///               Run the on-chain BNN on the observation's feature words; the score
+    ///               must be risky (>=552) or borderline (489-551). A safe observation
+    ///               (<=488) reverts SafeObservation — the agent never trades on a safe signal.
+    ///   2. GATE    — Validate the risk policy (fresh, matching model/schema hashes),
+    ///               run the BNN again on the trade's words (must score safe under the
+    ///               policy cutoff), enforce actor/venue blocklists, per-action and
+    ///               per-epoch spending caps, and (above threshold) a one-time operator
+    ///               approval bound to the full action digest.
+    ///   3. EXECUTE — Grant a bounded ERC-20 allowance to the SaucerSwap v2 router,
+    ///               call exactInput for a single-hop swap on the frozen route, reset
+    ///               the allowance to zero, and verify exact input/output token deltas.
+    ///   4. AUDIT   — Emit ProtectiveSwapExecuted carrying both BNN verdicts, the policy
+    ///               version, amounts, and the action digest, so off-chain indexers (and
+    ///               the HCS audit ledger) can record a tamper-evident decision trail.
+    ///
+    /// @dev  The observation context is never consumed (it may trigger multiple trades on
+    ///       different routes); only the trade context is consumed. All state mutations
+    ///       (budget reserve, approval consume, context consume) precede the external
+    ///       router call, so a downstream revert rolls everything back atomically.
+    ///       No withdraw, multicall, or arbitrary-call paths exist on this contract.
+    ///
+    /// @param observationId  Registry ID of the admitted observation context whose BNN
+    ///                       score triggered the protective action.
+    /// @param tradeContextId Registry ID of the admitted trade context describing the
+    ///                       protective swap (venue, amounts, deadline).
+    /// @return amountOut     Tokens received from the SaucerSwap v2 exactInput call.
     function executeProtectiveSwap(bytes32 observationId, bytes32 tradeContextId)
         external onlyAgent nonReentrant returns (uint256 amountOut)
     {
