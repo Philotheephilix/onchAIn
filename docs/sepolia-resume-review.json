@@ -1,0 +1,28 @@
+{
+  "verdict": "PASS",
+  "role": "independent-resume-spec-review",
+  "reviewer": "Fable 5.2 — independent narrow source and evidence review",
+  "reviewedAt": "2026-12-05T19:42:00Z",
+  "binding": "0x0e4095265d77f0b532efd9d539d3efd9501eac7d2173d63eb09173d0c60ccce2",
+  "reportPath": "/Users/I740422/projects/onchAIn/docs/sepolia-resume-review.md",
+  "approvedResume": {
+    "chainId": 11155111,
+    "actor": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "nextNonce": 11,
+    "maxTotalWei": "40000000000000000",
+    "maxFeePerGas": "1654516",
+    "maxGasPerTx": "19000000",
+    "allowExpectedReverts": true,
+    "spentWei": "7118579828620",
+    "pendingWei": "0",
+    "stateDir": "/Users/I740422/projects/onchAIn/.state/live-demo",
+    "originalResultPath": "/Users/I740422/projects/onchAIn/.state/live-demo/uniswap-result.json",
+    "resumeTokensOnly": true
+  },
+  "reviewedSha256": {
+    "scripts/live-demo-coordinator.mjs": "47d370d83375d349352c87031a062ccacc1e864b61cae6ac37fe259d9015b012",
+    "scripts/live-demo-coordinator.test.mjs": "ee8bd23114e8667155bbd33926459fba1b9744c0227be06469887030ebb4ee9a",
+    "uniswap/deploy/live-demo.mjs": "02eb83b1655e9bdab92a56f0ba5a6ac94d7ceef5be184ae8dfd4d164b44dc56f",
+    "uniswap/deploy/test/tooling.test.mjs": "2bfae63a091800e3d608d62c15c8910d86057adebbc8351310b1245387398523"
+  }
+}
