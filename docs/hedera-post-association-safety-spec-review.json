@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "verdict": "PASS",
+  "lane": "hedera-post-association-safety-amendment",
+  "role": "independent-spec-review",
+  "reviewer": "Fable 5.2",
+  "reviewerModel": "claude-fable-5-2",
+  "reviewedAt": "2026-12-06T07:10:08Z",
+  "amendmentPath": "docs/hedera-post-association-safety-amendment.md",
+  "amendmentSha256": "1ba722de8a810e2ce9ffe3c1f59d7bda5684c2a9932ab8751cf7b2f7c2ddb34b",
+  "approvalScope": "Specification only. Not approval of existing source implementation, an unsigned live plan, signing, broadcasting, historical reconciliation, or fee-hold release. Fresh independent implementation review, local verification, and exact-bound continuation review remain mandatory.",
+  "implementationApproved": false,
+  "liveExecutionAuthorized": false,
+  "historicalHoldReleaseAuthorized": false,
+  "verification": {
+    "documentation": "PASS: exact amendment SHA-256 verified and requirements compared with scoped coordinator, continuation, nonce-fence and installed SDK sources.",
+    "runtimeTests": "N/A: docs-only spec review; no tests or live probes executed.",
+    "installedSdk": "@hashgraph/sdk 2.81.0",
+    "sourcePinScope": "Files examined for this specification gate, not a replacement for the complete regenerated live-plan source/evidence manifest. No live state was re-probed."
+  },
+  "requirements": [
+    {
+      "result": "PASS",
+      "amendmentLines": "20-30, 70",
+      "finding": "Narrow chain/role/plan/envelope-bound factory capability exempts only verified record 6 from nonce blocking, preserves journal identity and locks, and retains the complete 6.86682246 HBAR financial liability. Other unresolved records, label adoption, generic and ENS behavior remain blocked or unchanged."
+    },
+    {
+      "result": "PASS",
+      "amendmentLines": "32-40, 68, 71",
+      "finding": "Explicit type-0 envelope and additive pre-sign callback fit the existing durable sender. Full safety checks are required after population, before every native signing callback, and before each sole broadcast; generic callers retain type-2 behavior."
+    },
+    {
+      "result": "PASS",
+      "amendmentLines": "42-53, 69-72",
+      "finding": "Exact authorized transition validation replaces label-only appends. Prefix and unrelated budgets remain immutable, serialization and sender are bound, successful actual costs require canonical charged-fee evidence, and failures preserve liability without retry or advance."
+    },
+    {
+      "result": "PASS",
+      "amendmentLines": "55-61, 65-67",
+      "finding": "Installed receipt-only query API is implementable and payment-free. An operator-free separate client and original ID/node prevent TransactionResponse.getReceipt from reaching its THROTTLED_AT_CONSENSUS reset/re-execute path. Actual sendNativeAudit create/submit paths and terminal outcomes must be tested offline."
+    },
+    {
+      "result": "PASS",
+      "amendmentLines": "3, 7-9, 51, 72, 74-76",
+      "finding": "Scope retains existing user authorization, fixed deployments, 60 HBAR and 0.04 ETH mission caps, no retry/reset/redeployment, and separate post-build and live-plan gates."
+    }
+  ],
+  "blockingFindings": [],
+  "sourceSha256": {
+    "hedera/deploy/post-association.mjs": "d66986d41ab7d2dfa47bcc1fbfa9688a4f41a46702bb1ef80080fc25bfd40380",
+    "scripts/live-demo-coordinator.mjs": "25e086c3113fcf898c272fed750bcaa9c29a76aae72334277e21e85a5b39fdba",
+    "scripts/hedera-nonce-fence.mjs": "123cd4851612241b0f209c1555accb585c3415ba5a18467b0ecd0e473b216020",
+    "hedera/deploy/post-association.test.mjs": "17d4be7a0fb167a468d143b435d18a311e66cce7299a593afc9a540487abf4b7",
+    "hedera/deploy/package.json": "95f41eee983a9202b064d82dc8137c64b36a738a0a177c77b7f7148ace2e806e",
+    "hedera/deploy/package-lock.json": "eaaa6e834c4dba027175043b3105d506466efb32ab25de14ca29bee0250d389e",
+    "hedera/deploy/node_modules/@hashgraph/sdk/package.json": "bf8b3a594eb1cb7fe21efd472d939dd875cc49de75da62ac1ecaca093e24a3b3",
+    "hedera/deploy/node_modules/@hashgraph/sdk/src/transaction/TransactionReceiptQuery.js": "0ad24ab77577efd74744d4fc7e404fb9f4af614e551394d07aeb85e363bef297",
+    "hedera/deploy/node_modules/@hashgraph/sdk/src/transaction/TransactionResponse.js": "66ad55407d06c9cab6992273e2cf5fe9d19610a697846a6cd8096d166642bde1",
+    "hedera/deploy/node_modules/@hashgraph/sdk/src/Executable.js": "96474c53f835ce3301de4caa7ea9269af6b8c92d215227a44f6a5539b8af2b24",
+    "hedera/deploy/node_modules/@hashgraph/sdk/src/query/Query.js": "91487cab368931fce17a38f051f5147c92c56b120bd2fdb72b91a5dcdc91701e",
+    "hedera/deploy/node_modules/@hashgraph/sdk/src/transaction/Transaction.js": "8a02ce81c03dcdca9b24f84e4ce6503cc5053491836729a3fec8c9a74fccc668",
+    "hedera/deploy/node_modules/@hashgraph/sdk/lib/transaction/TransactionReceiptQuery.js": "14453c3a9b4eb6f890713a147a20693a86932f11e0fb0ed20eb40ec2ae414f17",
+    "hedera/deploy/node_modules/@hashgraph/sdk/lib/transaction/TransactionResponse.js": "f75f3df026cd0680db42a079d72471908112883ee9d4947072bedde6c679516a",
+    "hedera/deploy/node_modules/@hashgraph/sdk/lib/Executable.js": "d697821bd07c583b23ccff525ca27cae1c504e8a21e73d6d9c218d8a871b69e5",
+    "hedera/deploy/node_modules/@hashgraph/sdk/lib/query/Query.js": "4cd04ccd892919d8faa419d71f5d6be8ac2ada6c6e1125a92680a7804c0ff38e",
+    "hedera/deploy/node_modules/@hashgraph/sdk/lib/transaction/Transaction.js": "b3679a2b1d7f6db5b84a809a1051123d27c8c4678dc699550ddb260ba44a73be"
+  }
+}
