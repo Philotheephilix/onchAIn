@@ -49,13 +49,6 @@
   font-weight: 600;
   color: var(--ink);
 }
-.bannerCode {
-  font-family: var(--mono);
-  font-size: 0.85em;
-  background: var(--inset);
-  padding: 2px 5px;
-  border-radius: 4px;
-}
 .bannerLink {
   color: var(--accent);
   text-decoration: underline;
@@ -442,8 +435,6 @@
 @media (prefers-reduced-motion: reduce) {
   .record { animation: none; }
   .streamDot { animation: none; }
-  .hashLink { transition: none; }
-  .linkIconSvg { transition: none; }
   .chainLineAnim { animation: none; stroke-dashoffset: 0; }
   .chainDotCenter { animation: none; opacity: 1; }
 }
