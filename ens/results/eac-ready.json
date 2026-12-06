@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "preparationReady": true,
+  "executionReady": false,
+  "executionApproved": false,
+  "eacExecuted": false,
+  "sourceHashes": {
+    "ens/scripts/prepare-exact-live-eac.mjs": "0x04caedce38b9fc1afb645d546e3e6e423f319e031fb5a4b662c0d766d2aeb553",
+    "ens/test/prepare-exact-live-eac.test.mjs": "0x4eb07df734a5aa42316384390d83811fdbd6182195785c4ecc6e537b07a88fe7",
+    "ens/scripts/prepare-live-eac.mjs": "0x52e20d5ffe3ccd666aac76ce29b87f58ea2d6f1ff202b33d58466f25a9dd2112",
+    "ens/src/publish.mjs": "0x3f88977e9eaa5f854eaf6b197931631abacba561800745bbb54b3669bc97068d",
+    "ens/src/resolve.mjs": "0x0db6b9c8f41fabbf5c0e235f9428d0f924387ffa3de57a467027916ef8599744",
+    "ens/src/infrastructure.mjs": "0x50a234cb52644adddecc9acd784243631d8462c30403758c2f32bad9a60bca0f",
+    "ens/vendor/ETHRegistry.json": "0xd8f3b9d68cbd8346468972692a3f37edc6cbe4ea962e0c0718a161d5a6f74766",
+    "uniswap/deploy/live-demo.mjs": "0x02eb83b1655e9bdab92a56f0ba5a6ac94d7ceef5be184ae8dfd4d164b44dc56f"
+  },
+  "candidateSha256": "0x85799f2a311e2b75734ff853408892c0813192d2f5a32f9132478699a8e02082",
+  "agentAddresses": [
+    "0x44564E7BF95F058184DFb6C44B52275B74DE04D1",
+    "0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834"
+  ],
+  "operationCount": 12,
+  "wholeMissionBudget": {
+    "maxTotalWei": "40000000000000000",
+    "spentWei": "868297617025625",
+    "heldWei": "23902420868",
+    "maxFeesWei": "8215292720000",
+    "fundingWei": "1609264000000",
+    "projectedWei": "878146076166493",
+    "remainingWei": "39121853923833507",
+    "recordCount": 57,
+    "minedCount": 56,
+    "withinBudget": true,
+    "accounting": "Funding transfers AND agent write fee ceilings counted conservatively; historical holds retained."
+  },
+  "observedFees": {
+    "maxFeePerGas": "2011580",
+    "maxPriorityFeePerGas": "2"
+  },
+  "maxFeePerGas": "4023160",
+  "fundingByAgent": [
+    {
+      "agent": "0x44564E7BF95F058184DFb6C44B52275B74DE04D1",
+      "valueWei": "804632000000"
+    },
+    {
+      "agent": "0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834",
+      "valueWei": "804632000000"
+    }
+  ],
+  "blockNumber": "12280880",
+  "negativeEvidence": "PENDING: only run after real mined grant/revoke; pregrant roles are readiness not isolation proof",
+  "nextEntrypoint": "Reviewed ENS-only exact-candidate executor required; existing executeCoordinatedPlan cannot fund agents and has no timed isolation checks."
+}
