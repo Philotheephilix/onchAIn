@@ -1,0 +1,21 @@
+{
+  "role": "independent-spec-review",
+  "lane": "hedera-funding-recovery-source",
+  "reviewer": "Fable 5.2",
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "reviewedAt": "2026-12-06T08:55:24Z",
+  "scope": "Focused funding recovery source review plus narrow evidence-map insertion-order correction. Not accounting-application approval, exact remaining-plan approval, or authorization to sign or broadcast.",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "0x4b1406fbecb6fa44bfaa5dbbecb924b6dca0617df60aaa924eeb4baecdf4f913",
+    "hedera/deploy/post-association.mjs": "0x93dccf536a7a27d228db6120a9f518dd2e655e4f60decfd68c5cf0789e1c9c15",
+    "hedera/deploy/post-association.test.mjs": "0x853682c81a8e72075d220b719e5595f390db5668d249cfc28a0018b5d5ce89d0"
+  },
+  "findings": [],
+  "verification": {
+    "currentSourcePins": "PASS: all three exact supplied pins independently matched",
+    "evidenceOrderingRegression": "PASS: 1/1 targeted test on current sources",
+    "reviewConclusion": "Evidence filename keys are sorted in evidencePins, preparation comparison, and returned plan evidence. File digest values remain unchanged and hash drift remains rejected.",
+    "priorVerification": "Before ordering-only correction: 5/5 focused recovery tests and 12/12 durable-sender tests passed. These broader suites were not rerun for this narrow correction."
+  }
+}

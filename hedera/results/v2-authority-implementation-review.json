@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "reviewer": "Fable 5.2",
+  "role": "independent-implementation-review",
+  "reviewedAt": "2026-12-06T08:21:17Z",
+  "lane": "testnet-authority-migration",
+  "scope": "Focused re-review of shared authority signing boundaries, fixed lane manifests and protocol evidence, migration history/hold preservation, and native identity/signature/hash/receipt invariants. Final follow-up restricted to the nested caller-request alias blocker and bounded regressions.",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "0xb7b80af056c6b43e280287ff2a204f2e59420b936c265cb44673855214bdcc87",
+    "scripts/durable-sender.test.mjs": "0x1779163aa9b065c42ae880a90578f4166b21bbf684ed45520537c2e9e1becc74",
+    "scripts/testnet-authority.test.mjs": "0x6abd13e0c6f6ebf7567f7f6e3bbf809e4400c7a688b691b16a02b3f6265258f7",
+    "hedera/deploy/post-association.mjs": "0x1f72c71d7b468c2633ae11635a220e3061c33d5fbdc8bef3255db006c28c03ef",
+    "hedera/deploy/post-association.test.mjs": "0x0d3d345049d99469056bb6d6d44569313a6b40eaa5111b67938b80a99a905536"
+  },
+  "migrationSourceApproved": true,
+  "migrationRequestApproved": false,
+  "migrationRequestNote": "The old exact migration request references stale source and is not approved. Regenerate and separately review the exact migration request against current source pins before migration.",
+  "blockingFindings": [],
+  "resolvedBlocker": {
+    "description": "Caller-owned nested accessList no longer aliases the expected transaction baseline. Authority expected envelopes originate from private reviewed operations; expected baseline is deep-cloned/frozen and population/signing receive separate clones. Caller request hash is checked at signing and broadcast boundaries.",
+    "independentOriginalReproduction": {
+      "beforeFixSigningCallbackCalls": 1,
+      "afterFixSigningCallbackCalls": 0,
+      "afterFixBroadcasts": 0,
+      "reviewedAccessList": [],
+      "result": "PASS"
+    }
+  },
+  "tests": [
+    {
+      "command": "node --test scripts/durable-sender.test.mjs scripts/durable-transport.test.mjs scripts/testnet-authority.test.mjs",
+      "execution": "Independent reviewer; absolute paths targeting /Users/I740422/projects/onchAIn",
+      "timing": "Final pinned revision",
+      "passed": 21,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "node --test scripts/testnet-authority.test.mjs scripts/live-demo-coordinator.test.mjs scripts/durable-sender.test.mjs scripts/durable-transport.test.mjs",
+      "timing": "Earlier focused review, coordinator 4b4bc5b2848fc56968a0f0eeb9aa191ca96f3635219aecf70b8e6d95da33af70; not rerun in full after final alias fix",
+      "passed": 37,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "node --test --test-name-pattern='valid-signature receipt outcome|genuine native signatures|native installed SDK' hedera/deploy/post-association.test.mjs",
+      "timing": "Earlier focused review; continuation source/test pins unchanged; not rerun after final alias fix",
+      "passed": 28,
+      "failed": 0,
+      "result": "PASS"
+    }
+  ],
+  "restrictions": {
+    "productionJournalReads": false,
+    "productionKeyReads": false,
+    "liveMigration": false,
+    "liveBroadcasts": false,
+    "gitOperations": false,
+    "sourceFixesByReviewer": false,
+    "note": "Regression tests use temporary synthetic journals, ephemeral offline test keys, mocked providers and local HTTP fixtures. No ENS 12-operation acceptance result is independently claimed by this review. This implementation approval is not a live execution or exact migration-request approval."
+  }
+}

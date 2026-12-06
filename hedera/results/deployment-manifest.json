@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-05T18:25:30.661Z",
+  "chainId": 296,
+  "route": "WHBAR_USDC",
+  "dryRun": true,
+  "deployments": {
+    "modelStore": {
+      "address": null,
+      "receipt": null,
+      "label": "ModelStore",
+      "dryRun": true
+    },
+    "sentinelBNN": {
+      "address": null,
+      "label": "SentinelBNN",
+      "dryRun": true
+    },
+    "policy": {
+      "address": null,
+      "receipt": null,
+      "label": "MockPolicy",
+      "dryRun": true
+    },
+    "registry": {
+      "address": null,
+      "label": "ContextRegistry",
+      "dryRun": true
+    },
+    "executor": {
+      "address": null,
+      "label": "HederaRiskExecutor",
+      "dryRun": true,
+      "runtimeSize": 7811
+    }
+  }
+}

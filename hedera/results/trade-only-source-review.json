@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "sourceVerdict": "PASS",
+  "role": "independent-spec-review",
+  "reviewer": "Fable 5.2",
+  "lane": "hedera-post-association",
+  "reviewedAt": "2026-12-06T09:24:38Z",
+  "scope": "Narrow trade-only eighteen-record resume, single frozen minimum comparison, and corrected callback contracts initialization. Source gate only; fresh exact unsigned plan review required before execution.",
+  "sourceSha256": {
+    "scripts/live-demo-coordinator.mjs": "0x591b13eeab6d832ced60d4aea3557749fa7882f115a4af0b180418e80357e3bd",
+    "hedera/deploy/post-association.mjs": "0x2832ad4a5a704acb8f91da0b9e613bb995aa7691efb0552b39197b2229f795de",
+    "hedera/deploy/post-association.test.mjs": "0x3b47e2868d492a9f423e86ef1e6185201378b13337562fc8d190ff847a680dea"
+  },
+  "verification": {
+    "focusedTestsPassed": 3,
+    "focusedTestsFailed": 0,
+    "callbackCoverage": "Actual extracted nonce-lane callback body executes in VM with offline fixtures through paused read and intercepted checkpoint guard. Not a full outer execution-pipeline test; no signing or writes.",
+    "minimum": "Frozen admitted minimum 136523 unchanged; fresh quote and exact swap staticCall must each meet it. 136522 rejected. On-chain router and settlement minimum guards remain.",
+    "resume": "Exact eighteen-record prefix, four known admission receipts, prior custody/funding bindings, unchanged contexts, trade nonce79/operator nonce3, separate checkpoint, and no repeated setup operations retained."
+  },
+  "executionAuthorized": false,
+  "requiresFreshExactPlanReview": true
+}

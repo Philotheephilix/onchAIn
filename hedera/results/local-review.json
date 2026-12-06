@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "specReview": {"model": "fable", "result": "PASS", "scope": "local-scope.json", "liveActionAuthorization": false},
+  "implementationReview": {"model": "sonnet", "result": "PASS", "critical": 0, "important": 0},
+  "rulings": [
+    "Direct user invariant overrides historical read-only plan/spec policy-only trigger: observation BNN score must exceed488, safe304 never triggers.",
+    "Use pinned Node/Ganache local stack because installed forge link has missing target; no package installation, existing shared node_modules read-only.",
+    "Canonical shared sources imported via sentinel/ remapping, never copied; require byte-for-byte equality to committed spine bytecode."
+  ],
+  "deferredMinors": [
+    "Token balanceOf failure uses generic revert rather than a custom descriptive error; still fail-closed and atomic.",
+    "No dedicated identical-words guard negative test; implementation explicitly rejects matching observation/trade words.",
+    "No dedicated consumed-observation rejection test; executor never consumes observations and defensively checks both flags."
+  ],
+  "liveGates": ["R-ROUTE liquidity and reviewed semantic venue-token mapping", "real HTS self-association/allowance/token receiving", "actual venue gas measurement", "accounts/keys/budgets/deployment/funding", "HCS audit", "identity R-ID1/R-ID2", "x402 external merchant and independent buyer"]
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-05T18:26:03.145Z",
+  "chainId": 296,
+  "accounts": {
+    "agent": {
+      "address": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+      "nativeBalance": {
+        "weibars": "1000000000000000000000",
+        "tinybars": "100000000000",
+        "hbar": "1000.00000000 HBAR"
+      }
+    }
+  }
+}

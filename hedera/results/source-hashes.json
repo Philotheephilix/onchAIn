@@ -1,0 +1,23 @@
+{
+  "localOnly": true,
+  "version": 1,
+  "sha256": {
+    "contracts/ExecutorTokenAssociation.sol": "9807717c16d3b6d82ba80ac38442c3de139bf2a4a43f5700084dd26d2a8119ab",
+    "contracts/HederaRiskExecutor.sol": "b2563ade56f9cdd6784139f076c86591189bc6403ee1bed83cd4d6271566d48c",
+    "contracts/interfaces/ISaucerSwapV2.sol": "19c08dbea49a06c40682d4d3c74c53a571774cadb1ec8f09442da8e49de43966",
+    "scripts/compile.mjs": "45cf537ddf55601accfd61498abbaa48c0ed00b6b35c0561578a664435c3d2f2",
+    "scripts/dependencies.mjs": "6115fa8fb691fbcaf80f18fd6c16381093fa2c17de71bfffaeace1655646676c",
+    "test/approval-budget.test.mjs": "6872f2ad5361221d6d72dc0229dcb98c9c967763eed30516cb1afa6b8d0cc855",
+    "test/association.test.mjs": "78fd8e27814249b7eaa4e821cea079fa4b3f673222b046ab7f4bc144bf462f41",
+    "test/configuration.test.mjs": "a80dfcec102e09e25fabdc2ae47bbe8b6b79be5f8ee4507e9a80105ce7ec9e27",
+    "test/executor.test.mjs": "a1b4b1ac8f64712215cda90d8f91611ffac8c63881fc0d59e2fd6b21207cc37d",
+    "test/guardrails.test.mjs": "9e44bf8f332ff55b5882fc44bc94ecfe2ce398759982117b19a99305f85e6d41",
+    "test/helpers.mjs": "75665a1996d069f0abe33e481c4974b116abd405dfcc492fd14454e79e6d735b",
+    "test/reentrancy.test.mjs": "7c1b17344a3a9af4b5da53d78e9a490b0ba8603656af58e96cf671a6d8d31042",
+    "test/mocks/MockAgent.sol": "04c0a923267ab4cf7d3cb9831b689740294083dc100d7886b00bfeee6c433107",
+    "test/mocks/MockERC20.sol": "1b64ddf9990bea72aa6bcecac925c97216fc5c5541d7698b873075b929437376",
+    "test/mocks/MockHTS.sol": "b3a135b2a521cc8353c00379747e13a0af50d1bf61aac982222357148eb4996d",
+    "test/mocks/MockPolicy.sol": "7bda0e9f1257cd42a22abbe1cb791f299c49b6b4e44d569f06b15b4237461de5",
+    "test/mocks/MockSaucerSwapV2.sol": "0f56ce1bebfd23cf04c610db463c6c7a0775b613bfd038d60f50b2d9602d29b0"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-12-05T18:26:00.619Z",
+  "route": "WHBAR_USDC",
+  "observation": {
+    "score": 624,
+    "margin": 28,
+    "words": [
+      "281479272660993",
+      "281479271809023",
+      "281479271743489"
+    ]
+  },
+  "trade": {
+    "score": 408,
+    "margin": -26,
+    "words": [
+      "281479271743488",
+      "281479271809023",
+      "281479271743489"
+    ]
+  },
+  "quote": {
+    "amountIn": "10000000",
+    "quotedOutput": "160514",
+    "minOutput": "158908",
+    "gasEstimate": "77736",
+    "path": "0x0000000000000000000000000000000000003ad2000bb80000000000000000000000000000000000001549",
+    "ageMs": 400
+  },
+  "needsApproval": false,
+  "actionDigest": "REQUIRES_DEPLOYED_EXECUTOR",
+  "contexts": {
+    "observation": {
+      "chainId": 296,
+      "actor": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+      "adapter": "NOT_DEPLOYED",
+      "venueId": "0x3c16cb8f7c1e17e0dfd34cf1aa5e28e255dcea86ead3bf2b5cadf8970b5fb265",
+      "zeroForOne": false,
+      "amountIn": "10000000",
+      "minAmountOut": "1",
+      "expiresAt": "1796496960",
+      "nonce": "1796495160619",
+      "words": [
+        "281479272660993",
+        "281479271809023",
+        "281479271743489"
+      ],
+      "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693"
+    },
+    "trade": {
+      "chainId": 296,
+      "actor": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+      "adapter": "NOT_DEPLOYED",
+      "venueId": "0x7367b2181c7bc3c663f4d1252748d6dd6575d7ed5ff13e7ba1e0f08a046e41e3",
+      "zeroForOne": false,
+      "amountIn": "10000000",
+      "minAmountOut": "158908",
+      "expiresAt": "1796496960",
+      "nonce": "1796495160620",
+      "words": [
+        "281479271743488",
+        "281479271809023",
+        "281479271743489"
+      ],
+      "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693"
+    }
+  }
+}
