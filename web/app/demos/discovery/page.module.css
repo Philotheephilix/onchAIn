@@ -566,6 +566,198 @@
   border-bottom: 0;
 }
 
+/* ---- root meta ---- */
+.rootName {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--inset);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.rootMeta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.rootMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rootMetaLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---- model card additions ---- */
+.modelHash {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: .02em;
+}
+
+/* ---- call controls ---- */
+.callControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chainSelect {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font: 500 13px var(--mono);
+  color: var(--ink);
+  outline: none;
+}
+.chainSelect:focus {
+  border-color: var(--accent);
+}
+
+/* ---- inference panel ---- */
+.inferencePanel {
+  margin-top: 16px;
+  overflow: hidden;
+  animation: recordFadeIn .4s var(--ease) both;
+}
+
+.inferenceResult {
+  padding: 16px 24px;
+}
+
+.inferenceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 13.5px;
+}
+
+.inferenceLabel {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.inferenceVal {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.inferenceZone {
+  font-weight: 700;
+}
+.inferenceZone.safe { color: var(--green); }
+.inferenceZone.risky { color: var(--red); }
+.inferenceZone.defer { color: var(--amber); }
+
+.inferenceZonePill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.inferenceZonePill.safe { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+.inferenceZonePill.risky { background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red); }
+.inferenceZonePill.defer { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+
+.inferenceHash {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  word-break: break-all;
+}
+
+.inferenceRaw {
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.inferenceError {
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line));
+}
+
+.errorText {
+  padding: 16px 24px;
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ---- schema verify ---- */
+.schemaVerify {
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.schemaVerifyHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schemaVerifyTitle {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.schemaBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: 600 12px/1.4 var(--mono);
+}
+.schemaBadge[data-pass] {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+  color: var(--green);
+}
+.schemaBadge[data-fail] {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+}
+
+.schemaVerifyResults {
+  margin-top: 10px;
+}
+
+.schemaVerifyRow {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.schemaVerifyFail {
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .modelCard { transition: none; }

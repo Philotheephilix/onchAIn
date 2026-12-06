@@ -5,7 +5,7 @@ export const metadata = {
   title: "onchAIn — run the model on-chain",
   description:
     "onchAIn runs an integer-only binary neural network inside the contract, reading authenticated model bytes from chain. The same verdict gates a Uniswap v4 swap on Sepolia and a risk-gated agent action on Hedera. Testnet prototype.",
-  metadataBase: new URL("https://onchain.example"),
+  metadataBase: new URL("https://getonchain.tech"),
   openGraph: {
     title: "onchAIn — run the model on-chain",
     description:

@@ -33,7 +33,7 @@ export const CONTRACTS = {
   hederaRiskExecutor: { address: null, chain: "hedera", live: false },
   saucerSwapV2Router: "0.0.1414040",
   hcsTopicId: null,
-  ensName: null, // sentinel.eth taken; awaiting chosen name + model-directory design
+  ensName: "onchainai.eth",
 };
 
 // BNN score zones (model manifest cutoffs). score<=lower Allow(safe); score>=upper Risk(risky); else Defer.
@@ -123,7 +123,7 @@ export const DEMOS = [
     blurb: "The classifier allows a swap or atomically reverts it — opt-in LP toxic-flow protection." },
   { slug: "agent", tag: "C", kicker: "SaucerSwap", title: "Risk-gated agent", chain: "Hedera", status: "soon",
     blurb: "A bounded agent executes a protective SaucerSwap trade only when the verdict allows." },
-  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Sepolia", status: "soon",
+  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Sepolia", status: "live",
     blurb: "ENS resolves the live model + contract records at runtime — nothing hardcoded." },
   { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "soon",
     blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
