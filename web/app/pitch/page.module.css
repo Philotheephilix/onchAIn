@@ -252,6 +252,72 @@
   font-style: normal;
 }
 
+/* ============================================================
+   Slide 3 — How the BNN Works
+   ============================================================ */
+.slide3 {
+  text-align: center;
+}
+
+.nnContainer {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+}
+
+.nnSvg {
+  width: 100%;
+  height: auto;
+}
+
+.nnLabel {
+  font: 400 clamp(28px, 4vw, 48px)/1.1 var(--serif);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.nnLabel em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.nnArch {
+  font: 500 14px var(--mono);
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  margin-bottom: clamp(16px, 2vw, 32px);
+}
+
+.nnAnnotations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: clamp(16px, 2vw, 32px);
+  max-width: 900px;
+}
+
+.nnChip {
+  font: 400 13px var(--mono);
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  box-shadow: var(--lift-1);
+}
+
+@keyframes pulse {
+  0% { opacity: .3; }
+  50% { opacity: 1; }
+  100% { opacity: .3; }
+}
+
+@keyframes flowRight {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .track {
@@ -261,6 +327,10 @@
   .arrowBtn,
   .dot {
     transition: none;
+  }
+
+  .nnSvg * {
+    animation: none !important;
   }
 }
 
@@ -285,5 +355,14 @@
 
   .whyGrid {
     grid-template-columns: 1fr;
+  }
+
+  .nnAnnotations {
+    gap: 8px 16px;
+  }
+
+  .nnChip {
+    font-size: 11px;
+    padding: 4px 12px;
   }
 }

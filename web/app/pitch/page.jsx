@@ -200,7 +200,264 @@ function SlideWhy() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Pitch Deck Shell                                                   */
+/*  Slide 3 — How the BNN Works                                       */
+/* ------------------------------------------------------------------ */
+
+function BNNDiagramSVG() {
+  /* Layer node positions */
+  const inputNodes = [
+    { x: 100, y: 120 },
+    { x: 100, y: 200 },
+    { x: 100, y: 280 },
+  ];
+  const hidden1Nodes = [
+    { x: 300, y: 80 },
+    { x: 300, y: 120 },
+    { x: 300, y: 160 },
+    { x: 300, y: 200 },
+    { x: 300, y: 240 },
+    { x: 300, y: 280 },
+    { x: 300, y: 320 },
+  ];
+  const hidden2Nodes = [
+    { x: 530, y: 100 },
+    { x: 530, y: 150 },
+    { x: 530, y: 200 },
+    { x: 530, y: 250 },
+    { x: 530, y: 300 },
+  ];
+  const outputNode = { x: 720, y: 200 };
+
+  /* Active path: input[1] -> hidden1[3] -> hidden2[2] -> output */
+  const activePath = [
+    { from: inputNodes[1], to: hidden1Nodes[3] },
+    { from: hidden1Nodes[3], to: hidden2Nodes[2] },
+    { from: hidden2Nodes[2], to: outputNode },
+  ];
+  const activeNodeSet = new Set([
+    `${inputNodes[1].x},${inputNodes[1].y}`,
+    `${hidden1Nodes[3].x},${hidden1Nodes[3].y}`,
+    `${hidden2Nodes[2].x},${hidden2Nodes[2].y}`,
+    `${outputNode.x},${outputNode.y}`,
+  ]);
+
+  /* Connection subsets (not all-to-all, visually clean) */
+  const input2hidden1 = [
+    { from: 0, to: 0 }, { from: 0, to: 1 }, { from: 0, to: 2 },
+    { from: 1, to: 2 }, { from: 1, to: 3 }, { from: 1, to: 4 },
+    { from: 2, to: 4 }, { from: 2, to: 5 }, { from: 2, to: 6 },
+    { from: 0, to: 4 }, { from: 1, to: 1 }, { from: 2, to: 3 },
+  ];
+  const hidden1to2 = [
+    { from: 0, to: 0 }, { from: 1, to: 0 }, { from: 1, to: 1 },
+    { from: 2, to: 1 }, { from: 3, to: 2 }, { from: 4, to: 2 },
+    { from: 4, to: 3 }, { from: 5, to: 3 }, { from: 5, to: 4 },
+    { from: 6, to: 4 }, { from: 3, to: 1 }, { from: 2, to: 3 },
+  ];
+
+  function isActive(from, to) {
+    return activePath.some(
+      (seg) =>
+        seg.from.x === from.x &&
+        seg.from.y === from.y &&
+        seg.to.x === to.x &&
+        seg.to.y === to.y
+    );
+  }
+
+  function isActiveNode(x, y) {
+    return activeNodeSet.has(`${x},${y}`);
+  }
+
+  return (
+    <svg
+      className={styles.nnSvg}
+      viewBox="0 0 800 400"
+      preserveAspectRatio="xMidYMid meet"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Binary Neural Network architecture: 192-bit input through 256 and 96 binary neuron hidden layers producing a single risk score"
+    >
+      <defs>
+        <filter id="nodeShadow">
+          <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="rgba(60,48,30,0.15)" />
+        </filter>
+      </defs>
+
+      {/* ---- Background connections: Input -> Hidden 1 ---- */}
+      {input2hidden1.map(({ from, to }, i) => {
+        const src = inputNodes[from];
+        const dst = hidden1Nodes[to];
+        if (isActive(src, dst)) return null;
+        return (
+          <line
+            key={`ih1-${i}`}
+            x1={src.x} y1={src.y} x2={dst.x} y2={dst.y}
+            stroke="var(--il-lav)" strokeWidth="0.8"
+            opacity={0.15 + (i % 3) * 0.05}
+            strokeLinecap="round" strokeLinejoin="round"
+          />
+        );
+      })}
+
+      {/* ---- Background connections: Hidden 1 -> Hidden 2 ---- */}
+      {hidden1to2.map(({ from, to }, i) => {
+        const src = hidden1Nodes[from];
+        const dst = hidden2Nodes[to];
+        if (isActive(src, dst)) return null;
+        return (
+          <line
+            key={`h12-${i}`}
+            x1={src.x} y1={src.y} x2={dst.x} y2={dst.y}
+            stroke="var(--il-mint)" strokeWidth="0.8"
+            opacity={0.15 + (i % 3) * 0.05}
+            strokeLinecap="round" strokeLinejoin="round"
+          />
+        );
+      })}
+
+      {/* ---- Background connections: Hidden 2 -> Output ---- */}
+      {hidden2Nodes.map((node, i) => {
+        if (isActive(node, outputNode)) return null;
+        return (
+          <line
+            key={`h2o-${i}`}
+            x1={node.x} y1={node.y} x2={outputNode.x} y2={outputNode.y}
+            stroke="var(--il-salmon)" strokeWidth="1.2"
+            opacity={0.3 + i * 0.04}
+            strokeLinecap="round" strokeLinejoin="round"
+          />
+        );
+      })}
+
+      {/* ---- Active signal path (animated) ---- */}
+      {activePath.map((seg, i) => (
+        <line
+          key={`active-${i}`}
+          x1={seg.from.x} y1={seg.from.y} x2={seg.to.x} y2={seg.to.y}
+          stroke="var(--accent)" strokeWidth="2.5"
+          strokeDasharray="8 8"
+          strokeLinecap="round" strokeLinejoin="round"
+          style={{ animation: "flowRight 1.5s linear infinite" }}
+        />
+      ))}
+
+      {/* ---- Layer labels ---- */}
+      <text x="100" y="58" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Input</text>
+      <text x="300" y="50" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Hidden</text>
+      <text x="530" y="68" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Hidden</text>
+      <text x="720" y="140" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Output</text>
+
+      {/* ---- Input layer nodes ---- */}
+      {inputNodes.map((node, i) => {
+        const active = isActiveNode(node.x, node.y);
+        return (
+          <g key={`in-${i}`} filter="url(#nodeShadow)">
+            <circle
+              cx={node.x} cy={node.y} r={18}
+              fill="var(--il-kraft)"
+              stroke="var(--il-stroke)" strokeWidth="1.3"
+              opacity={active ? 1 : 0.85}
+              style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0s" } : undefined}
+            />
+            <text
+              x={node.x} y={node.y + 4} fontSize="9" textAnchor="middle"
+              fill="var(--il-stroke)" fontFamily="var(--mono), monospace"
+            >u64</text>
+          </g>
+        );
+      })}
+
+      {/* ---- Hidden layer 1 nodes ---- */}
+      {hidden1Nodes.map((node, i) => {
+        const active = isActiveNode(node.x, node.y);
+        /* Place ellipsis in the middle gap */
+        if (i === 3) {
+          return (
+            <g key={`h1-${i}`} filter="url(#nodeShadow)">
+              <circle
+                cx={node.x} cy={node.y} r={10}
+                fill="var(--il-lav)"
+                opacity={active ? 1 : 0.6}
+                style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0.4s" } : undefined}
+              />
+            </g>
+          );
+        }
+        return (
+          <g key={`h1-${i}`} filter="url(#nodeShadow)">
+            <circle
+              cx={node.x} cy={node.y} r={10}
+              fill="var(--il-lav)"
+              opacity={0.6}
+            />
+          </g>
+        );
+      })}
+      {/* Ellipsis to indicate 256 total */}
+      <text x="324" y="204" fontSize="16" textAnchor="start" fill="var(--ink-3)" fontFamily="var(--sans), sans-serif">&#x22EF;</text>
+
+      {/* Hidden 1 labels below */}
+      <text x="300" y="352" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--sans), sans-serif">256 neurons</text>
+      <text x="300" y="368" fontSize="10" textAnchor="middle" fill="var(--accent)" fontFamily="var(--mono), monospace">XNOR + popcount</text>
+
+      {/* ---- Hidden layer 2 nodes ---- */}
+      {hidden2Nodes.map((node, i) => {
+        const active = isActiveNode(node.x, node.y);
+        return (
+          <g key={`h2-${i}`} filter="url(#nodeShadow)">
+            <circle
+              cx={node.x} cy={node.y} r={10}
+              fill="var(--il-mint)"
+              opacity={active ? 1 : 0.6}
+              style={active ? { animation: "pulse 2s ease-in-out infinite", animationDelay: "0.8s" } : undefined}
+            />
+          </g>
+        );
+      })}
+      {/* Hidden 2 labels below */}
+      <text x="530" y="336" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--sans), sans-serif">96 neurons</text>
+
+      {/* ---- Output node ---- */}
+      <g filter="url(#nodeShadow)">
+        <circle
+          cx={outputNode.x} cy={outputNode.y} r={24}
+          fill="var(--accent)" fillOpacity="0.15"
+          stroke="var(--accent)" strokeWidth="2"
+          style={{ animation: "pulse 2s ease-in-out infinite", animationDelay: "1.2s" }}
+        />
+        <text
+          x={outputNode.x} y={outputNode.y + 4} fontSize="11" textAnchor="middle"
+          fill="var(--ink)" fontFamily="var(--serif), serif"
+        >Score</text>
+      </g>
+      <text x="720" y="236" fontSize="11" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace">0 – 1000</text>
+    </svg>
+  );
+}
+
+function SlideHow() {
+  return (
+    <section className={`${styles.slide} ${styles.slide3}`}>
+      <h2 className={styles.nnLabel}>
+        How the <em>BNN</em> Works
+      </h2>
+      <p className={styles.nnArch}>192 → 256 → 96 → 1</p>
+      <div className={styles.nnContainer}>
+        <BNNDiagramSVG />
+      </div>
+      <div className={styles.nnAnnotations}>
+        <span className={styles.nnChip}>9.7 KB weights as EVM bytecode</span>
+        <span className={styles.nnChip}>EXTCODECOPY loads payload</span>
+        <span className={styles.nnChip}>~200 gas per neuron</span>
+        <span className={styles.nnChip}>Pure view — zero user gas</span>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
 export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
@@ -258,8 +515,8 @@ export default function PitchDeck() {
       >
         <SlideIntro />
         <SlideWhy />
-        {/* Slides 3-4: placeholders for later tasks */}
-        <section className={styles.slide} />
+        <SlideHow />
+        {/* Slide 4: placeholder for later task */}
         <section className={styles.slide} />
       </div>
 
