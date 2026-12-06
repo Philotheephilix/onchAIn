@@ -1,0 +1,11 @@
+{
+  "localOnly": true,
+  "mockRouter": true,
+  "chainId": 31337,
+  "receiptStatus": 1,
+  "gasUsed": "6733201",
+  "observationScore": 888,
+  "tradeScore": 304,
+  "inputDelta": "40",
+  "outputDelta": "80"
+}

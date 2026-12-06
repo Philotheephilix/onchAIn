@@ -1,0 +1,53 @@
+{
+  "localOnly": true,
+  "dataScope": "synthetic_only",
+  "sharedImported": true,
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "evmVersion": "shanghai",
+  "viaIR": true,
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "executorRuntimeBytes": 7811,
+  "modelArtifactSHA256": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+  "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+  "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+  "payloadBytes": 9938,
+  "vectors": [
+    {
+      "id": "semantic-01109",
+      "score": 304,
+      "margin": -52,
+      "words": [
+        "281745559715841",
+        "281479271809023",
+        "281479271743489"
+      ]
+    },
+    {
+      "id": "semantic-01458",
+      "score": 520,
+      "margin": 2,
+      "words": [
+        "281479271743489",
+        "281479271809023",
+        "281481419096065"
+      ]
+    },
+    {
+      "id": "semantic-01084",
+      "score": 888,
+      "margin": 94,
+      "words": [
+        "281479808483329",
+        "281479271809023",
+        "281479271743489"
+      ]
+    }
+  ],
+  "executionReadyForLive": false,
+  "liveBlockers": [
+    "Reviewed real chain-scoped venue-token mapping unavailable"
+  ]
+}
