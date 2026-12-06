@@ -164,6 +164,94 @@
   text-transform: uppercase;
 }
 
+/* ============================================================
+   Slide 2 — Why On-Chain ML
+   ============================================================ */
+.slide2 {
+  text-align: left;
+}
+
+.slide2heading {
+  font: 400 clamp(28px, 4vw, 48px)/1.1 var(--serif);
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: clamp(24px, 3vw, 48px);
+}
+
+.slide2heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1000px;
+  width: 100%;
+}
+
+.whyCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 40px);
+  box-shadow: var(--lift-1);
+}
+
+.whyIcon {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.whyLabel {
+  font: 500 12.5px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.whyTitle {
+  font: 400 clamp(20px, 2.5vw, 28px)/1.2 var(--serif);
+  color: var(--ink);
+  margin-bottom: 12px;
+  margin-top: 0;
+}
+
+.whyBody {
+  font: 400 15px/1.6 var(--sans);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.whyHighlight {
+  font-weight: 700;
+  color: var(--bad);
+}
+
+.whyBottom {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+  margin-top: clamp(20px, 3vw, 40px);
+}
+
+.whyPunch {
+  font: 400 clamp(16px, 1.8vw, 22px)/1.4 var(--serif);
+  color: var(--ink);
+  font-style: italic;
+  margin: 0;
+}
+
+.whyPunch strong {
+  color: var(--accent);
+  font-style: normal;
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .track {
@@ -193,5 +281,9 @@
 
   .dots {
     bottom: 20px;
+  }
+
+  .whyGrid {
+    grid-template-columns: 1fr;
   }
 }

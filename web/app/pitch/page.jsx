@@ -23,6 +23,183 @@ function SlideIntro() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Slide 2 — Why On-Chain ML                                         */
+/* ------------------------------------------------------------------ */
+
+function TimingGapSVG() {
+  return (
+    <svg
+      className={styles.whyIcon}
+      viewBox="0 0 280 180"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Blockchain block on the left */}
+      <rect x="10" y="55" width="58" height="58" rx="10" fill="var(--il-lav)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Chain links on the block */}
+      <ellipse cx="25" cy="84" rx="6" ry="9" fill="none" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="39" cy="84" rx="6" ry="9" fill="none" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="31" y1="84" x2="33" y2="84" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" />
+      {/* Small block hash lines */}
+      <line x1="49" y1="68" x2="60" y2="68" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
+      <line x1="49" y1="74" x2="57" y2="74" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
+      <line x1="49" y1="96" x2="60" y2="96" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
+
+      {/* Arrow from block to server */}
+      <line x1="74" y1="84" x2="102" y2="84" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="97,79 102,84 97,89" fill="none" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Server box */}
+      <rect x="108" y="45" width="68" height="78" rx="10" fill="var(--il-kraft)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Server rack lines */}
+      <line x1="118" y1="62" x2="166" y2="62" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <line x1="118" y1="78" x2="166" y2="78" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <line x1="118" y1="94" x2="166" y2="94" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      {/* Blinking lights */}
+      <circle cx="162" cy="70" r="3" fill="var(--il-salmon)" opacity="0.8" />
+      <circle cx="162" cy="86" r="3" fill="var(--il-mint)" opacity="0.8" />
+
+      {/* Clock face overlaid on server */}
+      <circle cx="142" cy="38" r="18" fill="var(--il-paper)" stroke="var(--il-salmon)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Clock ticks */}
+      <line x1="142" y1="23" x2="142" y2="26" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="157" y1="38" x2="154" y2="38" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="142" y1="53" x2="142" y2="50" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="127" y1="38" x2="130" y2="38" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Clock hands — minute */}
+      <line x1="142" y1="38" x2="142" y2="27" stroke="var(--il-salmon)" strokeWidth="2" strokeLinecap="round" />
+      {/* Clock hands — hour */}
+      <line x1="142" y1="38" x2="151" y2="44" stroke="var(--il-salmon)" strokeWidth="2.5" strokeLinecap="round" />
+      {/* Clock center dot */}
+      <circle cx="142" cy="38" r="2" fill="var(--il-salmon)" />
+
+      {/* Dashed arrow from server to response — with visible GAP */}
+      <line x1="182" y1="84" x2="208" y2="84" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 3" />
+      {/* Broken continuation after the gap, in --bad color */}
+      <line x1="226" y1="84" x2="248" y2="84" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 3" opacity="0.7" />
+      <polyline points="243,79 248,84 243,89" fill="none" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
+
+      {/* Gap indicator */}
+      <text x="217" y="78" fontSize="16" textAnchor="middle" fill="var(--bad)" fontFamily="sans-serif">&#x26A1;</text>
+
+      {/* Response box — faded to show it arrives late */}
+      <rect x="252" y="62" width="20" height="44" rx="5" fill="none" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 3" opacity="0.5" />
+      <text x="262" y="88" fontSize="8" textAnchor="middle" fill="var(--bad)" opacity="0.6" fontFamily="sans-serif">?</text>
+
+      {/* Bottom label: latency window bracket */}
+      <line x1="182" y1="140" x2="182" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="182" y1="150" x2="248" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="3 2" />
+      <line x1="248" y1="140" x2="248" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" />
+      <text x="215" y="166" fontSize="10" textAnchor="middle" fill="var(--bad)" fontFamily="var(--mono), monospace" fontWeight="500">latency window</text>
+    </svg>
+  );
+}
+
+function TrustFailSVG() {
+  return (
+    <svg
+      className={styles.whyIcon}
+      viewBox="0 0 280 180"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Server box — center top */}
+      <rect x="100" y="16" width="80" height="68" rx="10" fill="var(--il-kraft)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Server rack lines */}
+      <line x1="112" y1="34" x2="168" y2="34" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <line x1="112" y1="50" x2="168" y2="50" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <line x1="112" y1="66" x2="168" y2="66" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      {/* Server status lights — both red (offline) */}
+      <circle cx="163" cy="42" r="3" fill="var(--bad)" opacity="0.7" />
+      <circle cx="163" cy="58" r="3" fill="var(--bad)" opacity="0.7" />
+
+      {/* Large X overlay on server */}
+      <line x1="112" y1="26" x2="168" y2="74" stroke="var(--bad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="168" y1="26" x2="112" y2="74" stroke="var(--bad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Connection lines from server to clients — disconnected/fading */}
+      {/* Left client line */}
+      <line x1="130" y1="84" x2="80" y2="110" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
+      <line x1="80" y1="110" x2="60" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
+
+      {/* Center client line */}
+      <line x1="140" y1="84" x2="140" y2="108" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
+      <line x1="140" y1="108" x2="140" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
+
+      {/* Right client line */}
+      <line x1="150" y1="84" x2="200" y2="110" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
+      <line x1="200" y1="110" x2="220" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
+
+      {/* Client 1 — wallet/user node */}
+      <rect x="38" y="130" width="44" height="34" rx="8" fill="var(--il-mint)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="60" cy="143" r="6" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+      <line x1="57" y1="145" x2="63" y2="145" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+      <line x1="60" y1="148" x2="60" y2="156" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+
+      {/* Client 2 — DeFi protocol (chain link icon) */}
+      <rect x="118" y="130" width="44" height="34" rx="8" fill="var(--il-lav)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Chain link inside */}
+      <ellipse cx="133" cy="147" rx="6" ry="8" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="147" cy="147" rx="6" ry="8" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="139" y1="147" x2="141" y2="147" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+
+      {/* Client 3 — another protocol node */}
+      <rect x="198" y="130" width="44" height="34" rx="8" fill="var(--il-salmon)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Grid icon inside */}
+      <rect x="211" y="139" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+      <rect x="222" y="139" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+      <rect x="211" y="150" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+      <rect x="222" y="150" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
+
+      {/* OFFLINE indicator bar */}
+      <rect x="98" y="2" width="84" height="14" rx="4" fill="var(--bad)" opacity="0.12" />
+      <text x="140" y="12" fontSize="8" textAnchor="middle" fill="var(--bad)" fontFamily="var(--mono), monospace" fontWeight="700" letterSpacing="0.1em">OFFLINE</text>
+    </svg>
+  );
+}
+
+function SlideWhy() {
+  return (
+    <section className={`${styles.slide} ${styles.slide2}`}>
+      <h2 className={styles.slide2heading}>Why <em>on-chain</em> ML?</h2>
+      <div className={styles.whyGrid}>
+        {/* Card 1: Timing Gap */}
+        <div className={styles.whyCard}>
+          <TimingGapSVG />
+          <span className={styles.whyLabel}>The timing gap</span>
+          <h3 className={styles.whyTitle}>Off-chain servers can&apos;t keep up</h3>
+          <p className={styles.whyBody}>
+            Risk assessment that lives on a server introduces latency between block state
+            and evaluation. <span className={styles.whyHighlight}>Mango Markets (2022): oracle price
+            manipulated 1300%, off-chain engine couldn&apos;t re-evaluate atomically. $114M drained.</span>
+          </p>
+        </div>
+        {/* Card 2: Trust/Availability */}
+        <div className={styles.whyCard}>
+          <TrustFailSVG />
+          <span className={styles.whyLabel}>The trust assumption</span>
+          <h3 className={styles.whyTitle}>When you need it most, it&apos;s offline</h3>
+          <p className={styles.whyBody}>
+            Off-chain ML is an invisible trusted intermediary. <span className={styles.whyHighlight}>LUNA collapse (2022):
+            gas spike prevented off-chain bots from landing transactions. Risk scoring failed
+            when it mattered most.</span>
+          </p>
+        </div>
+      </div>
+      <div className={styles.whyBottom}>
+        <p className={styles.whyPunch}>
+          On-chain inference executes in the <strong>same transaction</strong>. No stale data. No latency. No trust.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  Pitch Deck Shell                                                   */
 /* ------------------------------------------------------------------ */
 export default function PitchDeck() {
@@ -80,8 +257,8 @@ export default function PitchDeck() {
         style={{ transform: `translateX(-${slide * 100}vw)` }}
       >
         <SlideIntro />
-        {/* Slides 2-4: placeholders for later tasks */}
-        <section className={styles.slide} />
+        <SlideWhy />
+        {/* Slides 3-4: placeholders for later tasks */}
         <section className={styles.slide} />
         <section className={styles.slide} />
       </div>
