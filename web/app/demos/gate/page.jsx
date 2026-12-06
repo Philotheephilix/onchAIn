@@ -12,6 +12,7 @@ import {
   createWalletClient,
   custom,
   parseAbi,
+  formatEther,
 } from "viem";
 import { sepolia } from "viem/chains";
 import s from "./page.module.css";
@@ -53,9 +54,9 @@ function decodeRevertReason(errorStr) {
 }
 
 const LIVE_SCENARIOS = [
-  { key: "safe", label: "Safe", score: 304 },
-  { key: "risk", label: "Risk", score: 888 },
-  { key: "defer", label: "Defer", score: 520 },
+  { key: "safe", label: "Safe", score: 304, desc: "Score 304 < cutoff 488", verdict: "Allow" },
+  { key: "risk", label: "Risk", score: 888, desc: "Score 888 > cutoff 488", verdict: "Revert" },
+  { key: "defer", label: "Defer", score: 520, desc: "Score 520 ~ cutoff 488", verdict: "Revert" },
 ];
 
 const STEP_NAMES = ["Connect", "Faucet", "Scenario", "Approve", "Swap", "Done"];
@@ -83,23 +84,23 @@ function SpinnerSmall() {
 /* ------------------------------------------------------------------ */
 /*  Flow Graph — SVG layout constants                                  */
 /* ------------------------------------------------------------------ */
-const NODE_R = 22;
-const GRAPH_W = 820;
-const GRAPH_H = 240;
+const NODE_W = 100;
+const NODE_H = 48;
+const NODE_RX = 14;
+const GRAPH_W = 960;
+const GRAPH_H = 280;
 
-// Node positions (x, y) — horizontal pipeline
-// Wallet(0) -> Faucet(1) -> Fork -> Safe(2a)/Risk(2b)/Defer(2c) -> Merge -> Approve(3) -> Swap(4) -> Result(5)
 const NODES = {
-  wallet:  { x: 60,  y: 120 },
-  faucet:  { x: 180, y: 120 },
-  fork:    { x: 290, y: 120 },   // invisible junction
-  safe:    { x: 390, y: 50  },
-  risk:    { x: 390, y: 120 },
-  defer:   { x: 390, y: 190 },
-  merge:   { x: 490, y: 120 },   // invisible junction
-  approve: { x: 570, y: 120 },
-  swap:    { x: 680, y: 120 },
-  result:  { x: 780, y: 120 },
+  wallet:  { x: 60,  y: 140 },
+  faucet:  { x: 200, y: 140 },
+  fork:    { x: 320, y: 140 },
+  safe:    { x: 430, y: 50  },
+  risk:    { x: 430, y: 140 },
+  defer:   { x: 430, y: 230 },
+  merge:   { x: 560, y: 140 },
+  approve: { x: 650, y: 140 },
+  swap:    { x: 780, y: 140 },
+  result:  { x: 900, y: 140 },
 };
 
 function getNodeState(stepIndex, currentStep) {
@@ -111,13 +112,21 @@ function getNodeState(stepIndex, currentStep) {
 /* ------------------------------------------------------------------ */
 /*  Flow Graph SVG Component                                           */
 /* ------------------------------------------------------------------ */
-function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy }) {
+function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, tokenBalance, onFaucet, onConnect, connected, connecting }) {
   const scenarioDisabled = busy || currentStep < 2 || currentStep > 3;
+  const halfW = NODE_W / 2;
+  const halfH = NODE_H / 2;
 
-  function nodeClass(state) {
-    if (state === "done") return s.nodeCircleDone;
-    if (state === "active") return s.nodeCircleActive;
-    return s.nodeCircleFuture;
+  function stateOf(stepIdx) {
+    if (stepIdx < currentStep) return "done";
+    if (stepIdx === currentStep) return "active";
+    return "future";
+  }
+
+  function rectClass(state) {
+    if (state === "done") return s.nodeRectDone;
+    if (state === "active") return s.nodeRectActive;
+    return s.nodeRectFuture;
   }
 
   function labelClass(state) {
@@ -126,180 +135,147 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy }) {
     return s.nodeLabel;
   }
 
-  function iconClass(state) {
-    if (state === "done") return s.nodeIconDone;
-    if (state === "active") return s.nodeIconActive;
-    return s.nodeIcon;
-  }
-
   function edgeClass(state) {
     if (state === "done") return s.edgeDone;
     if (state === "active") return s.edgeActive;
     return s.edgeFuture;
   }
 
-  // Edge helper: straight line
-  function edge(key, from, to, state) {
+  function edgeLine(key, from, to, state) {
     return (
-      <line
-        key={key}
-        x1={from.x + NODE_R}
-        y1={from.y}
-        x2={to.x - NODE_R}
-        y2={to.y}
-        className={edgeClass(state)}
-      />
+      <line key={key} x1={from.x + halfW} y1={from.y} x2={to.x - halfW} y2={to.y} className={edgeClass(state)} />
     );
   }
 
-  // Edge helper: curve from fork to scenario node
   function edgeCurve(key, from, to, state) {
     const x1 = from.x;
     const y1 = from.y;
-    const x2 = to.x - NODE_R;
+    const x2 = to.x - halfW;
     const y2 = to.y;
-    const cp1x = x1 + 40;
-    const cp2x = x2 - 40;
+    const cp1x = x1 + 50;
+    const cp2x = x2 - 50;
     return (
-      <path
-        key={key}
-        d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`}
-        className={edgeClass(state)}
-      />
+      <path key={key} d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`} className={edgeClass(state)} />
     );
   }
 
-  // Edge from scenario node back to merge
   function edgeCurveMerge(key, from, to, state) {
-    const x1 = from.x + NODE_R;
+    const x1 = from.x + halfW;
     const y1 = from.y;
     const x2 = to.x;
     const y2 = to.y;
-    const cp1x = x1 + 40;
-    const cp2x = x2 - 40;
+    const cp1x = x1 + 50;
+    const cp2x = x2 - 50;
     return (
-      <path
-        key={key}
-        d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`}
-        className={edgeClass(state)}
-      />
+      <path key={key} d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`} className={edgeClass(state)} />
     );
   }
 
-  // Determine scenario branch edge states
   function scenarioBranchState(scKey) {
     if (currentStep < 2) return "future";
-    if (currentStep === 2) return "future"; // waiting for pick
+    if (currentStep === 2) return "future";
     if (currentStep >= 3 && scenario === scKey) return "done";
-    if (currentStep >= 3 && scenario !== scKey) return "future";
     return "future";
   }
 
-  // Main pipeline edge states
   const walletToFaucet = currentStep >= 1 ? "done" : currentStep === 0 ? "active" : "future";
   const faucetToFork = currentStep >= 2 ? "done" : currentStep === 1 ? "active" : "future";
   const mergeToApprove = currentStep >= 4 ? "done" : currentStep === 3 ? "active" : "future";
   const approveToSwap = currentStep >= 5 ? "done" : currentStep === 4 ? "active" : "future";
   const swapToResult = currentStep >= 5 ? "done" : "future";
 
-  // Node states
-  const walletState = getNodeState(0, currentStep);
-  const faucetState = getNodeState(1, currentStep);
-  const approveState = getNodeState(3, currentStep >= 3 ? currentStep : currentStep);
-  const swapState = getNodeState(4, currentStep);
-  const resultState = getNodeState(5, currentStep);
+  const [copied, setCopied] = useState(false);
 
-  // Scenario node states
-  function getScenarioNodeState(scKey) {
-    if (currentStep < 2) return "future";
-    if (currentStep === 2) return "active"; // all three are selectable
-    if (scenario === scKey && currentStep >= 3) return "done";
-    return "future";
+  function handleCopyAddr() {
+    if (!address) return;
+    navigator.clipboard.writeText(address).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
   }
 
-  // Scenario node extra class
-  function scenarioExtraClass(scKey) {
-    if (scenario === scKey && currentStep >= 3) {
-      if (scKey === "safe") return s.scenarioSafe;
-      if (scKey === "risk") return s.scenarioRisk;
-      if (scKey === "defer") return s.scenarioDefer;
-    }
-    if (scenario === scKey) return s.scenarioSelected;
-    return "";
-  }
-
-  function renderNode(key, pos, label, state, iconContent, stepIdx) {
+  function renderNode(key, pos, label, sublabel, state, onClick) {
+    const isClickable = !!onClick;
     return (
-      <g key={key} className={s.nodeGroup} transform={`translate(${pos.x}, ${pos.y})`}>
+      <g key={key} transform={`translate(${pos.x - halfW}, ${pos.y - halfH})`}
+         onClick={onClick || undefined}
+         role={isClickable ? "button" : undefined}
+         tabIndex={isClickable ? 0 : undefined}
+         onKeyDown={isClickable ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); }} : undefined}
+         style={isClickable ? { cursor: "pointer" } : undefined}
+         className={s.nodeGroup}
+      >
         {state === "active" && (
-          <circle cx={0} cy={0} r={28} className={s.activeGlow} />
+          <rect x={-4} y={-4} width={NODE_W + 8} height={NODE_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
         )}
-        <circle cx={0} cy={0} r={NODE_R} className={nodeClass(state)} />
+        <rect x={0} y={0} width={NODE_W} height={NODE_H} rx={NODE_RX} className={rectClass(state)} />
         {state === "done" ? (
-          <g transform="translate(-7, -7)">
+          <g transform={`translate(${halfW - 7}, ${halfH - 7})`}>
             <path d="M3 7.5l2.5 2.5 5.5-5.5" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </g>
         ) : (
-          <text x={0} y={1} className={iconClass(state)}>
-            {iconContent}
-          </text>
+          <>
+            <text x={halfW} y={sublabel ? halfH - 4 : halfH + 1} className={labelClass(state)} textAnchor="middle" dominantBaseline="central">
+              {label}
+            </text>
+            {sublabel && (
+              <text x={halfW} y={halfH + 12} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+                {sublabel}
+              </text>
+            )}
+          </>
         )}
-        <text x={0} y={NODE_R + 16} className={labelClass(state)}>
-          {label}
-        </text>
       </g>
     );
   }
 
   function renderScenarioNode(sc, pos) {
-    const scState = getScenarioNodeState(sc.key);
-    const extra = scenarioExtraClass(sc.key);
+    const scState = currentStep < 2 ? "future" : currentStep === 2 ? "active" : scenario === sc.key && currentStep >= 3 ? "done" : "future";
     const isSelected = scenario === sc.key;
     const disabled = scenarioDisabled && !isSelected;
+    const colorClass = isSelected && currentStep >= 3
+      ? sc.key === "safe" ? s.scenarioSafe : sc.key === "risk" ? s.scenarioRisk : s.scenarioDefer
+      : "";
 
     return (
-      <g
-        key={sc.key}
-        className={`${s.scenarioNode} ${extra}`}
-        data-disabled={disabled ? "true" : "false"}
-        transform={`translate(${pos.x}, ${pos.y})`}
-        onClick={() => {
-          if (!scenarioDisabled) onPickScenario(sc.key);
-        }}
-        role="button"
-        tabIndex={scenarioDisabled ? -1 : 0}
-        onKeyDown={(e) => {
-          if ((e.key === "Enter" || e.key === " ") && !scenarioDisabled) {
-            e.preventDefault();
-            onPickScenario(sc.key);
-          }
-        }}
-        aria-label={`${sc.label} scenario, score ${sc.score}`}
+      <g key={sc.key}
+         className={`${s.scenarioNode} ${colorClass}`}
+         data-disabled={disabled ? "true" : "false"}
+         transform={`translate(${pos.x - halfW}, ${pos.y - halfH})`}
+         onClick={() => { if (!scenarioDisabled) onPickScenario(sc.key); }}
+         role="button"
+         tabIndex={scenarioDisabled ? -1 : 0}
+         onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !scenarioDisabled) { e.preventDefault(); onPickScenario(sc.key); }}}
+         aria-label={`${sc.label} scenario, score ${sc.score}`}
       >
         {scState === "active" && !isSelected && (
-          <circle cx={0} cy={0} r={28} className={s.activeGlow} />
+          <rect x={-4} y={-4} width={NODE_W + 8} height={NODE_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
         )}
-        <circle cx={0} cy={0} r={NODE_R} className={nodeClass(scState)} />
+        <rect x={0} y={0} width={NODE_W} height={NODE_H} rx={NODE_RX}
+              className={scState === "done" ? s.nodeRectDone : scState === "active" ? s.nodeRectActive : s.nodeRectFuture} />
         {scState === "done" ? (
-          <g transform="translate(-7, -7)">
+          <g transform={`translate(${halfW - 7}, ${halfH - 7})`}>
             <path d="M3 7.5l2.5 2.5 5.5-5.5" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </g>
         ) : (
           <>
-            <text x={0} y={-2} className={iconClass(scState)}>
-              {sc.label.charAt(0)}
+            <text x={halfW} y={halfH - 6} className={labelClass(scState)} textAnchor="middle" dominantBaseline="central">
+              {sc.label} ({sc.score})
             </text>
-            <text x={0} y={10} className={s.scenarioScore}>
-              {sc.score}
+            <text x={halfW} y={halfH + 10} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+              {sc.verdict}
             </text>
           </>
         )}
-        <text x={0} y={NODE_R + 16} className={labelClass(scState)}>
-          {sc.label}
-        </text>
       </g>
     );
   }
+
+  const walletLabel = connected && address ? `${address.slice(0, 6)}...${address.slice(-4)}` : "Connect";
+  const walletSub = copied ? "Copied!" : connected ? "Click to copy" : "";
+
+  const faucetLabel = tokenBalance !== null ? `${Number(formatEther(tokenBalance)).toFixed(1)} DSA` : "Faucet";
+  const faucetSub = currentStep === 1 ? "Click to claim" : "";
 
   return (
     <svg
@@ -309,62 +285,38 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy }) {
       aria-label="Swap flow pipeline"
       role="img"
     >
-      {/* Edges: main pipeline */}
-      {edge("e-wallet-faucet", NODES.wallet, NODES.faucet, walletToFaucet)}
+      {edgeLine("e-wallet-faucet", NODES.wallet, NODES.faucet, walletToFaucet)}
+      <line x1={NODES.faucet.x + halfW} y1={NODES.faucet.y} x2={NODES.fork.x} y2={NODES.fork.y} className={edgeClass(faucetToFork)} />
 
-      {/* Faucet to fork (invisible junction) */}
-      <line
-        x1={NODES.faucet.x + NODE_R}
-        y1={NODES.faucet.y}
-        x2={NODES.fork.x}
-        y2={NODES.fork.y}
-        className={edgeClass(faucetToFork)}
-      />
-
-      {/* Fork to scenario branches */}
       {edgeCurve("e-fork-safe", NODES.fork, NODES.safe, scenarioBranchState("safe"))}
       {edgeCurve("e-fork-risk", NODES.fork, NODES.risk, scenarioBranchState("risk"))}
       {edgeCurve("e-fork-defer", NODES.fork, NODES.defer, scenarioBranchState("defer"))}
 
-      {/* Scenario branches to merge */}
       {edgeCurveMerge("e-safe-merge", NODES.safe, NODES.merge, scenarioBranchState("safe"))}
       {edgeCurveMerge("e-risk-merge", NODES.risk, NODES.merge, scenarioBranchState("risk"))}
       {edgeCurveMerge("e-defer-merge", NODES.defer, NODES.merge, scenarioBranchState("defer"))}
 
-      {/* Merge to approve */}
-      <line
-        x1={NODES.merge.x}
-        y1={NODES.merge.y}
-        x2={NODES.approve.x - NODE_R}
-        y2={NODES.approve.y}
-        className={edgeClass(mergeToApprove)}
-      />
+      <line x1={NODES.merge.x} y1={NODES.merge.y} x2={NODES.approve.x - halfW} y2={NODES.approve.y} className={edgeClass(mergeToApprove)} />
+      {edgeLine("e-approve-swap", NODES.approve, NODES.swap, approveToSwap)}
+      {edgeLine("e-swap-result", NODES.swap, NODES.result, swapToResult)}
 
-      {/* Approve to swap */}
-      {edge("e-approve-swap", NODES.approve, NODES.swap, approveToSwap)}
+      <circle cx={NODES.fork.x} cy={NODES.fork.y} r={5} fill={faucetToFork === "done" ? "var(--green)" : faucetToFork === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={faucetToFork === "future" ? 0.3 : 1} />
+      <circle cx={NODES.merge.x} cy={NODES.merge.y} r={5} fill={mergeToApprove === "done" ? "var(--green)" : mergeToApprove === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={mergeToApprove === "future" ? 0.3 : 1} />
 
-      {/* Swap to result */}
-      {edge("e-swap-result", NODES.swap, NODES.result, swapToResult)}
+      {renderNode("n-wallet", NODES.wallet, walletLabel, walletSub, stateOf(0),
+        connected ? handleCopyAddr : (!connecting ? onConnect : undefined)
+      )}
+      {renderNode("n-faucet", NODES.faucet, faucetLabel, faucetSub, stateOf(1),
+        currentStep === 1 && !busy ? onFaucet : undefined
+      )}
 
-      {/* Fork junction dot */}
-      <circle cx={NODES.fork.x} cy={NODES.fork.y} r={4} fill={faucetToFork === "done" ? "var(--green)" : faucetToFork === "active" ? "var(--accent)" : "var(--line)"} />
-
-      {/* Merge junction dot */}
-      <circle cx={NODES.merge.x} cy={NODES.merge.y} r={4} fill={mergeToApprove === "done" ? "var(--green)" : mergeToApprove === "active" ? "var(--accent)" : "var(--line)"} />
-
-      {/* Nodes: main pipeline */}
-      {renderNode("n-wallet", NODES.wallet, "Wallet", walletState, "W", 0)}
-      {renderNode("n-faucet", NODES.faucet, "Faucet", faucetState, "F", 1)}
-
-      {/* Scenario branch nodes */}
       {renderScenarioNode(LIVE_SCENARIOS[0], NODES.safe)}
       {renderScenarioNode(LIVE_SCENARIOS[1], NODES.risk)}
       {renderScenarioNode(LIVE_SCENARIOS[2], NODES.defer)}
 
-      {/* Approve, Swap, Result */}
-      {renderNode("n-approve", NODES.approve, "Approve", currentStep >= 4 ? "done" : currentStep === 3 ? "active" : "future", "A", 3)}
-      {renderNode("n-swap", NODES.swap, "Swap", swapState, "S", 4)}
-      {renderNode("n-result", NODES.result, "Result", resultState, "R", 5)}
+      {renderNode("n-approve", NODES.approve, "Approve", "ERC-20", currentStep >= 4 ? "done" : currentStep === 3 ? "active" : "future")}
+      {renderNode("n-swap", NODES.swap, "Swap", "1.0 DSA", stateOf(4))}
+      {renderNode("n-result", NODES.result, "Result", "", stateOf(5))}
     </svg>
   );
 }
@@ -381,12 +333,22 @@ export default function GateDemoPage() {
   const [logs, setLogs] = useState([]);
   const [liveResult, setLiveResult] = useState(null);
   const [error, setError] = useState(null);
+  const [tokenBalance, setTokenBalance] = useState(null);
 
   useEffect(() => {
     if (connected && chainId === 11155111 && currentStep === 0) {
       setCurrentStep(1);
     }
   }, [connected, chainId, currentStep]);
+
+  useEffect(() => {
+    if (!connected || !address || chainId !== 11155111) return;
+    const pub = createPublicClient({ chain: sepolia, transport: custom(window.ethereum) });
+    const abi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
+    pub.readContract({ address: TOKEN_A_ADDR, abi, functionName: "balanceOf", args: [address] })
+      .then(setTokenBalance)
+      .catch(() => {});
+  }, [connected, address, chainId, currentStep]);
 
   const addLog = useCallback((icon, text) => {
     setLogs((prev) => [...prev, { icon, text, ts: Date.now() }]);
@@ -617,6 +579,12 @@ export default function GateDemoPage() {
             scenario={scenario}
             onPickScenario={handlePickScenario}
             busy={busy}
+            address={address}
+            tokenBalance={tokenBalance}
+            onFaucet={handleFaucet}
+            onConnect={handleConnect}
+            connected={onSepolia}
+            connecting={connecting}
           />
 
           {/* Floating status bubble near the graph */}
@@ -668,22 +636,6 @@ export default function GateDemoPage() {
                 <span>Switch to Sepolia</span>
               ) : (
                 <span>Connect Wallet</span>
-              )}
-            </button>
-          )}
-
-          {/* Step 1: Faucet */}
-          {onSepolia && currentStep === 1 && (
-            <button
-              className={s.actionNode}
-              onClick={handleFaucet}
-              disabled={busy}
-              type="button"
-            >
-              {busy ? (
-                <><SpinnerSmall /> <span>Requesting tokens...</span></>
-              ) : (
-                <span>Get Test Tokens</span>
               )}
             </button>
           )}
