@@ -6,12 +6,10 @@ import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import AddressRef from "@/components/demo/AddressRef";
 import {
-  MODELS,
-  ROOT_NAME,
-  ROOT_RESOLVER,
-  DIRECTORY_CONTEXT,
-  REAL_CALLS,
+  ROOT_DEFAULT,
   EAC_EXECUTED,
+  resolveDirectory,
+  resolveModel,
   callInference,
   fetchSchema,
 } from "@/lib/ens-directory";
@@ -31,9 +29,9 @@ const STEPS = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Inline SVGs                                                        */
+/*  Inline SVG: resolve-flow animation                                 */
 /* ------------------------------------------------------------------ */
-function ResolveFlowSvg({ step, modelName, records }) {
+function ResolveFlowSvg({ step, modelName, records, rootName }) {
   const isResolving = step === "resolve";
   const isDone = step === "records";
 
@@ -50,17 +48,12 @@ function ResolveFlowSvg({ step, modelName, records }) {
         <rect x="20" y="60" width="180" height="56" rx="12" fill="var(--card)" stroke="var(--line)" strokeWidth="1"/>
         <text x="110" y="84" textAnchor="middle" fontFamily="var(--mono)" fontSize="11" fill="var(--ink-3)" fontWeight="500">SUBNAME</text>
         <text x="110" y="102" textAnchor="middle" fontFamily="var(--mono)" fontSize="12" fill="var(--ink)" fontWeight="700">
-          {modelName || `model.${ROOT_NAME}`}
+          {modelName || `model.${rootName}`}
         </text>
       </g>
 
-      <line
-        x1="200" y1="88" x2="280" y2="88"
-        stroke="var(--accent)"
-        strokeWidth="2"
-        className={`${s.connectorLine} ${isResolving || isDone ? s.drawn : ""}`}
-        strokeLinecap="round"
-      />
+      <line x1="200" y1="88" x2="280" y2="88" stroke="var(--accent)" strokeWidth="2"
+        className={`${s.connectorLine} ${isResolving || isDone ? s.drawn : ""}`} strokeLinecap="round"/>
 
       {isResolving && (
         <circle r="4" fill="var(--accent)">
@@ -83,18 +76,12 @@ function ResolveFlowSvg({ step, modelName, records }) {
         )}
       </g>
 
-      <line
-        x1="358" y1="88" x2="440" y2="88"
-        stroke="var(--accent)"
-        strokeWidth="2"
-        className={`${s.connectorLine} ${isDone ? s.drawn : ""}`}
-        strokeLinecap="round"
-      />
+      <line x1="358" y1="88" x2="440" y2="88" stroke="var(--accent)" strokeWidth="2"
+        className={`${s.connectorLine} ${isDone ? s.drawn : ""}`} strokeLinecap="round"/>
 
       <g className={`${s.recordsGroup} ${isDone ? s.expanded : ""}`}>
         <rect x="440" y="20" width="240" height="140" rx="12" fill="var(--card)" stroke="var(--line)" strokeWidth="1"/>
         <text x="460" y="42" fontFamily="var(--mono)" fontSize="10" fill="var(--ink-3)" fontWeight="500" letterSpacing=".08em">RESOLVED RECORDS</text>
-
         {records.slice(0, 4).map((r, i) => (
           <g key={i}>
             <text x="460" y={62 + i * 18} fontFamily="var(--mono)" fontSize="9" fill="var(--ink-3)">{r.key}</text>
@@ -103,13 +90,11 @@ function ResolveFlowSvg({ step, modelName, records }) {
             </text>
           </g>
         ))}
-
         {records.length > 4 && (
           <text x="460" y={62 + 4 * 18} fontFamily="var(--mono)" fontSize="9" fill="var(--ink-3)">
             +{records.length - 4} more fields...
           </text>
         )}
-
         <line x1="560" y1="140" x2="560" y2="155" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 2"/>
         <circle cx="560" cy="160" r="4" fill="var(--accent)" opacity=".5"/>
         <text x="572" y="163" fontFamily="var(--mono)" fontSize="8" fill="var(--accent)">multichain</text>
@@ -121,10 +106,10 @@ function ResolveFlowSvg({ step, modelName, records }) {
 /* ------------------------------------------------------------------ */
 /*  Inference result display                                           */
 /* ------------------------------------------------------------------ */
-function InferenceResult({ model, result }) {
+function InferenceResult({ result }) {
   if (!result) return null;
 
-  if (model.input.functionName === "evaluate") {
+  if (result.functionName === "evaluate") {
     const margin = Number(result.decoded[0]);
     const score = Number(result.decoded[1]);
     const z = zone(score);
@@ -142,19 +127,11 @@ function InferenceResult({ model, result }) {
           <span className={s.inferenceLabel}>zone</span>
           <span className={`${s.inferenceZonePill} ${s[z]}`}>{z}</span>
         </div>
-        {result.identity?.inferenceRuntimeHash && (
-          <div className={s.inferenceRow}>
-            <span className={s.inferenceLabel}>runtime hash</span>
-            <span className={s.inferenceHash}>
-              {result.identity.inferenceRuntimeHash.slice(0, 10)}…{result.identity.inferenceRuntimeHash.slice(-8)}
-            </span>
-          </div>
-        )}
       </div>
     );
   }
 
-  if (model.input.functionName === "nextToken") {
+  if (result.functionName === "nextToken") {
     const tokenId = Number(result.decoded[0]);
     const logit = Number(result.decoded[1]);
     const text = decodeTokenToText(tokenId);
@@ -189,7 +166,7 @@ function InferenceResult({ model, result }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Schema verification badge                                          */
+/*  Schema verification                                                */
 /* ------------------------------------------------------------------ */
 function SchemaVerify({ model }) {
   const [state, setState] = useState({ status: "idle" });
@@ -207,11 +184,7 @@ function SchemaVerify({ model }) {
         errors.push(`${key}: ${e.message}`);
       }
     }
-    setState({
-      status: errors.length > 0 ? "fail" : "pass",
-      results,
-      errors,
-    });
+    setState({ status: errors.length > 0 ? "fail" : "pass", results, errors });
   }, [model.schemaUris]);
 
   if (!model.schemaUris || Object.keys(model.schemaUris).length === 0) return null;
@@ -221,9 +194,7 @@ function SchemaVerify({ model }) {
       <div className={s.schemaVerifyHeader}>
         <span className={s.schemaVerifyTitle}>Schema Integrity</span>
         {state.status === "idle" && (
-          <button className="io-btn io-btn--sm" onClick={verify} type="button">
-            Verify hashes
-          </button>
+          <button className="io-btn io-btn--sm" onClick={verify} type="button">Verify hashes</button>
         )}
         {state.status === "loading" && <span className={s.spinner} />}
         {state.status === "pass" && <span className={s.schemaBadge} data-pass="">&#10003; All hashes match</span>}
@@ -249,17 +220,31 @@ function SchemaVerify({ model }) {
 /*  Main page                                                          */
 /* ------------------------------------------------------------------ */
 export default function DiscoveryPage() {
-  const [selectedModel, setSelectedModel] = useState(null);
+  // Directory state — resolved from chain on mount
+  const [directory, setDirectory] = useState(null);
+  const [dirError, setDirError] = useState(null);
+  const [dirLoading, setDirLoading] = useState(true);
+
+  // Model resolution state
+  const [resolvedModels, setResolvedModels] = useState({});
+  const [selectedName, setSelectedName] = useState(null);
+  const [resolveError, setResolveError] = useState(null);
+
+  // UI animation state
   const [inputVal, setInputVal] = useState("");
   const [step, setStep] = useState("input");
   const [showRecords, setShowRecords] = useState(false);
   const [showCall, setShowCall] = useState(false);
+
+  // Inference state
   const [callChain, setCallChain] = useState(null);
   const [callState, setCallState] = useState({ status: "idle" });
-  const timerRef = useRef(null);
   const callCtrlRef = useRef(null);
+  const resolveCtrlRef = useRef(null);
 
-  const model = selectedModel !== null ? MODELS[selectedModel] : null;
+  const model = selectedName ? resolvedModels[selectedName] : null;
+  const rootName = directory?.name || ROOT_DEFAULT;
+  const modelNames = directory?.context?.models || [];
 
   const recordsSummary = model
     ? Object.entries(model.textRecords)
@@ -267,53 +252,88 @@ export default function DiscoveryPage() {
         .map(([k, v]) => ({ key: k, val: v }))
     : [];
 
+  // Resolve directory on mount — real on-chain UR call
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setDirLoading(true);
+    resolveDirectory(ROOT_DEFAULT, ctrl.signal)
+      .then((dir) => {
+        if (!ctrl.signal.aborted) {
+          setDirectory(dir);
+          setDirError(null);
+          setDirLoading(false);
+        }
+      })
+      .catch((e) => {
+        if (!ctrl.signal.aborted) {
+          setDirError(e.message);
+          setDirLoading(false);
+        }
+      });
+    return () => ctrl.abort();
+  }, []);
+
+  // Auto-resolve first model after directory loads
+  const hasAutoResolved = useRef(false);
+  useEffect(() => {
+    if (directory && !hasAutoResolved.current && modelNames.length > 0) {
+      hasAutoResolved.current = true;
+      triggerResolve(modelNames[0]);
+    }
+  }, [directory, modelNames]);
+
   const triggerResolve = useCallback(
-    (name, modelIdx) => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+    async (name) => {
+      if (!directory) return;
       if (callCtrlRef.current) callCtrlRef.current.abort();
-      setStep("input");
+      if (resolveCtrlRef.current) resolveCtrlRef.current.abort();
+      const ctrl = new AbortController();
+      resolveCtrlRef.current = ctrl;
+
+      setSelectedName(name);
+      setInputVal(name);
+      setStep("resolve");
       setShowRecords(false);
       setShowCall(false);
       setCallState({ status: "idle" });
       setCallChain(null);
-      setInputVal(name);
-      setSelectedModel(modelIdx);
+      setResolveError(null);
 
-      requestAnimationFrame(() => {
-        setStep("resolve");
-        timerRef.current = setTimeout(() => {
-          setStep("records");
-          setShowRecords(true);
-          setTimeout(() => setShowCall(true), 400);
-        }, 1800);
-      });
+      // If already resolved, show cached result with brief animation
+      if (resolvedModels[name]) {
+        setTimeout(() => {
+          if (!ctrl.signal.aborted) {
+            setStep("records");
+            setShowRecords(true);
+            setTimeout(() => setShowCall(true), 300);
+          }
+        }, 600);
+        return;
+      }
+
+      try {
+        const resolved = await resolveModel(directory, name, ctrl.signal);
+        if (ctrl.signal.aborted) return;
+        setResolvedModels((prev) => ({ ...prev, [name]: resolved }));
+        setStep("records");
+        setShowRecords(true);
+        setTimeout(() => setShowCall(true), 300);
+      } catch (e) {
+        if (e.name === "AbortError" || ctrl.signal.aborted) return;
+        setResolveError(e.message);
+        setStep("input");
+      }
     },
-    []
+    [directory, resolvedModels]
   );
 
-  const hasAutoResolved = useRef(false);
-  useEffect(() => {
-    if (!hasAutoResolved.current) {
-      hasAutoResolved.current = true;
-      triggerResolve(MODELS[0].name, 0);
-    }
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [triggerResolve]);
-
-  const handleSelectModel = (idx) => {
-    triggerResolve(MODELS[idx].name, idx);
+  const handleSelectModel = (name) => {
+    triggerResolve(name);
   };
 
   const handleInputResolve = () => {
     if (!inputVal.trim()) return;
-    const match = MODELS.findIndex(
-      (m) => inputVal.toLowerCase().includes(m.name.split(".")[0])
-    );
-    if (match >= 0) {
-      triggerResolve(inputVal, match);
-    } else {
-      triggerResolve(inputVal, null);
-    }
+    triggerResolve(inputVal.trim());
   };
 
   const handleKeyDown = (e) => {
@@ -329,10 +349,7 @@ export default function DiscoveryPage() {
     try {
       const result = await callInference(model, callChain, ctrl.signal);
       if (ctrl.signal.aborted) return;
-      const realCall = REAL_CALLS.find(
-        (rc) => rc.name === model.name && rc.chainId === callChain
-      );
-      setCallState({ status: "done", result, realCall });
+      setCallState({ status: "done", result });
     } catch (e) {
       if (e.name === "AbortError" || ctrl.signal.aborted) return;
       setCallState({ status: "error", error: e.message });
@@ -341,13 +358,16 @@ export default function DiscoveryPage() {
 
   useEffect(() => {
     if (model?.chains.length > 0 && !callChain) {
-      setCallChain(model.chains[0].chainId);
+      const viable = model.chains.find((c) => c.address);
+      if (viable) setCallChain(viable.chainId);
     }
   }, [model, callChain]);
 
   const agentContext = model?.textRecords["agent-context"]
     ? (() => { try { return JSON.parse(model.textRecords["agent-context"]); } catch { return null; } })()
     : null;
+
+  const fnName = model?.inputDescriptor?.functionName || "inference";
 
   return (
     <Parallax as="main" className={s.page}>
@@ -358,273 +378,315 @@ export default function DiscoveryPage() {
             <p className="io-eyebrow io-reveal">Model Directory</p>
             <NetworkBadge status="live" />
           </div>
-          <h2 className="io-reveal io-reveal-2">
-            <em>ENS</em> Discovery
-          </h2>
+          <h2 className="io-reveal io-reveal-2"><em>ENS</em> Discovery</h2>
           <p className={`io-lead ${s.lead} io-reveal io-reveal-3`}>
-            <code style={{fontFamily:"var(--mono)",fontSize:"0.9em",background:"var(--inset)",padding:"2px 6px",borderRadius:"4px"}}>{ROOT_NAME}</code>{" "}
+            <code style={{fontFamily:"var(--mono)",fontSize:"0.9em",background:"var(--inset)",padding:"2px 6px",borderRadius:"4px"}}>{rootName}</code>{" "}
             holds model subnames. The Universal Resolver resolves each subname to its multichain address
             and I/O schema record — then calls the resolved contract for inference.
           </p>
           <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerStrong}>Live on Sepolia</span> — ENS records published;
-            resolution and inference calls are real.
+            <span className={s.bannerStrong}>Live on Sepolia</span> — ENS records resolved on-chain
+            via Universal Resolver; inference calls are real eth_call.
             {!EAC_EXECUTED && (
               <> Self-edit grants pending — models cannot autonomously update their own records yet.</>
             )}
           </div>
         </header>
 
-        {/* Root index */}
-        <section className={s.directory}>
-          <h3 className={s.dirTitle}>
-            <code className={s.rootName}>{ROOT_NAME}</code> — Model Directory
-          </h3>
-          <div className={s.rootMeta}>
-            <span className={s.rootMetaItem}>
-              <span className={s.rootMetaLabel}>root resolver</span>
-              <AddressRef
-                label="View"
-                address={ROOT_RESOLVER}
-                href={`${CHAIN_EXPLORER[11155111]}/address/${ROOT_RESOLVER}`}
-              />
-            </span>
-            <span className={s.rootMetaItem}>
-              <span className={s.rootMetaLabel}>models</span>
-              <span>{DIRECTORY_CONTEXT.models?.length || 0}</span>
-            </span>
-            <span className={s.rootMetaItem}>
-              <span className={s.rootMetaLabel}>data scope</span>
-              <span>{DIRECTORY_CONTEXT.data_scope || "unknown"}</span>
-            </span>
+        {/* Directory loading / error */}
+        {dirLoading && (
+          <div className={s.resolvingState}>
+            <span className={s.spinner} />
+            <span>Resolving {ROOT_DEFAULT} directory from Sepolia…</span>
           </div>
-
-          <div className={s.models}>
-            {MODELS.map((m, i) => (
-              <button
-                key={m.name}
-                className={`io-card ${s.modelCard} ${selectedModel === i ? s.selected : ""}`}
-                onClick={() => handleSelectModel(i)}
-                aria-pressed={selectedModel === i}
-                type="button"
-              >
-                <div className={s.modelName}>{m.name}</div>
-                <div className={s.modelType}>{m.kind} / {m.task}</div>
-                <div className={s.modelMeta}>
-                  {m.chains.map((c) => (
-                    <span key={c.chain} className={s.chainTag}>
-                      <span className={`${s.chainDot} ${c.address ? (c.chain === "hedera" ? s.chainDotHedera : s.chainDotSepolia) : s.chainDotPending}`}/>
-                      {c.chain}
-                    </span>
-                  ))}
-                </div>
-                <div className={s.modelHash}>
-                  {m.hash.slice(0, 10)}…{m.hash.slice(-8)}
-                </div>
-              </button>
-            ))}
+        )}
+        {dirError && (
+          <div className={`io-card ${s.inferencePanel} ${s.inferenceError}`}>
+            <div className={s.recordsTitle}>Directory Resolution Failed</div>
+            <p className={s.errorText}>{dirError}</p>
           </div>
-        </section>
+        )}
 
-        {/* Resolve animation area */}
-        <section className={s.resolveArea}>
-          <div className={`io-card ${s.resolveCard}`}>
-            <div className={s.steps}>
-              {STEPS.map((st, i) => {
-                const stepIdx = STEPS.findIndex((x) => x.key === step);
-                const isActive = st.key === step;
-                const isDone = i < stepIdx || (step === "records" && i <= stepIdx);
+        {/* Root index — only shown after directory resolves */}
+        {directory && (
+          <section className={s.directory}>
+            <h3 className={s.dirTitle}>
+              <code className={s.rootName}>{rootName}</code> — Model Directory
+            </h3>
+            <div className={s.rootMeta}>
+              <span className={s.rootMetaItem}>
+                <span className={s.rootMetaLabel}>root resolver</span>
+                <AddressRef
+                  label="View"
+                  address={directory.resolver}
+                  href={`${CHAIN_EXPLORER[11155111]}/address/${directory.resolver}`}
+                />
+              </span>
+              <span className={s.rootMetaItem}>
+                <span className={s.rootMetaLabel}>models</span>
+                <span>{modelNames.length}</span>
+              </span>
+              <span className={s.rootMetaItem}>
+                <span className={s.rootMetaLabel}>data scope</span>
+                <span>{directory.context.data_scope || "unknown"}</span>
+              </span>
+              <span className={s.rootMetaItem}>
+                <span className={s.rootMetaLabel}>source</span>
+                <span>on-chain (Sepolia UR)</span>
+              </span>
+            </div>
+
+            <div className={s.models}>
+              {modelNames.map((name) => {
+                const cached = resolvedModels[name];
                 return (
-                  <span key={st.key}>
-                    {i > 0 && <span className={s.stepArrow}> &#8594; </span>}
-                    <span className={`${s.step} ${isActive ? s.active : ""} ${isDone ? s.done : ""}`}>
-                      <span className={s.stepDot}/>
-                      {st.label}
-                    </span>
-                  </span>
+                  <button
+                    key={name}
+                    className={`io-card ${s.modelCard} ${selectedName === name ? s.selected : ""}`}
+                    onClick={() => handleSelectModel(name)}
+                    aria-pressed={selectedName === name}
+                    type="button"
+                  >
+                    <div className={s.modelName}>{name}</div>
+                    {cached && (
+                      <>
+                        <div className={s.modelType}>{cached.kind} / {cached.task}</div>
+                        <div className={s.modelMeta}>
+                          {cached.chains.map((c) => (
+                            <span key={c.chain} className={s.chainTag}>
+                              <span className={`${s.chainDot} ${c.address ? (c.chain === "hedera" ? s.chainDotHedera : s.chainDotSepolia) : s.chainDotPending}`}/>
+                              {c.chain}
+                            </span>
+                          ))}
+                        </div>
+                        <div className={s.modelHash}>
+                          {cached.hash.slice(0, 10)}…{cached.hash.slice(-8)}
+                        </div>
+                      </>
+                    )}
+                    {!cached && <div className={s.modelType}>click to resolve</div>}
+                  </button>
                 );
               })}
             </div>
+          </section>
+        )}
 
-            <div className={s.resolveInput}>
-              <input
-                className={s.nameInput}
-                type="text"
-                value={inputVal}
-                onChange={(e) => setInputVal(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder={`risk-bnn.${ROOT_NAME}`}
-                aria-label="ENS subname to resolve"
-              />
-              <button
-                className="io-btn io-btn--primary"
-                onClick={handleInputResolve}
-                disabled={!inputVal.trim() || step === "resolve"}
-                type="button"
-              >
-                Resolve
-              </button>
-            </div>
-
-            <div className={s.svgArea}>
-              <ResolveFlowSvg
-                step={step}
-                modelName={inputVal || null}
-                records={recordsSummary}
-              />
-            </div>
-          </div>
-
-          {/* Resolved records panel */}
-          <div className={`io-card ${s.recordsPanel} ${showRecords && model ? s.visible : ""}`}
-               aria-hidden={!(showRecords && model)}>
-            {model && (
-              <>
-                <div className={s.recordsTitle}>Resolved Records — {model.name}</div>
-                <div className={s.recordsGrid}>
-                  {recordsSummary.map((r, i) => (
-                    <div key={r.key} className={s.recordRow} style={{ animationDelay: `${i * 0.06}s` }}>
-                      <span className={s.recordKey}>{r.key}</span>
-                      <span className={s.recordVal}>
-                        {r.val.startsWith("http") ? (
-                          <span className={s.recordLink} title={r.val}>
-                            {r.val.length > 60 ? r.val.slice(0, 50) + "…" + r.val.slice(-20) : r.val}
-                          </span>
-                        ) : r.val.startsWith("0x") && r.val.length > 20 ? (
-                          `${r.val.slice(0, 10)}…${r.val.slice(-8)}`
-                        ) : (
-                          r.val
-                        )}
+        {/* Resolve animation area */}
+        {directory && (
+          <section className={s.resolveArea}>
+            <div className={`io-card ${s.resolveCard}`}>
+              <div className={s.steps}>
+                {STEPS.map((st, i) => {
+                  const stepIdx = STEPS.findIndex((x) => x.key === step);
+                  const isActive = st.key === step;
+                  const isDone = i < stepIdx || (step === "records" && i <= stepIdx);
+                  return (
+                    <span key={st.key}>
+                      {i > 0 && <span className={s.stepArrow}> &#8594; </span>}
+                      <span className={`${s.step} ${isActive ? s.active : ""} ${isDone ? s.done : ""}`}>
+                        <span className={s.stepDot}/>
+                        {st.label}
                       </span>
-                    </div>
-                  ))}
+                    </span>
+                  );
+                })}
+              </div>
 
-                  {/* Agent context summary */}
-                  {agentContext && (
+              <div className={s.resolveInput}>
+                <input
+                  className={s.nameInput}
+                  type="text"
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder={`risk-bnn.${rootName}`}
+                  aria-label="ENS subname to resolve"
+                />
+                <button
+                  className="io-btn io-btn--primary"
+                  onClick={handleInputResolve}
+                  disabled={!inputVal.trim() || step === "resolve"}
+                  type="button"
+                >
+                  Resolve
+                </button>
+              </div>
+
+              <div className={s.svgArea}>
+                <ResolveFlowSvg
+                  step={step}
+                  modelName={inputVal || null}
+                  records={recordsSummary}
+                  rootName={rootName}
+                />
+              </div>
+            </div>
+
+            {/* Resolve error */}
+            {resolveError && (
+              <div className={`io-card ${s.inferencePanel} ${s.inferenceError}`}>
+                <div className={s.recordsTitle}>Resolution Failed — {selectedName}</div>
+                <p className={s.errorText}>{resolveError}</p>
+              </div>
+            )}
+
+            {/* Resolved records panel */}
+            <div className={`io-card ${s.recordsPanel} ${showRecords && model ? s.visible : ""}`}
+                 aria-hidden={!(showRecords && model)}>
+              {model && (
+                <>
+                  <div className={s.recordsTitle}>Resolved Records — {model.name}</div>
+                  <div className={s.recordsGrid}>
+                    {recordsSummary.map((r, i) => (
+                      <div key={r.key} className={s.recordRow} style={{ animationDelay: `${i * 0.06}s` }}>
+                        <span className={s.recordKey}>{r.key}</span>
+                        <span className={s.recordVal}>
+                          {r.val.startsWith("http") ? (
+                            <span className={s.recordLink} title={r.val}>
+                              {r.val.length > 60 ? r.val.slice(0, 50) + "…" + r.val.slice(-20) : r.val}
+                            </span>
+                          ) : r.val.startsWith("0x") && r.val.length > 20 ? (
+                            `${r.val.slice(0, 10)}…${r.val.slice(-8)}`
+                          ) : (
+                            r.val
+                          )}
+                        </span>
+                      </div>
+                    ))}
+
+                    {agentContext && (
+                      <div className={s.recordRow}>
+                        <span className={s.recordKey}>agent-context</span>
+                        <span className={s.recordVal}>
+                          {agentContext.type} — {agentContext.description || agentContext.usage || ""}
+                          {agentContext.data_scope && ` (${agentContext.data_scope})`}
+                        </span>
+                      </div>
+                    )}
+
                     <div className={s.recordRow}>
-                      <span className={s.recordKey}>agent-context</span>
+                      <span className={s.recordKey}>multichain</span>
                       <span className={s.recordVal}>
-                        {agentContext.type} — {agentContext.description || agentContext.usage || ""}
-                        {agentContext.data_scope && ` (${agentContext.data_scope})`}
+                        <table className={s.chainTable}>
+                          <thead>
+                            <tr><th>Chain</th><th>Chain ID</th><th>Address</th></tr>
+                          </thead>
+                          <tbody>
+                            {model.chains.map((c) => (
+                              <tr key={c.chain}>
+                                <td>{c.chain}</td>
+                                <td>{c.chainId}</td>
+                                <td>
+                                  {c.address ? (
+                                    <AddressRef
+                                      label={`View on ${c.chain === "hedera" ? "HashScan" : "Etherscan"}`}
+                                      address={c.address}
+                                      href={`${c.explorer}/${c.chain === "hedera" ? "contract" : "address"}/${c.address}`}
+                                    />
+                                  ) : (
+                                    <span className={s.recordValMuted}>not resolved</span>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </span>
                     </div>
-                  )}
 
-                  {/* Multichain addresses */}
-                  <div className={s.recordRow}>
-                    <span className={s.recordKey}>multichain</span>
-                    <span className={s.recordVal}>
-                      <table className={s.chainTable}>
-                        <thead>
-                          <tr>
-                            <th>Chain</th>
-                            <th>Chain ID</th>
-                            <th>Address</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {model.chains.map((c) => (
-                            <tr key={c.chain}>
-                              <td>{c.chain}</td>
-                              <td>{c.chainId}</td>
-                              <td>
-                                {c.address ? (
-                                  <AddressRef
-                                    label={`View on ${c.chain === "hedera" ? "HashScan" : "Etherscan"}`}
-                                    address={c.address}
-                                    href={`${c.explorer}/contract/${c.address}`}
-                                  />
-                                ) : (
-                                  <span className={s.recordValMuted}>not resolved</span>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                    <div className={s.recordRow}>
+                      <span className={s.recordKey}>resolver</span>
+                      <span className={s.recordVal}>
+                        <AddressRef
+                          label="View"
+                          address={model.resolver}
+                          href={`${CHAIN_EXPLORER[11155111]}/address/${model.resolver}`}
+                        />
+                      </span>
+                    </div>
+                  </div>
+
+                  <SchemaVerify model={model} />
+                </>
+              )}
+            </div>
+
+            {/* Call resolved contract */}
+            <div className={`${s.callSection} ${showCall && model ? s.visible : ""}`}>
+              <div className={s.callLabel}>
+                Resolution complete — call the resolved contract for real on-chain inference.
+              </div>
+              <div className={s.callControls}>
+                {model?.chains.length > 1 && (
+                  <select
+                    className={s.chainSelect}
+                    value={callChain || ""}
+                    onChange={(e) => { if (callCtrlRef.current) callCtrlRef.current.abort(); setCallChain(Number(e.target.value)); setCallState({ status: "idle" }); }}
+                  >
+                    {model.chains.filter((c) => c.address).map((c) => (
+                      <option key={c.chainId} value={c.chainId}>{c.chain} ({c.chainId})</option>
+                    ))}
+                  </select>
+                )}
+                <button
+                  className="io-btn io-btn--accent"
+                  type="button"
+                  onClick={handleCallInference}
+                  disabled={callState.status === "loading" || !model || !callChain}
+                >
+                  {callState.status === "loading" ? "Calling…" : `Call ${fnName}`}
+                </button>
+              </div>
+            </div>
+
+            {/* Inference result */}
+            {callState.status === "done" && model && (
+              <div className={`io-card ${s.inferencePanel}`}>
+                <div className={s.recordsTitle}>Inference Result — {model.name}</div>
+                <InferenceResult result={callState.result} />
+                <div className={s.inferenceRaw}>
+                  <div className={s.inferenceRow}>
+                    <span className={s.inferenceLabel}>contract</span>
+                    <span className={s.inferenceHash}>
+                      <AddressRef
+                        label="View"
+                        address={callState.result.address}
+                        href={`${CHAIN_EXPLORER[callState.result.chainId]}/${callState.result.chainId === 296 ? "contract" : "address"}/${callState.result.address}`}
+                      />
+                    </span>
+                  </div>
+                  <div className={s.inferenceRow}>
+                    <span className={s.inferenceLabel}>chain</span>
+                    <span className={s.inferenceVal}>{callState.result.chain} ({callState.result.chainId})</span>
+                  </div>
+                  <div className={s.inferenceRow}>
+                    <span className={s.inferenceLabel}>raw return</span>
+                    <span className={s.inferenceHash} title={callState.result.rawReturn}>
+                      {callState.result.rawReturn.slice(0, 18)}…{callState.result.rawReturn.slice(-12)}
                     </span>
                   </div>
                 </div>
-
-                <SchemaVerify model={model} />
-              </>
-            )}
-          </div>
-
-          {/* Call resolved contract */}
-          <div className={`${s.callSection} ${showCall && model ? s.visible : ""}`}>
-            <div className={s.callLabel}>
-              Resolution complete — call the resolved contract for real on-chain inference.
-            </div>
-            <div className={s.callControls}>
-              {model?.chains.length > 1 && (
-                <select
-                  className={s.chainSelect}
-                  value={callChain || ""}
-                  onChange={(e) => { if (callCtrlRef.current) callCtrlRef.current.abort(); setCallChain(Number(e.target.value)); setCallState({ status: "idle" }); }}
-                >
-                  {model.chains.map((c) => (
-                    <option key={c.chainId} value={c.chainId}>{c.chain} ({c.chainId})</option>
-                  ))}
-                </select>
-              )}
-              <button
-                className="io-btn io-btn--accent"
-                type="button"
-                onClick={handleCallInference}
-                disabled={callState.status === "loading" || !model || !callChain}
-              >
-                {callState.status === "loading" ? "Calling…" : `Call ${model?.input?.functionName || "inference"}`}
-              </button>
-            </div>
-          </div>
-
-          {/* Inference result */}
-          {callState.status === "done" && model && (
-            <div className={`io-card ${s.inferencePanel}`}>
-              <div className={s.recordsTitle}>Inference Result — {model.name}</div>
-              <InferenceResult model={model} result={{ ...callState.result, identity: callState.realCall?.identity }} />
-              <div className={s.inferenceRaw}>
-                <div className={s.inferenceRow}>
-                  <span className={s.inferenceLabel}>contract</span>
-                  <span className={s.inferenceHash}>
-                    <AddressRef
-                      label="View"
-                      address={callState.result.address}
-                      href={`${CHAIN_EXPLORER[callState.result.chainId]}/contract/${callState.result.address}`}
-                    />
-                  </span>
-                </div>
-                <div className={s.inferenceRow}>
-                  <span className={s.inferenceLabel}>chain</span>
-                  <span className={s.inferenceVal}>{callState.result.chain} ({callState.result.chainId})</span>
-                </div>
-                <div className={s.inferenceRow}>
-                  <span className={s.inferenceLabel}>raw return</span>
-                  <span className={s.inferenceHash} title={callState.result.rawReturn}>
-                    {callState.result.rawReturn.slice(0, 18)}…{callState.result.rawReturn.slice(-12)}
-                  </span>
-                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {callState.status === "error" && (
-            <div className={`io-card ${s.inferencePanel} ${s.inferenceError}`}>
-              <div className={s.recordsTitle}>Inference Failed</div>
-              <p className={s.errorText}>{callState.error}</p>
-            </div>
-          )}
+            {callState.status === "error" && (
+              <div className={`io-card ${s.inferencePanel} ${s.inferenceError}`}>
+                <div className={s.recordsTitle}>Inference Failed</div>
+                <p className={s.errorText}>{callState.error}</p>
+              </div>
+            )}
 
-          {/* Footnote */}
-          <p className={s.footnote}>
-            {EAC_EXECUTED
-              ? "Each subname can update its own records via its resolver's EAC grant."
-              : "EAC grants not yet executed — models cannot autonomously update their own records. Root owner retains control."
-            }
-            {" "}All inputs are synthetic; no production-market data.
-          </p>
-        </section>
+            <p className={s.footnote}>
+              {EAC_EXECUTED
+                ? "Each subname can update its own records via its resolver's EAC grant."
+                : "EAC grants not yet executed — models cannot autonomously update their own records. Root owner retains control."
+              }
+              {" "}All inputs are synthetic; no production-market data.
+              {" "}All records resolved live from Sepolia Universal Resolver — no manifest fallback.
+            </p>
+          </section>
+        )}
       </div>
     </Parallax>
   );

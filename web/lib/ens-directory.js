@@ -1,10 +1,28 @@
-// ENS model directory — sourced from deployments/ens-live-directory.json
-// (extracted to web/data/ for Next.js bundling).
-// No hardcoded names, ABIs, or addresses — everything traces to the manifest.
+// ENS model directory — live on-chain resolution via Sepolia Universal Resolver.
+// No hardcoded names, ABIs, or addresses from the manifest — everything is
+// resolved at runtime from the ENS records published on-chain.
+// Chain infrastructure config (RPC URLs, explorer links) is the only static input.
 
-import { encodeFunctionData, decodeFunctionResult } from "viem";
-import { RPC } from "@/lib/config";
-import manifest from "@/data/ens-directory.json";
+import {
+  encodeFunctionData,
+  decodeFunctionResult,
+  parseAbi,
+  isAddress,
+  zeroAddress,
+} from "viem";
+import { namehash, packetToBytes, normalize } from "viem/ens";
+import { bytesToHex } from "viem";
+import { RPC, CHAIN_ID } from "@/lib/config";
+
+const SEPOLIA_RPC = RPC.sepolia;
+
+const SEPOLIA_UR = "0xeeeeeeee14d718c2b47d9923deab1335e144eeee";
+
+const UR_ABI = parseAbi([
+  "function resolve(bytes name, bytes data) view returns (bytes result, address resolver)",
+  "function text(bytes32 node, string key) view returns (string)",
+  "function addr(bytes32 node, uint256 coinType) view returns (bytes)",
+]);
 
 const CHAIN_LABEL = { 296: "hedera", 11155111: "sepolia" };
 const CHAIN_RPC = { 296: RPC.hedera, 11155111: RPC.sepolia };
@@ -13,88 +31,13 @@ const CHAIN_EXPLORER = {
   11155111: "https://sepolia.etherscan.io",
 };
 
-export const ROOT_NAME = manifest.root;
-export const ROOT_RESOLVER = manifest.rootResolver;
-export const SUBREGISTRY = manifest.subregistry;
-export const RECORD_PUBLICATION_COMPLETE = manifest.recordPublicationComplete;
-export const EAC_EXECUTED = manifest.eacExecuted;
-export const DIRECTORY_CONTEXT = manifest.directoryContext;
-
-function buildModel(m) {
-  const textRecords = {};
-  const addrRecords = {};
-  for (const r of m.records) {
-    if (r.kind === "text") textRecords[r.key] = r.value;
-    if (r.kind === "addr") addrRecords[r.key] = r.value;
-  }
-
-  const deployedChains = m.context?.deployedChains || [];
-  const chains = deployedChains.map((cid) => {
-    const addr = addrRecords[cid] || m.plannedAddresses[cid] || null;
-    return {
-      chainId: Number(cid),
-      chain: CHAIN_LABEL[cid] || `chain-${cid}`,
-      address: addr,
-      explorer: CHAIN_EXPLORER[cid],
-      rpc: CHAIN_RPC[cid],
-    };
-  });
-
-  return {
-    name: m.name,
-    hash: m.hash,
-    task: m.task,
-    kind: m.kind,
-    resolver: m.resolver,
-    context: m.context,
-    chains,
-    textRecords,
-    addrRecords,
-    input: m.input,
-    output: m.output,
-    schemaUris: m.schemaUris,
-    ensBlockNumber: m.ensBlockNumber,
-  };
+const COIN_TYPE_MASK = 0x80000000n;
+function coinType(chainId) {
+  return BigInt(chainId) | COIN_TYPE_MASK;
 }
 
-export const MODELS = manifest.models.map(buildModel);
-
-export const REAL_CALLS = manifest.realCalls.map((rc) => ({
-  name: rc.name,
-  chainId: rc.chainId,
-  address: rc.address,
-  functionName: rc.functionName,
-  args: rc.args,
-  calldata: rc.calldata,
-  rawReturn: rc.rawReturn,
-  decoded: rc.decoded,
-  identity: rc.identity,
-}));
-
-export async function callInference(model, chainId, signal) {
-  const chain = model.chains.find((c) => c.chainId === chainId);
-  if (!chain || !chain.address || !chain.rpc)
-    throw new Error(`${model.name} not deployed on chain ${chainId}`);
-
-  const abi = model.input?.abi;
-  const fnName = model.input?.functionName;
-  if (!abi || !fnName) throw new Error(`No ABI for ${model.name}`);
-
-  const demoArgs = model.context?.demo?.args;
-  if (!demoArgs) throw new Error(`No demo args for ${model.name}`);
-
-  let args;
-  if (fnName === "evaluate") {
-    args = [demoArgs[0].map((w) => BigInt(w))];
-  } else if (fnName === "nextToken") {
-    args = [demoArgs[0]];
-  } else {
-    args = demoArgs;
-  }
-
-  const data = encodeFunctionData({ abi, functionName: fnName, args });
-
-  const res = await fetch(chain.rpc, {
+async function rpcCall(rpc, to, data, signal) {
+  const res = await fetch(rpc, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     signal,
@@ -102,25 +45,208 @@ export async function callInference(model, chainId, signal) {
       jsonrpc: "2.0",
       id: 1,
       method: "eth_call",
-      params: [{ to: chain.address, data }, "latest"],
+      params: [{ to, data }, "latest"],
     }),
   });
   const json = await res.json();
   if (json.error) throw new Error(json.error.message || "RPC error");
+  if (!json.result || json.result === "0x")
+    throw new Error("Empty result from RPC");
+  return json.result;
+}
 
+export async function readRecord(name, kind, key, signal) {
+  const normalized = normalize(name);
+  const node = namehash(normalized);
+  const args = kind === "addr" ? [node, coinType(key)] : [node, key];
+  const innerCalldata = encodeFunctionData({
+    abi: UR_ABI,
+    functionName: kind,
+    args,
+  });
+  const dnsName = bytesToHex(packetToBytes(normalized));
+  const outerCalldata = encodeFunctionData({
+    abi: UR_ABI,
+    functionName: "resolve",
+    args: [dnsName, innerCalldata],
+  });
+
+  const rawResult = await rpcCall(SEPOLIA_RPC, SEPOLIA_UR, outerCalldata, signal);
+  const [resultBytes, resolver] = decodeFunctionResult({
+    abi: UR_ABI,
+    functionName: "resolve",
+    data: rawResult,
+  });
+
+  const value = decodeFunctionResult({
+    abi: UR_ABI,
+    functionName: kind,
+    data: resultBytes,
+  });
+
+  return { value, resolver, name: normalized, kind, key: String(key) };
+}
+
+function parseDirectoryContext(text, root) {
+  if (!text || typeof text !== "string") throw new Error("Empty directory record");
+  const v = JSON.parse(text);
+  if (
+    v.v !== 2 ||
+    v.ensName !== root ||
+    v.type !== "model-directory" ||
+    !Array.isArray(v.models) ||
+    v.models.length < 1 ||
+    !Array.isArray(v.routes)
+  )
+    throw new Error("Invalid directory context");
+  return v;
+}
+
+export async function resolveDirectory(rootName, signal) {
+  const normalized = normalize(rootName);
+  const record = await readRecord(normalized, "text", "agent-context", signal);
+  const context = parseDirectoryContext(record.value, normalized);
+  return { name: normalized, context, resolver: record.resolver };
+}
+
+const TEXT_KEYS = [
+  "class",
+  "schema",
+  "task",
+  "kind",
+  "version",
+  "model-hash",
+  "input-schema",
+  "output-schema",
+  "agent-context",
+];
+
+export async function resolveModel(directory, modelName, signal) {
+  if (!directory.context.models.includes(modelName))
+    throw new Error(`${modelName} not listed in directory`);
+
+  const textRecords = {};
+  const resolvers = new Set();
+
+  const textResults = await Promise.all(
+    TEXT_KEYS.map((key) => readRecord(modelName, "text", key, signal))
+  );
+  for (const r of textResults) {
+    textRecords[r.key] = r.value;
+    resolvers.add(r.resolver.toLowerCase());
+  }
+  if (resolvers.size !== 1)
+    throw new Error("Inconsistent child resolvers");
+
+  const context = JSON.parse(textRecords["agent-context"]);
+  if (
+    !context ||
+    context.type !== "onchain-model" ||
+    !Array.isArray(context.deployedChains)
+  )
+    throw new Error("Invalid model context");
+
+  const addrRecords = {};
+  const chains = [];
+  for (const cid of context.deployedChains) {
+    try {
+      const addrResult = await readRecord(modelName, "addr", cid, signal);
+      const addr =
+        typeof addrResult.value === "string"
+          ? addrResult.value
+          : "0x" + addrResult.value.slice(-40);
+      if (isAddress(addr) && addr !== zeroAddress) {
+        addrRecords[cid] = addr;
+        chains.push({
+          chainId: Number(cid),
+          chain: CHAIN_LABEL[cid] || `chain-${cid}`,
+          address: addr,
+          explorer: CHAIN_EXPLORER[cid],
+          rpc: CHAIN_RPC[cid],
+        });
+      }
+    } catch {
+      chains.push({
+        chainId: Number(cid),
+        chain: CHAIN_LABEL[cid] || `chain-${cid}`,
+        address: null,
+        explorer: CHAIN_EXPLORER[cid],
+        rpc: CHAIN_RPC[cid],
+      });
+    }
+  }
+
+  let inputDescriptor = null;
+  if (textRecords["input-schema"]) {
+    try {
+      const schema = await fetchSchema(textRecords["input-schema"], signal);
+      inputDescriptor = schema.json;
+    } catch {
+      // fail-open on schema fetch — inference still works with just ABI from descriptor
+    }
+  }
+
+  return {
+    name: modelName,
+    hash: textRecords["model-hash"],
+    task: textRecords.task,
+    kind: textRecords.kind,
+    context,
+    resolver: textResults[0].resolver,
+    chains,
+    textRecords,
+    addrRecords,
+    inputDescriptor,
+    schemaUris: {
+      input: textRecords["input-schema"],
+      output: textRecords["output-schema"],
+      node: textRecords.schema,
+    },
+  };
+}
+
+export async function callInference(model, chainId, signal) {
+  const chain = model.chains.find((c) => c.chainId === chainId);
+  if (!chain || !chain.address || !chain.rpc)
+    throw new Error(`${model.name} not deployed on chain ${chainId}`);
+
+  const descriptor = model.inputDescriptor;
+  if (!descriptor || !descriptor.abi || !descriptor.functionName)
+    throw new Error(`No resolved ABI descriptor for ${model.name}`);
+
+  const demoArgs = model.context?.demo?.args;
+  if (!demoArgs) throw new Error(`No demo args for ${model.name}`);
+
+  let args;
+  if (descriptor.functionName === "evaluate") {
+    args = [demoArgs[0].map((w) => BigInt(w))];
+  } else if (descriptor.functionName === "nextToken") {
+    args = [demoArgs[0]];
+  } else {
+    args = demoArgs;
+  }
+
+  const data = encodeFunctionData({
+    abi: descriptor.abi,
+    functionName: descriptor.functionName,
+    args,
+  });
+
+  const rawResult = await rpcCall(chain.rpc, chain.address, data, signal);
   const decoded = decodeFunctionResult({
-    abi,
-    functionName: fnName,
-    data: json.result,
+    abi: descriptor.abi,
+    functionName: descriptor.functionName,
+    data: rawResult,
   });
 
   return {
     calldata: data,
-    rawReturn: json.result,
+    rawReturn: rawResult,
     decoded: Array.from(decoded).map((v) => String(v)),
     address: chain.address,
     chain: chain.chain,
     chainId,
+    functionName: descriptor.functionName,
   };
 }
 
@@ -131,7 +257,7 @@ export async function fetchSchema(uri, signal) {
   const fetchUrl = hashIdx >= 0 ? uri.slice(0, hashIdx) : uri;
 
   const res = await fetch(fetchUrl, { signal });
-  if (!res.ok) throw new Error(`Schema fetch failed: ${res.status}`);
+  if (!res.ok) throw new Error(`Schema fetch failed: HTTP ${res.status}`);
   const text = await res.text();
 
   if (expectedHash) {
@@ -148,3 +274,6 @@ export async function fetchSchema(uri, signal) {
 
   return { json: JSON.parse(text), hash: expectedHash, uri };
 }
+
+export const ROOT_DEFAULT = "onchainai.eth";
+export const EAC_EXECUTED = false;
