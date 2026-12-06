@@ -1,0 +1,11 @@
+/bin/
+/.downloads/
+/out/
+/cache/
+/core-out/
+/core-cache/
+/lib/
+/model/**/__pycache__/
+/test/__pycache__/
+/tools/__pycache__/
+/results/*.log

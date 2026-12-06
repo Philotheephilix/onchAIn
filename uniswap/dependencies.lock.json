@@ -1,0 +1,16 @@
+{
+  "foundry": {"version":"v1.5.1","commit":"b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2"},
+  "solc":"0.8.30", "evm":"cancun", "bytecode_hash":"none",
+  "localPoolManagerCompiler": {"solc":"0.8.26","optimizer_runs":200,"via_ir":false,"evm":"cancun","bytecode_hash":"none","reason":"Pinned upstream exact pragma 0.8.26; separately compile unchanged source, deploy artifact in 0.8.30 real-BNN integration tests"},
+  "dependencies": {
+    "uniswapfoundation/v4-template":"1fbf95547791f0821a170b88c750cb2e04e6818b",
+    "OpenZeppelin/uniswap-hooks":"b5f10574f943911635754dd76ed6ce95858b7d93",
+    "Uniswap/v4-core":"d153b048868a60c2403a3ef5b2301bb247884d46",
+    "Uniswap/v4-periphery":"7ebd04b161745b75ed0c24ba2df3bc7c25f65606",
+    "OpenZeppelin/openzeppelin-contracts":"fcbae5394ae8ad52d8e580a3477db99814b9d565",
+    "Uniswap/permit2":"cc56ad0f3439c502c246fc5cfcc3db92bb8b7219",
+    "foundry-rs/forge-std":"8bbcf6e3f8f62f419e5429a0bd89331c85c37824",
+    "transmissions11/solmate":"8d910d876f51c3b2585c9109409d601f600e68e1"
+  },
+  "notes":["OZ hooks pin is v1.3.0-rc.0, not stable v1.3.0", "Archive installs contain no nested git repositories", "One canonical core mapping; template retained for provenance only"]
+}
