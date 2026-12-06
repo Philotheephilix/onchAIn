@@ -458,6 +458,190 @@ function SlideHow() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Slide 4 — Use Cases                                               */
+/* ------------------------------------------------------------------ */
+
+function ShieldCheckMotif() {
+  return (
+    <svg
+      className={styles.useCaseMotif}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Shield shape */}
+      <path
+        d="M24 4L6 12V24C6 34 14 42 24 44C34 42 42 34 42 24V12L24 4Z"
+        fill="var(--il-mint)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      {/* Checkmark */}
+      <polyline
+        points="16,24 22,30 32,18"
+        fill="none"
+        stroke="var(--il-stroke)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ChainLinksMotif() {
+  return (
+    <svg
+      className={styles.useCaseMotif}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Left chain link */}
+      <rect
+        x="4" y="14" width="20" height="20" rx="10"
+        fill="var(--il-lav)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      {/* Right chain link */}
+      <rect
+        x="24" y="14" width="20" height="20" rx="10"
+        fill="var(--il-lav)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      {/* Equals sign between links */}
+      <line x1="21" y1="22" x2="27" y2="22" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="21" y1="26" x2="27" y2="26" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ChatBubbleMotif() {
+  return (
+    <svg
+      className={styles.useCaseMotif}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Chat bubble */}
+      <path
+        d="M6 10C6 7.8 7.8 6 10 6H38C40.2 6 42 7.8 42 10V30C42 32.2 40.2 34 38 34H16L8 42V34H10C7.8 34 6 32.2 6 30V10Z"
+        fill="var(--il-salmon)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      {/* Typing indicator dots */}
+      <circle cx="17" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
+      <circle cx="24" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
+      <circle cx="31" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
+    </svg>
+  );
+}
+
+function FolderRegistryMotif() {
+  return (
+    <svg
+      className={styles.useCaseMotif}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Folder body */}
+      <path
+        d="M4 14H44V40C44 41.1 43.1 42 42 42H6C4.9 42 4 41.1 4 40V14Z"
+        fill="var(--il-kraft)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      {/* Folder tab */}
+      <path
+        d="M4 14V10C4 8.9 4.9 8 6 8H18L22 14H4Z"
+        fill="var(--il-kraft)"
+        stroke="var(--il-stroke)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.7"
+      />
+      {/* Document 1 inside */}
+      <rect x="12" y="22" width="10" height="13" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="14" y1="26" x2="20" y2="26" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
+      <line x1="14" y1="29" x2="18" y2="29" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
+      {/* Document 2 inside */}
+      <rect x="26" y="22" width="10" height="13" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="28" y1="26" x2="34" y2="26" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
+      <line x1="28" y1="29" x2="32" y2="29" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
+    </svg>
+  );
+}
+
+const USE_CASES = [
+  {
+    title: "Swap Gating",
+    body: "Atomic risk check in the same tx as the swap. Contract reverts if score exceeds threshold.",
+    Motif: ShieldCheckMotif,
+  },
+  {
+    title: "Risk Scoring",
+    body: "Deterministic, cross-chain verified. Same input, same output on Hedera and Sepolia.",
+    Motif: ChainLinksMotif,
+  },
+  {
+    title: "On-chain Chatbot",
+    body: "INT8 transformer, 384 vocab, 2-layer attention. Full forward pass via eth_call.",
+    Motif: ChatBubbleMotif,
+  },
+  {
+    title: "ENS Model Registry",
+    body: "Models discoverable via ENS subdomains. Weights, schemas, addresses — all on-chain.",
+    Motif: FolderRegistryMotif,
+  },
+];
+
+function SlideUseCases() {
+  return (
+    <section className={`${styles.slide} ${styles.slide4}`}>
+      <h2 className={styles.slide4heading}>Use <em>cases</em></h2>
+      <div className={styles.useCaseGrid}>
+        {USE_CASES.map((uc) => (
+          <div key={uc.title} className={styles.useCaseCard}>
+            <uc.Motif />
+            <h3 className={styles.useCaseTitle}>{uc.title}</h3>
+            <p className={styles.useCaseBody}>{uc.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
 export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
@@ -516,8 +700,7 @@ export default function PitchDeck() {
         <SlideIntro />
         <SlideWhy />
         <SlideHow />
-        {/* Slide 4: placeholder for later task */}
-        <section className={styles.slide} />
+        <SlideUseCases />
       </div>
 
       {/* Left arrow */}

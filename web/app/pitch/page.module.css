@@ -324,6 +324,61 @@
 .activeNodeDelay3 { animation: pulse 2s ease-in-out infinite; animation-delay: 0.9s; }
 .activeFlow { animation: flowRight 1.5s linear infinite; }
 
+/* ============================================================
+   Slide 4 — Use Cases
+   ============================================================ */
+.slide4 {
+  text-align: center;
+}
+
+.slide4heading {
+  font: 400 clamp(28px, 4vw, 48px)/1.1 var(--serif);
+  color: var(--ink);
+  margin-bottom: clamp(24px, 3vw, 48px);
+}
+
+.slide4heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.useCaseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 900px;
+  width: 100%;
+}
+
+.useCaseCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 2.5vw, 32px);
+  text-align: left;
+  box-shadow: var(--lift-1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.useCaseMotif {
+  width: 48px;
+  height: 48px;
+}
+
+.useCaseTitle {
+  font: 500 clamp(16px, 1.8vw, 20px)/1.3 var(--sans);
+  color: var(--ink);
+  margin: 0;
+}
+
+.useCaseBody {
+  font: 400 14px/1.6 var(--sans);
+  color: var(--ink-2);
+  margin: 0;
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .track {
@@ -370,5 +425,9 @@
   .nnChip {
     font-size: 11px;
     padding: 4px 12px;
+  }
+
+  .useCaseGrid {
+    grid-template-columns: 1fr;
   }
 }
