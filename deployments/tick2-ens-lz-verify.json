@@ -1,0 +1,71 @@
+{
+  "tick": 2,
+  "timestamp": "2026-12-06T15:58:11.337Z",
+  "ens": {
+    "rootName": "klarityy.eth",
+    "status": "PASS",
+    "directoryRecord": {
+      "v": 2,
+      "ensName": "klarityy.eth",
+      "type": "model-directory",
+      "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+      "description": "Sentinel — on-chain risk guardian agent. BNN risk model + transformer chatbot, all inference on-chain.",
+      "models": [
+        "risk-bnn.klarityy.eth",
+        "davinci.klarityy.eth"
+      ],
+      "routes": [
+        {
+          "task": "risk-scoring",
+          "model": "risk-bnn.klarityy.eth"
+        },
+        {
+          "task": "text-generation",
+          "model": "davinci.klarityy.eth"
+        }
+      ]
+    },
+    "models": [
+      {
+        "name": "risk-bnn.klarityy.eth",
+        "key": "task",
+        "value": "risk-scoring",
+        "resolver": "0x3071AD643cE4Ed8b3D67b289845b45dB82b068A4"
+      },
+      {
+        "name": "risk-bnn.klarityy.eth",
+        "key": "model-hash",
+        "value": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+        "resolver": "0x3071AD643cE4Ed8b3D67b289845b45dB82b068A4"
+      },
+      {
+        "name": "risk-bnn.klarityy.eth",
+        "key": "agent-context",
+        "value": "{\"type\":\"onchain-model\",\"task\":\"risk-scoring\",\"kind\":\"bnn\",\"version\":\"1\",\"class\":\"SentinelBNN\",\"description\":\"Binary neural network for transaction risk scoring. Integer XNOR+popcount — bit-identical across chains.\",\"deployedChains\":[296,11155111],\"demo\":{\"args\":[[[\"6368006572657034882\",\"16582487823020838255\",\"13141427650510461246\"]]],\"expected\":{\"score\":304,\"label\":\"Safe\"}}}",
+        "resolver": "0x3071AD643cE4Ed8b3D67b289845b45dB82b068A4"
+      }
+    ],
+    "errors": [],
+    "modelCount": 2,
+    "allModelNames": [
+      "risk-bnn.klarityy.eth",
+      "davinci.klarityy.eth"
+    ]
+  },
+  "layerzero": {
+    "mirrorAddress": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+    "network": "sepolia",
+    "status": "CONFIRMED",
+    "policyState": {
+      "version": "1",
+      "validUntil": "1797163728",
+      "allowCutoff": 488,
+      "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693"
+    },
+    "events": [],
+    "errors": [
+      "Event scan error: Cannot read properties of undefined (reading '0')"
+    ]
+  }
+}
