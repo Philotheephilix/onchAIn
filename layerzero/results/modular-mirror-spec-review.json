@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "reviewerModel": "fable",
+  "reviewerModelId": "claude-fable-5-2",
+  "role": "independent-spec-review",
+  "reviewedAt": "2026-12-06T07:10:04.855478Z",
+  "scope": "Docs-only review of the Sepolia modular mirror amendment against its unchanged parent specifications, current mirror/shared contracts, canonical tuples and packaged OApp bases. Not implementation approval, deployment feasibility proof, broadcast authorization or live acceptance.",
+  "hashAlgorithm": "SHA-256",
+  "amendment": {
+    "path": "/Users/I740422/projects/onchAIn/layerzero/MODULAR-MIRROR-AMENDMENT.md",
+    "sha256": "8d0394a8fccf8d620e5e5cbdd17b04bae109f0f04fbb3559e1962829ac335c28"
+  },
+  "parents": [
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/SPEC.md",
+      "sha256": "8dca241a14109b46b4e66ec48d0b89114f4744f747eda4efe7029990611ccb55"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/IMPLEMENTATION.md",
+      "sha256": "25f4642a77e728122a4c706b8ac208167a8cc6cf62843c8cd7db996988d1e179"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/SepoliaPolicyMirrorOApp.sol",
+      "sha256": "b8c0b49cfb97c9812d2231f9c63314941b1aedef501cd9a3a9bc8f3e5183262a"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/SentinelOApp.sol",
+      "sha256": "da4ba29774073a33a5817fae4709ecb5d3506e3edbd96a60508da37749473622"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/contracts/PolicyState.sol",
+      "sha256": "1f226469943c8fa9ca368ad4fb4b2a74b20f2b02d9665f84b029fdcd7f549459"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/models/risk-guard-bnn/contracts/src/SentinelTypes.sol",
+      "sha256": "3adea1b79c8a6c410a309417f2a6785fe68bb9b9ee882e652a209230a3a40330"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OApp.sol",
+      "sha256": "92b191c937374b6e76686245b7b98eb3bc0bfacff4d54b279b7ecf1321878e04"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppCore.sol",
+      "sha256": "b0a3e30618f5d4c71732a2048d7c2928be399508d6ec622c9345915c92b3dd0a"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppReceiver.sol",
+      "sha256": "8d1dd4a6a74c3d9704a078e6404dcf7aab688b750ea64e8331f873e253862bc0"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppSender.sol",
+      "sha256": "276f5d551ae7e478fb0c56002acf5476e628748c1f5ba0d63ea051e93813a137"
+    },
+    {
+      "path": "/Users/I740422/projects/onchAIn/layerzero/node_modules/@layerzerolabs/oapp-evm/contracts/oapp/libs/OAppOptionsType3.sol",
+      "sha256": "7414ab6a173705ac741772684d2bda00a0ed044c5e9faa3339a2dfe10ec867f3"
+    }
+  ],
+  "baselineArtifact": {
+    "path": "/Users/I740422/projects/onchAIn/layerzero/build/SepoliaPolicyMirrorOApp.json",
+    "sha256": "4b8da3d48600310d0779abfd72269fa33249cafc2d0ae9d4e8abe298bfda4ac5",
+    "runtimeBytes": 23359,
+    "initcodeBytes": 24285,
+    "creationLinkReferencesEmpty": true,
+    "runtimeLinkReferencesEmpty": true,
+    "reviewedProjectSourceHashesMatchArtifact": true
+  },
+  "blockingFindings": [],
+  "unresolvedMaterialDecisions": [],
+  "reviewObservations": [
+    {
+      "amendmentLines": "13-30, 33-71",
+      "conclusion": "The interfaces supply the required facade context, stored snapshot and saved rejected record without module storage or callbacks. Read-only validation/encoding/recomputation can execute by STATICCALL. Policy, evidence, binding, finalization, OApp administration and endpoint send writes remain in the facade; no required write was assigned to a static module."
+    },
+    {
+      "amendmentLines": "24-26, 67-71, 120-124",
+      "conclusion": "Immutable address/codehash pins, per-call checks and readiness checks cover module identity. Endpoint and base peer authentication plus fixed remote EID precede policy decode. Delivery-only application, GUID identity, stale structural validation, monotonic replacement, reporter/owner separation and dynamic fail-closed setup are retained as implementation requirements. Operational call errors must revert atomically; readiness dependency errors must return false through the external self-call guard."
+    },
+    {
+      "amendmentLines": "75-95",
+      "conclusion": "Separate compiler-allocated official base storage and explicitly full-slot namespaced project storage are implementable for a new deployment. Canonical byte-backed records and explicit getter wrappers can preserve the existing external ABI. Base layout, emitted namespace accesses, all getter defaults, full ABI equality and cache consistency remain implementation verification obligations, not facts established by this review."
+    },
+    {
+      "amendmentLines": "99-105, 109-128, 148",
+      "conclusion": "Per-creation actual-network estimate plus unchanged margin is distinct from cumulative mission affordability. Arithmetic checks pass: raw estimate ceiling 15825000 yields margin 19000000; captured HBAR remainder is 31.16810738, or 21.85632806 after the source liability; captured Sepolia remainder is 39131678480553507 wei. Historical balances are not current spend authority. All four creations, paid partial deployments, source and remaining mission obligations stay within the single cumulative budget."
+    },
+    {
+      "amendmentLines": "7-9, 99-101, 126-128, 148",
+      "conclusion": "The amendment does not claim the four-way split fits. At 10000 runtime bytes, stated code-state pricing alone consumes 15300000 gas, leaving only 525000 gas below the raw estimate ceiling for all other creation costs. At 11000 bytes, code-state alone exceeds that ceiling. Actual compiled size and exact network estimates are explicit stop gates; a materially different split requires a fresh spec review."
+    }
+  ],
+  "pendingImplementationGates": [
+    "Compile all four units with pinned settings and demonstrate the runtime target and independent EIP size limits.",
+    "Prove exact full ABI preservation, namespaced/base layout, cache consistency, immutable offsets and final exact runtime reconstruction.",
+    "Pass targeted authentication, stale/duplicate policy, one-time setup, module failure, evidence authenticity and historical transport tests plus independent implementation review.",
+    "Measure worst-case receive execution including module calls, snapshot storage and 64-old/64-new replacement; configure and quote sufficient enforced options before finalization.",
+    "Obtain fresh actual-network estimates for every exact creation, with margin at most 19000000, and reconcile all current spent, held and remaining reservations within 0.04 ETH and 60 HBAR.",
+    "Review final address-pinned facade artifacts after verified module receipts; verify all runtime pins and retain original live delivery, X/Y, HCS and headless acceptance gates."
+  ],
+  "verification": {
+    "documentAndSourceReview": "PASS",
+    "hashAnchors": "PASS",
+    "baselineArtifactSizesAndSourceHashes": "PASS",
+    "statedArithmetic": "PASS",
+    "runtimeTests": "N/A - docs-only review; no compile, test suite or fork run performed",
+    "rpcProbes": "NOT RUN",
+    "broadcasts": "NONE",
+    "gitOperations": "NONE",
+    "secretAccess": "NONE",
+    "implementationEdits": "NONE",
+    "onlyOutputWritten": "/Users/I740422/projects/onchAIn/layerzero/results/modular-mirror-spec-review.json"
+  }
+}
