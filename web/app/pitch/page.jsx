@@ -4,8 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import Pinwheel from "@/components/Pinwheel";
 import styles from "./page.module.css";
 
-const TOTAL_SLIDES = 4;
-const SLIDE_TITLES = ["onchAIn", "Why on-chain ML?", "How the BNN works", "Use cases"];
+const TOTAL_SLIDES = 5;
+const SLIDE_TITLES = ["onchAIn", "Why on-chain ML?", "How the BNN works", "Use cases", "Message flow"];
 
 /* ------------------------------------------------------------------ */
 /*  Slide 1 — Intro                                                    */
@@ -643,6 +643,144 @@ function SlideUseCases() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Slide 5 — Message Flow                                            */
+/* ------------------------------------------------------------------ */
+
+function MessageFlowSVG() {
+  const nodeY = 150;
+  const nodes = [
+    { x: 80,  label: "Uniswap\nSwap",     color: "var(--il-lav)" },
+    { x: 250, label: "beforeSwap\nHook",   color: "var(--il-salmon)" },
+    { x: 420, label: "LayerZero",          color: "var(--il-kraft)" },
+    { x: 590, label: "Hedera\nBNN",        color: "var(--il-mint)" },
+    { x: 760, label: "Result",             color: "var(--accent)" },
+  ];
+
+  return (
+    <svg
+      className={styles.flowSvg}
+      viewBox="0 0 840 300"
+      preserveAspectRatio="xMidYMid meet"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Message flow: Uniswap swap triggers beforeSwap hook, crosses LayerZero to Hedera BNN, result determines allow or revert"
+    >
+      <defs>
+        <marker id="flowArrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+          <path d="M0 0L10 4L0 8Z" fill="var(--ink-3)" />
+        </marker>
+        <marker id="flowArrowReturn" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+          <path d="M10 0L0 4L10 8Z" fill="var(--accent)" />
+        </marker>
+      </defs>
+
+      {/* ---- Forward arrows (top path) ---- */}
+      <line x1="118" y1={nodeY - 8} x2="210" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
+      <line x1="288" y1={nodeY - 8} x2="380" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
+      <line x1="458" y1={nodeY - 8} x2="550" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
+
+      {/* ---- Return path (bottom, dashed) ---- */}
+      <path
+        d={`M${nodes[3].x} ${nodeY + 40} Q${nodes[3].x} ${nodeY + 70} ${(nodes[3].x + nodes[4].x) / 2} ${nodeY + 70} Q${nodes[4].x} ${nodeY + 70} ${nodes[4].x} ${nodeY + 40}`}
+        stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="6 4" strokeLinecap="round" fill="none"
+      />
+      <text x={(nodes[3].x + nodes[4].x) / 2} y={nodeY + 86} fontSize="10" textAnchor="middle" fill="var(--accent)" fontFamily="var(--mono), monospace" fontWeight="500">score</text>
+
+      {/* ---- Nodes ---- */}
+      {nodes.map((node, i) => {
+        const isLast = i === nodes.length - 1;
+        const lines = node.label.split("\n");
+        return (
+          <g key={node.label}>
+            <rect
+              x={node.x - 38} y={nodeY - 32} width="76" height="64" rx="12"
+              fill={node.color}
+              stroke="var(--il-stroke)" strokeWidth="1.5"
+              opacity={isLast ? 0.3 : 0.5}
+              strokeLinecap="round" strokeLinejoin="round"
+            />
+            {lines.length === 1 ? (
+              <text x={node.x} y={nodeY + 5} fontSize="12" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif" fontWeight="600">
+                {lines[0]}
+              </text>
+            ) : (
+              <>
+                <text x={node.x} y={nodeY - 2} fontSize="12" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif" fontWeight="600">
+                  {lines[0]}
+                </text>
+                <text x={node.x} y={nodeY + 14} fontSize="11" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="500">
+                  {lines[1]}
+                </text>
+              </>
+            )}
+          </g>
+        );
+      })}
+
+      {/* ---- Step labels above arrows ---- */}
+      <text x="164" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">1. trigger</text>
+      <text x="334" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">2. cross-chain</text>
+      <text x="504" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">3. invoke</text>
+
+      {/* ---- Decision fork from Result node ---- */}
+      {/* Allow branch (down-left, green) */}
+      <line x1={nodes[4].x - 16} y1={nodeY + 32} x2={nodes[4].x - 36} y2={nodeY + 70} stroke="var(--green)" strokeWidth="2" strokeLinecap="round" />
+      <text x={nodes[4].x - 40} y={nodeY + 86} fontSize="11" textAnchor="middle" fill="var(--green)" fontFamily="var(--sans), sans-serif" fontWeight="700">Allow</text>
+      {/* Checkmark */}
+      <polyline points={`${nodes[4].x - 47},${nodeY + 94} ${nodes[4].x - 40},${nodeY + 101} ${nodes[4].x - 30},${nodeY + 89}`} fill="none" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Revert branch (down-right, red) */}
+      <line x1={nodes[4].x + 16} y1={nodeY + 32} x2={nodes[4].x + 36} y2={nodeY + 70} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
+      <text x={nodes[4].x + 40} y={nodeY + 86} fontSize="11" textAnchor="middle" fill="var(--bad)" fontFamily="var(--sans), sans-serif" fontWeight="700">Revert</text>
+      {/* X mark */}
+      <line x1={nodes[4].x + 33} y1={nodeY + 90} x2={nodes[4].x + 47} y2={nodeY + 104} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
+      <line x1={nodes[4].x + 47} y1={nodeY + 90} x2={nodes[4].x + 33} y2={nodeY + 104} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
+
+      {/* ---- Chain labels at bottom ---- */}
+      <rect x="40" y="258" width="156" height="24" rx="6" fill="var(--il-lav)" opacity="0.2" />
+      <text x="118" y="274" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="600">Sepolia (Ethereum)</text>
+
+      <rect x="380" y="258" width="156" height="24" rx="6" fill="var(--il-mint)" opacity="0.2" />
+      <text x="458" y="274" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="600">Hedera Testnet</text>
+
+      {/* Dashed boundary between chains */}
+      <line x1="335" y1="100" x2="335" y2="250" stroke="var(--line)" strokeWidth="1" strokeDasharray="6 4" opacity="0.6" />
+    </svg>
+  );
+}
+
+function SlideMessageFlow() {
+  return (
+    <section className={`${styles.slide} ${styles.slide5}`}>
+      <h2 className={styles.slide5heading}>
+        Message <em>flow</em>
+      </h2>
+      <p className={styles.flowLead}>
+        A single swap triggers the full cross-chain inference loop — all atomic.
+      </p>
+      <div className={styles.flowContainer}>
+        <MessageFlowSVG />
+      </div>
+      <div className={styles.flowSteps}>
+        <div className={styles.flowStep}>
+          <span className={styles.flowStepNum}>1</span>
+          <p>User submits swap on Uniswap v4. The <code>beforeSwap</code> hook fires before any token movement.</p>
+        </div>
+        <div className={styles.flowStep}>
+          <span className={styles.flowStepNum}>2</span>
+          <p>Hook sends the swap context cross-chain via LayerZero to Hedera, where the BNN model lives.</p>
+        </div>
+        <div className={styles.flowStep}>
+          <span className={styles.flowStepNum}>3</span>
+          <p>BNN evaluates risk (0–1000). Score returns. Below cutoff → swap proceeds. Above → atomic revert.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
 export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
@@ -695,7 +833,7 @@ export default function PitchDeck() {
     document.title = "onchAIn — Pitch";
   }, []);
 
-  const SLIDES = [SlideIntro, SlideWhy, SlideHow, SlideUseCases];
+  const SLIDES = [SlideIntro, SlideWhy, SlideHow, SlideUseCases, SlideMessageFlow];
 
   return (
     <div className={styles.deck} role="region" aria-roledescription="slide deck" aria-label="onchAIn Pitch">

@@ -1,0 +1,152 @@
+{
+  "lane": "hedera-operator-nonce-fence",
+  "verdict": "FAIL",
+  "role": "independent-spec-review",
+  "reviewer": "Fable 5.2 independent prebroadcast reviewer",
+  "reviewedAt": "2026-12-06T05:52:47Z",
+  "chainId": 296,
+  "operatorAccountId": "0.0.11750995",
+  "allowedOperations": [],
+  "approvedReadOnlyOperations": ["source inspection", "offline synthetic tests", "Hedera RPC and Mirror readback"],
+  "broadcastApproved": false,
+  "topUpApproved": false,
+  "bounds": {
+    "chainId": 296,
+    "maxTotalWei": "60000000000000000000",
+    "maxGas": "36670",
+    "maxFeePerGas": "3700000000000",
+    "maxFenceWei": "135679000000000000",
+    "maxTopUpWei": "732327100000000000",
+    "maxAssociationWei": "6941869700000000000",
+    "unpauseWei": "161157200000000000",
+    "approvalWei": "255633000000000000"
+  },
+  "sourceSha256": {
+    "docs/hedera-nonce-fence.md": "2318094f83f5023f4693b82fed49d8b722ebe0b126ade7431f9d7e3750e4e315",
+    "scripts/hedera-nonce-fence.mjs": "d0e63969c28467783af68a08ed82d2e037a6b791fe4520876c51d0f2f297d49f",
+    "scripts/hedera-nonce-fence.test.mjs": "3067b9932de1eb0ca02723e80bf4ccc14efbe249016770e4ef3b56d7e5d1fa96",
+    "scripts/live-demo-coordinator.mjs": "38b20f3fd7c47ae60d034b884d6b12b5ebaa022ff8549b2a63285a3676c1c995",
+    "scripts/hedera-live-lane.test.mjs": "bf002c908c5e34d98291eb52f7fc8ff011ee25569663cff5382b3c54f44efac9",
+    "scripts/live-demo-coordinator.test.mjs": "bc5b7b44a71134556cfd6f5ade001c24d3c3023536a93539f39a26ed38ca9cbd",
+    "uniswap/deploy/live-demo.mjs": "02eb83b1655e9bdab92a56f0ba5a6ac94d7ceef5be184ae8dfd4d164b44dc56f",
+    "hedera/deploy/live-lane.mjs": "9f53d7e27239e12e387ffc6ccf5b1cb2f25570a80dd0732c9159c5076f9cbcfa",
+    "hedera/deploy/config.mjs": "461b30617f3c7782878774d79a106fe898e446360923693a535624c133fe7a91",
+    "hedera/contracts/HederaRiskExecutor.sol": "b2563ade56f9cdd6784139f076c86591189bc6403ee1bed83cd4d6271566d48c",
+    "hedera/contracts/ExecutorTokenAssociation.sol": "9807717c16d3b6d82ba80ac38442c3de139bf2a4a43f5700084dd26d2a8119ab"
+  },
+  "evidenceSha256": {
+    "budget.json": "96b56510dc2358d2dbb33f56bdd2e2ff371472ae6ef56e2fa32f9a6816e467f3",
+    "hedera-checkpoint.json": "45185110199ffe1dde226f3af1db59c49fffd3717d48f2de7c5b1602df25de2c",
+    "hedera-reconciliation.json": "fa03cf39d8b0c1d16e7831f967a5d9d86098269d1ebcad5e28eb7897f6d9ca0c",
+    "funding-evidence.json": "a1c6cd0d7fd4e32bc06de6621d20bdb229f261695db85c2dd9fce9fad54b8a33"
+  },
+  "historicalReservationSha256": "91e11020177f1b8918da6dd9e27b2e32af3283e0565f09f671d6fe9e34246cbc",
+  "hederaBudgetSlice": {
+    "encoding": "SHA256(JSON.stringify({version:budget.version,chainId:296,budget:budget.chains[296]})); object insertion order as observed; diagnostic, NOT a supported gate replacement",
+    "sha256": "66c2d0df17f6f3dcbf39ce662cea335750a6908c5d3b83b3eab1b0a934f8bf54",
+    "recordCount": 8,
+    "oldRecord6VerbatimMatchesReconciliation": true,
+    "spentWei": "19373731660000000000",
+    "pendingWei": "6866822460000000000",
+    "capWei": "60000000000000000000",
+    "historicalSubmission": "unknown",
+    "snapshotNote": "Funding explains the eighth Hedera record. Prior budget hash is not current. Current whole-file binding is observational, not authority to overwrite concurrent Sepolia updates. Helper does not support Hedera-slice-only binding."
+  },
+  "roles": {
+    "agent": "0xe09f3C9944B7CEAb78FC62E44fc555bEdf453448",
+    "operator": "0x87f420a508a3A21e1d59726ba048cC46184f95D5",
+    "bnn": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+    "registry": "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+    "policy": "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+    "router": "0x0000000000000000000000000000000000159398"
+  },
+  "verification": {
+    "command": "node --test /Users/I740422/projects/onchAIn/scripts/hedera-nonce-fence.test.mjs /Users/I740422/projects/onchAIn/scripts/hedera-live-lane.test.mjs /Users/I740422/projects/onchAIn/scripts/live-demo-coordinator.test.mjs",
+    "passed": 85,
+    "failed": 0,
+    "fullModelRerun": false,
+    "productionSourceEdits": false,
+    "productionStateWrites": false,
+    "projectSecretsRead": false,
+    "broadcasts": 0,
+    "gitOperations": 0
+  },
+  "liveReadback": {
+    "observedWindowUTC": "2026-12-06T05:46Z through 2026-12-06T05:54Z",
+    "chainId": 296,
+    "operatorLatestNonce": 0,
+    "operatorPendingNonce": 0,
+    "operatorMirrorEthereumNonce": 0,
+    "operatorCode": "0x",
+    "operatorBalanceWei": "6762011800000000000",
+    "gasPriceWei": "1790000000000",
+    "selfCall": "0x",
+    "selfGasEstimate": "22225",
+    "executorPaused": true,
+    "immutableRolesMatch": true,
+    "fiveDeploymentRuntimeHashesMatch": true,
+    "historicalAbsenceProven": false
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P1",
+      "lines": "scripts/hedera-nonce-fence.mjs:176-184,216-227",
+      "title": "Nonce-one execution reuses cached fence finality instead of checking the current canonical fence",
+      "evidence": "After successful synthetic fence, provider was changed to return null for that fence receipt. executePostFenceAssociation made zero fence-receipt reads and completed a second sign/send. Fresh account nonce 1 is not identity proof that this self-transfer, rather than an old nonce-zero intent, is the current chain winner. Initial collection also does not retrieve the receipt-height canonical block or bind rpcTx block identity.",
+      "required": "Before association reservation/signing, re-fetch exact stored signed fence transaction, receipt, receipt-height canonical block and Mirror result/parent; revalidate self/chain/nonce/value/data/status/hash/block plus current RPC and Mirror account identity/nonces. Missing, changed or contradictory evidence must stop with no new association. Test stale/reset evidence and competing-winner substitution."
+    },
+    {
+      "id": "F2",
+      "severity": "P2",
+      "lines": "scripts/hedera-nonce-fence.mjs:186-196",
+      "title": "Old-winner inspection returns a canonical-winner label for contradictory receipt evidence",
+      "evidence": "Offline probe supplied receipt hash 0xffff...ffff, foreign from/to, status 0, unrelated block and fees for transaction 0xabab...abab. Helper returned competing_old_tx_wins with routeAssociated true. It does stop without sends and does not mark fenced; the inspection evidence itself is not validated.",
+      "required": "Bind actual old winner receipt hash/from/to/status/block, detailed Mirror result and parent identity/charged fee/economic transfers. Unknown or contradictory evidence must remain unknown and stopped; no success or canonical reconciliation claim."
+    },
+    {
+      "id": "F3",
+      "severity": "P2",
+      "lines": "scripts/hedera-nonce-fence.mjs:159-174",
+      "title": "Review freshness and evidence are not revalidated after asynchronous signing",
+      "evidence": "Offline signer advanced the clock by 25 hours while signing. The helper still broadcast once and finalized. reviewGate runs before signing only; final checks cover nonce/runtime, not review expiry, source/evidence drift or current balance.",
+      "required": "After decoded signature validation and immediately before submission, revalidate the unexpired reviewed context, source/evidence and current bounded balance under the lane. Expiry/drift must retain the signed/submitted liability and stop without broadcast/retry."
+    }
+  ],
+  "integrationConstraint": {
+    "lines": "scripts/hedera-nonce-fence.mjs:89,113,129",
+    "description": "Whole-file budget hashes and digest(copy)==digest(initial) bind Sepolia too. Concurrent ENS journal changes fail closed before signing or strand the checkpoint. A Hedera-only evidence artifact cannot satisfy this source; do not put a slice hash in evidenceSha256.budget.json and call it supported.",
+    "safeStrategyForSubsequentReview": "Implement and independently review a deterministic Hedera-chain/version binding and exact protected Hedera prefix/own-transition checks while all journal writes reload under the existing budget lock and preserve other chains; or coordinate a genuinely quiet shared-journal interval and independently refresh the full snapshot. Do not change production in this review."
+  },
+  "mandatoryConstraintsForFuturePass": [
+    "Only same-account nonce-zero chain-296 type-0 zero-value empty-data operator self-transfer; gas <=36670, gasPrice <=3700000000000 and fee <=0.135679 HBAR.",
+    "Hold canonical accepted-fence proof, not historical absence proof. Old record6 remains fully held; only fenced_superseded with historicalSubmission unknown after verified fence. Never reconciled_not_submitted or inferred zero historical fees.",
+    "Old winner or unknown outcome: inspect actual canonical data then STOP, no automatic replacement, resend, nonce adoption or checkpoint deletion. Account any verified failure fee once; keep unverified rejection charges reserved.",
+    "No top-up, unpause, approval, trade, policy/context mutation or other-chain send approved by this artifact. Top-up ceiling is not authorization and helper has no funding entrypoint.",
+    "Post-fence association only explicit nonce1, exact existing executor and route, fresh successful simulation, sufficient padded association plus reserved future readiness balance, 60-HBAR aggregate cap, pinned runtime/roles and executor paused.",
+    "Association has no trade-context argument. Any later trade must independently refresh unexpired admitted contexts and budgets; old contexts are not approved by this review.",
+    "No signing keys or raw signed bytes in CLI arguments, logs or checkpoints. Use only explicit injected operator signer/provider; errors remain sanitized.",
+    "Fresh independent implementation-review PASS plus local verify PASS and a new Fable execution gate must precede broadcasts. This FAIL artifact intentionally blocks reviewGate."
+  ],
+  "postReviewVerification": {
+    "gateRejectionVerified": true,
+    "providerCallsDuringGateProbe": 0,
+    "allHashesStillCurrent": false,
+    "concurrentDrift": {
+      "file": "scripts/live-demo-coordinator.mjs",
+      "reviewedSha256": "38b20f3fd7c47ae60d034b884d6b12b5ebaa022ff8549b2a63285a3676c1c995",
+      "observedCurrentSha256": "f71395e342ba69503e7279fb78eebe685d2e3fdae4c6af53995585f002382aed",
+      "decision": "Not re-reviewed. Preserve original reviewed hash; no fresh PASS or authorization. A new review must include the actual dependency. Other bound hashes matched in final comparison."
+    }
+  },
+  "entryApiForFuturePass": {
+    "module": "/Users/I740422/projects/onchAIn/scripts/hedera-nonce-fence.mjs",
+    "readOnly": "prepareNonceFence({provider,fetchMirror,stateDir,reviewPath})",
+    "fence": "executeNonceFence({provider,signer,fetchMirror,stateDir,reviewPath})",
+    "association": "executePostFenceAssociation({provider,signer,fetchMirror,stateDir,reviewPath})",
+    "stateDir": "/Users/I740422/projects/onchAIn/.state/live-demo",
+    "signerConstraint": "signer.provider === provider and signer.getAddress() exactly the reviewed operator; signer.signTransaction only, helper sends once",
+    "cli": "prepare only; no execution/key-loading CLI",
+    "notApprovedNow": true
+  }
+}

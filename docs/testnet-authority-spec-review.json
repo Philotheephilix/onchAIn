@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "reviewer": "fable",
+  "role": "independent-spec-review",
+  "timestamp": "2026-12-06T07:50:01Z",
+  "specPath": "docs/testnet-authority-amendment.md",
+  "specSha256": "4ae15d33199210ca97cc3bd1c6b362543523febeef6155ad451b93826a27a79c",
+  "scope": "Focused material specification gate only; concrete correctness and safety blockers, not cosmetics or unchanged design.",
+  "findings": [],
+  "checks": {
+    "finiteExactPerPlanFeeValueGas": "PASS",
+    "networkLimitsAndPayerSolvency": "PASS",
+    "atomicExplicitPersistedAuthorityMigration": "PASS",
+    "allHistoryAndHoldsPreservedWithoutResetOrInfinity": "PASS",
+    "exactImmutablePlanAndAuthorityBinding": "PASS",
+    "nativeTransactionIdentityJoin": "PASS",
+    "actualNativeSignaturesAndNetworkHash": "PASS",
+    "laneWideUnresolvedExclusion": "PASS",
+    "mandatorySigningBroadcastAndReceiptHooks": "PASS",
+    "completeSourceAndEvidenceManifest": "PASS",
+    "testnetOnlyAndNoBlindRetries": "PASS"
+  },
+  "authorizationHandling": "The review request identifies a direct user instruction removing administrative testnet caps and resolving the prior escalation. No duplicate confirmation requested. Persisting and validating that authorization evidence remains a migration prerequisite; this review artifact is not user authorization evidence.",
+  "verification": {
+    "kind": "docs-only",
+    "contentReview": "PASS",
+    "exactSha256Check": "PASS",
+    "runtimeTests": "N/A"
+  },
+  "implementationApproved": false,
+  "livePlanApproved": false,
+  "signingOrBroadcastApproved": false,
+  "remainingGates": [
+    "Targeted implementation of this exact specification",
+    "Focused local verification and fresh independent combined implementation review PASS",
+    "Fresh exact unsigned testnet plan review PASS before signing or execution"
+  ]
+}

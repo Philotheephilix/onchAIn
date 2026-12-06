@@ -49,3 +49,5 @@ hedera/results/source-hashes.json:generic-api-key:5
 # ENS publication-readiness: bytechat tokenizer SHA256 integrity hash (not a secret)
 ens/results/publication-readiness.json:generic-api-key:105
 ens/results/publication-readiness.json:generic-api-key:66
+# Docs nonce-fence review: source-hash SHA256 (not a secret)
+docs/hedera-nonce-fence-review.json:generic-api-key:35

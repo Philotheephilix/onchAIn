@@ -38,7 +38,7 @@
 /* ---- slide track ---- */
 .track {
   display: flex;
-  width: 400vw;
+  width: 500vw;
   height: 100vh;
   transition: transform 0.5s var(--ease);
   position: relative;
@@ -410,6 +410,84 @@
   margin: 0;
 }
 
+/* ============================================================
+   Slide 5 — Message Flow
+   ============================================================ */
+.slide5 {
+  text-align: center;
+}
+
+.slide5heading {
+  font: 400 clamp(28px, 4vw, 48px)/1.1 var(--serif);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.slide5heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.flowLead {
+  font: 400 clamp(15px, 1.6vw, 19px)/1.5 var(--sans);
+  color: var(--ink-2);
+  max-width: 50ch;
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+
+.flowContainer {
+  max-width: 900px;
+  width: 100%;
+}
+
+.flowSvg {
+  width: 100%;
+  height: auto;
+}
+
+.flowSteps {
+  display: flex;
+  gap: clamp(16px, 3vw, 40px);
+  max-width: 900px;
+  width: 100%;
+  margin-top: clamp(20px, 3vw, 40px);
+  text-align: left;
+}
+
+.flowStep {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.flowStepNum {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: 700 13px/28px var(--mono);
+  text-align: center;
+  margin-top: 2px;
+}
+
+.flowStep p {
+  font: 400 14px/1.6 var(--sans);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.flowStep code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--paper-2, var(--card));
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .track {
@@ -460,5 +538,10 @@
 
   .useCaseGrid {
     grid-template-columns: 1fr;
+  }
+
+  .flowSteps {
+    flex-direction: column;
+    gap: 16px;
   }
 }
