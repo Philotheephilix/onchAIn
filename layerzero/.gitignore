@@ -1,0 +1,6 @@
+node_modules/
+build/
+build/forge/
+build/forge-cache/
+*.log
+debug.log
