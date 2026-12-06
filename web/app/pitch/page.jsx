@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Pinwheel from "@/components/Pinwheel";
 import styles from "./page.module.css";
 
 const TOTAL_SLIDES = 4;
+const SLIDE_TITLES = ["onchAIn", "Why on-chain ML?", "How the BNN works", "Use cases"];
 
 /* ------------------------------------------------------------------ */
 /*  Slide 1 — Intro                                                    */
@@ -174,8 +175,8 @@ function SlideWhy() {
           <h3 className={styles.whyTitle}>Off-chain servers can&apos;t keep up</h3>
           <p className={styles.whyBody}>
             Risk assessment that lives on a server introduces latency between block state
-            and evaluation. <span className={styles.whyHighlight}>Mango Markets (2022): oracle price
-            manipulated 1300%, off-chain engine couldn&apos;t re-evaluate atomically. $114M drained.</span>
+            and evaluation. <span className={styles.whyHighlight}>Mango Markets (Oct 2022): oracle price manipulation
+            enabled off-chain/on-chain coordination gap to be exploited — $114M drained.</span>
           </p>
         </div>
         {/* Card 2: Trust/Availability */}
@@ -184,15 +185,15 @@ function SlideWhy() {
           <span className={styles.whyLabel}>The trust assumption</span>
           <h3 className={styles.whyTitle}>When you need it most, it&apos;s offline</h3>
           <p className={styles.whyBody}>
-            Off-chain ML is an invisible trusted intermediary. <span className={styles.whyHighlight}>LUNA collapse (2022):
-            gas spike prevented off-chain bots from landing transactions. Risk scoring failed
+            Off-chain ML is an invisible trusted intermediary. <span className={styles.whyHighlight}>LUNA collapse (May 2022):
+            extreme gas spikes degraded off-chain bot execution. Risk scoring was least reliable
             when it mattered most.</span>
           </p>
         </div>
       </div>
       <div className={styles.whyBottom}>
         <p className={styles.whyPunch}>
-          On-chain inference executes in the <strong>same transaction</strong>. No stale data. No latency. No trust.
+          On-chain inference executes in the <strong>same transaction</strong> — no stale data, no extra latency, no off-chain trust assumption.
         </p>
       </div>
     </section>
@@ -451,7 +452,7 @@ function SlideHow() {
         <span className={styles.nnChip}>9.7 KB weights as EVM bytecode</span>
         <span className={styles.nnChip}>EXTCODECOPY loads payload</span>
         <span className={styles.nnChip}>~200 gas per neuron</span>
-        <span className={styles.nnChip}>Pure view — zero user gas</span>
+        <span className={styles.nnChip}>View via eth_call — zero caller gas</span>
       </div>
     </section>
   );
@@ -604,12 +605,12 @@ function FolderRegistryMotif() {
 const USE_CASES = [
   {
     title: "Swap Gating",
-    body: "Atomic risk check in the same tx as the swap. Contract reverts if score exceeds threshold.",
+    body: "Atomic risk check in the same tx as the swap. Contract reverts if score exceeds threshold — evaluated on-chain via eth_call.",
     Motif: ShieldCheckMotif,
   },
   {
     title: "Risk Scoring",
-    body: "Deterministic, cross-chain verified. Same input, same output on Hedera and Sepolia.",
+    body: "Deterministic inference — same calldata produces identical output on Hedera and Sepolia testnets.",
     Motif: ChainLinksMotif,
   },
   {
@@ -645,7 +646,6 @@ function SlideUseCases() {
 /* ------------------------------------------------------------------ */
 export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
-  const touchStartX = useRef(0);
 
   const go = useCallback((delta) => {
     setSlide((prev) => Math.max(0, Math.min(TOTAL_SLIDES - 1, prev + delta)));
@@ -669,13 +669,17 @@ export default function PitchDeck() {
 
   /* touch swipe navigation */
   useEffect(() => {
+    let startX = 0;
+    let startY = 0;
     function onTouchStart(e) {
-      touchStartX.current = e.touches[0].clientX;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
     }
     function onTouchEnd(e) {
-      const delta = touchStartX.current - e.changedTouches[0].clientX;
-      if (Math.abs(delta) > 50) {
-        go(delta > 0 ? 1 : -1);
+      const dx = startX - e.changedTouches[0].clientX;
+      const dy = startY - e.changedTouches[0].clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        go(dx > 0 ? 1 : -1);
       }
     }
     window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -691,16 +695,24 @@ export default function PitchDeck() {
     document.title = "onchAIn — Pitch";
   }, []);
 
+  const SLIDES = [SlideIntro, SlideWhy, SlideHow, SlideUseCases];
+
   return (
-    <div className={styles.deck}>
+    <div className={styles.deck} role="region" aria-roledescription="slide deck" aria-label="onchAIn Pitch">
       <div
         className={styles.track}
         style={{ transform: `translateX(-${slide * 100}vw)` }}
       >
-        <SlideIntro />
-        <SlideWhy />
-        <SlideHow />
-        <SlideUseCases />
+        {SLIDES.map((SlideComponent, i) => (
+          <div key={i} className={styles.slideWrap} aria-hidden={i !== slide ? "true" : undefined} {...(i !== slide ? { inert: "" } : {})}>
+            <SlideComponent />
+          </div>
+        ))}
+      </div>
+
+      {/* Live region for screen reader announcements */}
+      <div className={styles.srOnly} aria-live="polite" aria-atomic="true">
+        Slide {slide + 1} of {TOTAL_SLIDES}: {SLIDE_TITLES[slide]}
       </div>
 
       {/* Left arrow */}
@@ -708,6 +720,8 @@ export default function PitchDeck() {
         className={`${styles.arrowBtn} ${styles.arrowLeft} ${slide === 0 ? styles.arrowHidden : ""}`}
         onClick={() => go(-1)}
         aria-label="Previous slide"
+        tabIndex={slide === 0 ? -1 : 0}
+        disabled={slide === 0}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
           <path
@@ -725,6 +739,8 @@ export default function PitchDeck() {
         className={`${styles.arrowBtn} ${styles.arrowRight} ${slide === TOTAL_SLIDES - 1 ? styles.arrowHidden : ""}`}
         onClick={() => go(1)}
         aria-label="Next slide"
+        tabIndex={slide === TOTAL_SLIDES - 1 ? -1 : 0}
+        disabled={slide === TOTAL_SLIDES - 1}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
           <path
@@ -738,16 +754,17 @@ export default function PitchDeck() {
       </button>
 
       {/* Dot indicators */}
-      <div className={styles.dots}>
+      <nav className={styles.dots} aria-label="Slide navigation">
         {Array.from({ length: TOTAL_SLIDES }, (_, i) => (
           <button
             key={i}
             className={`${styles.dot} ${i === slide ? styles.dotActive : ""}`}
             onClick={() => setSlide(i)}
-            aria-label={`Go to slide ${i + 1}`}
+            aria-label={`Go to slide ${i + 1}: ${SLIDE_TITLES[i]}`}
+            aria-current={i === slide ? "true" : undefined}
           />
         ))}
-      </div>
+      </nav>
     </div>
   );
 }
