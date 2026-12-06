@@ -170,21 +170,29 @@ function InferenceResult({ result }) {
 /* ------------------------------------------------------------------ */
 function SchemaVerify({ model }) {
   const [state, setState] = useState({ status: "idle" });
+  const ctrlRef = useRef(null);
 
   const verify = useCallback(async () => {
+    if (ctrlRef.current) ctrlRef.current.abort();
+    const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
     setState({ status: "loading" });
     const results = {};
     const errors = [];
     for (const [key, uri] of Object.entries(model.schemaUris || {})) {
+      if (ctrl.signal.aborted) break;
       try {
-        const schema = await fetchSchema(uri);
+        const schema = await fetchSchema(uri, ctrl.signal);
         results[key] = { ok: true, hash: schema.hash };
       } catch (e) {
+        if (e.name === "AbortError") return;
         results[key] = { ok: false, error: e.message };
         errors.push(`${key}: ${e.message}`);
       }
     }
-    setState({ status: errors.length > 0 ? "fail" : "pass", results, errors });
+    if (!ctrl.signal.aborted) {
+      setState({ status: errors.length > 0 ? "fail" : "pass", results, errors });
+    }
   }, [model.schemaUris]);
 
   if (!model.schemaUris || Object.keys(model.schemaUris).length === 0) return null;
@@ -273,15 +281,6 @@ export default function DiscoveryPage() {
     return () => ctrl.abort();
   }, []);
 
-  // Auto-resolve first model after directory loads
-  const hasAutoResolved = useRef(false);
-  useEffect(() => {
-    if (directory && !hasAutoResolved.current && modelNames.length > 0) {
-      hasAutoResolved.current = true;
-      triggerResolve(modelNames[0]);
-    }
-  }, [directory, modelNames]);
-
   const triggerResolve = useCallback(
     async (name) => {
       if (!directory) return;
@@ -326,6 +325,14 @@ export default function DiscoveryPage() {
     },
     [directory, resolvedModels]
   );
+
+  const hasAutoResolved = useRef(false);
+  useEffect(() => {
+    if (directory && !hasAutoResolved.current && modelNames.length > 0) {
+      hasAutoResolved.current = true;
+      triggerResolve(modelNames[0]);
+    }
+  }, [directory, modelNames, triggerResolve]);
 
   const handleSelectModel = (name) => {
     triggerResolve(name);

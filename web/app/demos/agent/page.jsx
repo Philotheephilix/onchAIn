@@ -35,10 +35,10 @@ const STEPS = {
   DONE: "done",
 };
 
-const delay = (ms) =>
-  new Promise((r) => {
-    const id = setTimeout(r, ms);
-    return () => clearTimeout(id);
+const delay = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    const id = setTimeout(resolve, ms);
+    signal?.addEventListener("abort", () => { clearTimeout(id); reject(new DOMException("Aborted", "AbortError")); }, { once: true });
   });
 
 /* ------------------------------------------------------------------ */
@@ -319,7 +319,7 @@ export default function AgentDemo() {
   }, []);
 
   const wait = useCallback(
-    (ms) => (reducedMotion.current ? Promise.resolve() : delay(ms)),
+    (ms, signal) => (reducedMotion.current ? Promise.resolve() : delay(ms, signal)),
     []
   );
 
@@ -334,7 +334,7 @@ export default function AgentDemo() {
     try {
       /* 1 -- observe */
       setStep(STEPS.OBSERVING);
-      await wait(700);
+      await wait(700, ac.signal);
       if (ac.signal.aborted) return;
 
       /* 2 -- predict (live on-chain BNN call) */
@@ -365,7 +365,7 @@ export default function AgentDemo() {
       /* 3 -- verdict */
       setVerdict(result);
       setStep(STEPS.VERDICT);
-      await wait(900);
+      await wait(900, ac.signal);
       if (ac.signal.aborted) return;
 
       /* branch: safe = hold, risky/defer = protective trade */
@@ -377,16 +377,16 @@ export default function AgentDemo() {
       /* 4 -- guardrails (animated sequential check) */
       setStep(STEPS.GUARDRAILS);
       for (const g of GUARDRAILS) {
-        await wait(500);
+        await wait(500, ac.signal);
         if (ac.signal.aborted) return;
         setGuardrailsPassed((prev) => [...prev, g.id]);
       }
-      await wait(400);
+      await wait(400, ac.signal);
       if (ac.signal.aborted) return;
 
       /* 5 -- trade */
       setStep(STEPS.TRADING);
-      await wait(1200);
+      await wait(1200, ac.signal);
       if (ac.signal.aborted) return;
 
       /* 6 -- done */
