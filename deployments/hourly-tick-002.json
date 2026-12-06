@@ -71,7 +71,7 @@
       "independent_verification": "PASS — 3 messages, valid base64 JSON, hash-chain present"
     },
     "7_layerzero": {
-      "status": "DELIVERY_IN_PROGRESS",
+      "status": "FORWARD_DELIVERY_CONFIRMED",
       "source": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
       "mirror": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
       "peersConfigured": true,
@@ -81,8 +81,10 @@
       "sendTx": "0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b",
       "sendBlock": 44010370,
       "guid": "0x9321cb0a059a18ff2496091258716de2645df0c5c11444d86daa8c30b4543d3d",
-      "deliveryConfirmed": false,
-      "note": "Policy v1 sent Hedera→Sepolia via LZ. DVN relay in progress."
+      "deliveryConfirmed": true,
+      "mirrorReceiveTx": "0x2840587f33c1714c61f4119ad6c1b8c34538c34f1e0dfec3f68a3f76ee57a2d4",
+      "mirrorReceiveBlock": 12283204,
+      "note": "Policy v1 sent Hedera→Sepolia via LZ. DVN delivered and confirmed on mirror."
     }
   },
   "independent_verifications_this_tick": [

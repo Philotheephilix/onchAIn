@@ -62,7 +62,7 @@ This hits the ENS prize's headline asks directly — *"manage your agent fleet a
 3. **The action (Hedera).** The agent **executes a protective trade on SaucerSwap** on Hedera — triggered by the deploy script, which calls the on-chain model and routes through the risk executor contract. The trade is real, the risk check is on-chain, but the trigger is script-driven (not an autonomous event loop).
 4. **The memory (Hedera / HCS).** Open **HashScan**: every verdict and cost entry is on a tamper-evident HCS ledger.
 5. **The directory (ENS).** Open the live app: it resolves the `.eth` **model directory** from chain — listing the deployed models, finding the risk model by its `task` record, and reading its Hedera + Sepolia addresses and schema. *Everything the demo just called was discovered through ENS — no hard-coded addresses anywhere.*
-6. **Cross-chain policy sync.** Push a risk-policy update **Hedera → Sepolia over LayerZero** — both OApps are deployed; delivery pending peer wiring completion.
+6. **Cross-chain policy sync.** Push a risk-policy update **Hedera → Sepolia over LayerZero** — policy v1 sent via LZ endpoint (tx [`0x77fc412b`](https://hashscan.io/testnet/transaction/0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b)), DVN-verified delivery to Sepolia mirror.
 
 **Punchline:** *one deterministic, server-less risk brain — provably identical across two chains — gating real DeFi on both, with a name of its own and an auditable on-chain ledger.*
 
@@ -72,4 +72,4 @@ This hits the ENS prize's headline asks directly — *"manage your agent fleet a
 2. **The Uniswap hook** — pool + hook + guarded swap. Live on Sepolia with verified swap transactions.
 3. **The Hedera action** — protective SaucerSwap trade + HCS audit ledger. Live on Hedera testnet.
 4. **ENS** — `klarityy.eth` live-resolving model directory on mainnet ENSv2. Enhanced Access Control executed on mainnet: grant tx [`0x84058824`](https://etherscan.io/tx/0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732) → revoke tx [`0x27e27c48`](https://etherscan.io/tx/0x27e27c482e93bc96d2b3b2961427a26799975e740b6cc646f99a9ad86411a1e7). *Note:* the `ens/src/` EAC library targets Sepolia (chainId 11155111); the web app's live resolution (`web/lib/ens-directory.js`) reads mainnet. These are separate code paths.
-5. **LayerZero policy sync** — Hedera→Sepolia policy transport. Both OApps deployed; peer wiring and delivery pending.
+5. **LayerZero policy sync** — Hedera→Sepolia policy transport. Both OApps deployed and finalized (`setupReady=true`). Baseline policy v1 sent via LayerZero (tx `0x77fc412b`, GUID `0x9321cb0a`).

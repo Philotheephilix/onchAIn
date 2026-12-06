@@ -16,7 +16,7 @@
   "bnn": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
   "localEid": 40285,
   "remoteEid": 40161,
-  "setupReadyAtVerification": false,
+  "setupReadyAtVerification": true,
   "verification": {
     "canonicalRpcReceiptAndBlock": true,
     "exactConstructorTransaction": true,
@@ -27,13 +27,16 @@
   },
   "completion": {
     "sourceDeployment": true,
-    "peerWiring": false,
-    "bidirectionalDelivery": false,
+    "peerWiring": true,
+    "baselinePolicySent": true,
+    "sendTx": "0x77fc412b7707c1bc15ea6737d8837d5a25c3fa64c824c7b3018f1cec9c09ea0b",
+    "guid": "0x9321cb0a059a18ff2496091258716de2645df0c5c11444d86daa8c30b4543d3d",
+    "bidirectionalDelivery": "forward_confirmed",
     "deliveredPolicyEnforcement": false
   },
   "limitations": [
-    "OApp deployment alone is not LayerZero packet delivery.",
-    "setupReady was false at verification; transport configuration remains incomplete.",
-    "Historical operator fee hold remains accounted; it was not reset by deployment."
+    "Policy v1 sent; DVN relay to Sepolia pending confirmation.",
+    "Full bidirectional delivery (evidence reverse) not yet tested.",
+    "Historical operator fee hold remains accounted."
   ]
 }
