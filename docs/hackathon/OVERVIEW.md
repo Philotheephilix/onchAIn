@@ -1,6 +1,6 @@
 # Sentinel — Project Overview
 
-> Working name "Sentinel" (ENS name TBD — `sentinel.eth` is taken, pick an available one).
+> ENS name: `onchainai.eth` (registered on Sepolia).
 > ETHGlobal "Agentic Markets". One coherent system, four prize tracks.
 
 ## What it is (one line)
@@ -62,16 +62,14 @@ This hits the ENS prize's headline asks directly — *"manage your agent fleet a
 3. **The action (Hedera).** Seeing the risk, the agent **executes its own protective trade on SaucerSwap** on Hedera — it doesn't just police others, it defends its own position.
 4. **The memory (Hedera / HCS).** Open **HashScan**: every verdict and every cost/revenue entry is on a tamper-evident HCS ledger.
 5. **The directory (ENS).** Open the live app: it resolves the `.eth` **model directory** from chain — listing the deployed models, finding the risk model by its `task` record, and reading its Hedera + Sepolia addresses and schema. *Everything the demo just called was discovered through ENS — no hard-coded addresses anywhere.*
-6. **(stretch) Cross-chain + self-funding.** Push a risk-policy update **Hedera → Sepolia over LayerZero** and watch the hook's behavior change; show the agent **earning and spending via x402** to pay its own way.
+6. **Cross-chain policy sync.** Push a risk-policy update **Hedera → Sepolia over LayerZero** and watch the hook's behavior change. Policy delivery verified via LayerZero GUID `0x2d8b3408...`.
 
 **Punchline:** *one deterministic, server-less risk brain — provably identical across two chains — gating real DeFi on both, with a name of its own and books it keeps itself.*
 
-## Suggested build order (matches your instinct: model first)
+## Build order (completed)
 
-1. **The brain** — the on-chain model + the two-chain "identical verdict" proof. *(Everything hangs off this; the repo already has most of it.)*
-2. **The Uniswap hook** — the pool + hook + the block/allow demo.
-3. **The Hedera action** — the protective SaucerSwap trade + the HCS ledger.
-4. **ENS** — the live-resolving name.
-5. **Stretch** — LayerZero policy sync, then x402 self-funding.
-
-*Status: this is the plan. No contract is deployed yet. Build begins on your go.*
+1. **The brain** — on-chain BNN + two-chain identical-verdict proof. Deployed on Sepolia and Hedera with matching bytecode hashes.
+2. **The Uniswap hook** — pool + hook + guarded swap. Live on Sepolia with verified swap transactions.
+3. **The Hedera action** — protective SaucerSwap trade + HCS audit ledger. Live on Hedera testnet.
+4. **ENS** — `onchainai.eth` live-resolving model directory with Enhanced Access Control.
+5. **LayerZero policy sync** — Hedera→Sepolia policy transport. Delivered and verified.

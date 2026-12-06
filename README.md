@@ -374,46 +374,201 @@ The gate demo visualizes the full flow: wallet → faucet → context registrati
 
 ## Repository Structure
 
+> Click any path to jump to the source. Each section below details what's inside.
+
 ```
 onchAIn/
-├── models/risk-guard-bnn/     # On-chain BNN: inference engine + data store contracts
-│   └── contracts/src/
-│       ├── SentinelBNN.sol        # evaluate(uint64[3]) entry point
-│       ├── bnn/                   # XNOR + SWAR popcount core (BinaryInference64.sol)
-│       └── ContextRegistry.sol    # Swap context management with replay protection
-├── uniswap/                   # Uniswap v4 integration
-│   └── src/
-│       ├── RiskGuardHook.sol      # beforeSwap hook — BNN + policy enforcement
-│       ├── GuardedSwapRouter.sol  # User-facing swap router (pulls/sends user funds)
-│       └── LocalDemoPolicy.sol    # Standalone demo policy (no LayerZero needed)
-├── layerzero/                 # Cross-chain policy transport
-│   └── contracts/
-│       ├── HederaPolicySourceOApp.sol   # Hedera → commits & sends policy
-│       ├── SepoliaPolicyMirrorOApp.sol  # Sepolia → receives & validates policy
-│       ├── PolicyState.sol              # Shared policy validation logic
-│       └── SentinelOApp.sol             # Base OApp with _payNative fix for Hedera
-├── hedera/                    # Hedera-native DeFi action
-│   └── contracts/
-│       ├── HederaRiskExecutor.sol       # BNN-driven protective SaucerSwap trades
-│       └── interfaces/ISaucerSwapV2.sol # SaucerSwap V2 router interface
-├── ens/                       # ENSv2 model directory + Enhanced Access Control
-│   ├── src/                       # Resolution, publication, infrastructure scripts
-│   ├── scripts/                   # EAC execution scripts
-│   ├── public/schemas/            # Model descriptor schemas (hosted on GitHub)
-│   └── test/                      # Integration test suite
-├── web/                       # Next.js demo application
-│   └── app/
-│       ├── demos/gate/            # Guarded swap demo (wallet connect → swap)
-│       ├── demos/discovery/       # ENS model directory explorer
-│       ├── demos/classifier/      # BNN risk classifier demo
-│       ├── demos/chatbot/         # ByteChat on-chain transformer demo
-│       ├── demos/agent/           # Autonomous agent demo
-│       ├── demos/ledger/          # HCS audit ledger viewer
-│       └── api/gate/              # Backend routes (faucet, context admission)
-├── deployments/               # Live deployment manifests + verification evidence
-├── scripts/                   # Deployment coordination + live-demo orchestration
-└── docs/hackathon/            # Architecture specs, reviews, research
+├── models/risk-guard-bnn/   ─── On-chain BNN inference engine
+├── uniswap/                 ─── Uniswap v4 hook + guarded swap router
+├── layerzero/               ─── Cross-chain policy transport (Hedera ↔ Sepolia)
+├── hedera/                  ─── Hedera-native DeFi action + SaucerSwap integration
+├── ens/                     ─── ENSv2 model directory + Enhanced Access Control
+├── web/                     ─── Next.js demo application (6 interactive demos)
+├── scripts/                 ─── Deployment coordination + live-demo orchestration
+├── deployments/             ─── Live deployment manifests + independent verification
+├── docs/                    ─── Architecture specs, reviews, research
+└── FEEDBACK.md              ─── Uniswap developer feedback (prize requirement)
 ```
+
+---
+
+### [`models/risk-guard-bnn/`](models/risk-guard-bnn/) — On-Chain BNN
+
+The binary neural network that runs fully on-chain. Pure integer math, no floats, no external calls.
+
+| File | Description |
+|---|---|
+| [`contracts/src/SentinelBNN.sol`](models/risk-guard-bnn/contracts/src/SentinelBNN.sol) | Entry point — `evaluate(uint64[3])` returns `(int32 margin, uint16 score)` |
+| [`contracts/src/bnn/BinaryInference64.sol`](models/risk-guard-bnn/contracts/src/bnn/BinaryInference64.sol) | Core engine — SWAR `popcount64` (L11), XNOR dot product (L23) |
+| [`contracts/src/bnn/ModelStore.sol`](models/risk-guard-bnn/contracts/src/bnn/ModelStore.sol) | Weight storage — STOP-prefixed bytecode data contract |
+| [`contracts/src/ContextRegistry.sol`](models/risk-guard-bnn/contracts/src/ContextRegistry.sol) | Swap context management — `register()`, single-use replay protection |
+| [`contracts/src/SentinelTypes.sol`](models/risk-guard-bnn/contracts/src/SentinelTypes.sol) | Shared type definitions (Context, PolicySnapshot) |
+| [`contracts/src/interfaces/`](models/risk-guard-bnn/contracts/src/interfaces/) | ISentinelBNN, ISentinelContextRegistry, ISentinelPolicy, ISentinelEvaluationSource |
+| [`model/model.json`](models/risk-guard-bnn/model/model.json) | Trained BNN weights (192-dim, bipolar) |
+| [`model/schema.json`](models/risk-guard-bnn/model/schema.json) | Feature schema — 11 fields × 16 power-of-two thresholds |
+| [`model/fixtures/`](models/risk-guard-bnn/model/fixtures/) | Test corpus + golden model manifest |
+| [`contracts/test/`](models/risk-guard-bnn/contracts/test/) | Foundry + JS tests: BNN inference, differential, context registry, frozen build |
+| [`contracts/build/`](models/risk-guard-bnn/contracts/build/) | Compiled artifacts (ABI + bytecode) |
+
+Also in this repo: [`models/bytechat-transformer/`](models/bytechat-transformer/) — INT8 on-chain transformer (ByteChat V20), a 30-topic crypto chatbot deployed on Hedera testnet. Different model architecture, same principle: ML compiled to Solidity.
+
+---
+
+### [`uniswap/`](uniswap/) — Uniswap v4 Integration
+
+The hook + router that gate swaps through the BNN under a cross-chain risk policy.
+
+| File | Description |
+|---|---|
+| [`src/RiskGuardHook.sol`](uniswap/src/RiskGuardHook.sol) | `_beforeSwap` (L55) — calls BNN, enforces policy, reverts `RiskDenied` if score > cutoff |
+| [`src/GuardedSwapRouter.sol`](uniswap/src/GuardedSwapRouter.sol) | `swapExactInput` (L71) — user-facing; pulls tokens from user, sends output to user |
+| [`src/ContextRegistry.sol`](uniswap/src/ContextRegistry.sol) | Mirror of the shared registry (same source, deployed on Sepolia) |
+| [`src/SentinelBNN.sol`](uniswap/src/SentinelBNN.sol) | Mirror of the BNN (same source, deployed on Sepolia) |
+| [`src/LocalDemoPolicy.sol`](uniswap/src/LocalDemoPolicy.sol) | Standalone policy for local testing without LayerZero |
+| [`src/interfaces/`](uniswap/src/interfaces/) | ISentinelBNN, ISentinelPolicy, ISentinelContextRegistry, ISentinelEvaluationSource |
+| [`src/demo/`](uniswap/src/demo/) | Demo tokens (DemoStableA, DemoStableB) for testnet pools |
+| [`deploy/live-demo.mjs`](uniswap/deploy/live-demo.mjs) | Deployment + LP provisioning + test swap orchestration |
+| [`deploy/test/`](uniswap/deploy/test/) | Fork tests and tooling verification |
+
+---
+
+### [`layerzero/`](layerzero/) — Cross-Chain Policy Transport
+
+LayerZero V2 OApps that sync risk policy from Hedera (source) to Sepolia (enforcement).
+
+| File | Description |
+|---|---|
+| [`contracts/SentinelOApp.sol`](layerzero/contracts/SentinelOApp.sol) | Base OApp — includes `_payNative` override (L100) for Hedera sub-tinybar fees |
+| [`contracts/HederaPolicySourceOApp.sol`](layerzero/contracts/HederaPolicySourceOApp.sol) | `commitPolicy` (L18) + `sendPolicy` (L26) — Hedera side |
+| [`contracts/SepoliaPolicyMirrorOApp.sol`](layerzero/contracts/SepoliaPolicyMirrorOApp.sol) | `_lzReceive` (L57) + `bindEvidenceSource` (L52) — Sepolia side |
+| [`contracts/PolicyState.sol`](layerzero/contracts/PolicyState.sol) | `_validate` (L14) — shared policy validation (version, cutoff ≤ 488, hash match) |
+| [`scripts/wire.mjs`](layerzero/scripts/wire.mjs) | Wiring: setSendLibrary, setReceiveLibrary, setConfig (ULN+executor), setPeer, finalizeSetup |
+| [`scripts/deploy-oapps.mjs`](layerzero/scripts/deploy-oapps.mjs) | OApp deployment orchestration |
+| [`scripts/deploy-optional-gate.mjs`](layerzero/scripts/deploy-optional-gate.mjs) | Full gate stack deployment (router, hook, registry) |
+| [`scripts/ethers.mjs`](layerzero/scripts/ethers.mjs) | Shared ethers.js v6 import |
+| [`scripts/lib/`](layerzero/scripts/lib/) | Budget adapter, HBAR units, ledger identity, manifest helpers |
+| [`test/`](layerzero/test/) | 15+ test files: bootstrap flow, durable execution, Hedera solvency, optional gate, scenarios |
+
+---
+
+### [`hedera/`](hedera/) — Hedera-Native DeFi Action
+
+The risk executor that runs the BNN on Hedera and executes protective trades on SaucerSwap.
+
+| File | Description |
+|---|---|
+| [`contracts/HederaRiskExecutor.sol`](hedera/contracts/HederaRiskExecutor.sol) | `executeProtectiveSwap` (L220) — BNN evaluates, routes through SaucerSwap V2 |
+| [`contracts/ExecutorTokenAssociation.sol`](hedera/contracts/ExecutorTokenAssociation.sol) | HTS token association helper (Hedera-specific ERC20 registration) |
+| [`contracts/interfaces/ISaucerSwapV2.sol`](hedera/contracts/interfaces/ISaucerSwapV2.sol) | SaucerSwap V2 router interface (`exactInput`) |
+| [`deploy/deploy-executor.mjs`](hedera/deploy/deploy-executor.mjs) | Executor deployment to Hedera testnet |
+| [`deploy/execute-trade.mjs`](hedera/deploy/execute-trade.mjs) | Live trade execution script |
+| [`deploy/hcs-audit.mjs`](hedera/deploy/hcs-audit.mjs) | HCS audit ledger — decision, action_result, expense messages |
+| [`deploy/live-lane.mjs`](hedera/deploy/live-lane.mjs) | Full live deployment lane (deploy + fund + trade + audit) |
+| [`deploy/config.mjs`](hedera/deploy/config.mjs) | Hedera testnet configuration (SaucerSwap addresses, token pairs) |
+| [`deploy/units.mjs`](hedera/deploy/units.mjs) | HBAR/tinybar unit helpers |
+| [`test/`](hedera/test/) | 6 test files: executor logic, guardrails, reentrancy, association, configuration, budget |
+| [`test/mocks/`](hedera/test/mocks/) | MockSaucerSwapV2, MockHTS, MockPolicy, MockERC20, MockAgent |
+| [`results/`](hedera/results/) | Deployment manifest, trade evidence, HCS topic, balance reconciliation |
+
+---
+
+### [`ens/`](ens/) — ENSv2 Model Directory
+
+`onchainai.eth` as a live model registry — subnames per model, Enhanced Access Control, ENSIP-26/28/31.
+
+| File | Description |
+|---|---|
+| [`src/resolve.mjs`](ens/src/resolve.mjs) | Universal Resolver queries — no hard-coded addresses |
+| [`src/publish.mjs`](ens/src/publish.mjs) | Record publication — agent-context, task, schema, addresses |
+| [`src/infrastructure.mjs`](ens/src/infrastructure.mjs) | ENSv2 infrastructure discovery (registry, resolver, subregistry) |
+| [`src/eac-execution-core.mjs`](ens/src/eac-execution-core.mjs) | Enhanced Access Control execution engine |
+| [`src/model.mjs`](ens/src/model.mjs) | Model descriptor builder (chains, hashes, schema URIs) |
+| [`src/context.mjs`](ens/src/context.mjs) | ENSIP-26 agent-context record construction |
+| [`src/records.mjs`](ens/src/records.mjs) | Low-level ENS record read/write |
+| [`src/directory-tools.mjs`](ens/src/directory-tools.mjs) | Directory enumeration and model discovery |
+| [`scripts/prepare-exact-live-eac.mjs`](ens/scripts/prepare-exact-live-eac.mjs) | Deterministic EAC transaction preparation (exact gas, exact nonces) |
+| [`scripts/execute-live-eac.mjs`](ens/scripts/execute-live-eac.mjs) | Live EAC execution on Sepolia |
+| [`scripts/probe-directory.mjs`](ens/scripts/probe-directory.mjs) | Live directory state probe |
+| [`scripts/admit-bytechat.mjs`](ens/scripts/admit-bytechat.mjs) | Register ByteChat transformer model as a subname |
+| [`public/schemas/`](ens/public/schemas/) | JSON schemas: BNN I/O, ByteChat I/O, model-node, canonical artifact |
+| [`vendor/`](ens/vendor/) | ENSv2 contract ABIs: ETHRegistry, PermissionedResolver, VerifiableFactory |
+| [`test/`](ens/test/) | 20+ test files: resolution, publication, EAC, no-hardcodes, budget, consent, binding |
+
+---
+
+### [`web/`](web/) — Demo Application (Next.js)
+
+Interactive web app with 6 demos, wallet connection, and backend API routes.
+
+| File | Description |
+|---|---|
+| **Demo Pages** | |
+| [`app/demos/gate/page.jsx`](web/app/demos/gate/page.jsx) | Guarded swap — connect MetaMask, receive test tokens, execute BNN-guarded swap |
+| [`app/demos/discovery/page.jsx`](web/app/demos/discovery/page.jsx) | ENS model directory explorer — resolve `onchainai.eth` live |
+| [`app/demos/classifier/page.jsx`](web/app/demos/classifier/page.jsx) | BNN risk classifier — input features, see risk score |
+| [`app/demos/chatbot/page.jsx`](web/app/demos/chatbot/page.jsx) | ByteChat — on-chain INT8 transformer inference demo |
+| [`app/demos/agent/page.jsx`](web/app/demos/agent/page.jsx) | Autonomous agent dashboard |
+| [`app/demos/ledger/page.jsx`](web/app/demos/ledger/page.jsx) | HCS audit ledger viewer (reads from HashScan) |
+| **API Routes** | |
+| [`app/api/gate/faucet/route.js`](web/app/api/gate/faucet/route.js) | Drips 2 DSA test tokens to connected wallet |
+| [`app/api/gate/admit/route.js`](web/app/api/gate/admit/route.js) | Registers swap context (actor=user wallet) in ContextRegistry |
+| **Shared Libraries** | |
+| [`lib/config.js`](web/lib/config.js) | V2 contract addresses, ABIs, chain config |
+| [`lib/bnn.js`](web/lib/bnn.js) | Client-side BNN interaction helpers |
+| [`lib/bytechat.js`](web/lib/bytechat.js) | ByteChat transformer interaction |
+| [`lib/ens-directory.js`](web/lib/ens-directory.js) | ENS directory resolution (Universal Resolver) |
+| [`lib/wallet.jsx`](web/lib/wallet.jsx) | Wallet connection context (MetaMask/injected) |
+| [`lib/tx-lock.js`](web/lib/tx-lock.js) | Nonce serialization for backend transactions |
+| **Components** | |
+| [`components/demo/AddressRef.jsx`](web/components/demo/AddressRef.jsx) | Clickable address → block explorer |
+| [`components/demo/NetworkBadge.jsx`](web/components/demo/NetworkBadge.jsx) | Chain indicator badge |
+| [`components/WalletButton.jsx`](web/components/WalletButton.jsx) | MetaMask connect/disconnect |
+| [`components/Hero.jsx`](web/components/Hero.jsx) | Landing page hero section |
+
+---
+
+### [`scripts/`](scripts/) — Orchestration
+
+| File | Description |
+|---|---|
+| [`live-demo-coordinator.mjs`](scripts/live-demo-coordinator.mjs) | Shared utilities: env loading, atomic file writes, nonce management |
+| [`testnet-preflight.mjs`](scripts/testnet-preflight.mjs) | Pre-deployment checks (balances, RPC connectivity, contract sizes) |
+| [`resume-sepolia-live.mjs`](scripts/resume-sepolia-live.mjs) | Resume interrupted Sepolia deployments from checkpoint |
+| [`hedera-nonce-fence.mjs`](scripts/hedera-nonce-fence.mjs) | Hedera nonce synchronization (mirror node consensus verification) |
+| [`ens-nonce-recovery.mjs`](scripts/ens-nonce-recovery.mjs) | ENS transaction nonce recovery |
+
+---
+
+### [`deployments/`](deployments/) — Live Evidence
+
+Independently verified deployment manifests. Every file contains on-chain transaction hashes and block numbers.
+
+| File | What It Proves |
+|---|---|
+| [`live-recheck-2026-12-06.json`](deployments/live-recheck-2026-12-06.json) | Independent re-verification of all deployments (BNN twins, Hedera trade, HCS audit, Sepolia mirror) |
+| [`sepolia-independent-verification.json`](deployments/sepolia-independent-verification.json) | Sepolia contract verification (hook, router, registry, BNN, tokens) |
+| [`ens-independent-verification.json`](deployments/ens-independent-verification.json) | ENS deployment verification (root name, resolver, ownership) |
+| [`ens-live-directory.json`](deployments/ens-live-directory.json) | ENS model directory state snapshot |
+| [`hedera-live-manifest.json`](deployments/hedera-live-manifest.json) | Hedera deployment manifest (BNN, executor, data store) |
+| [`hedera-trade-audit-live.json`](deployments/hedera-trade-audit-live.json) | SaucerSwap trade + HCS audit evidence |
+| [`layerzero-source-live.json`](deployments/layerzero-source-live.json) | LayerZero source OApp deployment (Hedera) |
+| [`layerzero-mirror-live.json`](deployments/layerzero-mirror-live.json) | LayerZero mirror OApp deployment (Sepolia) |
+
+---
+
+### [`docs/`](docs/) — Architecture & Research
+
+| Path | Description |
+|---|---|
+| [`docs/hackathon/BRIEF.md`](docs/hackathon/BRIEF.md) | Hackathon brief — concept, scope, sponsor requirements |
+| [`docs/hackathon/OVERVIEW.md`](docs/hackathon/OVERVIEW.md) | Project overview — architecture, demo narrative, build order |
+| [`docs/hackathon/01-architecture.md`](docs/hackathon/01-architecture.md) | Full architecture specification |
+| [`docs/hackathon/03-spec.md`](docs/hackathon/03-spec.md) | Implementation specification |
+| [`docs/hackathon/impl/`](docs/hackathon/impl/) | Implementation specs per track: [core BNN](docs/hackathon/impl/core-bnn-crosschain.md), [Uniswap](docs/hackathon/impl/uniswap.md), [Hedera](docs/hackathon/impl/hedera.md), [ENS](docs/hackathon/impl/ens.md) |
+| [`docs/hackathon/research/`](docs/hackathon/research/) | Research: [Uniswap v4](docs/hackathon/research/uniswap-v4.md), [Hedera](docs/hackathon/research/hedera.md), [LayerZero](docs/hackathon/research/layerzero.md), [ENSv2](docs/hackathon/research/ens-ensv2.md), [x402](docs/hackathon/research/x402.md) |
+| [`docs/hackathon/00-strategy-review.md`](docs/hackathon/00-strategy-review.md) | Strategy review (Fable gate) |
+| [`docs/hackathon/02-architecture-review.md`](docs/hackathon/02-architecture-review.md) | Architecture review (Fable gate) |
+| [`docs/hackathon/04-spec-review.md`](docs/hackathon/04-spec-review.md) | Spec review (Fable gate) |
 
 ---
 

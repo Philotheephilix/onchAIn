@@ -3,7 +3,6 @@
 import { useState, useCallback, useEffect } from "react";
 import Parallax from "@/components/Parallax";
 import BackLink from "@/components/demo/BackLink";
-import AddressRef from "@/components/demo/AddressRef";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import { CONTRACTS, EXPLORER } from "@/lib/config";
 import { useWallet } from "@/lib/wallet";
@@ -54,9 +53,9 @@ function decodeRevertReason(errorStr) {
 }
 
 const LIVE_SCENARIOS = [
-  { key: "safe", label: "Safe", score: 304, desc: "Score 304 < cutoff 488", verdict: "Allow" },
-  { key: "risk", label: "Risk", score: 888, desc: "Score 888 > cutoff 488", verdict: "Revert" },
-  { key: "defer", label: "Defer", score: 520, desc: "Score 520 ~ cutoff 488", verdict: "Revert" },
+  { key: "safe", label: "Safe", score: 304, desc: "Low-risk input pattern", verdict: "304 < 488 → Allow" },
+  { key: "risk", label: "Risk", score: 888, desc: "Known exploit pattern", verdict: "888 > 488 → Revert" },
+  { key: "defer", label: "Defer", score: 520, desc: "Borderline activity", verdict: "520 > 488 → Revert" },
 ];
 
 const STEP_NAMES = ["Connect", "Faucet", "Scenario", "Approve", "Swap", "Done"];
@@ -87,27 +86,23 @@ function SpinnerSmall() {
 const NODE_W = 100;
 const NODE_H = 48;
 const NODE_RX = 14;
-const GRAPH_W = 960;
-const GRAPH_H = 280;
+const SC_W = 140;
+const SC_H = 56;
+const GRAPH_W = 1020;
+const GRAPH_H = 300;
 
 const NODES = {
-  wallet:  { x: 60,  y: 140 },
-  faucet:  { x: 200, y: 140 },
-  fork:    { x: 320, y: 140 },
-  safe:    { x: 430, y: 50  },
-  risk:    { x: 430, y: 140 },
-  defer:   { x: 430, y: 230 },
-  merge:   { x: 560, y: 140 },
-  approve: { x: 650, y: 140 },
-  swap:    { x: 780, y: 140 },
-  result:  { x: 900, y: 140 },
+  wallet:  { x: 60,  y: 150 },
+  faucet:  { x: 200, y: 150 },
+  fork:    { x: 320, y: 150 },
+  safe:    { x: 450, y: 50  },
+  risk:    { x: 450, y: 150 },
+  defer:   { x: 450, y: 250 },
+  merge:   { x: 600, y: 150 },
+  approve: { x: 700, y: 150 },
+  swap:    { x: 830, y: 150 },
+  result:  { x: 950, y: 150 },
 };
-
-function getNodeState(stepIndex, currentStep) {
-  if (stepIndex < currentStep) return "done";
-  if (stepIndex === currentStep) return "active";
-  return "future";
-}
 
 /* ------------------------------------------------------------------ */
 /*  Flow Graph SVG Component                                           */
@@ -150,7 +145,7 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
   function edgeCurve(key, from, to, state) {
     const x1 = from.x;
     const y1 = from.y;
-    const x2 = to.x - halfW;
+    const x2 = to.x - SC_W / 2;
     const y2 = to.y;
     const cp1x = x1 + 50;
     const cp2x = x2 - 50;
@@ -160,7 +155,7 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
   }
 
   function edgeCurveMerge(key, from, to, state) {
-    const x1 = from.x + halfW;
+    const x1 = from.x + SC_W / 2;
     const y1 = from.y;
     const x2 = to.x;
     const y2 = to.y;
@@ -209,21 +204,18 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
           <rect x={-4} y={-4} width={NODE_W + 8} height={NODE_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
         )}
         <rect x={0} y={0} width={NODE_W} height={NODE_H} rx={NODE_RX} className={rectClass(state)} />
-        {state === "done" ? (
-          <g transform={`translate(${halfW - 7}, ${halfH - 7})`}>
-            <path d="M3 7.5l2.5 2.5 5.5-5.5" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        {state === "done" && (
+          <g transform={`translate(${NODE_W - 14}, 4)`}>
+            <path d="M2 5l2 2 4-4" stroke="var(--green)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </g>
-        ) : (
-          <>
-            <text x={halfW} y={sublabel ? halfH - 4 : halfH + 1} className={labelClass(state)} textAnchor="middle" dominantBaseline="central">
-              {label}
-            </text>
-            {sublabel && (
-              <text x={halfW} y={halfH + 12} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
-                {sublabel}
-              </text>
-            )}
-          </>
+        )}
+        <text x={halfW} y={sublabel ? halfH - 4 : halfH + 1} className={labelClass(state)} textAnchor="middle" dominantBaseline="central">
+          {label}
+        </text>
+        {sublabel && (
+          <text x={halfW} y={halfH + 12} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+            {sublabel}
+          </text>
         )}
       </g>
     );
@@ -236,12 +228,14 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
     const colorClass = isSelected && currentStep >= 3
       ? sc.key === "safe" ? s.scenarioSafe : sc.key === "risk" ? s.scenarioRisk : s.scenarioDefer
       : "";
+    const scHalfW = SC_W / 2;
+    const scHalfH = SC_H / 2;
 
     return (
       <g key={sc.key}
          className={`${s.scenarioNode} ${colorClass}`}
          data-disabled={disabled ? "true" : "false"}
-         transform={`translate(${pos.x - halfW}, ${pos.y - halfH})`}
+         transform={`translate(${pos.x - scHalfW}, ${pos.y - scHalfH})`}
          onClick={() => { if (!scenarioDisabled) onPickScenario(sc.key); }}
          role="button"
          tabIndex={scenarioDisabled ? -1 : 0}
@@ -249,24 +243,24 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
          aria-label={`${sc.label} scenario, score ${sc.score}`}
       >
         {scState === "active" && !isSelected && (
-          <rect x={-4} y={-4} width={NODE_W + 8} height={NODE_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
+          <rect x={-4} y={-4} width={SC_W + 8} height={SC_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
         )}
-        <rect x={0} y={0} width={NODE_W} height={NODE_H} rx={NODE_RX}
+        <rect x={0} y={0} width={SC_W} height={SC_H} rx={NODE_RX}
               className={scState === "done" ? s.nodeRectDone : scState === "active" ? s.nodeRectActive : s.nodeRectFuture} />
-        {scState === "done" ? (
-          <g transform={`translate(${halfW - 7}, ${halfH - 7})`}>
-            <path d="M3 7.5l2.5 2.5 5.5-5.5" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        {scState === "done" && (
+          <g transform={`translate(${SC_W - 14}, 4)`}>
+            <path d="M2 5l2 2 4-4" stroke="var(--green)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </g>
-        ) : (
-          <>
-            <text x={halfW} y={halfH - 6} className={labelClass(scState)} textAnchor="middle" dominantBaseline="central">
-              {sc.label} ({sc.score})
-            </text>
-            <text x={halfW} y={halfH + 10} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
-              {sc.verdict}
-            </text>
-          </>
         )}
+        <text x={scHalfW} y={scHalfH - 14} className={labelClass(scState)} textAnchor="middle" dominantBaseline="central">
+          {sc.label} (Score {sc.score})
+        </text>
+        <text x={scHalfW} y={scHalfH + 2} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+          {sc.desc}
+        </text>
+        <text x={scHalfW} y={scHalfH + 16} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+          {sc.verdict}
+        </text>
       </g>
     );
   }
@@ -346,7 +340,10 @@ export default function GateDemoPage() {
     const pub = createPublicClient({ chain: sepolia, transport: custom(window.ethereum) });
     const abi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
     pub.readContract({ address: TOKEN_A_ADDR, abi, functionName: "balanceOf", args: [address] })
-      .then(setTokenBalance)
+      .then((bal) => {
+        setTokenBalance(bal);
+        if (bal > 0n && currentStep === 1) setCurrentStep(2);
+      })
       .catch(() => {});
   }, [connected, address, chainId, currentStep]);
 
@@ -557,19 +554,6 @@ export default function GateDemoPage() {
               Switch to Sepolia
             </button>
           )}
-
-          <div className={s.addressRow}>
-            <AddressRef
-              label="GuardedSwapRouter on Etherscan"
-              address={CONTRACTS.guardedSwapRouter.address}
-              href={`${EXPLORER.sepolia}/address/${CONTRACTS.guardedSwapRouter.address}`}
-            />
-            <AddressRef
-              label="RiskGuardHook on Etherscan"
-              address={CONTRACTS.riskGuardHook.address}
-              href={`${EXPLORER.sepolia}/address/${CONTRACTS.riskGuardHook.address}`}
-            />
-          </div>
         </header>
 
         {/* ---- Flow Graph Pipeline ---- */}
@@ -613,15 +597,6 @@ export default function GateDemoPage() {
         {/* ---- Action Area (below the graph) ---- */}
         <div className={`${s.actionArea} io-reveal io-reveal-3`}>
 
-          {/* Wallet connected badge */}
-          {onSepolia && (
-            <div className={s.walletBadge}>
-              <CheckIcon size={12} />
-              <span>Connected:</span>
-              <span className={s.walletAddr}>{truncateHash(address)}</span>
-            </div>
-          )}
-
           {/* Step 0: Connect — appears as an action node */}
           {!onSepolia && (
             <button
@@ -638,13 +613,6 @@ export default function GateDemoPage() {
                 <span>Connect Wallet</span>
               )}
             </button>
-          )}
-
-          {/* Step 2: Pick scenario — instruction text */}
-          {currentStep === 2 && (
-            <p style={{ fontSize: 13, color: "var(--ink-3)", fontFamily: "var(--sans)", fontWeight: 500 }}>
-              Click a scenario node in the graph above to choose your path.
-            </p>
           )}
 
           {/* Step 3-4: Execute swap */}

@@ -89,7 +89,7 @@
   display: block;
   min-width: 820px;
   width: 100%;
-  height: 240px;
+  height: 260px;
   overflow: visible;
 }
 
@@ -196,16 +196,6 @@
    ============================================================ */
 .scenarioNode {
   cursor: pointer;
-  transition: transform .2s var(--ease);
-}
-.scenarioNode:hover .nodeCircle,
-.scenarioNode:hover .nodeCircleFuture {
-  stroke: var(--accent);
-  fill: color-mix(in srgb, var(--accent) 6%, var(--paper));
-  opacity: 1;
-}
-.scenarioNode:hover .nodeLabel {
-  fill: var(--accent);
 }
 .scenarioNode[data-disabled="true"] {
   cursor: not-allowed;
@@ -224,38 +214,25 @@
   user-select: none;
 }
 
-/* selected scenario node */
-.scenarioSelected .nodeCircle,
-.scenarioSelected .nodeCircleFuture {
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  fill: color-mix(in srgb, var(--accent) 12%, var(--paper));
-  opacity: 1;
-}
-.scenarioSelected .nodeLabel {
-  fill: var(--accent);
-  font-weight: 700;
-}
-
 /* safe/risk/defer color overrides when selected */
-.scenarioSafe .nodeCircle,
-.scenarioSafe .nodeCircleFuture {
+.scenarioSafe .nodeRectDone,
+.scenarioSafe .nodeRectFuture {
   stroke: var(--green);
   fill: color-mix(in srgb, var(--green) 10%, var(--paper));
   opacity: 1;
 }
 .scenarioSafe .nodeLabel { fill: var(--green); }
 
-.scenarioRisk .nodeCircle,
-.scenarioRisk .nodeCircleFuture {
+.scenarioRisk .nodeRectDone,
+.scenarioRisk .nodeRectFuture {
   stroke: var(--bad);
   fill: color-mix(in srgb, var(--bad) 10%, var(--paper));
   opacity: 1;
 }
 .scenarioRisk .nodeLabel { fill: var(--bad); }
 
-.scenarioDefer .nodeCircle,
-.scenarioDefer .nodeCircleFuture {
+.scenarioDefer .nodeRectDone,
+.scenarioDefer .nodeRectFuture {
   stroke: var(--il-lav);
   fill: color-mix(in srgb, var(--il-lav) 10%, var(--paper));
   opacity: 1;
@@ -557,10 +534,9 @@
   .edgeDone,
   .edgeActive,
   .edgeFuture { transition: none; }
-  .nodeCircle,
-  .nodeCircleActive,
-  .nodeCircleDone,
-  .nodeCircleFuture { transition: none; }
+  .nodeRectFuture,
+  .nodeRectActive,
+  .nodeRectDone { transition: none; }
   .nodeLabel,
   .nodeLabelActive,
   .nodeLabelDone { transition: none; }
