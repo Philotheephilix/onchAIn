@@ -17,7 +17,7 @@ export function createEacRuntime(fields){
  const required=['evidenceDomain','repositoryRoot','stateDir','chainId','owner','modelAgents','modelNames','resolvers','rootResolver','subregistry','rpcProvider','resolutionClient','clock','credentials'];
  need(Object.keys(fields).length===required.length&&required.every(k=>Object.hasOwn(fields,k)),'Exact runtime fields required');
  need(fields.chainId===11155111&&['PRODUCTION','OFFLINE_TEST_ONLY'].includes(fields.evidenceDomain.kind),'Testnet evidence domain');
- need(fields.modelNames.length===2&&fields.modelNames[0]==='risk-bnn.onchainai.eth'&&fields.modelNames[1]==='bytechat.onchainai.eth','Canonical model names');
+ need(fields.modelNames.length===2&&fields.modelNames[0]==='risk-bnn.klarityy.eth'&&fields.modelNames[1]==='davinci.klarityy.eth','Canonical model names');
  const addresses=[fields.owner,...fields.modelAgents,fields.rootResolver,...fields.resolvers,fields.subregistry].map(ethers.getAddress);need(new Set(addresses).size===addresses.length,'Distinct runtime identities');
  if(fields.evidenceDomain.kind==='PRODUCTION'){need(fields.owner===productionOwner&&JSON.stringify(fields.modelAgents)===JSON.stringify(productionAgents),'Fixed production actors');need(path.resolve(fields.stateDir)===path.join(path.resolve(fields.repositoryRoot),'.state/live-demo'),'Fixed production state');}
  const contextId=digest(JSON.stringify({domain:fields.evidenceDomain.kind,root:path.resolve(fields.repositoryRoot),state:path.resolve(fields.stateDir),chainId:fields.chainId,addresses,names:fields.modelNames}));

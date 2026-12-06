@@ -104,9 +104,9 @@ export async function executeRecovery({provider,signer,reviewPath,stateDir=STATE
   const {resolveDirectory,verifyDirectory,readRecord}=await import('../ens/src/resolve.mjs');
   const candidate=read(path.join(stateDir,'ens-publication-candidate-url-rebind.json'));
   const client=createResolutionClient(provider._getConnection().url);
-  const authority=await inspectAuthority(client,'onchainai.eth',OWNER,read(path.join(ROOT,'ens/vendor/ETHRegistry.json')));
+  const authority=await inspectAuthority(client,'klarityy.eth',OWNER,read(path.join(ROOT,'ens/vendor/ETHRegistry.json')));
   for(const k of ['owner','rootResolver','expiry','roles','subregistry'])eq(authority[k],k==='subregistry'?candidate.deployments[2].address:bound.checkpoint.authorityBefore[k],'Final root preservation');
-  const directory=await resolveDirectory(client,'onchainai.eth');
+  const directory=await resolveDirectory(client,'klarityy.eth');
   cp.recordChecks=await verifyActualRecords({directory,candidate,checkpoint:bound.checkpoint,readRecord:(name,kind,key,block)=>readRecord(client,name,kind,key,block)});
   const env=loadRootEnv();const verified=await verifyDirectory(client,directory,{'11155111':createExecutionClient(11155111,provider._getConnection().url),'296':createExecutionClient(296,env.HEDERA_TESTNET_RPC_URL||'https://testnet.hashio.io/api')});
   for(const tag of ['latest','pending'])eq(await provider.getTransactionCount(OWNER,tag),65,'Final remaining nonce');

@@ -25,8 +25,8 @@ function manifest() {
     rootResolver: ROOT_RESOLVER,
     owner: ROOT_OWNER,
     children: [
-      { name: 'risk-bnn.onchainai.eth', resolver: BNN_RESOLVER, plannedAddresses: {} },
-      { name: 'bytechat.onchainai.eth', resolver: BYTECHAT_RESOLVER, plannedAddresses: {} },
+      { name: 'risk-bnn.klarityy.eth', resolver: BNN_RESOLVER, plannedAddresses: {} },
+      { name: 'davinci.klarityy.eth', resolver: BYTECHAT_RESOLVER, plannedAddresses: {} },
     ],
     receipts: [
       { feeWei: '58529725200', effectiveGasPrice: '73960' },
@@ -103,8 +103,8 @@ test('buildLiveEacPlan returns structured plan with dedicated topology', () => {
 test('models use their dedicated resolvers, not root', () => {
   const plan = buildLiveEacPlan(manifest(), AGENT_BNN, AGENT_BYTECHAT);
 
-  const bnn = plan.models.find(m => m.name === 'risk-bnn.onchainai.eth');
-  const bc  = plan.models.find(m => m.name === 'bytechat.onchainai.eth');
+  const bnn = plan.models.find(m => m.name === 'risk-bnn.klarityy.eth');
+  const bc  = plan.models.find(m => m.name === 'davinci.klarityy.eth');
 
   assert.equal(bnn.resolver, getAddress(BNN_RESOLVER));
   assert.equal(bc.resolver, getAddress(BYTECHAT_RESOLVER));
@@ -135,8 +135,8 @@ test('plan contains grant/write/revoke/restore steps per model (8 total)', () =>
 test('grant steps target dedicated resolvers', () => {
   const plan = buildLiveEacPlan(manifest(), AGENT_BNN, AGENT_BYTECHAT);
 
-  const bnnGrant = plan.steps.find(s => s.model === 'risk-bnn.onchainai.eth' && s.phase === 'grant');
-  const bcGrant  = plan.steps.find(s => s.model === 'bytechat.onchainai.eth' && s.phase === 'grant');
+  const bnnGrant = plan.steps.find(s => s.model === 'risk-bnn.klarityy.eth' && s.phase === 'grant');
+  const bcGrant  = plan.steps.find(s => s.model === 'davinci.klarityy.eth' && s.phase === 'grant');
 
   assert.equal(bnnGrant.to, getAddress(BNN_RESOLVER));
   assert.equal(bcGrant.to, getAddress(BYTECHAT_RESOLVER));
@@ -234,8 +234,8 @@ test('deny-sibling-resolver checks prevent cross-resolver writes', () => {
 
   assert.equal(siblingDenials.length, 2);
 
-  const bnnCheck = siblingDenials.find(c => c.model === 'risk-bnn.onchainai.eth');
-  const bcCheck  = siblingDenials.find(c => c.model === 'bytechat.onchainai.eth');
+  const bnnCheck = siblingDenials.find(c => c.model === 'risk-bnn.klarityy.eth');
+  const bcCheck  = siblingDenials.find(c => c.model === 'davinci.klarityy.eth');
 
   // BNN agent denied on bytechat resolver
   assert.equal(bnnCheck.to, getAddress(BYTECHAT_RESOLVER));
@@ -295,8 +295,8 @@ test('post-revoke deny checks exist for both models on their own resolver', () =
   const postRevoke = plan.negativeChecks.filter(c => c.phase === 'deny-post-revoke');
   assert.equal(postRevoke.length, 2);
 
-  const bnnCheck = postRevoke.find(c => c.model === 'risk-bnn.onchainai.eth');
-  const bcCheck  = postRevoke.find(c => c.model === 'bytechat.onchainai.eth');
+  const bnnCheck = postRevoke.find(c => c.model === 'risk-bnn.klarityy.eth');
+  const bcCheck  = postRevoke.find(c => c.model === 'davinci.klarityy.eth');
 
   assert.equal(bnnCheck.to, getAddress(BNN_RESOLVER));
   assert.equal(bnnCheck.from, getAddress(AGENT_BNN));
@@ -381,7 +381,7 @@ test('grant/revoke/restore from rootOwner, write from agent', () => {
       assert.equal(step.from, getAddress(ROOT_OWNER), `${step.phase} must be from root owner`);
     }
     if (step.phase === 'positive-write') {
-      const expectedAgent = step.model === 'risk-bnn.onchainai.eth'
+      const expectedAgent = step.model === 'risk-bnn.klarityy.eth'
         ? getAddress(AGENT_BNN) : getAddress(AGENT_BYTECHAT);
       assert.equal(step.from, expectedAgent, `write must be from model agent`);
     }
@@ -420,7 +420,7 @@ test('plan selectors match known function signatures', () => {
 test('bytechat model uses bytechat resolver with correct agent', () => {
   const plan = buildLiveEacPlan(manifest(), AGENT_BNN, AGENT_BYTECHAT);
 
-  const bcSteps = plan.steps.filter(s => s.model === 'bytechat.onchainai.eth');
+  const bcSteps = plan.steps.filter(s => s.model === 'davinci.klarityy.eth');
   assert.equal(bcSteps.length, 4);
 
   for (const step of bcSteps) {

@@ -74,6 +74,83 @@ const FIXTURE_WORDS = {
 
 const FIXTURE_SCORES = { safe: 304, risk: 888, defer: 520 };
 
+/* ------------------------------------------------------------------ */
+/*  Derive context-sensitive words from swap parameters                */
+/* ------------------------------------------------------------------ */
+// Bit layout: 11 numeric fields x 16 threshold bits + 16 pair bits = 192 bits
+// packed into 3 uint64 words (LSB-first). Thresholds are 2^k for k=0..15.
+// Field order: account_age_days(0-15), tx_amount_usd(16-31), ...
+//              minutes_since_last_tx(160-175), pair_onehot(176-191).
+//
+// deriveWords replaces specific feature bit-ranges while preserving the
+// fixture's overall risk profile. Only 3 of 11 features are derived:
+//   - tx_amount_usd (bits 16-31): from amountIn parameter
+//   - account_age_days (bits 0-15): deterministic hash of actor address
+//   - minutes_since_last_tx (bits 160-175): from current timestamp
+
+function numericToThresholdBits(value) {
+  // Encode a uint16 value into 16 bipolar threshold bits (powers of 2).
+  // Returns a 16-bit integer where bit k is set if value >= 2^k.
+  let bits = 0;
+  for (let k = 0; k < 16; k++) {
+    if (value >= (1 << k)) bits |= (1 << k);
+  }
+  return bits;
+}
+
+function setBitRange(words, startBit, numBits, value) {
+  // Set a range of bits in the packed uint64[3] words.
+  // startBit is the global bit offset (0-191), numBits is the width.
+  const result = [...words];
+  const mask = (1n << BigInt(numBits)) - 1n;
+  const val = BigInt(value) & mask;
+  for (let b = 0; b < numBits; b++) {
+    const globalBit = startBit + b;
+    const wordIdx = Math.floor(globalBit / 64);
+    const bitIdx = globalBit % 64;
+    const bitVal = (val >> BigInt(b)) & 1n;
+    // Clear the bit first, then set it
+    result[wordIdx] = (result[wordIdx] & ~(1n << BigInt(bitIdx))) | (bitVal << BigInt(bitIdx));
+  }
+  return result;
+}
+
+function deriveWords(actor, amountIn, fixture) {
+  // Start with the preset fixture words (preserves proven risk profile).
+  let words = [...FIXTURE_WORDS[fixture]];
+
+  // 1. tx_amount_usd (bits 16-31): derive from amountIn.
+  //    amountIn is in wei (1e18 = 1 token). Treat as rough USD proxy.
+  //    Clamp to uint16 range to stay within BNN input domain.
+  const amountTokens = Number(amountIn / 1_000_000_000_000_000n); // millitoken units
+  const txAmountUsd = Math.min(Math.max(amountTokens, 0), 65535);
+  const txAmountBits = numericToThresholdBits(txAmountUsd);
+  words = setBitRange(words, 16, 16, txAmountBits);
+
+  // 2. account_age_days (bits 0-15): deterministic from actor address hash.
+  //    Different wallets produce different "ages" (50-2000 range to stay safe).
+  const actorNum = BigInt(actor);
+  const ageHash = Number((actorNum >> 8n) & 0xFFFFn) % 1951 + 50;
+  const ageBits = numericToThresholdBits(ageHash);
+  words = setBitRange(words, 0, 16, ageBits);
+
+  // 3. minutes_since_last_tx (bits 160-175): from current timestamp.
+  //    Use seconds-of-day modulo to get a 10-2000 range.
+  const nowSec = Math.floor(Date.now() / 1000);
+  const minutesSinceLast = (nowSec % 1991) + 10;
+  const minutesBits = numericToThresholdBits(minutesSinceLast);
+  words = setBitRange(words, 160, 16, minutesBits);
+
+  return {
+    words,
+    derived: {
+      tx_amount_usd: txAmountUsd,
+      account_age_days: ageHash,
+      minutes_since_last_tx: minutesSinceLast,
+    },
+  };
+}
+
 const RATE_LIMIT_MS = 5 * 60 * 1000; // 5 minutes
 const rateLimits = new Map();
 
@@ -170,7 +247,7 @@ export async function POST(request) {
     const expiresAt = BigInt(Math.floor(Date.now() / 1000) + 3600); // 1 hour
     const nonce = BigInt(Date.now()) * 1000n + BigInt(Math.floor(Math.random() * 1000));
 
-    const words = FIXTURE_WORDS[fixture];
+    const { words, derived } = deriveWords(actor, AMOUNT_IN, fixture);
 
     const ctx = {
       chainId: 11155111n,
@@ -216,6 +293,7 @@ export async function POST(request) {
       txHash,
       fixture,
       score: FIXTURE_SCORES[fixture],
+      derived,
     });
   } catch (err) {
     console.error("[admit] tx failed:", err.shortMessage || err.message);

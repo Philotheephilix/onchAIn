@@ -129,12 +129,12 @@
     "passed": 19,
     "failed": 0,
     "root": {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
       "agentContext": {
         "type": "model-directory",
         "directoryMode": "isolated_eac",
-        "models": ["risk-bnn.onchainai.eth", "bytechat.onchainai.eth"],
+        "models": ["risk-bnn.klarityy.eth", "davinci.klarityy.eth"],
         "routes": 3,
         "data_scope": "synthetic_only",
         "identity_status": "pending",
@@ -142,14 +142,14 @@
       }
     },
     "riskBnn": {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "textRecords": {
         "task": {"value": "risk-scoring", "verdict": "PASS"},
         "kind": {"value": "bnn", "verdict": "PASS"},
         "version": {"value": "1", "verdict": "PASS"},
         "model-hash": {"value": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001", "verdict": "PASS"},
-        "agent-context": {"ensName": "risk-bnn.onchainai.eth", "type": "onchain-model", "verdict": "PASS"}
+        "agent-context": {"ensName": "risk-bnn.klarityy.eth", "type": "onchain-model", "verdict": "PASS"}
       },
       "addrRecords": {
         "11155111": {"value": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67", "verdict": "PASS"},
@@ -157,14 +157,14 @@
       }
     },
     "bytechat": {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "textRecords": {
         "task": {"value": "text-generation", "verdict": "PASS"},
         "kind": {"value": "transformer", "verdict": "PASS"},
         "version": {"value": "20", "verdict": "PASS"},
         "model-hash": {"value": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270", "verdict": "PASS"},
-        "agent-context": {"ensName": "bytechat.onchainai.eth", "type": "onchain-model", "verdict": "PASS"}
+        "agent-context": {"ensName": "davinci.klarityy.eth", "type": "onchain-model", "verdict": "PASS"}
       },
       "addrRecords": {
         "296": {"value": "0x25abc2998595de6c465934fd315d57bd89077891", "verdict": "PASS"}
@@ -212,14 +212,14 @@
     }
   },
   "directoryStructure": {
-    "root": "onchainai.eth",
+    "root": "klarityy.eth",
     "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
     "subregistry": "0x11800e11F25C33453CB458fA499E94685dCbAd6f",
     "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
     "expiry": "2029-12-05T16:40:12Z",
     "children": [
       {
-        "name": "risk-bnn.onchainai.eth",
+        "name": "risk-bnn.klarityy.eth",
         "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
         "addresses": {
           "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
@@ -227,7 +227,7 @@
         }
       },
       {
-        "name": "bytechat.onchainai.eth",
+        "name": "davinci.klarityy.eth",
         "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
         "addresses": {
           "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
@@ -235,9 +235,9 @@
       }
     ],
     "routes": [
-      {"task": "risk-scoring", "model": "risk-bnn.onchainai.eth", "chainId": "11155111"},
-      {"task": "risk-scoring", "model": "risk-bnn.onchainai.eth", "chainId": "296"},
-      {"task": "text-generation", "model": "bytechat.onchainai.eth", "chainId": "296"}
+      {"task": "risk-scoring", "model": "risk-bnn.klarityy.eth", "chainId": "11155111"},
+      {"task": "risk-scoring", "model": "risk-bnn.klarityy.eth", "chainId": "296"},
+      {"task": "text-generation", "model": "davinci.klarityy.eth", "chainId": "296"}
     ]
   },
   "unknowns": [

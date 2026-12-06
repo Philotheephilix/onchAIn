@@ -3,7 +3,7 @@
  * testnet-preflight.mjs — Read-only testnet checks for onchAIn project.
  *
  * Derives public addresses from PRIVATE_KEY (Sepolia) and HEDERA_PRIVATE_KEY (Hedera),
- * queries balances, verifies ENS onchainai.eth, and validates SaucerSwap V2 quoter route.
+ * queries balances, verifies ENS klarityy.eth, and validates SaucerSwap V2 quoter route.
  *
  * Output: JSON to stdout. No secrets, no broadcasts, no mainnet.
  * Exit 0 = all required checks PASS. Exit 1 = any required check FAIL/ERROR or fatal setup error.
@@ -417,8 +417,8 @@ async function main() {
     if (sepoliaAddress) {
       output.checks.sepoliaBalance = await checkBalance(sepoliaProvider, sepoliaAddress, 'Sepolia');
     }
-    // ENS onchainai.eth verification (Sepolia chain)
-    output.checks.ensOnchainai = await checkEnsName(sepoliaProvider, 'onchainai.eth');
+    // ENS klarityy.eth verification (Sepolia chain)
+    output.checks.ensOnchainai = await checkEnsName(sepoliaProvider, 'klarityy.eth');
   } else {
     output.checks.sepoliaSkipped = {
       status: 'SKIP',

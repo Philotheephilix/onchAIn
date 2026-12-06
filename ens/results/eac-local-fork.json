@@ -5,7 +5,7 @@
   "rootResolver": "0x11462CAaC1cd6cD0f7c417De875B15B6fb51Ee4b",
   "evidence": [
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "resolver": "0xc4Ef75Abdc1356D91511E0A1c3FA5965C126C9b1",
       "agent": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
       "allowedWrite": true,
@@ -16,7 +16,7 @@
       "revocationDenied": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "resolver": "0x2A27FA91A68aFe61EBe24e554833660139b8DE4A",
       "agent": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
       "allowedWrite": true,

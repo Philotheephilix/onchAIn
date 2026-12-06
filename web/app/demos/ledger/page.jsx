@@ -8,101 +8,114 @@ import { CONTRACTS, EXPLORER } from "@/lib/config";
 import s from "./page.module.css";
 
 /* ------------------------------------------------------------------ */
-/*  Simulated ledger records                                           */
+/*  Mirror Node fetch + mapping                                        */
 /* ------------------------------------------------------------------ */
-function fakeHash(seed) {
-  const hex = "0123456789abcdef";
-  let h = "0x";
-  let n = seed;
-  for (let i = 0; i < 64; i++) {
-    n = (n * 1103515245 + 12345) & 0x7fffffff;
-    h += hex[n % 16];
-  }
-  return h;
+
+const TOPIC_ID = CONTRACTS.hcsTopicId ?? "0.0.11760170";
+const MIRROR_URL = `https://testnet.mirrornode.hedera.com/api/v1/topics/${TOPIC_ID}/messages`;
+
+/** Map real HCS message types to the display types the UI badges expect. */
+function mapType(raw) {
+  if (raw === "decision") return "decision";
+  if (raw === "action_result") return "receipt";
+  // expense, cost, or anything else -> cost
+  return "cost";
 }
 
-const SIMULATED_RECORDS = [
-  {
-    id: "EVT-001",
-    type: "decision",
-    timestamp: "2026-12-05T10:23:11Z",
-    modelHash: CONTRACTS.modelId.slice(0, 18) + "..." + CONTRACTS.modelId.slice(-8),
-    schemaHash: fakeHash(42).slice(0, 18) + "..." + fakeHash(42).slice(-8),
-    inputHash: fakeHash(99).slice(0, 18) + "..." + fakeHash(99).slice(-8),
-    fullInputHash: fakeHash(99),
-    score: 304,
-    decision: "safe",
-    action: "allow-swap",
-    chainRef: { chain: "hedera", tx: "sim-" + fakeHash(10).slice(2, 14) },
-    fee: "0.0023 HBAR",
-    prevHash: null,
-    recordHash: fakeHash(1001),
-  },
-  {
-    id: "EVT-002",
-    type: "receipt",
-    timestamp: "2026-12-05T10:23:14Z",
-    modelHash: CONTRACTS.modelId.slice(0, 18) + "..." + CONTRACTS.modelId.slice(-8),
-    schemaHash: fakeHash(42).slice(0, 18) + "..." + fakeHash(42).slice(-8),
-    inputHash: fakeHash(103).slice(0, 18) + "..." + fakeHash(103).slice(-8),
-    fullInputHash: fakeHash(103),
-    score: null,
-    decision: null,
-    action: "swap-executed",
-    chainRef: { chain: "hedera", tx: "sim-" + fakeHash(20).slice(2, 14) },
-    fee: "0.1200 HBAR",
-    prevHash: fakeHash(1001),
-    recordHash: fakeHash(1002),
-  },
-  {
-    id: "EVT-003",
-    type: "cost",
-    timestamp: "2026-12-05T10:23:19Z",
-    modelHash: CONTRACTS.modelId.slice(0, 18) + "..." + CONTRACTS.modelId.slice(-8),
-    schemaHash: fakeHash(42).slice(0, 18) + "..." + fakeHash(42).slice(-8),
-    inputHash: fakeHash(107).slice(0, 18) + "..." + fakeHash(107).slice(-8),
-    fullInputHash: fakeHash(107),
-    score: null,
-    decision: null,
-    action: "inference-gas-cost",
-    chainRef: { chain: "hedera", tx: "sim-" + fakeHash(30).slice(2, 14) },
-    fee: "0.0089 HBAR",
-    prevHash: fakeHash(1002),
-    recordHash: fakeHash(1003),
-  },
-  {
-    id: "EVT-004",
-    type: "decision",
-    timestamp: "2026-12-05T10:24:02Z",
-    modelHash: CONTRACTS.modelId.slice(0, 18) + "..." + CONTRACTS.modelId.slice(-8),
-    schemaHash: fakeHash(42).slice(0, 18) + "..." + fakeHash(42).slice(-8),
-    inputHash: fakeHash(201).slice(0, 18) + "..." + fakeHash(201).slice(-8),
-    fullInputHash: fakeHash(201),
-    score: 520,
-    decision: "defer",
-    action: "flag-for-review",
-    chainRef: { chain: "hedera", tx: "sim-" + fakeHash(40).slice(2, 14) },
-    fee: "0.0023 HBAR",
-    prevHash: fakeHash(1003),
-    recordHash: fakeHash(1004),
-  },
-  {
-    id: "EVT-005",
-    type: "decision",
-    timestamp: "2026-12-05T10:24:38Z",
-    modelHash: CONTRACTS.modelId.slice(0, 18) + "..." + CONTRACTS.modelId.slice(-8),
-    schemaHash: fakeHash(42).slice(0, 18) + "..." + fakeHash(42).slice(-8),
-    inputHash: fakeHash(305).slice(0, 18) + "..." + fakeHash(305).slice(-8),
-    fullInputHash: fakeHash(305),
-    score: 888,
-    decision: "risky",
-    action: "revert-swap",
-    chainRef: { chain: "hedera", tx: "sim-" + fakeHash(50).slice(2, 14) },
-    fee: "0.0023 HBAR",
-    prevHash: fakeHash(1004),
-    recordHash: fakeHash(1005),
-  },
-];
+/** Map a decision status string to the label the DecisionLabel component expects. */
+function mapDecision(status) {
+  if (!status) return null;
+  if (status === "risk" || status === "risky") return "risky";
+  if (status === "safe" || status === "allow") return "safe";
+  if (status === "defer" || status === "borderline") return "defer";
+  // For action_result / expense the status is "confirmed" etc.
+  return null;
+}
+
+/** Derive a human-readable action string from the decoded HCS JSON. */
+function deriveAction(msg) {
+  if (msg.type === "decision") {
+    if (msg.status === "risk" || msg.status === "risky") return "revert-swap";
+    if (msg.status === "safe" || msg.status === "allow") return "allow-swap";
+    if (msg.status === "defer") return "flag-for-review";
+    return msg.status ?? "n/a";
+  }
+  if (msg.type === "action_result") {
+    return msg.status === "confirmed" ? "swap-executed" : (msg.status ?? "n/a");
+  }
+  if (msg.type === "expense") {
+    return msg.category ?? "network-fee";
+  }
+  return "n/a";
+}
+
+/** Derive fee / amount string. */
+function deriveFee(msg) {
+  if (msg.type === "expense" && msg.amount && msg.unit === "tinybar") {
+    // 1 HBAR = 100_000_000 tinybar
+    const hbar = Number(msg.amount) / 1e8;
+    return `${hbar.toFixed(4)} HBAR`;
+  }
+  if (msg.type === "action_result" && msg.amountIn) {
+    return `${msg.amountIn} in / ${msg.amountOut ?? "?"} out`;
+  }
+  return "n/a";
+}
+
+/** Truncate a hex hash for display: first 18 chars ... last 8 chars */
+function truncHash(h) {
+  if (!h || h.length <= 28) return h ?? "n/a";
+  return h.slice(0, 18) + "..." + h.slice(-8);
+}
+
+/** Fetch HCS messages from the Hedera Mirror Node and map to UI records. */
+async function fetchHcsMessages() {
+  const res = await fetch(MIRROR_URL);
+  if (!res.ok) throw new Error(`Mirror Node returned ${res.status}`);
+  const data = await res.json();
+  const messages = data.messages ?? [];
+
+  return messages.map((m, i) => {
+    // Base64-decode the message content
+    const decoded = JSON.parse(atob(m.message));
+
+    const modelHash = CONTRACTS.modelId
+      ? truncHash(CONTRACTS.modelId)
+      : "n/a";
+
+    const score = decoded.score != null ? Number(decoded.score) : null;
+
+    return {
+      id: decoded.eventId ?? `seq-${m.sequence_number}`,
+      type: mapType(decoded.type),
+      rawType: decoded.type,
+      timestamp: decoded.timestamp ?? m.consensus_timestamp,
+      modelHash,
+      fullModelHash: CONTRACTS.modelId ?? "n/a",
+      planHash: truncHash(decoded.planHash),
+      fullPlanHash: decoded.planHash ?? "n/a",
+      receiptHash: truncHash(decoded.receiptHash),
+      fullReceiptHash: decoded.receiptHash ?? "n/a",
+      score,
+      decision: mapDecision(decoded.status),
+      action: deriveAction(decoded),
+      chainRef: {
+        chain: "hedera",
+        topic: TOPIC_ID,
+        seq: m.sequence_number,
+      },
+      fee: deriveFee(decoded),
+      prevHash: decoded.prevRecordHash &&
+        decoded.prevRecordHash !== "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ? decoded.prevRecordHash
+        : null,
+      recordHash: decoded.recordHash ?? m.running_hash,
+      runningHash: m.running_hash,
+      consensusTimestamp: m.consensus_timestamp,
+      sequenceNumber: m.sequence_number,
+    };
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /*  Inline SVGs                                                        */
@@ -220,21 +233,40 @@ function DecisionLabel({ decision }) {
 /* ------------------------------------------------------------------ */
 export default function LedgerPage() {
   const [visibleRecords, setVisibleRecords] = useState([]);
+  const [allRecords, setAllRecords] = useState([]);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [fetchError, setFetchError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const timerRef = useRef(null);
   const streamIdx = useRef(0);
 
-  const startStream = useCallback(() => {
+  const loadMessages = useCallback(async () => {
+    setFetchError(null);
+    setIsLoading(true);
+    try {
+      const records = await fetchHcsMessages();
+      setAllRecords(records);
+      return records;
+    } catch (err) {
+      setFetchError(err.message ?? "Failed to fetch HCS messages");
+      return [];
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const startStream = useCallback((records) => {
+    if (!records || records.length === 0) return;
     setVisibleRecords([]);
     setIsStreaming(true);
     streamIdx.current = 0;
 
     const addNext = () => {
-      if (streamIdx.current >= SIMULATED_RECORDS.length) {
+      if (streamIdx.current >= records.length) {
         setIsStreaming(false);
         return;
       }
-      const record = SIMULATED_RECORDS[streamIdx.current];
+      const record = records[streamIdx.current];
       if (record) {
         setVisibleRecords((prev) => [...prev, record]);
       }
@@ -246,15 +278,26 @@ export default function LedgerPage() {
     timerRef.current = setTimeout(addNext, 600);
   }, []);
 
-  // Auto-start the stream on mount
+  // Auto-fetch and stream on mount
   useEffect(() => {
-    startStream();
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [startStream]);
+    let cancelled = false;
+    (async () => {
+      const records = await loadMessages();
+      if (!cancelled && records.length > 0) {
+        startStream(records);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [loadMessages, startStream]);
 
-  const handleReplay = () => {
+  const handleReplay = async () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    startStream();
+    // Re-fetch fresh data each replay
+    const records = await loadMessages();
+    if (records.length > 0) startStream(records);
   };
 
   return (
@@ -265,7 +308,7 @@ export default function LedgerPage() {
           <BackLink />
           <div className={s.headerRow}>
             <p className="io-eyebrow io-reveal">Hedera Consensus Service</p>
-            <NetworkBadge status="preview" />
+            <NetworkBadge status="live" chain="Hedera" />
           </div>
           <h2 className="io-reveal io-reveal-2">
             <em>HCS</em> Audit Ledger
@@ -275,26 +318,35 @@ export default function LedgerPage() {
             Each record links to the previous via a hash chain — an immutable audit trail.
           </p>
           <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerStrong}>Preview</span> — simulated records. Live data via{" "}
-            <a href="https://hashscan.io/testnet" target="_blank" rel="noopener noreferrer" className={s.bannerLink}>HashScan</a>{" "}
-            when the HCS topic deploys.
+            <span className={s.bannerStrong}>Live</span> — real HCS messages from topic{" "}
+            <code>{TOPIC_ID}</code>. Each entry links to the previous via{" "}
+            <code>prevRecordHash</code>, forming a tamper-evident audit trail on{" "}
+            <a href={`https://hashscan.io/testnet/topic/${TOPIC_ID}`} target="_blank" rel="noopener noreferrer" className={s.bannerLink}>HashScan</a>.
           </div>
         </header>
+
+        {/* Error state */}
+        {fetchError && (
+          <div className={`io-card ${s.errorCard}`} style={{ color: "var(--danger, #e74c3c)", padding: "1rem", marginBottom: "1rem" }}>
+            <strong>Error loading HCS messages:</strong> {fetchError}
+          </div>
+        )}
 
         {/* Ledger */}
         <section className={s.ledger}>
           <div className={s.ledgerHeader}>
             <h3 className={s.ledgerTitle}>Record Stream</h3>
             <div className={s.ledgerActions}>
-              {isStreaming && (
+              {(isStreaming || isLoading) && (
                 <span className={s.streamIndicator}>
-                  <span className={s.streamDot}/> Streaming
+                  <span className={s.streamDot}/> {isLoading ? "Loading" : "Streaming"}
                 </span>
               )}
               <button
                 className={`io-btn io-btn--ghost ${s.replayBtn}`}
                 onClick={handleReplay}
                 type="button"
+                disabled={isLoading}
               >
                 Replay
               </button>
@@ -303,9 +355,9 @@ export default function LedgerPage() {
 
           {/* Records spine */}
           <div className={s.spine}>
-            {visibleRecords.length === 0 && !isStreaming && (
+            {visibleRecords.length === 0 && !isStreaming && !isLoading && !fetchError && (
               <div className={s.emptyState}>
-                No records yet. Click Replay to start the simulated stream.
+                No records yet. Click Replay to fetch from the Mirror Node.
               </div>
             )}
 
@@ -330,7 +382,7 @@ export default function LedgerPage() {
                   <div className={s.recordInner}>
                     {/* Left: meta */}
                     <div className={s.recordMeta}>
-                      <span className={s.eventId}>EVT-{String(i + 1).padStart(3, "0")}</span>
+                      <span className={s.eventId}>#{rec.sequenceNumber}</span>
                       <EventTypeBadge type={rec.type} />
                       <span className={s.eventTimestamp}>
                         {new Date(rec.timestamp).toLocaleTimeString("en-US", {
@@ -347,21 +399,21 @@ export default function LedgerPage() {
                         <span className={s.fieldLabel}>Model Hash</span>
                         <span className={s.fieldVal}>
                           <span className={s.hashText}>{rec.modelHash}</span>
-                          <HashCopy value={CONTRACTS.modelId}/>
+                          <HashCopy value={rec.fullModelHash}/>
                         </span>
                       </div>
                       <div className={s.field}>
-                        <span className={s.fieldLabel}>Schema Hash</span>
+                        <span className={s.fieldLabel}>Plan Hash</span>
                         <span className={s.fieldVal}>
-                          <span className={s.hashText}>{rec.schemaHash}</span>
-                          <HashCopy value={fakeHash(42)}/>
+                          <span className={s.hashText}>{rec.planHash}</span>
+                          <HashCopy value={rec.fullPlanHash}/>
                         </span>
                       </div>
                       <div className={s.field}>
-                        <span className={s.fieldLabel}>Input Hash</span>
+                        <span className={s.fieldLabel}>Receipt Hash</span>
                         <span className={s.fieldVal}>
-                          <span className={s.hashText}>{rec.inputHash}</span>
-                          <HashCopy value={rec.fullInputHash}/>
+                          <span className={s.hashText}>{rec.receiptHash}</span>
+                          <HashCopy value={rec.fullReceiptHash}/>
                         </span>
                       </div>
                       <div className={s.field}>
@@ -379,13 +431,23 @@ export default function LedgerPage() {
                         <span className={s.fieldVal}>{rec.action}</span>
                       </div>
                       <div className={s.field}>
-                        <span className={s.fieldLabel}>Chain / Tx Ref</span>
+                        <span className={s.fieldLabel}>Topic / Seq</span>
                         <span className={s.fieldVal}>
-                          <span className={s.hashText}>{rec.chainRef.chain} / {rec.chainRef.tx}</span>
+                          <span className={s.hashText}>
+                            <a
+                              href={`https://hashscan.io/testnet/topic/${rec.chainRef.topic}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: "inherit", textDecoration: "underline" }}
+                            >
+                              {rec.chainRef.topic}
+                            </a>{" "}
+                            / #{rec.chainRef.seq}
+                          </span>
                         </span>
                       </div>
                       <div className={s.field}>
-                        <span className={s.fieldLabel}>Fee</span>
+                        <span className={s.fieldLabel}>Fee / Amount</span>
                         <span className={s.fieldVal}>{rec.fee}</span>
                       </div>
                       <div className={s.field}>
@@ -425,23 +487,28 @@ export default function LedgerPage() {
         <div className={`io-card ${s.explainCard}`}>
           <div className={s.explainTitle}>How it works</div>
           <p className={s.explainText}>
-            Each record is submitted as an HCS message on a dedicated topic. The
-            <code>prev-record hash</code> in every entry forms a hash chain: tamper
-            with any record and every subsequent hash breaks. When{" "}
-            <code>hcsTopicId</code> is set, this page reads live from the Hedera
+            Each record is submitted as an HCS message on topic{" "}
+            <a
+              href={`https://hashscan.io/testnet/topic/${TOPIC_ID}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {TOPIC_ID}
+            </a>. The
+            <code>prevRecordHash</code> in every entry forms a hash chain: tamper
+            with any record and every subsequent hash breaks. This page reads from the Hedera
             Mirror Node at{" "}
-            <code>GET /api/v1/topics/&#123;topicId&#125;/messages</code> and links
-            each transaction on{" "}
+            <code>GET /api/v1/topics/{TOPIC_ID}/messages</code> and links
+            each entry on{" "}
             <a href="https://hashscan.io/testnet" target="_blank" rel="noopener noreferrer">
               HashScan
             </a>.
-            Until then, the records above are simulated examples showing the
-            structure each entry will carry.
           </p>
         </div>
 
         <p className={s.footnote}>
-          Simulated records use deterministic pseudo-hashes. No real transaction hashes are shown.
+          Showing {allRecords.length} record{allRecords.length !== 1 ? "s" : ""} from HCS topic{" "}
+          <code>{TOPIC_ID}</code> on Hedera testnet.
         </p>
       </div>
     </Parallax>

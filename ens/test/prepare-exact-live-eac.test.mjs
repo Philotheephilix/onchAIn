@@ -40,12 +40,12 @@ test('reversed manifest children bind restoration, balance and snapshots by cano
   assert.equal(typeof mod.canonicalChildren,'function');
   const reversed={...manifest,children:[...manifest.children].reverse()};
   const ordered=mod.canonicalChildren(reversed);
-  assert.deepEqual(ordered.map(m=>m.name),['risk-bnn.onchainai.eth','bytechat.onchainai.eth']);
+  assert.deepEqual(ordered.map(m=>m.name),['risk-bnn.klarityy.eth','davinci.klarityy.eth']);
   const observations=Object.fromEntries(reversed.children.map(m=>[m.name,{name:m.name,version:m.name.startsWith('risk')?'1':'20',balance:m.name.startsWith('risk')?11n:22n}]));
   const snapshots=ordered.map(m=>observations[m.name]);
   const c=mod.exactOperations(reversed,agents,snapshots.map(s=>s.version),snapshots.map(s=>s.balance),1000000000n,0n);
   const abi=new ethers.Interface(['function multicall(bytes[])','function setText(bytes,string,string)']);
-  for(const [i,name] of ['risk-bnn.onchainai.eth','bytechat.onchainai.eth'].entries()){
+  for(const [i,name] of ['risk-bnn.klarityy.eth','davinci.klarityy.eth'].entries()){
     const restored=c.operations.find(o=>o.model===name&&o.phase==='canonical-restore');
     const inner=abi.parseTransaction({data:abi.parseTransaction({data:restored.data}).args[0][0]});
     assert.equal(inner.args[2],observations[name].version);

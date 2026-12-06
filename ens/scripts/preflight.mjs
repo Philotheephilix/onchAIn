@@ -10,7 +10,7 @@ const account=privateKeyToAccount(key.startsWith('0x')?key:'0x'+key);
 const registry=JSON.parse(await readFile(new URL('../vendor/ETHRegistry.json',import.meta.url),'utf8'));
 const client=createResolutionClient(get('SEPOLIA_RPC_URL')||get('SEPOLIA_RPC'));
 try{
- const authority=await inspectAuthority(client,'onchainai.eth',account.address,registry);
+ const authority=await inspectAuthority(client,'klarityy.eth',account.address,registry);
  const result={timestamp:new Date().toISOString(),broadcasts:false,authority,universalResolver:universalResolver(client),roots:[authority.root],children:[],records:[],receipts:[],roles:[],blockers:[]};
  if(!authority.authorized)result.blockers.push(authority.reason);
  try{result.currentContext=await client.getEnsText({name:authority.root,key:'agent-context',blockNumber:BigInt(authority.blockNumber)});}catch{result.blockers.push('Universal Resolver context lookup failed; not proof of missing owner/resolver');}

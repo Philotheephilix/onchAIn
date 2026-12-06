@@ -110,17 +110,17 @@
     "model-node.json": "41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e"
   },
   "ens": {
-    "root": "onchainai.eth",
+    "root": "klarityy.eth",
     "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
     "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
     "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
-    "children": ["risk-bnn.onchainai.eth", "bytechat.onchainai.eth"],
+    "children": ["risk-bnn.klarityy.eth", "davinci.klarityy.eth"],
     "roleMutation": false
   },
   "directoryPublishPlan": {
     "note": "ENS text records referencing descriptor URLs. Replace {DESCRIPTOR_COMMIT} with actual 40-char hex commit after main commits the 4 descriptor files.",
     "records": {
-      "risk-bnn.onchainai.eth": {
+      "risk-bnn.klarityy.eth": {
         "task": "risk-scoring",
         "kind": "bnn",
         "version": "1",
@@ -130,7 +130,7 @@
         "schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/3be921dd419a3e5fffae84039c7b3199f8b4e299/ens/public/schemas/bnn-feature-schema.json#sha256=51c128a1312ff23c1dbf536dd39203f14f2c1db4e9ea52ba13478ef8d7082ff3",
         "class": "enforcement"
       },
-      "bytechat.onchainai.eth": {
+      "davinci.klarityy.eth": {
         "task": "text-generation",
         "kind": "transformer",
         "version": "20",
@@ -140,16 +140,16 @@
         "schema": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/{DESCRIPTOR_COMMIT}/ens/public/schemas/model-node.json#sha256=41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e",
         "class": "advisory"
       },
-      "onchainai.eth": {
+      "klarityy.eth": {
         "agent-context": "{directory-context-json-to-be-set-by-publisher}"
       }
     },
     "addresses": {
-      "risk-bnn.onchainai.eth": {
+      "risk-bnn.klarityy.eth": {
         "11155111": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
         "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5"
       },
-      "bytechat.onchainai.eth": {
+      "davinci.klarityy.eth": {
         "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
       }
     }

@@ -6,7 +6,7 @@
 [![Sepolia Testnet](https://img.shields.io/badge/Ethereum-Sepolia-blue)](#uniswap--build-with-uniswap)
 [![LayerZero V2](https://img.shields.io/badge/LayerZero-V2-orange)](#layerzero--cross-chain-policy-transport)
 [![Uniswap v4](https://img.shields.io/badge/Uniswap-v4_Hook-ff007a)](#uniswap--build-with-uniswap)
-[![ENSv2](https://img.shields.io/badge/ENS-onchainai.eth-5284ff)](#ens--best-ai-agent-integration-with-ensv2)
+[![ENSv2](https://img.shields.io/badge/ENS-klarityy.eth-5284ff)](#ens--best-ai-agent-integration-with-ensv2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](#license)
 
 ```
@@ -19,14 +19,14 @@
               ▲                                        │
               └────── LayerZero V2 syncs policy ◀──────┘
 
-    ENS (onchainai.eth) resolves the whole thing live — no hard-coded values
+    ENS (klarityy.eth) resolves the whole thing live — no hard-coded values
 ```
 
 ---
 
 ## What's Actually Deployed (Verifiable On-Chain Evidence)
 
-Every address links to its block explorer. Every transaction hash is clickable. Nothing here is simulated.
+Every address links to its block explorer. The Sepolia Uniswap guarded-swap path is fully live and on-chain; cross-chain (LayerZero), Hedera agent UI, and ENS self-registration paths are deployed but partially live — see each section for status.
 
 ### Binary Neural Network (BNN) — Dual-Chain Identical Deployment
 
@@ -56,11 +56,10 @@ Every address links to its block explorer. Every transaction hash is clickable. 
 
 | Component | Chain | Address |
 |---|---|---|
-| **HederaPolicySourceOApp** | Hedera | [`0x98140e0a689d0Ba067c132D6583BA4350dC69ff4`](https://hashscan.io/testnet/contract/0x98140e0a689d0Ba067c132D6583BA4350dC69ff4) |
-| **SepoliaPolicyMirrorOApp** | Sepolia | [`0xB90bC95C7BD6AcaA54b7958F6b3485759901D6Ab`](https://sepolia.etherscan.io/address/0xB90bC95C7BD6AcaA54b7958F6b3485759901D6Ab) |
+| **HederaPolicySourceOApp** | Hedera | [`0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0`](https://hashscan.io/testnet/contract/0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0) |
+| **SepoliaPolicyMirrorOApp** | Sepolia | [`0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA`](https://sepolia.etherscan.io/address/0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA) |
 
-**Policy sent over LayerZero:** Hedera tx [`0x4af9e060...`](https://hashscan.io/testnet/transaction/0x4af9e060072deaf01a62812e0f0791c15d4a3b625d9a74479019a9960513a2f8) block 44004609  
-**LayerZero GUID:** `0x2d8b34089131c6db15eb0664505182fcfb763041c9ab509b72b47a9c5af2ccff` — [Track on LayerZero Scan](https://testnet.layerzeroscan.com/tx/0x2d8b34089131c6db15eb0664505182fcfb763041c9ab509b72b47a9c5af2ccff)
+Both OApps are deployed and verified. Peer wiring and cross-chain delivery are pending — the architecture is in place but no policy message has been delivered end-to-end yet.
 
 ### Hedera DeFi Action & HCS Audit
 
@@ -70,14 +69,14 @@ Every address links to its block explorer. Every transaction hash is clickable. 
 | **SaucerSwap protective trade** | [`0x911971b6...`](https://hashscan.io/testnet/transaction/0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c) |
 | **HCS Audit Topic** | [`0.0.11760170`](https://hashscan.io/testnet/topic/0.0.11760170) — 3 messages (decision, action_result, expense) |
 
-### ENS — onchainai.eth
+### ENS — klarityy.eth
 
 | | |
 |---|---|
-| **Root Name** | [`onchainai.eth`](https://app.ens.domains/onchainai.eth) on Sepolia |
-| **Model Subname** | `risk-bnn.onchainai.eth` |
-| **Root Resolver** | `0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD` |
-| **Universal Resolver** | `0xeeeeeeee14d718c2b47d9923deab1335e144eeee` |
+| **Root Name** | [`klarityy.eth`](https://app.ens.domains/klarityy.eth) on Ethereum mainnet (ENSv2) |
+| **Model Subnames** | `risk-bnn.klarityy.eth`, `davinci.klarityy.eth` |
+| **Resolver** | `0xc84dd84A59Cd5B5FE7c2D6f65EBFbEAC7006FDfA` (ENSv2 PermissionedResolver) |
+| **Universal Resolver** | `0xce01f8eee7E479C928F8919abD53E553a36CeF67` |
 
 ---
 
@@ -253,15 +252,15 @@ Every decision, action result, and expense is written to the **HCS audit ledger*
 
 ### ENS Model Directory
 
-`onchainai.eth` is not just a label — it's a **live model registry** kept entirely in ENS:
+`klarityy.eth` is not just a label — it's a **live model registry** kept entirely in ENS:
 
-- **Root name** (`onchainai.eth`) carries ENSIP-26 `agent-context` with the directory manifest
-- **Model subnames** (`risk-bnn.onchainai.eth`) carry per-model records: contract addresses per chain, task, input/output schema, frozen model hash, version
-- **Enhanced Access Control** delegates edit rights per-model to that model's agent key — the fleet self-registers
+- **Root name** (`klarityy.eth`) carries ENSIP-26 `agent-context` with the directory manifest
+- **Model subnames** (`risk-bnn.klarityy.eth`, `davinci.klarityy.eth`) carry per-model records: contract addresses per chain, task, input/output schema, frozen model hash, version
+- **Enhanced Access Control** executed on mainnet ([grant](https://etherscan.io/tx/0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732), [revoke](https://etherscan.io/tx/0x27e27c482e93bc96d2b3b2961427a26799975e740b6cc646f99a9ad86411a1e7)) — delegates edit rights per-model to that model's agent key
 - **ENSIP-28** name-owned accounts list the Sepolia + Hedera wallets
 - **ENSIP-31** payment-preference encoded per ERC-7930
 
-The web app resolves everything through the **Universal Resolver** (`0xeeeeeeee14d718c2b47d9923deab1335e144eeee`) — zero hard-coded addresses.
+The web app resolves everything through the mainnet **Universal Resolver** (`0xce01f8eee7E479C928F8919abD53E553a36CeF67`) — zero hard-coded addresses.
 
 ---
 
@@ -301,17 +300,17 @@ The web app resolves everything through the **Universal Resolver** (`0xeeeeeeee1
 
 ### ENS — Best AI Agent Integration with ENSv2
 
-**Why ENS is load-bearing, not cosmetic:** `onchainai.eth` is a **live model directory**. The web app discovers and routes to the right model by resolving ENS — nothing is hard-coded. Adding a model means adding a subname. The name IS the registry.
+**Why ENS is load-bearing, not cosmetic:** `klarityy.eth` is a **live model directory**. The web app discovers and routes to the right model by resolving ENS — nothing is hard-coded. Adding a model means adding a subname. The name IS the registry.
 
 | Feature | Implementation |
 |---|---|
-| **Model directory as ENS subtree** | Root `onchainai.eth` → subnames per model (`risk-bnn.onchainai.eth`) |
+| **Model directory as ENS subtree** | Root `klarityy.eth` → subnames per model (`risk-bnn.klarityy.eth`) |
 | **ENSIP-26** | `agent-context` (directory manifest), `agent-endpoint[mcp]`, `agent-endpoint[web]` |
 | **ENSIP-28** | Name-owned accounts listing Sepolia + Hedera wallets |
 | **ENSIP-31** | Payment-preference (ERC-7930 encoded, includes Hedera) |
-| **Enhanced Access Control** | Per-model agent keys with delegated edit rights |
-| **Universal Resolver** | All resolution through `0xeeeeeeee14d718c2b47d9923deab1335e144eeee` — zero hard-coded values |
-| **Live demo** | Web app resolves `onchainai.eth` dynamically |
+| **Enhanced Access Control** | Per-model agent keys with delegated edit rights — [executed on mainnet](https://etherscan.io/tx/0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732) |
+| **Universal Resolver** | All resolution through mainnet `0xce01f8eee7E479C928F8919abD53E553a36CeF67` — zero hard-coded values |
+| **Live demo** | Web app resolves `klarityy.eth` dynamically |
 
 | What | Where |
 |---|---|
@@ -330,7 +329,7 @@ LayerZero V2 is **load-bearing infrastructure**, not decorative. It transports t
 | Mirror OApp (Sepolia) | [`layerzero/contracts/SepoliaPolicyMirrorOApp.sol`](layerzero/contracts/SepoliaPolicyMirrorOApp.sol) |
 | Shared policy logic | [`layerzero/contracts/PolicyState.sol`](layerzero/contracts/PolicyState.sol) |
 | `_payNative` fix | [`layerzero/contracts/SentinelOApp.sol:100`](layerzero/contracts/SentinelOApp.sol#L100) — solves Hedera's sub-tinybar fee precision |
-| Delivery proof (GUID) | [`0x2d8b3408...`](https://testnet.layerzeroscan.com/tx/0x2d8b34089131c6db15eb0664505182fcfb763041c9ab509b72b47a9c5af2ccff) |
+| Deployment status | Both OApps deployed; peer wiring and delivery pending |
 
 ---
 
@@ -474,7 +473,7 @@ The risk executor that runs the BNN on Hedera and executes protective trades on 
 
 ### [`ens/`](ens/) — ENSv2 Model Directory
 
-`onchainai.eth` as a live model registry — subnames per model, Enhanced Access Control, ENSIP-26/28/31.
+`klarityy.eth` as a live model registry — subnames per model, Enhanced Access Control, ENSIP-26/28/31.
 
 | File | Description |
 |---|---|
@@ -504,7 +503,7 @@ Interactive web app with 6 demos, wallet connection, and backend API routes.
 |---|---|
 | **Demo Pages** | |
 | [`app/demos/gate/page.jsx`](web/app/demos/gate/page.jsx) | Guarded swap — connect MetaMask, receive test tokens, execute BNN-guarded swap |
-| [`app/demos/discovery/page.jsx`](web/app/demos/discovery/page.jsx) | ENS model directory explorer — resolve `onchainai.eth` live |
+| [`app/demos/discovery/page.jsx`](web/app/demos/discovery/page.jsx) | ENS model directory explorer — resolve `klarityy.eth` live |
 | [`app/demos/classifier/page.jsx`](web/app/demos/classifier/page.jsx) | BNN risk classifier — input features, see risk score |
 | [`app/demos/chatbot/page.jsx`](web/app/demos/chatbot/page.jsx) | ByteChat — on-chain INT8 transformer inference demo |
 | [`app/demos/agent/page.jsx`](web/app/demos/agent/page.jsx) | Autonomous agent dashboard |

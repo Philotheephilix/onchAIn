@@ -33,7 +33,7 @@
       "innerCallCount": 1,
       "to": "0x5290fc6cb495bc03a91fc2e5b4a1bf18362d9080",
       "valueWei": "0",
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "dnsNameHex": "0x087269736b2d626e6e096f6e636861696e61690365746800",
       "key": "input-schema",
       "oldCommitComponent": "2ae902a4e6477293508c7d8d5dd8dfc4240384a0",
@@ -62,7 +62,7 @@
       {"file":"bytechat-v20-payload.bin","status":200,"bytes":64000,"sha256":"8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270"}
     ],
     "allResourcesNoRedirectAndExactLocalBytes": true,
-    "retainedDirectory": "risk-bnn.onchainai.eth on Sepolia and Hedera testnet; bytechat.onchainai.eth V20 on Hedera testnet",
+    "retainedDirectory": "risk-bnn.klarityy.eth on Sepolia and Hedera testnet; davinci.klarityy.eth V20 on Hedera testnet",
     "agentEacGrantsIn28Operations": 0
   },
   "mandatoryBroadcasterPreSendChecks": [

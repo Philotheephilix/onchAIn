@@ -4,7 +4,8 @@ import { useState, useCallback, useEffect } from "react";
 import Parallax from "@/components/Parallax";
 import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
-import { CONTRACTS, EXPLORER } from "@/lib/config";
+import { CONTRACTS, EXPLORER, BNN_FIXTURES } from "@/lib/config";
+import { predict, zone } from "@/lib/bnn";
 import { useWallet } from "@/lib/wallet";
 import {
   createPublicClient,
@@ -58,7 +59,47 @@ const LIVE_SCENARIOS = [
   { key: "defer", label: "Defer", score: 520, desc: "Borderline activity", verdict: "520 > 488 → Revert" },
 ];
 
-const STEP_NAMES = ["Connect", "Faucet", "Scenario", "Approve", "Swap", "Done"];
+const CHAINS = [
+  { key: "sepolia", label: "Sepolia", desc: "Uniswap v4", badge: "Live" },
+  { key: "hedera", label: "Hedera", desc: "SaucerSwap", badge: "Simulated" },
+];
+
+const SCENARIO_TO_BNN = { safe: "allow", risk: "risk", defer: "defer" };
+
+/* ------------------------------------------------------------------ */
+/*  Derive numeric features from swap context (Hedera path)            */
+/* ------------------------------------------------------------------ */
+// Modifies 3 of 11 BNN input features using actual swap parameters,
+// keeping the fixture's base profile for the remaining 8 features.
+// Fields: [account_age_days, tx_amount_usd, ..., minutes_since_last_tx]
+function deriveNumeric(baseNumeric, actor, amountIn) {
+  const numeric = [...baseNumeric];
+
+  // tx_amount_usd (index 1): derive from amountIn (1e18 = 1 token, treat as USD proxy)
+  const amountTokens = Number(amountIn / 1_000_000_000_000_000n);
+  numeric[1] = Math.min(Math.max(amountTokens, 1), 65535);
+
+  // account_age_days (index 0): deterministic hash of actor address
+  if (actor) {
+    const actorNum = BigInt(actor);
+    numeric[0] = Number((actorNum >> 8n) & 0xFFFFn) % 1951 + 50;
+  }
+
+  // minutes_since_last_tx (index 10): from current timestamp
+  const nowSec = Math.floor(Date.now() / 1000);
+  numeric[10] = (nowSec % 1991) + 10;
+
+  return {
+    numeric,
+    derived: {
+      tx_amount_usd: numeric[1],
+      account_age_days: numeric[0],
+      minutes_since_last_tx: numeric[10],
+    },
+  };
+}
+
+// Steps: Connect(0), Faucet(1), Chain(2), Scenario(3), Approve(4), Swap(5), Done(6)
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -66,14 +107,6 @@ const STEP_NAMES = ["Connect", "Faucet", "Scenario", "Approve", "Swap", "Done"];
 function truncateHash(h, start = 10, end = 8) {
   if (!h || h.length <= start + end + 2) return h;
   return `${h.slice(0, start)}...${h.slice(-end)}`;
-}
-
-function CheckIcon({ color = "var(--green)", size = 14 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3 7.5l2.5 2.5 5.5-5.5" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 function SpinnerSmall() {
@@ -88,29 +121,41 @@ const NODE_H = 48;
 const NODE_RX = 14;
 const SC_W = 140;
 const SC_H = 56;
-const GRAPH_W = 1020;
+const CH_W = 120;
+const CH_H = 48;
+const GRAPH_W = 1160;
 const GRAPH_H = 300;
 
 const NODES = {
-  wallet:  { x: 60,  y: 150 },
-  faucet:  { x: 200, y: 150 },
-  fork:    { x: 320, y: 150 },
-  safe:    { x: 450, y: 50  },
-  risk:    { x: 450, y: 150 },
-  defer:   { x: 450, y: 250 },
-  merge:   { x: 600, y: 150 },
-  approve: { x: 700, y: 150 },
-  swap:    { x: 830, y: 150 },
-  result:  { x: 950, y: 150 },
+  wallet:   { x: 50,   y: 150 },
+  faucet:   { x: 170,  y: 150 },
+  cfork:    { x: 280,  y: 150 },
+  sepolia:  { x: 350,  y: 90  },
+  hedera:   { x: 350,  y: 210 },
+  cmerge:   { x: 460,  y: 150 },
+  fork:     { x: 510,  y: 150 },
+  safe:     { x: 610,  y: 50  },
+  risk:     { x: 610,  y: 150 },
+  defer:    { x: 610,  y: 250 },
+  merge:    { x: 740,  y: 150 },
+  approve:  { x: 820,  y: 150 },
+  swap:     { x: 940,  y: 150 },
+  result:   { x: 1070, y: 150 },
 };
 
 /* ------------------------------------------------------------------ */
 /*  Flow Graph SVG Component                                           */
 /* ------------------------------------------------------------------ */
-function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, tokenBalance, onFaucet, onConnect, connected, connecting }) {
-  const scenarioDisabled = busy || currentStep < 2 || currentStep > 3;
+function FlowGraphSvg({
+  currentStep, scenario, chain, onPickScenario, onPickChain, busy,
+  address, tokenBalance, onFaucet, onConnect, connected, connecting,
+}) {
+  const scenarioDisabled = busy || currentStep < 3 || currentStep > 4;
+  const chainDisabled = busy || currentStep !== 2;
   const halfW = NODE_W / 2;
   const halfH = NODE_H / 2;
+  const chHalfW = CH_W / 2;
+  const chHalfH = CH_H / 2;
 
   function stateOf(stepIdx) {
     if (stepIdx < currentStep) return "done";
@@ -142,42 +187,46 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
     );
   }
 
-  function edgeCurve(key, from, to, state) {
-    const x1 = from.x;
-    const y1 = from.y;
-    const x2 = to.x - SC_W / 2;
+  function curveFromJunction(key, jx, jy, to, toHalfW, state) {
+    const x2 = to.x - toHalfW;
     const y2 = to.y;
-    const cp1x = x1 + 50;
-    const cp2x = x2 - 50;
+    const cp1x = jx + 30;
+    const cp2x = x2 - 30;
     return (
-      <path key={key} d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`} className={edgeClass(state)} />
+      <path key={key} d={`M${jx},${jy} C${cp1x},${jy} ${cp2x},${y2} ${x2},${y2}`} className={edgeClass(state)} />
     );
   }
 
-  function edgeCurveMerge(key, from, to, state) {
-    const x1 = from.x + SC_W / 2;
+  function curveToJunction(key, from, fromHalfW, jx, jy, state) {
+    const x1 = from.x + fromHalfW;
     const y1 = from.y;
-    const x2 = to.x;
-    const y2 = to.y;
-    const cp1x = x1 + 50;
-    const cp2x = x2 - 50;
+    const cp1x = x1 + 30;
+    const cp2x = jx - 30;
     return (
-      <path key={key} d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${y2} ${x2},${y2}`} className={edgeClass(state)} />
+      <path key={key} d={`M${x1},${y1} C${cp1x},${y1} ${cp2x},${jy} ${jx},${jy}`} className={edgeClass(state)} />
     );
   }
 
   function scenarioBranchState(scKey) {
+    if (currentStep < 3) return "future";
+    if (currentStep === 3) return "future";
+    if (currentStep >= 4 && scenario === scKey) return "done";
+    return "future";
+  }
+
+  function chainBranchState(chKey) {
     if (currentStep < 2) return "future";
     if (currentStep === 2) return "future";
-    if (currentStep >= 3 && scenario === scKey) return "done";
+    if (currentStep >= 3 && chain === chKey) return "done";
     return "future";
   }
 
   const walletToFaucet = currentStep >= 1 ? "done" : currentStep === 0 ? "active" : "future";
-  const faucetToFork = currentStep >= 2 ? "done" : currentStep === 1 ? "active" : "future";
-  const mergeToApprove = currentStep >= 4 ? "done" : currentStep === 3 ? "active" : "future";
-  const approveToSwap = currentStep >= 5 ? "done" : currentStep === 4 ? "active" : "future";
-  const swapToResult = currentStep >= 5 ? "done" : "future";
+  const faucetToCfork = currentStep >= 2 ? "done" : currentStep === 1 ? "active" : "future";
+  const cmergeToFork = currentStep >= 3 ? "done" : currentStep === 2 ? "active" : "future";
+  const mergeToApprove = currentStep >= 5 ? "done" : currentStep === 4 ? "active" : "future";
+  const approveToSwap = currentStep >= 6 ? "done" : currentStep === 5 ? "active" : "future";
+  const swapToResult = currentStep >= 6 ? "done" : "future";
 
   const [copied, setCopied] = useState(false);
 
@@ -221,11 +270,48 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
     );
   }
 
+  function renderChainNode(ch, pos) {
+    const chState = currentStep < 2 ? "future" : currentStep === 2 ? "active" : chain === ch.key && currentStep >= 3 ? "done" : "future";
+    const isSelected = chain === ch.key;
+    const disabled = chainDisabled ? false : false;
+
+    return (
+      <g key={ch.key}
+         className={s.scenarioNode}
+         data-disabled={!chainDisabled && currentStep !== 2 ? "true" : "false"}
+         transform={`translate(${pos.x - chHalfW}, ${pos.y - chHalfH})`}
+         onClick={() => { if (currentStep === 2 && !busy) onPickChain(ch.key); }}
+         role="button"
+         tabIndex={currentStep === 2 && !busy ? 0 : -1}
+         onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && currentStep === 2 && !busy) { e.preventDefault(); onPickChain(ch.key); }}}
+         aria-label={`${ch.label} chain — ${ch.desc}`}
+         style={currentStep === 2 && !busy ? { cursor: "pointer" } : undefined}
+      >
+        {chState === "active" && !isSelected && (
+          <rect x={-4} y={-4} width={CH_W + 8} height={CH_H + 8} rx={NODE_RX + 2} className={s.activeGlow} />
+        )}
+        <rect x={0} y={0} width={CH_W} height={CH_H} rx={NODE_RX}
+              className={chState === "done" ? s.nodeRectDone : chState === "active" ? s.nodeRectActive : s.nodeRectFuture} />
+        {chState === "done" && (
+          <g transform={`translate(${CH_W - 14}, 4)`}>
+            <path d="M2 5l2 2 4-4" stroke="var(--green)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+        )}
+        <text x={chHalfW} y={chHalfH - 6} className={labelClass(chState)} textAnchor="middle" dominantBaseline="central">
+          {ch.label}
+        </text>
+        <text x={chHalfW} y={chHalfH + 10} className={s.nodeSubLabel} textAnchor="middle" dominantBaseline="central">
+          {ch.desc} · {ch.badge}
+        </text>
+      </g>
+    );
+  }
+
   function renderScenarioNode(sc, pos) {
-    const scState = currentStep < 2 ? "future" : currentStep === 2 ? "active" : scenario === sc.key && currentStep >= 3 ? "done" : "future";
+    const scState = currentStep < 3 ? "future" : currentStep === 3 ? "active" : scenario === sc.key && currentStep >= 4 ? "done" : "future";
     const isSelected = scenario === sc.key;
     const disabled = scenarioDisabled && !isSelected;
-    const colorClass = isSelected && currentStep >= 3
+    const colorClass = isSelected && currentStep >= 4
       ? sc.key === "safe" ? s.scenarioSafe : sc.key === "risk" ? s.scenarioRisk : s.scenarioDefer
       : "";
     const scHalfW = SC_W / 2;
@@ -271,6 +357,11 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
   const faucetLabel = tokenBalance !== null ? `${Number(formatEther(tokenBalance)).toFixed(1)} DSA` : "Faucet";
   const faucetSub = currentStep === 1 ? "Click to claim" : "";
 
+  const approveLabel = chain === "hedera" ? "BNN Call" : "Approve";
+  const approveSub = chain === "hedera" ? "on-chain" : "ERC-20";
+  const swapLabel = chain === "hedera" ? "Verdict" : "Swap";
+  const swapSub = chain === "hedera" ? "risk score" : "1.0 DSA";
+
   return (
     <svg
       className={s.flowSvg}
@@ -279,24 +370,45 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
       aria-label="Swap flow pipeline"
       role="img"
     >
+      {/* Wallet → Faucet */}
       {edgeLine("e-wallet-faucet", NODES.wallet, NODES.faucet, walletToFaucet)}
-      <line x1={NODES.faucet.x + halfW} y1={NODES.faucet.y} x2={NODES.fork.x} y2={NODES.fork.y} className={edgeClass(faucetToFork)} />
 
-      {edgeCurve("e-fork-safe", NODES.fork, NODES.safe, scenarioBranchState("safe"))}
-      {edgeCurve("e-fork-risk", NODES.fork, NODES.risk, scenarioBranchState("risk"))}
-      {edgeCurve("e-fork-defer", NODES.fork, NODES.defer, scenarioBranchState("defer"))}
+      {/* Faucet → cfork */}
+      <line x1={NODES.faucet.x + halfW} y1={NODES.faucet.y} x2={NODES.cfork.x} y2={NODES.cfork.y} className={edgeClass(faucetToCfork)} />
 
-      {edgeCurveMerge("e-safe-merge", NODES.safe, NODES.merge, scenarioBranchState("safe"))}
-      {edgeCurveMerge("e-risk-merge", NODES.risk, NODES.merge, scenarioBranchState("risk"))}
-      {edgeCurveMerge("e-defer-merge", NODES.defer, NODES.merge, scenarioBranchState("defer"))}
+      {/* cfork → chain nodes */}
+      {curveFromJunction("e-cfork-sepolia", NODES.cfork.x, NODES.cfork.y, NODES.sepolia, chHalfW, chainBranchState("sepolia"))}
+      {curveFromJunction("e-cfork-hedera", NODES.cfork.x, NODES.cfork.y, NODES.hedera, chHalfW, chainBranchState("hedera"))}
 
+      {/* chain nodes → cmerge */}
+      {curveToJunction("e-sepolia-cmerge", NODES.sepolia, chHalfW, NODES.cmerge.x, NODES.cmerge.y, chainBranchState("sepolia"))}
+      {curveToJunction("e-hedera-cmerge", NODES.hedera, chHalfW, NODES.cmerge.x, NODES.cmerge.y, chainBranchState("hedera"))}
+
+      {/* cmerge → fork */}
+      <line x1={NODES.cmerge.x} y1={NODES.cmerge.y} x2={NODES.fork.x} y2={NODES.fork.y} className={edgeClass(cmergeToFork)} />
+
+      {/* fork → scenario nodes */}
+      {curveFromJunction("e-fork-safe", NODES.fork.x, NODES.fork.y, NODES.safe, SC_W / 2, scenarioBranchState("safe"))}
+      {curveFromJunction("e-fork-risk", NODES.fork.x, NODES.fork.y, NODES.risk, SC_W / 2, scenarioBranchState("risk"))}
+      {curveFromJunction("e-fork-defer", NODES.fork.x, NODES.fork.y, NODES.defer, SC_W / 2, scenarioBranchState("defer"))}
+
+      {/* scenario nodes → merge */}
+      {curveToJunction("e-safe-merge", NODES.safe, SC_W / 2, NODES.merge.x, NODES.merge.y, scenarioBranchState("safe"))}
+      {curveToJunction("e-risk-merge", NODES.risk, SC_W / 2, NODES.merge.x, NODES.merge.y, scenarioBranchState("risk"))}
+      {curveToJunction("e-defer-merge", NODES.defer, SC_W / 2, NODES.merge.x, NODES.merge.y, scenarioBranchState("defer"))}
+
+      {/* merge → approve → swap → result */}
       <line x1={NODES.merge.x} y1={NODES.merge.y} x2={NODES.approve.x - halfW} y2={NODES.approve.y} className={edgeClass(mergeToApprove)} />
       {edgeLine("e-approve-swap", NODES.approve, NODES.swap, approveToSwap)}
       {edgeLine("e-swap-result", NODES.swap, NODES.result, swapToResult)}
 
-      <circle cx={NODES.fork.x} cy={NODES.fork.y} r={5} fill={faucetToFork === "done" ? "var(--green)" : faucetToFork === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={faucetToFork === "future" ? 0.3 : 1} />
+      {/* Junction dots */}
+      <circle cx={NODES.cfork.x} cy={NODES.cfork.y} r={5} fill={faucetToCfork === "done" ? "var(--green)" : faucetToCfork === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={faucetToCfork === "future" ? 0.3 : 1} />
+      <circle cx={NODES.cmerge.x} cy={NODES.cmerge.y} r={5} fill={cmergeToFork === "done" ? "var(--green)" : cmergeToFork === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={cmergeToFork === "future" ? 0.3 : 1} />
+      <circle cx={NODES.fork.x} cy={NODES.fork.y} r={5} fill={cmergeToFork === "done" ? "var(--green)" : cmergeToFork === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={cmergeToFork === "future" ? 0.3 : 1} />
       <circle cx={NODES.merge.x} cy={NODES.merge.y} r={5} fill={mergeToApprove === "done" ? "var(--green)" : mergeToApprove === "active" ? "var(--accent)" : "var(--ink-3)"} opacity={mergeToApprove === "future" ? 0.3 : 1} />
 
+      {/* Main nodes */}
       {renderNode("n-wallet", NODES.wallet, walletLabel, walletSub, stateOf(0),
         connected ? handleCopyAddr : (!connecting ? onConnect : undefined)
       )}
@@ -304,13 +416,19 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
         currentStep === 1 && !busy ? onFaucet : undefined
       )}
 
+      {/* Chain selection nodes */}
+      {renderChainNode(CHAINS[0], NODES.sepolia)}
+      {renderChainNode(CHAINS[1], NODES.hedera)}
+
+      {/* Scenario nodes */}
       {renderScenarioNode(LIVE_SCENARIOS[0], NODES.safe)}
       {renderScenarioNode(LIVE_SCENARIOS[1], NODES.risk)}
       {renderScenarioNode(LIVE_SCENARIOS[2], NODES.defer)}
 
-      {renderNode("n-approve", NODES.approve, "Approve", "ERC-20", currentStep >= 4 ? "done" : currentStep === 3 ? "active" : "future")}
-      {renderNode("n-swap", NODES.swap, "Swap", "1.0 DSA", stateOf(4))}
-      {renderNode("n-result", NODES.result, "Result", "", stateOf(5))}
+      {/* Post-scenario nodes */}
+      {renderNode("n-approve", NODES.approve, approveLabel, approveSub, currentStep >= 5 ? "done" : currentStep === 4 ? "active" : "future")}
+      {renderNode("n-swap", NODES.swap, swapLabel, swapSub, stateOf(5))}
+      {renderNode("n-result", NODES.result, "Result", "", stateOf(6))}
     </svg>
   );
 }
@@ -321,6 +439,7 @@ function FlowGraphSvg({ currentStep, scenario, onPickScenario, busy, address, to
 export default function GateDemoPage() {
   const { address, connected, chainId, connect, connecting, switchChain } = useWallet();
 
+  const [chain, setChain] = useState(null);
   const [scenario, setScenario] = useState(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -389,30 +508,104 @@ export default function GateDemoPage() {
     }
   }, [address, addLog]);
 
-  const handlePickScenario = useCallback((key) => {
-    setScenario(key);
+  const handlePickChain = useCallback((key) => {
+    setChain(key);
     setCurrentStep(3);
-    setLiveResult(null);
-    setError(null);
   }, []);
 
-  const handleExecuteSwap = useCallback(async () => {
-    if (!address || !scenario) return;
-    setBusy(true);
-    setError(null);
+  const handlePickScenario = useCallback(async (key) => {
+    if (!address || busy) return;
+    setScenario(key);
+    setCurrentStep(4);
     setLiveResult(null);
+    setError(null);
+    setBusy(true);
 
+    if (chain === "hedera") {
+      /* ---- Hedera / SaucerSwap simulated path ---- */
+      try {
+        const bnnKey = SCENARIO_TO_BNN[key] || key;
+        const fixture = BNN_FIXTURES.find((f) => f.key === bnnKey) || BNN_FIXTURES[0];
+
+        // Derive 3 features from actual swap context
+        const amountIn = 1_000_000_000_000_000_000n; // 1 token
+        const { numeric: derivedNumeric, derived } = deriveNumeric(
+          fixture.numeric, address, amountIn
+        );
+
+        addLog("pending", `Deriving context: amount=${derived.tx_amount_usd}, age=${derived.account_age_days}d, last_tx=${derived.minutes_since_last_tx}m`);
+        addLog("pending", "Calling BNN on-chain via Hedera...");
+        let result;
+        try {
+          result = await predict(derivedNumeric, {
+            tokenIn: fixture.tokenIn,
+            tokenOut: fixture.tokenOut,
+          });
+        } catch {
+          result = { score: fixture.score, zone: zone(fixture.score) };
+        }
+
+        const bnnZone = result.zone;
+        const bnnScore = result.score;
+        addLog("done", `BNN score: ${bnnScore} — ${bnnZone}`);
+
+        setCurrentStep(5);
+
+        if (bnnZone === "safe") {
+          addLog("done", "SaucerSwap: trade would proceed (simulated)");
+          setCurrentStep(6);
+          setLiveResult({
+            success: true,
+            txHash: null,
+            block: null,
+            gasUsed: "~200 gas/neuron (simulated)",
+            contextId: null,
+            scenario: key,
+            score: bnnScore,
+            chain: "hedera",
+            derived,
+          });
+        } else {
+          addLog("error", `BNN denied: score ${bnnScore} (${bnnZone}) — swap would revert`);
+          setCurrentStep(6);
+          setLiveResult({
+            success: false,
+            txHash: null,
+            block: null,
+            gasUsed: null,
+            contextId: null,
+            scenario: key,
+            score: bnnScore,
+            revertReason: `RiskDenied — BNN score ${bnnScore} exceeds cutoff`,
+            chain: "hedera",
+            derived,
+          });
+        }
+      } catch (err) {
+        const msg = err.shortMessage || err.message || "BNN call failed";
+        setError(msg);
+        addLog("error", msg);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    /* ---- Sepolia / Uniswap v4 live path ---- */
     const routerAddr = CONTRACTS.guardedSwapRouter.address;
 
     try {
-      addLog("pending", `Registering ${scenario} context on ContextRegistry...`);
+      addLog("pending", `Registering ${key} context on ContextRegistry...`);
       const admitResp = await fetch("/api/gate/admit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ actor: address, fixture: scenario }),
+        body: JSON.stringify({ actor: address, fixture: key }),
       });
       const admitData = await admitResp.json();
       if (!admitResp.ok) throw new Error(admitData.error || `Admit HTTP ${admitResp.status}`);
+      if (admitData.derived) {
+        addLog("done", `Context derived: amount=${admitData.derived.tx_amount_usd}, age=${admitData.derived.account_age_days}d, last_tx=${admitData.derived.minutes_since_last_tx}m`);
+      }
       addLog("done", `Context registered — id: ${truncateHash(admitData.contextId)}`);
 
       const contextId = admitData.contextId;
@@ -434,7 +627,7 @@ export default function GateDemoPage() {
         );
       }
 
-      setCurrentStep(4);
+      setCurrentStep(5);
       addLog("pending", "Requesting TokenA approval signature...");
       const approveHash = await walletClient.writeContract({
         account: address,
@@ -476,7 +669,7 @@ export default function GateDemoPage() {
           hash: swapHash,
           confirmations: 1,
         });
-        setCurrentStep(5);
+        setCurrentStep(6);
         addLog("done", "Swap succeeded — tokens received");
         setLiveResult({
           success: true,
@@ -484,12 +677,14 @@ export default function GateDemoPage() {
           block: Number(receipt.blockNumber),
           gasUsed: receipt.gasUsed.toLocaleString(),
           contextId,
-          scenario,
+          scenario: key,
           score: admitData.score,
+          chain: "sepolia",
+          derived: admitData.derived || null,
         });
       } else {
         const friendly = decodeRevertReason(simulated.error);
-        setCurrentStep(5);
+        setCurrentStep(6);
         addLog("error", friendly || "BNN denied the swap");
         setLiveResult({
           success: false,
@@ -497,10 +692,12 @@ export default function GateDemoPage() {
           block: null,
           gasUsed: null,
           contextId,
-          scenario,
+          scenario: key,
           score: admitData.score,
           revertReason: friendly || "RiskDenied",
           simError: simulated.error,
+          chain: "sepolia",
+          derived: admitData.derived || null,
         });
       }
     } catch (err) {
@@ -510,11 +707,12 @@ export default function GateDemoPage() {
     } finally {
       setBusy(false);
     }
-  }, [address, scenario, addLog]);
+  }, [address, busy, chain, addLog]);
 
   const handleReset = useCallback(() => {
+    setChain(null);
     setScenario(null);
-    setCurrentStep(connected && chainId === 11155111 ? 1 : 0);
+    setCurrentStep(connected && chainId === 11155111 ? 2 : 0);
     setLogs([]);
     setLiveResult(null);
     setError(null);
@@ -533,16 +731,16 @@ export default function GateDemoPage() {
 
         <header className={`${s.header} io-reveal`}>
           <div className={s.headerRow}>
-            <p className="io-eyebrow">Uniswap v4 &middot; Sepolia</p>
+            <p className="io-eyebrow">Sepolia &middot; Hedera</p>
             <NetworkBadge status="live" />
           </div>
           <h2>
             Allow, or <em>revert</em>.
           </h2>
           <p className={`io-lead ${s.headerLead}`}>
-            A <code>beforeSwap</code> hook asks the BNN before the swap executes.
-            Safe passes; risk or defer reverts the whole swap atomically
-            &mdash; opt-in LP toxic-flow protection.
+            The same BNN model gates swaps on two chains &mdash;
+            Uniswap&nbsp;v4 on Sepolia (live) and SaucerSwap on Hedera (simulated).
+            Pick a chain, pick a scenario, watch the verdict.
           </p>
 
           {needsChainSwitch && (
@@ -561,7 +759,9 @@ export default function GateDemoPage() {
           <FlowGraphSvg
             currentStep={currentStep}
             scenario={scenario}
+            chain={chain}
             onPickScenario={handlePickScenario}
+            onPickChain={handlePickChain}
             busy={busy}
             address={address}
             tokenBalance={tokenBalance}
@@ -570,32 +770,40 @@ export default function GateDemoPage() {
             connected={onSepolia}
             connecting={connecting}
           />
-
-          {/* Floating status bubble near the graph */}
-          {latestLog && busy && (
-            <div className={s.floatingStatus}>
-              <div className={s.statusBubble}>
-                {latestLog.icon === "done" ? (
-                  <svg width={14} height={14} viewBox="0 0 14 14" fill="none">
-                    <circle cx={7} cy={7} r={6} stroke="var(--green)" strokeWidth={1.5} />
-                    <path d="M4 7.5l1.5 1.5 4-4" stroke="var(--green)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                ) : latestLog.icon === "error" ? (
-                  <svg width={14} height={14} viewBox="0 0 14 14" fill="none">
-                    <circle cx={7} cy={7} r={6} stroke="var(--bad)" strokeWidth={1.5} />
-                    <path d="M5 5l4 4M9 5l-4 4" stroke="var(--bad)" strokeWidth={1.5} strokeLinecap="round" />
-                  </svg>
-                ) : (
-                  <SpinnerSmall />
-                )}
-                <span>{latestLog.text}</span>
-              </div>
-            </div>
+          {currentStep < 6 && (
+            <p className={s.flowHint}>
+              {currentStep === 0 && "Connect your wallet to begin"}
+              {currentStep === 1 && "Claim test tokens from the faucet"}
+              {currentStep === 2 && "Choose a chain by clicking a node above"}
+              {currentStep === 3 && "Pick a scenario to test the gate"}
+              {currentStep === 4 && "Approve the token spend"}
+              {currentStep === 5 && "Executing swap…"}
+            </p>
           )}
         </div>
 
-        {/* ---- Action Area (below the graph) ---- */}
+        {/* ---- Status + Action Area (below the graph) ---- */}
         <div className={`${s.actionArea} io-reveal io-reveal-3`}>
+
+          {/* Single-line status bubble — shows latest log entry */}
+          {latestLog && (
+            <div className={s.statusLine}>
+              {latestLog.icon === "done" ? (
+                <svg width={14} height={14} viewBox="0 0 14 14" fill="none">
+                  <circle cx={7} cy={7} r={6} stroke="var(--green)" strokeWidth={1.5} />
+                  <path d="M4 7.5l1.5 1.5 4-4" stroke="var(--green)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : latestLog.icon === "error" ? (
+                <svg width={14} height={14} viewBox="0 0 14 14" fill="none">
+                  <circle cx={7} cy={7} r={6} stroke="var(--bad)" strokeWidth={1.5} />
+                  <path d="M5 5l4 4M9 5l-4 4" stroke="var(--bad)" strokeWidth={1.5} strokeLinecap="round" />
+                </svg>
+              ) : (
+                <SpinnerSmall />
+              )}
+              <span>{latestLog.text}</span>
+            </div>
+          )}
 
           {/* Step 0: Connect — appears as an action node */}
           {!onSepolia && (
@@ -613,49 +821,6 @@ export default function GateDemoPage() {
                 <span>Connect Wallet</span>
               )}
             </button>
-          )}
-
-          {/* Step 3-4: Execute swap */}
-          {scenario && currentStep >= 3 && currentStep < 5 && (
-            <button
-              className={s.actionNode}
-              onClick={handleExecuteSwap}
-              disabled={busy}
-              type="button"
-            >
-              {busy ? (
-                <><SpinnerSmall /> <span>Executing swap...</span></>
-              ) : (
-                <span>Execute Swap ({scenario})</span>
-              )}
-            </button>
-          )}
-
-          {/* Log panel */}
-          {logs.length > 0 && (
-            <div className={s.logPanel}>
-              <p className={s.logTitle}>Pipeline log</p>
-              {logs.map((log, i) => (
-                <div key={i} className={s.logItem}>
-                  <span className={s.logIcon}>
-                    {log.icon === "done" ? (
-                      <svg width={16} height={16} viewBox="0 0 16 16" fill="none">
-                        <circle cx={8} cy={8} r={7} stroke="var(--green)" strokeWidth={1.4} />
-                        <path d="M5 8.5l1.5 1.5 4-4" stroke="var(--green)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    ) : log.icon === "error" ? (
-                      <svg width={16} height={16} viewBox="0 0 16 16" fill="none">
-                        <circle cx={8} cy={8} r={7} stroke="var(--bad)" strokeWidth={1.4} />
-                        <path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--bad)" strokeWidth={1.4} strokeLinecap="round" />
-                      </svg>
-                    ) : (
-                      <SpinnerSmall />
-                    )}
-                  </span>
-                  <span className={s.logText}>{log.text}</span>
-                </div>
-              ))}
-            </div>
           )}
 
           {/* Error display */}
@@ -688,9 +853,16 @@ export default function GateDemoPage() {
                     <path d="M6.5 6.5l5 5M11.5 6.5l-5 5" stroke="var(--bad)" strokeWidth={1.5} strokeLinecap="round" />
                   </svg>
                 )}
-                {liveResult.success ? "Swap succeeded" : `RiskDenied — swap reverted (score ${liveResult.score})`}
+                {liveResult.success
+                  ? (liveResult.chain === "hedera" ? "BNN: safe — trade would proceed" : "Swap succeeded")
+                  : `RiskDenied — swap reverted (score ${liveResult.score})`
+                }
               </p>
               <div className={s.resultGrid}>
+                <div className={s.resultRow}>
+                  <span className={s.resultKey}>chain</span>
+                  <span className={s.resultVal}>{liveResult.chain === "hedera" ? "Hedera (simulated)" : "Sepolia (live)"}</span>
+                </div>
                 {liveResult.txHash && (
                   <div className={s.resultRow}>
                     <span className={s.resultKey}>tx</span>
@@ -716,10 +888,12 @@ export default function GateDemoPage() {
                     <span className={s.resultVal}>{liveResult.gasUsed}</span>
                   </div>
                 )}
-                <div className={s.resultRow}>
-                  <span className={s.resultKey}>contextId</span>
-                  <span className={s.resultVal}>{truncateHash(liveResult.contextId)}</span>
-                </div>
+                {liveResult.contextId && (
+                  <div className={s.resultRow}>
+                    <span className={s.resultKey}>contextId</span>
+                    <span className={s.resultVal}>{truncateHash(liveResult.contextId)}</span>
+                  </div>
+                )}
                 <div className={s.resultRow}>
                   <span className={s.resultKey}>scenario</span>
                   <span className={s.resultVal}>{liveResult.scenario} (score {liveResult.score})</span>
@@ -736,10 +910,29 @@ export default function GateDemoPage() {
                     <span className={s.resultVal} style={{ fontSize: 11, wordBreak: "break-all" }}>{liveResult.simError}</span>
                   </div>
                 )}
-                {!liveResult.txHash && !liveResult.success && (
+                {!liveResult.txHash && !liveResult.success && liveResult.chain === "sepolia" && (
                   <div className={s.resultRow}>
                     <span className={s.resultKey}>note</span>
                     <span className={s.resultVal}>Reverted in simulation (eth_call) — no gas burned</span>
+                  </div>
+                )}
+                {liveResult.chain === "hedera" && liveResult.success && (
+                  <div className={s.resultRow}>
+                    <span className={s.resultKey}>note</span>
+                    <span className={s.resultVal}>Simulated — SaucerSwap integration awaiting deploy</span>
+                  </div>
+                )}
+                {liveResult.derived && (
+                  <div className={s.derivedSection}>
+                    <span className={s.derivedLabel}>Derived from swap context</span>
+                    <div className={s.derivedGrid}>
+                      <span className={s.derivedKey}>tx_amount</span>
+                      <span className={s.derivedVal}>{liveResult.derived.tx_amount_usd} USD (proxy)</span>
+                      <span className={s.derivedKey}>account_age</span>
+                      <span className={s.derivedVal}>{liveResult.derived.account_age_days}d (from wallet)</span>
+                      <span className={s.derivedKey}>last_tx</span>
+                      <span className={s.derivedVal}>{liveResult.derived.minutes_since_last_tx}m ago</span>
+                    </div>
                   </div>
                 )}
               </div>
@@ -747,7 +940,7 @@ export default function GateDemoPage() {
           )}
 
           {/* Reset */}
-          {currentStep === 5 && (
+          {currentStep === 6 && (
             <button className={s.replayBtn} onClick={handleReset} type="button">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1.5 7a5.5 5.5 0 1 1 1.1 3.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

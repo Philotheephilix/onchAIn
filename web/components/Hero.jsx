@@ -792,22 +792,10 @@ export default function Hero() {
               </p>
 
               <div className={`${styles.ctas} io-reveal io-reveal-4`}>
-                <a className="io-btn io-btn--primary" href="#how">
-                  See the determinism
-                </a>
-                <a
-                  className={styles.seeLesson}
-                  href="#start"
-                  aria-label="The three surfaces"
-                >
-                  The three surfaces &rarr;
+                <a className={`io-btn io-btn--primary ${styles.ctaMain}`} href="/demos">
+                  Try now
                 </a>
               </div>
-
-              <p className={`io-small io-center io-reveal io-reveal-4 ${styles.sub}`}
-                style={{ marginTop: '-8px', opacity: 0.7 }}>
-                Testnet prototype &middot; synthetic inputs &middot; off-chain agent for signing &amp;&nbsp;audit
-              </p>
             </div>
 
             {/* Right illustration — instrument panel */}

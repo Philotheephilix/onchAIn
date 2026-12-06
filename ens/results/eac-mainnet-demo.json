@@ -1,0 +1,76 @@
+{
+  "resolverAddress": "0xc84dd84A59Cd5B5FE7c2D6f65EBFbEAC7006FDfA",
+  "agentAddress": "0x44564E7BF95F058184DFb6C44B52275B74DE04D1",
+  "chain": "ethereum-mainnet",
+  "chainId": 1,
+  "name": "klarityy.eth",
+  "timestamp": "2026-12-06T14:54:17.520Z",
+  "walletAddress": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+  "balanceEth": "0.000459416714446326",
+  "roleSetText": 16,
+  "versionResource": "0xba1b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+  "steps": [
+    {
+      "step": "check-balance",
+      "balance": "0.000459416714446326"
+    },
+    {
+      "step": "check-wallet-root-roles",
+      "roles": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "step": "check-wallet-has-root-text-role",
+      "hasRoles": true
+    },
+    {
+      "step": "check-agent-roles-before",
+      "hasRoles": false,
+      "resource": "version"
+    },
+    {
+      "step": "check-agent-roles-bitmap-before",
+      "roles": "0"
+    },
+    {
+      "step": "cost-estimate",
+      "perTxEth": "0.000221441993",
+      "totalEth": "0.000442883986",
+      "canAfford": true
+    },
+    {
+      "step": "grant-setter-roles",
+      "txHash": "0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732",
+      "blockNumber": 26571884,
+      "gasUsed": "87548",
+      "status": 1
+    },
+    {
+      "step": "verify-grant",
+      "hasRoles": true
+    },
+    {
+      "step": "verify-grant-bitmap",
+      "roles": "16"
+    },
+    {
+      "step": "revoke-roles",
+      "txHash": "0x27e27c482e93bc96d2b3b2961427a26799975e740b6cc646f99a9ad86411a1e7",
+      "blockNumber": 26571885,
+      "gasUsed": "38524",
+      "status": 1
+    },
+    {
+      "step": "verify-revoke",
+      "hasRoles": false
+    },
+    {
+      "step": "verify-revoke-bitmap",
+      "roles": "0"
+    }
+  ],
+  "grantTxHash": "0x84058824b0930ca0bd47cffa2a6308b9f3f508096d6ea747787d022e84593732",
+  "revokeTxHash": "0x27e27c482e93bc96d2b3b2961427a26799975e740b6cc646f99a9ad86411a1e7",
+  "textRecordTxHash": null,
+  "eacExecuted": true,
+  "errors": []
+}

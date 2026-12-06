@@ -14,12 +14,12 @@
   "minedOperationCount": 15,
   "nextOperationIndex": 15,
   "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
-  "root": "onchainai.eth",
+  "root": "klarityy.eth",
   "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
   "subregistry": "0x11800e11F25C33453CB458fA499E94685dCbAd6f",
   "children": [
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "plannedAddresses": {
         "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
@@ -27,7 +27,7 @@
       }
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "plannedAddresses": {
         "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
@@ -869,7 +869,7 @@
       "attachmentVerified": true,
       "authority": {
         "chainId": 11155111,
-        "root": "onchainai.eth",
+        "root": "klarityy.eth",
         "blockNumber": "12280468",
         "blockHash": "0x36a00e717433d9556852d73676a6ad0132de170ed9d99fda4e0ea0510dcfde82",
         "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
@@ -886,7 +886,7 @@
     },
     {
       "index": 4,
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "expiry": "1891183212",
@@ -896,7 +896,7 @@
     },
     {
       "index": 5,
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "expiry": "1891183212",
@@ -963,169 +963,169 @@
   },
   "recordChecks": [
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "task",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "kind",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "version",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "model-hash",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "input-schema",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "output-schema",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "schema",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "class",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "description",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "url",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "email",
       "preserved": true
     },
     {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "key": "avatar",
       "preserved": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "task",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "kind",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "version",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "model-hash",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "input-schema",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "output-schema",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "schema",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "class",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "key": "agent-context",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "chainId": "296",
       "address": "0x7ba5368618a43229d553d5269ba481f5cd2ce0e5",
       "verified": true
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "chainId": "11155111",
       "address": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "task",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "kind",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "version",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "model-hash",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "input-schema",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "output-schema",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "schema",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "class",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "key": "agent-context",
       "verified": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "chainId": "296",
       "address": "0x25abc2998595de6c465934fd315d57bd89077891",
       "verified": true
@@ -1133,10 +1133,10 @@
   ],
   "universalResolution": {
     "directory": {
-      "name": "onchainai.eth",
+      "name": "klarityy.eth",
       "context": {
         "v": 2,
-        "ensName": "onchainai.eth",
+        "ensName": "klarityy.eth",
         "type": "model-directory",
         "directoryMode": "isolated_eac",
         "data_scope": "synthetic_only",
@@ -1144,23 +1144,23 @@
           "status": "pending"
         },
         "models": [
-          "risk-bnn.onchainai.eth",
-          "bytechat.onchainai.eth"
+          "risk-bnn.klarityy.eth",
+          "davinci.klarityy.eth"
         ],
         "routes": [
           {
             "task": "risk-scoring",
-            "model": "risk-bnn.onchainai.eth",
+            "model": "risk-bnn.klarityy.eth",
             "chainId": "11155111"
           },
           {
             "task": "risk-scoring",
-            "model": "risk-bnn.onchainai.eth",
+            "model": "risk-bnn.klarityy.eth",
             "chainId": "296"
           },
           {
             "task": "text-generation",
-            "model": "bytechat.onchainai.eth",
+            "model": "davinci.klarityy.eth",
             "chainId": "296"
           }
         ]
@@ -1170,10 +1170,10 @@
       "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
       "records": [
         {
-          "value": "{\"v\":2,\"ensName\":\"onchainai.eth\",\"type\":\"model-directory\",\"directoryMode\":\"isolated_eac\",\"data_scope\":\"synthetic_only\",\"identity\":{\"status\":\"pending\"},\"models\":[\"risk-bnn.onchainai.eth\",\"bytechat.onchainai.eth\"],\"routes\":[{\"task\":\"risk-scoring\",\"model\":\"risk-bnn.onchainai.eth\",\"chainId\":\"11155111\"},{\"task\":\"risk-scoring\",\"model\":\"risk-bnn.onchainai.eth\",\"chainId\":\"296\"},{\"task\":\"text-generation\",\"model\":\"bytechat.onchainai.eth\",\"chainId\":\"296\"}]}",
+          "value": "{\"v\":2,\"ensName\":\"klarityy.eth\",\"type\":\"model-directory\",\"directoryMode\":\"isolated_eac\",\"data_scope\":\"synthetic_only\",\"identity\":{\"status\":\"pending\"},\"models\":[\"risk-bnn.klarityy.eth\",\"davinci.klarityy.eth\"],\"routes\":[{\"task\":\"risk-scoring\",\"model\":\"risk-bnn.klarityy.eth\",\"chainId\":\"11155111\"},{\"task\":\"risk-scoring\",\"model\":\"risk-bnn.klarityy.eth\",\"chainId\":\"296\"},{\"task\":\"text-generation\",\"model\":\"davinci.klarityy.eth\",\"chainId\":\"296\"}]}",
           "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000001c27b2276223a322c22656e734e616d65223a226f6e636861696e61692e657468222c2274797065223a226d6f64656c2d6469726563746f7279222c226469726563746f72794d6f6465223a2269736f6c617465645f656163222c22646174615f73636f7065223a2273796e7468657469635f6f6e6c79222c226964656e74697479223a7b22737461747573223a2270656e64696e67227d2c226d6f64656c73223a5b227269736b2d626e6e2e6f6e636861696e61692e657468222c2262797465636861742e6f6e636861696e61692e657468225d2c22726f75746573223a5b7b227461736b223a227269736b2d73636f72696e67222c226d6f64656c223a227269736b2d626e6e2e6f6e636861696e61692e657468222c22636861696e4964223a223131313535313131227d2c7b227461736b223a227269736b2d73636f72696e67222c226d6f64656c223a227269736b2d626e6e2e6f6e636861696e61692e657468222c22636861696e4964223a22323936227d2c7b227461736b223a22746578742d67656e65726174696f6e222c226d6f64656c223a2262797465636861742e6f6e636861696e61692e657468222c22636861696e4964223a22323936227d5d7d000000000000000000000000000000000000000000000000000000000000",
           "resolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
-          "name": "onchainai.eth",
+          "name": "klarityy.eth",
           "kind": "text",
           "key": "agent-context",
           "blockNumber": "12280644"
@@ -1182,14 +1182,14 @@
     },
     "models": [
       {
-        "name": "risk-bnn.onchainai.eth",
+        "name": "risk-bnn.klarityy.eth",
         "hash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
         "task": "risk-scoring",
         "kind": "bnn",
         "context": {
           "v": 1,
-          "ensName": "risk-bnn.onchainai.eth",
-          "directory": "onchainai.eth",
+          "ensName": "risk-bnn.klarityy.eth",
+          "directory": "klarityy.eth",
           "type": "onchain-model",
           "description": "Frozen BNN risk scoring on synthetic inputs; not production-market execution readiness",
           "data_scope": "synthetic_only",
@@ -1377,7 +1377,7 @@
             "value": "Contract",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000008436f6e7472616374000000000000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "class",
             "blockNumber": "12280644"
@@ -1386,7 +1386,7 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a0/ens/public/schemas/model-node.json#sha256=41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000cd68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f326165393032613465363437373239333530386337643864356464386466633432343033383461302f656e732f7075626c69632f736368656d61732f6d6f64656c2d6e6f64652e6a736f6e237368613235363d3431663437313765386264323132643937663832363531386638633931613739313563643566313664663566646364623431653461303263643664633366336500000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "schema",
             "blockNumber": "12280644"
@@ -1395,7 +1395,7 @@
             "value": "risk-scoring",
             "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c7269736b2d73636f72696e670000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "task",
             "blockNumber": "12280644"
@@ -1404,7 +1404,7 @@
             "value": "bnn",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000003626e6e0000000000000000000000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "kind",
             "blockNumber": "12280644"
@@ -1413,7 +1413,7 @@
             "value": "1",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000013100000000000000000000000000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "version",
             "blockNumber": "12280644"
@@ -1422,7 +1422,7 @@
             "value": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000042307863376339326362376336303462616461386130393164643035366332663233313839373837373261616463363233386365346133653237383931666562303031000000000000000000000000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "model-hash",
             "blockNumber": "12280644"
@@ -1431,7 +1431,7 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a/ens/public/schemas/bnn-input.json#sha256=7c84b9cdd6c600d766a1ccb33eb54aad9ea65a233f7fb80da103a41514d5e399",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000cb68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f3261653930326134653634373732393335303863376438643564643864666334323430333834612f656e732f7075626c69632f736368656d61732f626e6e2d696e7075742e6a736f6e237368613235363d37633834623963646436633630306437363661316363623333656235346161643965613635613233336637666238306461313033613431353134643565333939000000000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "input-schema",
             "blockNumber": "12280644"
@@ -1440,16 +1440,16 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a0/ens/public/schemas/bnn-output.json#sha256=efd6bfa1e1a38dfd64c5e6d8db107c47f680fa02d3920d1415b57ebddadf613c",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000cd68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f326165393032613465363437373239333530386337643864356464386466633432343033383461302f656e732f7075626c69632f736368656d61732f626e6e2d6f75747075742e6a736f6e237368613235363d6566643662666131653161333864666436346335653664386462313037633437663638306661303264333932306431343135623537656264646164663631336300000000000000000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "output-schema",
             "blockNumber": "12280644"
           },
           {
-            "value": "{\"v\":1,\"ensName\":\"risk-bnn.onchainai.eth\",\"directory\":\"onchainai.eth\",\"type\":\"onchain-model\",\"description\":\"Frozen BNN risk scoring on synthetic inputs; not production-market execution readiness\",\"data_scope\":\"synthetic_only\",\"deployedChains\":[\"11155111\",\"296\"],\"usage\":\"enforcement\",\"capabilities\":{\"inference\":true},\"demo\":{\"args\":[[\"0\",\"0\",\"0\"]]}}",
+            "value": "{\"v\":1,\"ensName\":\"risk-bnn.klarityy.eth\",\"directory\":\"klarityy.eth\",\"type\":\"onchain-model\",\"description\":\"Frozen BNN risk scoring on synthetic inputs; not production-market execution readiness\",\"data_scope\":\"synthetic_only\",\"deployedChains\":[\"11155111\",\"296\"],\"usage\":\"enforcement\",\"capabilities\":{\"inference\":true},\"demo\":{\"args\":[[\"0\",\"0\",\"0\"]]}}",
             "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000015e7b2276223a312c22656e734e616d65223a227269736b2d626e6e2e6f6e636861696e61692e657468222c226469726563746f7279223a226f6e636861696e61692e657468222c2274797065223a226f6e636861696e2d6d6f64656c222c226465736372697074696f6e223a2246726f7a656e20424e4e207269736b2073636f72696e67206f6e2073796e74686574696320696e707574733b206e6f742070726f64756374696f6e2d6d61726b657420657865637574696f6e2072656164696e657373222c22646174615f73636f7065223a2273796e7468657469635f6f6e6c79222c226465706c6f796564436861696e73223a5b223131313535313131222c22323936225d2c227573616765223a22656e666f7263656d656e74222c226361706162696c6974696573223a7b22696e666572656e6365223a747275657d2c2264656d6f223a7b2261726773223a5b5b2230222c2230222c2230225d5d7d7d0000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "text",
             "key": "agent-context",
             "blockNumber": "12280644"
@@ -1458,7 +1458,7 @@
             "value": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000014b4f72ad711ae42c4beae8a21e0431d5b36676f67000000000000000000000000",
             "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
-            "name": "risk-bnn.onchainai.eth",
+            "name": "risk-bnn.klarityy.eth",
             "kind": "addr",
             "key": "11155111",
             "blockNumber": "12280644"
@@ -1472,14 +1472,14 @@
         "ensBlockNumber": "12280644"
       },
       {
-        "name": "bytechat.onchainai.eth",
+        "name": "davinci.klarityy.eth",
         "hash": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
         "task": "text-generation",
         "kind": "transformer",
         "context": {
           "v": 1,
-          "ensName": "bytechat.onchainai.eth",
-          "directory": "onchainai.eth",
+          "ensName": "davinci.klarityy.eth",
+          "directory": "klarityy.eth",
           "type": "onchain-model",
           "description": "Admitted ByteChat V20 advisory text generation",
           "data_scope": "synthetic_only",
@@ -2170,7 +2170,7 @@
             "value": "Contract",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000008436f6e7472616374000000000000000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "class",
             "blockNumber": "12280644"
@@ -2179,7 +2179,7 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a0/ens/public/schemas/model-node.json#sha256=41f4717e8bd212d97f826518f8c91a7915cd5f16df5fdcdb41e4a02cd6dc3f3e",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000cd68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f326165393032613465363437373239333530386337643864356464386466633432343033383461302f656e732f7075626c69632f736368656d61732f6d6f64656c2d6e6f64652e6a736f6e237368613235363d3431663437313765386264323132643937663832363531386638633931613739313563643566313664663566646364623431653461303263643664633366336500000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "schema",
             "blockNumber": "12280644"
@@ -2188,7 +2188,7 @@
             "value": "text-generation",
             "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f746578742d67656e65726174696f6e0000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "task",
             "blockNumber": "12280644"
@@ -2197,7 +2197,7 @@
             "value": "transformer",
             "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7472616e73666f726d6572000000000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "kind",
             "blockNumber": "12280644"
@@ -2206,7 +2206,7 @@
             "value": "20",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000023230000000000000000000000000000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "version",
             "blockNumber": "12280644"
@@ -2215,7 +2215,7 @@
             "value": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
             "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000042307838613336333035303763636434636235653262333432363762663831626135666231323265636334343630373230343965363362336166623030363436323730000000000000000000000000000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "model-hash",
             "blockNumber": "12280644"
@@ -2224,7 +2224,7 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a0/ens/public/schemas/bytechat-input.json#sha256=8759b612716aad58157f65f534de85606ddca8306ac67721e8eea2e82b119828",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000d168747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f326165393032613465363437373239333530386337643864356464386466633432343033383461302f656e732f7075626c69632f736368656d61732f62797465636861742d696e7075742e6a736f6e237368613235363d38373539623631323731366161643538313537663635663533346465383536303664646361383330366163363737323165386565613265383262313139383238000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "input-schema",
             "blockNumber": "12280644"
@@ -2233,16 +2233,16 @@
             "value": "https://raw.githubusercontent.com/Philotheephilix/onchAIn/2ae902a4e6477293508c7d8d5dd8dfc4240384a0/ens/public/schemas/bytechat-output.json#sha256=a50c78083c0619c72fb3900bc5a0ef368bec1a02d56856dfb1b8db128f327557",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000d268747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f5068696c6f746865657068696c69782f6f6e636841496e2f326165393032613465363437373239333530386337643864356464386466633432343033383461302f656e732f7075626c69632f736368656d61732f62797465636861742d6f75747075742e6a736f6e237368613235363d613530633738303833633036313963373266623339303062633561306566333638626563316130326435363835366466623162386462313238663332373535370000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "output-schema",
             "blockNumber": "12280644"
           },
           {
-            "value": "{\"v\":1,\"ensName\":\"bytechat.onchainai.eth\",\"directory\":\"onchainai.eth\",\"type\":\"onchain-model\",\"description\":\"Admitted ByteChat V20 advisory text generation\",\"data_scope\":\"synthetic_only\",\"deployedChains\":[\"296\"],\"usage\":\"advisory\",\"capabilities\":{\"inference\":true},\"demo\":{\"args\":[\"0x01007b000c010d01660036013101050143000200\"]}}",
+            "value": "{\"v\":1,\"ensName\":\"davinci.klarityy.eth\",\"directory\":\"klarityy.eth\",\"type\":\"onchain-model\",\"description\":\"Admitted ByteChat V20 advisory text generation\",\"data_scope\":\"synthetic_only\",\"deployedChains\":[\"296\"],\"usage\":\"advisory\",\"capabilities\":{\"inference\":true},\"demo\":{\"args\":[\"0x01007b000c010d01660036013101050143000200\"]}}",
             "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000001477b2276223a312c22656e734e616d65223a2262797465636861742e6f6e636861696e61692e657468222c226469726563746f7279223a226f6e636861696e61692e657468222c2274797065223a226f6e636861696e2d6d6f64656c222c226465736372697074696f6e223a2241646d6974746564204279746543686174205632302061647669736f727920746578742067656e65726174696f6e222c22646174615f73636f7065223a2273796e7468657469635f6f6e6c79222c226465706c6f796564436861696e73223a5b22323936225d2c227573616765223a2261647669736f7279222c226361706162696c6974696573223a7b22696e666572656e6365223a747275657d2c2264656d6f223a7b2261726773223a5b22307830313030376230303063303130643031363630303336303133313031303530313433303030323030225d7d7d00000000000000000000000000000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "text",
             "key": "agent-context",
             "blockNumber": "12280644"
@@ -2251,7 +2251,7 @@
             "value": "0x25abc2998595de6c465934fd315d57bd89077891",
             "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001425abc2998595de6c465934fd315d57bd89077891000000000000000000000000",
             "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
-            "name": "bytechat.onchainai.eth",
+            "name": "davinci.klarityy.eth",
             "kind": "addr",
             "key": "296",
             "blockNumber": "12280644"
@@ -2268,7 +2268,7 @@
   },
   "realCalls": [
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "chainId": 11155111,
       "address": "0xb4f72ad711ae42c4beae8a21e0431d5b36676f67",
       "functionName": "evaluate",
@@ -2296,7 +2296,7 @@
       }
     },
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "chainId": 296,
       "address": "0x7ba5368618a43229d553d5269ba481f5cd2ce0e5",
       "functionName": "evaluate",
@@ -2324,7 +2324,7 @@
       }
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "chainId": 296,
       "address": "0x25abc2998595de6c465934fd315d57bd89077891",
       "functionName": "nextToken",

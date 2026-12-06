@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T14:00:00Z",
+  "description": "Canonical deployment manifest consolidating all deployed contracts, ENS records, and cross-chain evidence for the onchAIn project.",
+
+  "contracts": {
+    "hedera-testnet": {
+      "chainId": 296,
+      "rpc": "https://testnet.hashio.io/api",
+      "explorer": "https://hashscan.io/testnet",
+      "deployments": [
+        {
+          "name": "SentinelBNN",
+          "address": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+          "status": "live",
+          "purpose": "BNN risk scoring inference (frozen weights)",
+          "runtimeKeccak256": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+          "runtimeBytes": 2239,
+          "deployTxHash": "0xbcf99fb6e4c02dc7f66260ed50133483985374ac7ec3c60e7ba6c97925ca7526",
+          "evidence": ["hedera-live-manifest.json", "live-recheck-2026-12-06.json"],
+          "inConfig": true,
+          "configKey": "sentinelBnnHedera",
+          "ensName": "risk-bnn.klarityy.eth",
+          "ensChainAddress": true
+        },
+        {
+          "name": "ModelStore",
+          "address": "0x49FE68f54FDcdB4E55f982a85d069CdC4fb881ae",
+          "status": "live",
+          "purpose": "BNN model weight storage (data contract)",
+          "runtimeKeccak256": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+          "deployTxHash": "0x5ce76a9a27fb00e26e81f6b87536b62eb03ca9689a29bec476b67550bfbb6188",
+          "evidence": ["hedera-live-manifest.json"],
+          "inConfig": false,
+          "note": "Config.js references a DIFFERENT ModelStore at 0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770 (from evm-risk-guard repo, no evidence in onchAIn deployments)"
+        },
+        {
+          "name": "LocalDemoPolicy",
+          "address": "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+          "status": "live",
+          "purpose": "Demo policy contract for risk gating",
+          "deployTxHash": "0xc9e7d19a0715ed4634f8d11366fe360360e495a7f85d48d658c14f8020167e4b",
+          "evidence": ["hedera-live-manifest.json"],
+          "inConfig": false
+        },
+        {
+          "name": "ContextRegistry",
+          "address": "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+          "status": "live",
+          "purpose": "Context registration for risk assessments",
+          "deployTxHash": "0x5181707677017ff5b27ed9b91a942931b2beecc5cc071893258ba19f6f831673",
+          "evidence": ["hedera-live-manifest.json"],
+          "inConfig": false,
+          "note": "Config.js has a Sepolia ContextRegistry (0xBC493F98) but no Hedera one"
+        },
+        {
+          "name": "HederaRiskExecutor",
+          "address": "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd",
+          "status": "live",
+          "purpose": "Risk-gated trade executor on Hedera (SaucerSwap)",
+          "deployTxHash": "0x4b96fbc9f957f1194d37331f19589cdec80aedcaf0cb44a3f17160af9cd8100a",
+          "evidence": ["hedera-live-manifest.json", "hedera-trade-audit-live.json"],
+          "inConfig": true,
+          "configKey": "hederaRiskExecutor"
+        },
+        {
+          "name": "HederaPolicySourceOApp",
+          "address": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
+          "status": "deployed",
+          "purpose": "LayerZero source OApp for cross-chain policy relay",
+          "runtimeKeccak256": "0x4d90fae0f5f8d068b78dc9abb1f45acd448694b1179b8e8c6c7a05a5646d48b4",
+          "runtimeBytes": 17975,
+          "deployTxHash": "0xd93f46787f9f1c2dfc3222cd27b670e9b9174a886fcf592e277f9f6a4b33f904",
+          "evidence": ["layerzero-source-live.json"],
+          "inConfig": false,
+          "note": "Deployed but setupReady=false, peer wiring incomplete. Not in config.js."
+        },
+        {
+          "name": "ByteChatV15 (evm-risk-guard)",
+          "address": "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c",
+          "status": "live",
+          "purpose": "On-chain INT8 transformer chatbot (V15, 30-topic)",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "byteChat",
+          "note": "NO deployment evidence in onchAIn/deployments/. Address originates from evm-risk-guard repo."
+        },
+        {
+          "name": "ByteChatV20 (ENS-registered)",
+          "address": "0x25AbC2998595DE6C465934fd315D57bD89077891",
+          "status": "live",
+          "purpose": "On-chain INT8 transformer chatbot (V20, BPE-384)",
+          "evidence": ["ens-live-directory.json", "ens-independent-verification.json"],
+          "inConfig": false,
+          "ensName": "davinci.klarityy.eth",
+          "ensChainAddress": true,
+          "note": "Registered in ENS as davinci.klarityy.eth but NOT in config.js byteChat (config.js uses V15 at 0x946543). Config.js may need updating."
+        },
+        {
+          "name": "RiskGuardV1 (evm-risk-guard)",
+          "address": "0xA47Fb91738ACb5cDFadB7522FD197F45F96409b2",
+          "status": "live",
+          "purpose": "Full RiskGuard with predict() (V1 BNN + policy + model)",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "riskGuard",
+          "note": "NO deployment evidence in onchAIn/deployments/. Address originates from evm-risk-guard repo."
+        },
+        {
+          "name": "ModelStore (evm-risk-guard)",
+          "address": "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770",
+          "status": "live",
+          "purpose": "Model weight storage for RiskGuardV1",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "modelStore",
+          "note": "NO deployment evidence in onchAIn/deployments/. Address originates from evm-risk-guard repo. DIFFERENT from onchAIn ModelStore at 0x49FE68f5."
+        }
+      ],
+      "nativeResources": [
+        {
+          "name": "SaucerSwapV2Router",
+          "address": "0.0.1414040",
+          "status": "external",
+          "inConfig": true,
+          "configKey": "saucerSwapV2Router"
+        },
+        {
+          "name": "HCS Audit Topic",
+          "topicId": "0.0.11760170",
+          "status": "live",
+          "restrictedSubmitKey": true,
+          "messageCount": 3,
+          "evidence": ["hedera-trade-audit-live.json", "live-recheck-2026-12-06.json"],
+          "inConfig": true,
+          "configKey": "hcsTopicId"
+        }
+      ]
+    },
+
+    "sepolia": {
+      "chainId": 11155111,
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+      "explorer": "https://sepolia.etherscan.io",
+      "deployments": [
+        {
+          "name": "SentinelBNN",
+          "address": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67",
+          "status": "live",
+          "purpose": "BNN risk scoring inference twin (identical runtime to Hedera)",
+          "runtimeKeccak256": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+          "runtimeBytes": 2239,
+          "deployTxHash": "0xf22ff47c1749d1c3a06a8ab7329f90eb87094549eff398a442ec40d8643e37dd",
+          "evidence": ["sepolia-independent-verification.json", "ens-independent-verification.json", "live-recheck-2026-12-06.json"],
+          "inConfig": true,
+          "configKeys": ["riskGuardSepolia", "sentinelBnnSepolia"],
+          "ensName": "risk-bnn.klarityy.eth",
+          "ensChainAddress": true,
+          "flag": "DUAL_CONFIG_KEY: Both riskGuardSepolia and sentinelBnnSepolia point to same address 0xb4f72AD7"
+        },
+        {
+          "name": "ModelStore",
+          "address": "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF",
+          "status": "live",
+          "purpose": "BNN model weight storage twin (identical runtime to Hedera)",
+          "runtimeKeccak256": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+          "deployTxHash": "0x40453357a2261caf2077b75afa26ba62b3abfe81ba0fdb97df0b32e0ae009aa0",
+          "evidence": ["sepolia-independent-verification.json", "ens-independent-verification.json"],
+          "inConfig": false,
+          "note": "Not referenced in config.js (the config.js modelStore points to Hedera evm-risk-guard address)"
+        },
+        {
+          "name": "RiskGuardHook",
+          "address": "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080",
+          "status": "live",
+          "purpose": "Uniswap v4 beforeSwap hook wired to SentinelBNN",
+          "runtimeBytes": 7511,
+          "deployTxHash": "0x4bcb5538cbc0fd9ffeb8ac3bdd3a255c5ee2814e0e5411a3da9020fd5bd2849f",
+          "deployedViaCREATE2": true,
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "riskGuardHook",
+          "note": "Config.js lists riskGuardHook at 0x7752bFF2 (different address). FLAG: config.js address does NOT match deployment evidence."
+        },
+        {
+          "name": "GuardedSwapRouter",
+          "address": "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE",
+          "status": "live",
+          "purpose": "Risk-gated swap router for Uniswap v4",
+          "runtimeBytes": 6915,
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "guardedSwapRouter",
+          "note": "Config.js lists guardedSwapRouter at 0x9b269bFe (different address). FLAG: config.js address does NOT match deployment evidence."
+        },
+        {
+          "name": "ContextRegistry",
+          "address": "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5",
+          "status": "live",
+          "purpose": "Context registration for risk assessments (Sepolia)",
+          "runtimeBytes": 2497,
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "contextRegistry",
+          "note": "Config.js lists contextRegistry at 0xBC493F98 (different address). FLAG: config.js address does NOT match deployment evidence."
+        },
+        {
+          "name": "LocalDemoPolicy",
+          "address": "0x925601417709546c1DDA853da9cea5f20a4f0cc2",
+          "status": "live",
+          "purpose": "Demo policy contract (Sepolia)",
+          "runtimeBytes": 2236,
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": false
+        },
+        {
+          "name": "TokenA (test)",
+          "address": "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861",
+          "status": "live",
+          "purpose": "Test ERC20 token for Uniswap v4 pool",
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "sepoliaTokenA"
+        },
+        {
+          "name": "TokenB (test)",
+          "address": "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b",
+          "status": "live",
+          "purpose": "Test ERC20 token for Uniswap v4 pool",
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "sepoliaTokenB"
+        },
+        {
+          "name": "SepoliaPolicyMirrorOApp",
+          "address": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+          "status": "deployed",
+          "purpose": "LayerZero mirror OApp for cross-chain policy relay from Hedera",
+          "runtimeKeccak256": "0x1ce9c524e38510231682c2402d04bd416e3794879417b0a4923dd884ffce2856",
+          "runtimeBytes": 23359,
+          "deployTxHash": "0x07b081c84fd696ade8756ecf5ca8b87d57854f3760d5a13137d52e90b1986e88",
+          "evidence": ["layerzero-mirror-live.json", "live-recheck-2026-12-06.json"],
+          "inConfig": true,
+          "configKey": "sepoliaPolicyMirror"
+        },
+        {
+          "name": "RiskGuardHook (config.js, no matching evidence)",
+          "address": "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080",
+          "status": "live-unverified",
+          "purpose": "Uniswap v4 beforeSwap hook (config.js address, possibly redeployed from evidenced 0xe9476a04)",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "riskGuardHook",
+          "note": "Config.js uses this address but deployment evidence in sepolia-independent-verification.json shows 0xe9476a04. Likely a redeployment that was not re-evidenced."
+        },
+        {
+          "name": "GuardedSwapRouter (config.js, no matching evidence)",
+          "address": "0x9b269bFea0517CF6576237943C03F53d36Dd1304",
+          "status": "live-unverified",
+          "purpose": "Risk-gated swap router (config.js address, possibly redeployed from evidenced 0x81bE1368)",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "guardedSwapRouter",
+          "note": "Config.js uses this address but deployment evidence in sepolia-independent-verification.json shows 0x81bE1368. Likely a redeployment that was not re-evidenced."
+        },
+        {
+          "name": "ContextRegistry (config.js, no matching evidence)",
+          "address": "0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1",
+          "status": "live-unverified",
+          "purpose": "Context registration (config.js address, possibly redeployed from evidenced 0x51DbdD52)",
+          "evidence": [],
+          "inConfig": true,
+          "configKey": "contextRegistry",
+          "note": "Config.js uses this address but deployment evidence in sepolia-independent-verification.json shows 0x51DbdD52. Likely a redeployment that was not re-evidenced."
+        }
+      ],
+      "infrastructure": [
+        {
+          "name": "PoolManager (Uniswap v4)",
+          "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+          "status": "external",
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": true,
+          "configKey": "poolManagerSepolia"
+        },
+        {
+          "name": "PositionManager (Uniswap v4)",
+          "address": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+          "status": "external",
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": false
+        },
+        {
+          "name": "Permit2",
+          "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+          "status": "external",
+          "evidence": ["sepolia-independent-verification.json"],
+          "inConfig": false
+        }
+      ]
+    },
+
+    "mainnet": {
+      "chainId": 1,
+      "note": "No contract deployments on Ethereum mainnet. ENS name klarityy.eth is registered on mainnet L1 but all resolver/record contracts are deployed on Sepolia (ENSv2 namechain).",
+      "deployments": []
+    }
+  },
+
+  "ens": {
+    "name": "klarityy.eth",
+    "registrationChain": "mainnet (L1)",
+    "resolverAndRecordChain": "sepolia (ENSv2 namechain)",
+    "owner": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
+    "expiry": "2029-12-05T16:40:12Z",
+    "rootResolver": "0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD",
+    "subregistry": "0x11800e11F25C33453CB458fA499E94685dCbAd6f",
+    "universalResolver": "0x1cF3989ED3E5EC3cB1d731fC3777323813b61aCf",
+    "inConfig": true,
+    "configKey": "ensName",
+    "children": [
+      {
+        "name": "risk-bnn.klarityy.eth",
+        "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
+        "textRecords": {
+          "task": "risk-scoring",
+          "kind": "bnn",
+          "version": "1",
+          "model-hash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+          "class": "Contract"
+        },
+        "addressRecords": {
+          "296": "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5",
+          "11155111": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67"
+        },
+        "verified": true,
+        "evidence": ["ens-live-directory.json", "ens-independent-verification.json"]
+      },
+      {
+        "name": "davinci.klarityy.eth",
+        "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
+        "textRecords": {
+          "task": "text-generation",
+          "kind": "transformer",
+          "version": "20",
+          "model-hash": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+          "class": "Contract"
+        },
+        "addressRecords": {
+          "296": "0x25AbC2998595DE6C465934fd315D57bD89077891"
+        },
+        "verified": true,
+        "evidence": ["ens-live-directory.json", "ens-independent-verification.json"]
+      }
+    ],
+    "routes": [
+      {"task": "risk-scoring", "model": "risk-bnn.klarityy.eth", "chainId": "11155111"},
+      {"task": "risk-scoring", "model": "risk-bnn.klarityy.eth", "chainId": "296"},
+      {"task": "text-generation", "model": "davinci.klarityy.eth", "chainId": "296"}
+    ]
+  },
+
+  "layerZero": {
+    "status": "deployed_not_wired",
+    "source": {
+      "chain": "hedera-testnet",
+      "contract": "HederaPolicySourceOApp",
+      "address": "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0",
+      "localEid": 40285,
+      "remoteEid": 40161,
+      "endpoint": "0xbD672D1562Dd32C23B563C989d8140122483631d",
+      "setupReady": false,
+      "evidence": ["layerzero-source-live.json"]
+    },
+    "mirror": {
+      "chain": "sepolia",
+      "contract": "SepoliaPolicyMirrorOApp",
+      "address": "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA",
+      "endpoint": "0x6EDCE65403992e310A62460808c4b910D972f10f",
+      "setupReady": false,
+      "evidence": ["layerzero-mirror-live.json", "live-recheck-2026-12-06.json"]
+    },
+    "completion": {
+      "sourceDeployment": true,
+      "mirrorDeployment": true,
+      "peerWiring": false,
+      "bidirectionalDelivery": false,
+      "deliveredPolicyEnforcement": false
+    },
+    "note": "Both OApps deployed and verified, but peer wiring is incomplete. No LayerZero packet delivery has occurred."
+  },
+
+  "modelIdentity": {
+    "bnn": {
+      "modelHash": "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
+      "schemaHash": "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693",
+      "inferenceRuntimeHash": "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383b3e6a26d7a4bddacc78",
+      "dataRuntimeHash": "0x52e0dacd9e31329e5ebc0212ad5239b173df56cf04a9d2e1eabcc29466c52dc0",
+      "crossChainIdentical": true,
+      "note": "Runtime bytecode identical on Hedera and Sepolia (independently verified)"
+    },
+    "bytechat": {
+      "modelHash": "0x8a3630507ccd4cb5e2b34267bf81ba5fb122ecc446072049e63b3afb00646270",
+      "version": "V20 BPE-384",
+      "vocabSize": 384,
+      "numMerges": 124
+    }
+  },
+
+  "inconsistencies": [
+    {
+      "severity": "high",
+      "type": "config_evidence_mismatch",
+      "description": "config.js riskGuardHook (0x7752bFF2F2c30501fC0Ef53F1D36a10725518080) does NOT match deployment evidence RiskGuardHook (0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080). The config.js address may be from a newer redeployment not yet evidenced.",
+      "configKey": "riskGuardHook",
+      "configAddress": "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080",
+      "evidenceAddress": "0xe9476a04C88bfEc1c14bf1d17d7Cbe858DC0c080"
+    },
+    {
+      "severity": "high",
+      "type": "config_evidence_mismatch",
+      "description": "config.js guardedSwapRouter (0x9b269bFea0517CF6576237943C03F53d36Dd1304) does NOT match deployment evidence GuardedSwapRouter (0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE). The config.js address may be from a newer redeployment not yet evidenced.",
+      "configKey": "guardedSwapRouter",
+      "configAddress": "0x9b269bFea0517CF6576237943C03F53d36Dd1304",
+      "evidenceAddress": "0x81bE1368F3140Edfe87d3be1a735b84d6F8Db9AE"
+    },
+    {
+      "severity": "high",
+      "type": "config_evidence_mismatch",
+      "description": "config.js contextRegistry (0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1) does NOT match deployment evidence ContextRegistry (0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5). The config.js address may be from a newer redeployment not yet evidenced.",
+      "configKey": "contextRegistry",
+      "configAddress": "0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1",
+      "evidenceAddress": "0x51DbdD52d336Ef6E83A43Cf9a047B885923868a5"
+    },
+    {
+      "severity": "medium",
+      "type": "dual_config_key_same_address",
+      "description": "config.js has both riskGuardSepolia and sentinelBnnSepolia pointing to the same address 0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67. This is the SentinelBNN contract, not a full RiskGuard -- the naming is misleading.",
+      "configKeys": ["riskGuardSepolia", "sentinelBnnSepolia"],
+      "address": "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67"
+    },
+    {
+      "severity": "medium",
+      "type": "no_deployment_evidence",
+      "description": "Three Hedera contracts in config.js (byteChat, riskGuard, modelStore) have ZERO deployment evidence in onchAIn/deployments/. These originate from the evm-risk-guard repo.",
+      "addresses": {
+        "byteChat": "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c",
+        "riskGuard": "0xA47Fb91738ACb5cDFadB7522FD197F45F96409b2",
+        "modelStore": "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770"
+      }
+    },
+    {
+      "severity": "medium",
+      "type": "bytechat_version_mismatch",
+      "description": "config.js byteChat points to V15 (0x946543) but ENS davinci.klarityy.eth resolves to V20 (0x25AbC299). The webapp may be using an older model than ENS advertises.",
+      "configAddress": "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c",
+      "ensAddress": "0x25AbC2998595DE6C465934fd315D57bD89077891"
+    },
+    {
+      "severity": "low",
+      "type": "deployed_not_in_config",
+      "description": "Several deployed contracts are not referenced in config.js: Hedera ModelStore (0x49FE68), Hedera LocalDemoPolicy (0xa922e2), Hedera ContextRegistry (0xA69A6a), Sepolia ModelStore (0xc3A6D8), Sepolia LocalDemoPolicy (0x925601), HederaPolicySourceOApp (0x7C7c73). These may be internal/infrastructure contracts not needed in the webapp.",
+      "addresses": [
+        "0x49FE68f54FDcdB4E55f982a85d069CdC4fb881ae",
+        "0xa922e203db7174dd00DD574946BAc56913f3ccA9",
+        "0xA69A6a6800850B6Ee84115cEA5E023b80E64E99a",
+        "0xc3A6D81bC314b23687B3AF05a59CEB96761383fF",
+        "0x925601417709546c1DDA853da9cea5f20a4f0cc2",
+        "0x7C7c73E0B2cD3674326E2c9E65208Acd2A9bC7D0"
+      ]
+    }
+  ],
+
+  "evidenceFiles": {
+    "hedera-live-manifest.json": {
+      "scope": "Full Hedera testnet deployment: 5 contracts + operator funding + model identity + trade route",
+      "contracts": ["ModelStore", "SentinelBNN", "LocalDemoPolicy", "ContextRegistry", "HederaRiskExecutor"],
+      "verifiedAt": "2026-12-05T19:55:57.988Z"
+    },
+    "hedera-trade-audit-live.json": {
+      "scope": "Hedera protective swap trade + HCS 3-message audit chain",
+      "tradeHash": "0x911971b669fdf8429fc7895019996d546bec28cb74ba606eefd3dce87adf350c",
+      "observedAt": "2026-12-06T10:08:14.128Z"
+    },
+    "layerzero-source-live.json": {
+      "scope": "HederaPolicySourceOApp deployment on Hedera testnet",
+      "verdict": "deployed, setupReady=false"
+    },
+    "layerzero-mirror-live.json": {
+      "scope": "SepoliaPolicyMirrorOApp deployment on Sepolia",
+      "verdict": "deployed, setupReady=false"
+    },
+    "ens-live-directory.json": {
+      "scope": "Full ENS record publication: 2 model subnames, text records, addr records, schema URIs",
+      "chain": "sepolia (ENSv2 namechain)",
+      "status": "stopped_requires_reconciliation (nonce gap at operation 15)",
+      "recordsPublished": true,
+      "operationsMined": "28/28 confirmed"
+    },
+    "ens-independent-verification.json": {
+      "scope": "Independent read-only verification of ENS deployment on Sepolia",
+      "verdict": "PASS_WITH_CAVEATS",
+      "checksTotal": 95,
+      "checksPassed": 95
+    },
+    "sepolia-independent-verification.json": {
+      "scope": "Independent verification of Sepolia contracts: 8 contracts + pool + 3 swaps + BNN eth_calls",
+      "verdict": "PASS",
+      "contractsVerified": "8/8"
+    },
+    "live-recheck-2026-12-06.json": {
+      "scope": "BNN twins + Hedera trade + HCS audit + Sepolia mirror recheck",
+      "bnnIdentical": true,
+      "hcsHashChainVerified": true
+    }
+  }
+}

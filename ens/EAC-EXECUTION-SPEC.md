@@ -25,12 +25,12 @@ Use canonical `ethers` exported by `uniswap/deploy/live-demo.mjs`; existing `ass
 
 Initial candidate path: `.state/live-demo/ens-eac-candidate.json`; byte SHA-256 `0x85799f2a311e2b75734ff853408892c0813192d2f5a32f9132478699a8e02082`. Public readiness: `ens/results/eac-ready.json`. This digest is the starting candidate, not an assertion it remains fresh enough to execute.
 
-Chain ID 11155111; owner `0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305`; root `onchainai.eth`; root resolver `0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD`; subregistry `0x11800e11F25C33453CB458fA499E94685dCbAd6f`.
+Chain ID 11155111; owner `0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305`; root `klarityy.eth`; root resolver `0x991909eFAFD3d15BF18355F4d8Cf7aC359E4A3aD`; subregistry `0x11800e11F25C33453CB458fA499E94685dCbAd6f`.
 
 | Model | Dedicated resolver | Agent | Canonical version |
 |---|---|---|---|
-| risk-bnn.onchainai.eth | 0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080 | 0x44564E7BF95F058184DFb6C44B52275B74DE04D1 | 1 |
-| bytechat.onchainai.eth | 0x8f6De5735C32458D8560BCceC249f0F42dC357ab | 0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834 | 20 |
+| risk-bnn.klarityy.eth | 0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080 | 0x44564E7BF95F058184DFb6C44B52275B74DE04D1 | 1 |
+| davinci.klarityy.eth | 0x8f6De5735C32458D8560BCceC249f0F42dC357ab | 0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834 | 20 |
 
 Canonical model-name ordering is mandatory, never manifest child iteration order. Resource is `uint256(keccak256(bytes('version')))`; only granted bitmap is 16. Decode/re-encode every operation using pinned ABI and compare full calldata bytes, not selectors alone. Compare every model, from/to, index, label, gas, value and fee to the candidate. Reject duplicates, missing/additional operations or checks, address aliases, other resources, extra setters, multicall nesting and root grants.
 

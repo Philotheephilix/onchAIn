@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {encodePayment,parsePayment,encodeAccounts,decodeAccounts,encodeAccountChains,consentTypedData} from '../src/records.mjs';
 import {parseDirectoryContext,parseModelContext,validateDirectoryModels} from '../src/context.mjs';
-const root='onchainai.eth';const models=['risk-bnn.'+root,'bytechat.'+root];
+const root='klarityy.eth';const models=['risk-bnn.'+root,'bytechat.'+root];
 const directory={v:2,ensName:root,type:'model-directory',directoryMode:'isolated_eac',data_scope:'synthetic_only',identity:{status:'pending'},models,routes:[{task:'risk-classification',model:models[0],chainId:'296'},{task:'text-generation',model:models[1],chainId:'296'}],chains:{},capabilities:{proof:true,guardedSwap:false,mcp:false,x402:false},demo:{}};
 const context=(name)=>({v:1,ensName:name,directory:root,type:'onchain-model',description:'Real model',data_scope:'synthetic_only',deployedChains:['296'],usage:'advisory',capabilities:{inference:true,mcp:false},demo:{args:['0x01000200']}});
 test('payment exactly 17 bytes and full malformed tail rejection',()=>{assert.equal(encodePayment([296,11155111]),'0x00010000020128000001000003aa36a700');assert.deepEqual(parsePayment(encodePayment([296,11155111])).map(x=>x.chainId),[296n,11155111n]);assert.throws(()=>parsePayment(encodePayment([296])+'00'));assert.throws(()=>parsePayment('0x0001000002000100'));});

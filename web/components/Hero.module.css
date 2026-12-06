@@ -58,6 +58,14 @@
   padding-top: 8px;
 }
 
+.ctaMain {
+  height: 56px;
+  padding-inline: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
 /* ---- focus-visible for all interactive elements ---- */
 .ctas a:focus-visible,
 .ctas button:focus-visible {

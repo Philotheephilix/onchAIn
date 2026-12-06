@@ -15,7 +15,7 @@ export const EXPLORER = {
 
 // LIVE (verified on-chain) + TBD (null) contracts.
 export const CONTRACTS = {
-  byteChat: { address: "0x25AbC2998595DE6C465934fd315D57bD89077891", chain: "hedera", live: true },
+  byteChat: { address: "0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c", chain: "hedera", live: true },
   riskGuard: { address: "0xA47Fb91738ACb5cDFadB7522FD197F45F96409b2", chain: "hedera", live: true },
   modelStore: { address: "0xb25D48b5A8dE14E0eb48845d51d9441DAdAE4770", chain: "hedera", live: true },
   modelId: "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001",
@@ -26,15 +26,15 @@ export const CONTRACTS = {
   guardedSwapRouter: { address: "0x9b269bFea0517CF6576237943C03F53d36Dd1304", chain: "sepolia", live: true },
   riskGuardHook: { address: "0x7752bFF2F2c30501fC0Ef53F1D36a10725518080", chain: "sepolia", live: true },
   contextRegistry: { address: "0xBC493F9831ce5010bB4aEB42aD1d2F208B7d5aD1", chain: "sepolia", live: true },
-  sepoliaPolicyMirror: { address: "0xB90bC95C7BD6AcaA54b7958F6b3485759901D6Ab", chain: "sepolia", live: true },
+  sepoliaPolicyMirror: { address: "0xb04aBdEe847F3F142c7B836203C6BEbB1Af65ADA", chain: "sepolia", live: true },
   sepoliaTokenA: { address: "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861", chain: "sepolia", live: true },
   sepoliaTokenB: { address: "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b", chain: "sepolia", live: true },
   sentinelBnnHedera: { address: "0x7BA5368618A43229d553d5269ba481f5Cd2CE0e5", chain: "hedera", live: true },
   sentinelBnnSepolia: { address: "0xb4f72AD711ae42C4beaE8A21e0431d5B36676F67", chain: "sepolia", live: true },
-  hederaRiskExecutor: { address: null, chain: "hedera", live: false },
+  hederaRiskExecutor: { address: "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd", chain: "hedera", live: true },
   saucerSwapV2Router: "0.0.1414040",
-  hcsTopicId: null,
-  ensName: "onchainai.eth",
+  hcsTopicId: "0.0.11760170",
+  ensName: "klarityy.eth",
 };
 
 // BNN score zones (model manifest cutoffs). score<=lower Allow(safe); score>=upper Risk(risky); else Defer.
@@ -116,17 +116,15 @@ export const BNN_RUNTIME_HASH = "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383
 
 // Demo registry — drives the hub + per-demo pages.
 export const DEMOS = [
-  { slug: "chatbot", tag: "F", kicker: "On-chain transformer", title: "ByteChat", chain: "Hedera", status: "live",
+  { slug: "chatbot", tag: "F", kicker: "On-chain transformer", title: "Davinci AI", chain: "Hedera", status: "live",
     blurb: "An INT8 transformer that generates text entirely in a Solidity contract — one token per eth_call." },
   { slug: "classifier", tag: "A", kicker: "Determinism proof", title: "BNN risk classifier", chain: "Hedera", status: "live",
     blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
-  { slug: "gate", tag: "B", kicker: "beforeSwap hook", title: "Uniswap v4 gate", chain: "Sepolia", status: "live",
-    blurb: "The classifier allows a swap or atomically reverts it — opt-in LP toxic-flow protection." },
-  { slug: "agent", tag: "C", kicker: "SaucerSwap", title: "Risk-gated agent", chain: "Hedera", status: "soon",
-    blurb: "A bounded agent executes a protective SaucerSwap trade only when the verdict allows." },
-  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Sepolia", status: "live",
+  { slug: "gate", tag: "B", kicker: "BNN-gated swap", title: "Guarded swap", chain: "Sepolia · Hedera", status: "live",
+    blurb: "The same BNN model gates swaps on two chains — Uniswap v4 on Sepolia (live) and SaucerSwap on Hedera (simulated)." },
+  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Mainnet", status: "live",
     blurb: "ENS resolves the live model + contract records at runtime — nothing hardcoded." },
-  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "soon",
+  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "live",
     blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
 ];
 

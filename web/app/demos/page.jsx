@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 export const metadata = {
   title: "Try — onchAIn",
   description:
-    "Six surfaces of onchAIn — live experiences calling real contracts and animated previews of upcoming deployments.",
+    "Five surfaces of onchAIn — live experiences calling real contracts on-chain.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -156,59 +156,6 @@ function MotifGate() {
   );
 }
 
-/** Agent (C) — robot head with action pulse */
-function MotifAgent() {
-  return (
-    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="dm-kraftG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ECDEBB" />
-          <stop offset="100%" stopColor="#D4BF94" />
-        </linearGradient>
-      </defs>
-      {/* bg panel */}
-      <rect x="8" y="6" width="104" height="68" rx="12"
-        fill="url(#dm-kraftG)" stroke="var(--il-stroke)"
-        strokeWidth="1.4" strokeOpacity=".5" />
-      {/* antenna */}
-      <line x1="60" y1="8" x2="60" y2="20"
-        stroke="var(--il-stroke)" strokeWidth="1.4" strokeOpacity=".4" strokeLinecap="round" />
-      <circle cx="60" cy="8" r="3" fill="var(--accent)" opacity=".6">
-        <animate attributeName="opacity" values=".6;1;.6" dur="1.5s" repeatCount="indefinite" />
-      </circle>
-      {/* head */}
-      <rect x="38" y="20" width="44" height="34" rx="10"
-        fill="var(--il-paper)" stroke="var(--il-stroke)"
-        strokeWidth="1.5" strokeOpacity=".55" />
-      {/* eyes */}
-      <circle cx="50" cy="34" r="4" fill="var(--blue)" opacity=".7" />
-      <circle cx="70" cy="34" r="4" fill="var(--blue)" opacity=".7" />
-      <circle cx="51" cy="33" r="1.5" fill="#fff" opacity=".5" />
-      <circle cx="71" cy="33" r="1.5" fill="#fff" opacity=".5" />
-      {/* mouth / speaker grille */}
-      <line x1="52" y1="44" x2="68" y2="44"
-        stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".25" strokeLinecap="round" />
-      <line x1="54" y1="47" x2="66" y2="47"
-        stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".15" strokeLinecap="round" />
-      {/* action pulse rings */}
-      <circle cx="98" cy="30" r="4" fill="none" stroke="var(--accent)" strokeWidth="1" opacity=".5">
-        <animate attributeName="r" values="4;12" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".5;0" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="98" cy="30" r="4" fill="none" stroke="var(--accent)" strokeWidth="1" opacity=".5">
-        <animate attributeName="r" values="4;12" dur="2s" begin="1s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".5;0" dur="2s" begin="1s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="98" cy="30" r="3" fill="var(--accent)" opacity=".4" />
-      {/* trade arrow */}
-      <line x1="30" y1="62" x2="90" y2="62"
-        stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".2" strokeLinecap="round" />
-      <polyline points="84,58 90,62 84,66"
-        fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /** Discovery (D) — ENS-style address resolution chain */
 function MotifDiscovery() {
   return (
@@ -341,7 +288,6 @@ const MOTIFS = {
   chatbot: MotifChatbot,
   classifier: MotifClassifier,
   gate: MotifGate,
-  agent: MotifAgent,
   discovery: MotifDiscovery,
   ledger: MotifLedger,
 };
@@ -426,8 +372,7 @@ export default function DemosHub() {
               <span className="io-eyebrow">Try it live</span>
               <h1>See it run <em>on-chain</em>.</h1>
               <p className={`io-lead ${styles.lead}`}>
-                Six surfaces of onchAIn — the live ones call real contracts;
-                the rest are previews of upcoming deployments.
+                Five surfaces of onchAIn — each one calls real contracts on-chain.
               </p>
             </div>
 

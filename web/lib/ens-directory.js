@@ -1,4 +1,4 @@
-// ENS model directory — live on-chain resolution via Sepolia Universal Resolver.
+// ENS model directory — live on-chain resolution via Ethereum mainnet Universal Resolver.
 // No hardcoded names, ABIs, or addresses from the manifest — everything is
 // resolved at runtime from the ENS records published on-chain.
 // Chain infrastructure config (RPC URLs, explorer links) is the only static input.
@@ -14,9 +14,9 @@ import { namehash, packetToBytes, normalize } from "viem/ens";
 import { bytesToHex } from "viem";
 import { RPC, CHAIN_ID } from "@/lib/config";
 
-const SEPOLIA_RPC = RPC.sepolia;
+const ENS_RPC = "https://ethereum-rpc.publicnode.com";
 
-const SEPOLIA_UR = "0xeeeeeeee14d718c2b47d9923deab1335e144eeee";
+const MAINNET_UR = "0xce01f8eee7E479C928F8919abD53E553a36CeF67";
 
 const UR_ABI = parseAbi([
   "function resolve(bytes name, bytes data) view returns (bytes result, address resolver)",
@@ -71,7 +71,7 @@ export async function readRecord(name, kind, key, signal) {
     args: [dnsName, innerCalldata],
   });
 
-  const rawResult = await rpcCall(SEPOLIA_RPC, SEPOLIA_UR, outerCalldata, signal);
+  const rawResult = await rpcCall(ENS_RPC, MAINNET_UR, outerCalldata, signal);
   const [resultBytes, resolver] = decodeFunctionResult({
     abi: UR_ABI,
     functionName: "resolve",
@@ -275,5 +275,5 @@ export async function fetchSchema(uri, signal) {
   return { json: JSON.parse(text), hash: expectedHash, uri };
 }
 
-export const ROOT_DEFAULT = "onchainai.eth";
-export const EAC_EXECUTED = false;
+export const ROOT_DEFAULT = "klarityy.eth";
+export const EAC_EXECUTED = true;

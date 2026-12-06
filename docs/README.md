@@ -29,7 +29,7 @@ Finite test conformance (identical margin/score across Python, local Solidity, S
 The fresh ENS review PASS (`07-ens-revision-review.md`) covers the material model-directory revision. Prior docs contain historical/stale review statuses that predate this revision.
 
 Key ENS design points:
-- `onchainai.eth` is user-owned root (current testnet authorization standing: assistant can choose bounded testnet actions using configured keys; no mainnet; submission remains user)
+- `klarityy.eth` is user-owned root (current testnet authorization standing: assistant can choose bounded testnet actions using configured keys; no mainnet; submission remains user)
 - Root is a live model directory index, not a decorative name badge
 - EAC (Enhanced Access Control) uses dedicated PermissionedResolver per model; scope limitation: grants are resolver-wide (selector+key/coinType), **not per-name** within a shared instance
 - ENS children enumeration requires an explicit root index (`agent-context` JSON), not generic walking of the subtree -- ENS provides no standardized fleet enumeration primitive

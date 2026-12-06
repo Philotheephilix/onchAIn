@@ -18,7 +18,7 @@
       "index": 0,
       "label": "ens:eac:0",
       "phase": "fund",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x44564E7BF95F058184DFb6C44B52275B74DE04D1",
       "data": "0x",
@@ -32,7 +32,7 @@
       "index": 1,
       "label": "ens:eac:1",
       "phase": "grant",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "data": "0xccd3eaff000000000000000000000000000000000000000000000000000000000000004000000000000000000000000044564e7bf95f058184dfb6c44b52275b74de04d10000000000000000000000000000000000000000000000000000000000000104c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018087269736b2d626e6e096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -46,7 +46,7 @@
       "index": 2,
       "label": "ens:eac:2",
       "phase": "positive-write",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x44564E7BF95F058184DFb6C44B52275B74DE04D1",
       "to": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "data": "0xac9650d80000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000124c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018087269736b2d626e6e096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116561632d6c6976652d7269736b2d626e6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -60,7 +60,7 @@
       "index": 3,
       "label": "ens:eac:3",
       "phase": "canonical-restore",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "data": "0xac9650d80000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000124c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018087269736b2d626e6e096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -74,7 +74,7 @@
       "index": 4,
       "label": "ens:eac:4",
       "phase": "revoke",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "data": "0xdfa70d8bba1b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec000000000000000000000000000000000000000000000000000000000000001000000000000000000000000044564e7bf95f058184dfb6c44b52275b74de04d1",
@@ -88,7 +88,7 @@
       "index": 5,
       "label": "ens:eac:5",
       "phase": "regrant",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "data": "0xccd3eaff000000000000000000000000000000000000000000000000000000000000004000000000000000000000000044564e7bf95f058184dfb6c44b52275b74de04d10000000000000000000000000000000000000000000000000000000000000104c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018087269736b2d626e6e096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -102,7 +102,7 @@
       "index": 6,
       "label": "ens:eac:6",
       "phase": "fund",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834",
       "data": "0x",
@@ -116,7 +116,7 @@
       "index": 7,
       "label": "ens:eac:7",
       "phase": "grant",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "data": "0xccd3eaff00000000000000000000000000000000000000000000000000000000000000400000000000000000000000008ed99252ba1ee93c2dcfb5da9bfa1c57b3c288340000000000000000000000000000000000000000000000000000000000000104c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018086279746563686174096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -130,7 +130,7 @@
       "index": 8,
       "label": "ens:eac:8",
       "phase": "positive-write",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x8ed99252ba1ee93C2DcfB5dA9bFA1C57B3C28834",
       "to": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "data": "0xac9650d80000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000124c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018086279746563686174096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116561632d6c6976652d627974656368617400000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -144,7 +144,7 @@
       "index": 9,
       "label": "ens:eac:9",
       "phase": "canonical-restore",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "data": "0xac9650d80000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000124c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018086279746563686174096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002323000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -158,7 +158,7 @@
       "index": 10,
       "label": "ens:eac:10",
       "phase": "revoke",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "data": "0xdfa70d8bba1b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec00000000000000000000000000000000000000000000000000000000000000100000000000000000000000008ed99252ba1ee93c2dcfb5da9bfa1c57b3c28834",
@@ -172,7 +172,7 @@
       "index": 11,
       "label": "ens:eac:11",
       "phase": "regrant",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "from": "0x9236c57BaeB306d5F4BB9E6E2A5f15B74C1aF305",
       "to": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "data": "0xccd3eaff00000000000000000000000000000000000000000000000000000000000000400000000000000000000000008ed99252ba1ee93c2dcfb5da9bfa1c57b3c288340000000000000000000000000000000000000000000000000000000000000104c7279f88000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000018086279746563686174096f6e636861696e616903657468000000000000000000000000000000000000000000000000000000000000000000000000000000000776657273696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -214,7 +214,7 @@
       },
       "index": 0,
       "phase": "fund",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "21000",
       "gasUsed": "21000",
       "gasLimit": "21000",
@@ -239,7 +239,7 @@
       },
       "index": 1,
       "phase": "grant",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "89334",
       "gasUsed": "87668",
       "gasLimit": "117201",
@@ -264,7 +264,7 @@
       },
       "index": 2,
       "phase": "positive-write",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "56553",
       "gasUsed": "55729",
       "gasLimit": "77864",
@@ -289,7 +289,7 @@
       },
       "index": 3,
       "phase": "canonical-restore",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "56361",
       "gasUsed": "55537",
       "gasLimit": "77634",
@@ -314,7 +314,7 @@
       },
       "index": 4,
       "phase": "revoke",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "48568",
       "gasUsed": "38524",
       "gasLimit": "68282",
@@ -339,7 +339,7 @@
       },
       "index": 5,
       "phase": "regrant",
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "estimateGas": "89334",
       "gasUsed": "87668",
       "gasLimit": "117201",
@@ -364,7 +364,7 @@
       },
       "index": 6,
       "phase": "fund",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "21000",
       "gasUsed": "21000",
       "gasLimit": "21000",
@@ -389,7 +389,7 @@
       },
       "index": 7,
       "phase": "grant",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "89334",
       "gasUsed": "87668",
       "gasLimit": "117201",
@@ -414,7 +414,7 @@
       },
       "index": 8,
       "phase": "positive-write",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "56553",
       "gasUsed": "55729",
       "gasLimit": "77864",
@@ -439,7 +439,7 @@
       },
       "index": 9,
       "phase": "canonical-restore",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "56373",
       "gasUsed": "55549",
       "gasLimit": "77648",
@@ -464,7 +464,7 @@
       },
       "index": 10,
       "phase": "revoke",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "48568",
       "gasUsed": "38524",
       "gasLimit": "68282",
@@ -489,7 +489,7 @@
       },
       "index": 11,
       "phase": "regrant",
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "estimateGas": "89334",
       "gasUsed": "87668",
       "gasLimit": "117201",
@@ -501,7 +501,7 @@
   ],
   "checks": [
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-root-resolver",
       "protectedKey": null,
       "afterOperation": 1,
@@ -526,7 +526,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-root-resolver",
       "protectedKey": null,
       "afterOperation": 1,
@@ -551,7 +551,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-sibling-resolver",
       "protectedKey": null,
       "afterOperation": 1,
@@ -576,7 +576,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-sibling-resolver",
       "protectedKey": null,
       "afterOperation": 1,
@@ -601,7 +601,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "model-hash",
       "afterOperation": 1,
@@ -626,7 +626,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "model-hash",
       "afterOperation": 1,
@@ -651,7 +651,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "schema",
       "afterOperation": 1,
@@ -676,7 +676,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "schema",
       "afterOperation": 1,
@@ -701,7 +701,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "input-schema",
       "afterOperation": 1,
@@ -726,7 +726,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "input-schema",
       "afterOperation": 1,
@@ -751,7 +751,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "output-schema",
       "afterOperation": 1,
@@ -776,7 +776,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "output-schema",
       "afterOperation": 1,
@@ -801,7 +801,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "class",
       "afterOperation": 1,
@@ -826,7 +826,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "class",
       "afterOperation": 1,
@@ -851,7 +851,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "payment-preference",
       "afterOperation": 1,
@@ -876,7 +876,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "payment-preference",
       "afterOperation": 1,
@@ -901,7 +901,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "model-hash",
       "afterOperation": 1,
@@ -922,7 +922,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "model-hash",
       "afterOperation": 1,
@@ -943,7 +943,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "schema",
       "afterOperation": 1,
@@ -964,7 +964,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "schema",
       "afterOperation": 1,
@@ -985,7 +985,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "input-schema",
       "afterOperation": 1,
@@ -1006,7 +1006,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "input-schema",
       "afterOperation": 1,
@@ -1027,7 +1027,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "output-schema",
       "afterOperation": 1,
@@ -1048,7 +1048,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "output-schema",
       "afterOperation": 1,
@@ -1069,7 +1069,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "class",
       "afterOperation": 1,
@@ -1090,7 +1090,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "class",
       "afterOperation": 1,
@@ -1111,7 +1111,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "payment-preference",
       "afterOperation": 1,
@@ -1132,7 +1132,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "payment-preference",
       "afterOperation": 1,
@@ -1153,7 +1153,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-post-revoke",
       "protectedKey": null,
       "afterOperation": 4,
@@ -1178,7 +1178,7 @@
       }
     },
     {
-      "model": "risk-bnn.onchainai.eth",
+      "model": "risk-bnn.klarityy.eth",
       "phase": "deny-post-revoke",
       "protectedKey": null,
       "afterOperation": 4,
@@ -1203,7 +1203,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-root-resolver",
       "protectedKey": null,
       "afterOperation": 7,
@@ -1228,7 +1228,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-root-resolver",
       "protectedKey": null,
       "afterOperation": 7,
@@ -1253,7 +1253,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-sibling-resolver",
       "protectedKey": null,
       "afterOperation": 7,
@@ -1278,7 +1278,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-sibling-resolver",
       "protectedKey": null,
       "afterOperation": 7,
@@ -1303,7 +1303,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "model-hash",
       "afterOperation": 7,
@@ -1328,7 +1328,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "model-hash",
       "afterOperation": 7,
@@ -1353,7 +1353,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "schema",
       "afterOperation": 7,
@@ -1378,7 +1378,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "schema",
       "afterOperation": 7,
@@ -1403,7 +1403,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "input-schema",
       "afterOperation": 7,
@@ -1428,7 +1428,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "input-schema",
       "afterOperation": 7,
@@ -1453,7 +1453,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "output-schema",
       "afterOperation": 7,
@@ -1478,7 +1478,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "output-schema",
       "afterOperation": 7,
@@ -1503,7 +1503,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "class",
       "afterOperation": 7,
@@ -1528,7 +1528,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "class",
       "afterOperation": 7,
@@ -1553,7 +1553,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "payment-preference",
       "afterOperation": 7,
@@ -1578,7 +1578,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-key",
       "protectedKey": "payment-preference",
       "afterOperation": 7,
@@ -1603,7 +1603,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "model-hash",
       "afterOperation": 7,
@@ -1624,7 +1624,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "model-hash",
       "afterOperation": 7,
@@ -1645,7 +1645,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "schema",
       "afterOperation": 7,
@@ -1666,7 +1666,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "schema",
       "afterOperation": 7,
@@ -1687,7 +1687,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "input-schema",
       "afterOperation": 7,
@@ -1708,7 +1708,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "input-schema",
       "afterOperation": 7,
@@ -1729,7 +1729,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "output-schema",
       "afterOperation": 7,
@@ -1750,7 +1750,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "output-schema",
       "afterOperation": 7,
@@ -1771,7 +1771,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "class",
       "afterOperation": 7,
@@ -1792,7 +1792,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "class",
       "afterOperation": 7,
@@ -1813,7 +1813,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "payment-preference",
       "afterOperation": 7,
@@ -1834,7 +1834,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-protected-hasRoles",
       "protectedKey": "payment-preference",
       "afterOperation": 7,
@@ -1855,7 +1855,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-post-revoke",
       "protectedKey": null,
       "afterOperation": 10,
@@ -1880,7 +1880,7 @@
       }
     },
     {
-      "model": "bytechat.onchainai.eth",
+      "model": "davinci.klarityy.eth",
       "phase": "deny-post-revoke",
       "protectedKey": null,
       "afterOperation": 10,
@@ -1907,13 +1907,13 @@
   ],
   "finalStates": [
     {
-      "name": "risk-bnn.onchainai.eth",
+      "name": "risk-bnn.klarityy.eth",
       "resolver": "0x5290Fc6cb495BC03a91FC2E5B4A1bF18362D9080",
       "version": "1",
       "versionRole": true
     },
     {
-      "name": "bytechat.onchainai.eth",
+      "name": "davinci.klarityy.eth",
       "resolver": "0x8f6De5735C32458D8560BCceC249f0F42dC357ab",
       "version": "20",
       "versionRole": true

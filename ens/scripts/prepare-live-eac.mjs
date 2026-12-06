@@ -97,8 +97,8 @@ export function readTopology(manifest) {
     throw Error('Manifest must have at least 2 children with dedicated resolvers');
   }
 
-  const bnn = children.find(c => c.name === 'risk-bnn.onchainai.eth');
-  const bytechat = children.find(c => c.name === 'bytechat.onchainai.eth');
+  const bnn = children.find(c => c.name === 'risk-bnn.onchainai.eth') || children.find(c => c.name === 'risk-bnn.klarityy.eth');
+  const bytechat = children.find(c => c.name === 'bytechat.onchainai.eth') || children.find(c => c.name === 'davinci.klarityy.eth');
   if (!bnn || !bytechat) throw Error('Missing risk-bnn or bytechat child in manifest');
 
   const bnnResolver = getAddress(bnn.resolver);
@@ -109,7 +109,7 @@ export function readTopology(manifest) {
   if (bnnResolver === rootResolver) throw Error('BNN resolver must not be root resolver');
   if (bytechatResolver === rootResolver) throw Error('Bytechat resolver must not be root resolver');
 
-  return { rootResolver, rootOwner, bnnResolver, bytechatResolver };
+  return { rootResolver, rootOwner, bnnResolver, bytechatResolver, bnnName: bnn.name, bytechatName: bytechat.name };
 }
 
 /**
@@ -164,7 +164,7 @@ export function buildLiveEacPlan(manifest, bnnAgent, bytechatAgent) {
   if (bnnAddr === bytechatAddr) throw Error('Agent addresses must be distinct');
 
   // Read actual topology from deployment manifest
-  const { rootResolver, rootOwner, bnnResolver, bytechatResolver } = readTopology(manifest);
+  const { rootResolver, rootOwner, bnnResolver, bytechatResolver, bnnName, bytechatName } = readTopology(manifest);
 
   const versionResource = textResource(ALLOWED_KEY);
   const protectedResources = PROTECTED_KEYS.map(k => ({
@@ -173,8 +173,8 @@ export function buildLiveEacPlan(manifest, bnnAgent, bytechatAgent) {
   }));
 
   const models = [
-    { name: 'risk-bnn.onchainai.eth', agent: bnnAddr, resolver: bnnResolver },
-    { name: 'bytechat.onchainai.eth', agent: bytechatAddr, resolver: bytechatResolver },
+    { name: bnnName, agent: bnnAddr, resolver: bnnResolver },
+    { name: bytechatName, agent: bytechatAddr, resolver: bytechatResolver },
   ];
 
   const steps = [];

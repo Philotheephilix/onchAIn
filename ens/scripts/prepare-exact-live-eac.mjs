@@ -39,8 +39,9 @@ export function modelKeys(dir){
 }
 export function canonicalChildren(manifest){
   readTopology(manifest);
-  const names=['risk-bnn.onchainai.eth','bytechat.onchainai.eth'];
-  if(manifest.children.length!==2||names.some(name=>manifest.children.filter(m=>m.name===name).length!==1))throw Error('Canonical model children required');
+  const namesets=[['risk-bnn.onchainai.eth','bytechat.onchainai.eth'],['risk-bnn.klarityy.eth','davinci.klarityy.eth']];
+  const names=namesets.find(ns=>ns.every(name=>manifest.children.some(m=>m.name===name)));
+  if(!names||manifest.children.length!==2)throw Error('Canonical model children required');
   return names.map(name=>manifest.children.find(m=>m.name===name));
 }
 export async function requireOwnerRoles(provider,children,owner,blockTag){

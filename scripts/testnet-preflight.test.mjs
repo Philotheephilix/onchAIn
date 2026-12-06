@@ -68,8 +68,8 @@ describe('DNS name encoding', () => {
     return Buffer.concat(parts);
   }
 
-  it('encodes onchainai.eth correctly', () => {
-    const encoded = dnsEncodeName('onchainai.eth');
+  it('encodes klarityy.eth correctly', () => {
+    const encoded = dnsEncodeName('klarityy.eth');
     const hex = encoded.toString('hex');
     assert.equal(hex, '096f6e636861696e616903657468' + '00');
   });
@@ -80,7 +80,7 @@ describe('DNS name encoding', () => {
   });
 
   it('encodes multi-level name', () => {
-    const encoded = dnsEncodeName('sub.onchainai.eth');
+    const encoded = dnsEncodeName('sub.klarityy.eth');
     const hex = encoded.toString('hex');
     assert.ok(hex.startsWith('03737562'));
     assert.ok(hex.endsWith('00'));

@@ -6,13 +6,14 @@ import { CONTRACTS, EXPLORER } from "@/lib/config";
 import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import AddressRef from "@/components/demo/AddressRef";
+import EnsModelCard from "@/components/demo/EnsModelCard";
 import Parallax from "@/components/Parallax";
 import s from "./page.module.css";
 
 const CONTRACT = CONTRACTS.byteChat.address;
 const EXPLORER_URL = EXPLORER.hedera + "/contract/" + CONTRACT;
 
-const PRESETS = ["Hello", "Bitcoin", "DeFi", "Hedera", "staking"];
+const PRESETS = ["hello", "what is eip20?", "what is eip721?", "what is eip1559?", "what is eip4844?", "what is eip7702?"];
 
 const REASON_LABELS = {
   eos: "end-of-sequence",
@@ -155,7 +156,7 @@ function EvidencePanel({ streaming, evidence, step, elapsed }) {
             <span className={s.evidenceLabel}>Contract</span>
             <span className={s.evidenceVal}>
               <AddressRef
-                label="ByteChat on HashScan"
+                label="Davinci AI on HashScan"
                 address={CONTRACTS.byteChat.address}
                 href={`${EXPLORER.hedera}/contract/${CONTRACTS.byteChat.address}`}
               />
@@ -430,11 +431,11 @@ export default function ChatbotDemo() {
               chain="Hedera testnet"
             />
           </div>
-          <h2>ByteChat runs <em>on-chain</em>.</h2>
+          <h2>Davinci AI runs <em>on-chain</em>.</h2>
           <p className={`${s.lead} io-lead`}>
-            A tiny INT8 transformer (~61K params) that runs entirely inside a Solidity contract.
-            Each token is one read-only <code>eth_call</code> — no server. Replies are short and
-            often garbled; the point is on-chain inference.{" "}
+            A tiny INT8 transformer that runs entirely inside a Solidity contract.
+            Each token is one read-only <code>eth_call</code> — no server. Trained on EIP
+            standards and crypto topics.{" "}
             <a href={EXPLORER_URL} target="_blank" rel="noopener noreferrer">
               View contract on HashScan
             </a>
@@ -580,6 +581,12 @@ export default function ChatbotDemo() {
             elapsed={elapsed}
           />
         </div>
+
+        {/* ENS model record — resolved live from klarityy.eth */}
+        <EnsModelCard
+          modelSubname="davinci.klarityy.eth"
+          style={{ marginTop: "24px" }}
+        />
 
       </div>
     </Parallax>

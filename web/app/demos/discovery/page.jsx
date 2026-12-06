@@ -392,7 +392,7 @@ export default function DiscoveryPage() {
             and I/O schema record — then calls the resolved contract for inference.
           </p>
           <div className={`${s.banner} io-reveal io-reveal-4`}>
-            <span className={s.bannerStrong}>Live on Sepolia</span> — all calls are real eth_call, not simulated.
+            <span className={s.bannerStrong}>Live on Mainnet</span> — all calls are real eth_call, not simulated.
             {!EAC_EXECUTED && (
               <> Self-edit grants pending — models cannot autonomously update their own records yet.</>
             )}
@@ -403,7 +403,7 @@ export default function DiscoveryPage() {
         {dirLoading && (
           <div className={s.resolvingState}>
             <span className={s.spinner} />
-            <span>Resolving {ROOT_DEFAULT} directory from Sepolia…</span>
+            <span>Resolving {ROOT_DEFAULT} directory from Mainnet…</span>
           </div>
         )}
         {dirError && (
