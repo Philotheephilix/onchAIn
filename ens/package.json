@@ -1,0 +1,1 @@
+{"name":"onchain-ens-directory","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","typecheck":"tsc --allowJs --checkJs false --noEmit --module nodenext --moduleResolution nodenext src/*.mjs scripts/*.mjs","preflight":"node scripts/preflight.mjs"},"dependencies":{"viem":"2.58.10"},"devDependencies":{"@foundry-rs/anvil":"1.7.1","typescript":"7.0.2"}}
