@@ -81,6 +81,96 @@ Every address links to its block explorer. Every transaction hash is clickable. 
 
 ---
 
+## How an On-Chain Model Stops a Risky Swap
+
+This is the step-by-step of what happens inside the EVM when a swap hits the guarded pool. No server is involved at any point — the model runs in the same transaction as the swap.
+
+```
+ STEP 1 — User submits swap
+ ┌──────────────────────────────────────────────────────────────────┐
+ │  User wallet calls GuardedSwapRouter.swapExactInput(contextId)  │
+ │  Router verifies: msg.sender == context.actor (your wallet)     │
+ │  Router pulls amountIn of token0 FROM the user's wallet         │
+ │  Router calls PoolManager.swap(...)                             │
+ └──────────────────────────────────────┬─────────────────────────-┘
+                                        │
+ STEP 2 — PoolManager triggers the hook │
+ ┌──────────────────────────────────────▼──────────────────────────┐
+ │  PoolManager sees hook flags → calls RiskGuardHook._beforeSwap  │
+ │  This runs INSIDE the swap transaction, not before or after it  │
+ └──────────────────────────────────────┬──────────────────────────┘
+                                        │
+ STEP 3 — The hook runs the neural net  │
+ ┌──────────────────────────────────────▼──────────────────────────┐
+ │  Hook reads the swap context from ContextRegistry               │
+ │  Hook checks PolicyState: is a valid cross-chain policy active? │
+ │    → If version == 0 (no LayerZero delivery yet) → REVERT       │
+ │  Hook calls BNN.evaluate(context.words)                         │
+ │    → BNN runs XNOR + popcount on the 3×uint64 input words      │
+ │    → Returns (int32 margin, uint16 score)                       │
+ │  Hook compares: score ≤ policy.allowCutoff?                     │
+ └───────────────┬─────────────────────────┬───────────────────────┘
+                 │                         │
+        score ≤ cutoff               score > cutoff
+           (safe)                      (risky)
+                 │                         │
+ ┌───────────────▼───────┐  ┌──────────────▼───────────────────────┐
+ │  ✅ Hook returns       │  │  ❌ Hook reverts with RiskDenied()   │
+ │  Swap executes         │  │  THE ENTIRE TRANSACTION ROLLS BACK  │
+ │  User receives tokens  │  │  No tokens move. No state changes.  │
+ │  Context marked used   │  │  User's funds stay in their wallet. │
+ └────────────────────────┘  └─────────────────────────────────────┘
+```
+
+**The key insight:** because the model runs inside `beforeSwap`, a risky swap doesn't just get flagged — it **never happens**. The EVM's atomic transaction model means a revert in the hook rolls back the entire swap. The user's tokens never leave their wallet. The pool's state never changes. It's as if the swap was never attempted.
+
+This is fundamentally different from off-chain risk monitoring, which can only detect bad trades after they've already executed and try to mitigate damage. On-chain inference means **prevention, not reaction**.
+
+---
+
+## Use Cases
+
+### What This BNN Does Today (Proof of Concept)
+
+The deployed BNN classifies transaction risk using 11 on-chain observable features (account age, transaction amount, historical patterns, recipient age, etc.) encoded into 192 bipolar bits. It's a proof of concept — a small, gas-efficient model that demonstrates the full pipeline works end-to-end on real testnets.
+
+### What On-Chain ML Enables
+
+The BNN running inside a Uniswap v4 hook is a proof of concept that opens a design space that doesn't exist today:
+
+**LP Protection & Toxic Flow Detection**
+Liquidity providers lose billions annually to toxic order flow — arbitrageurs and MEV bots that extract value from pools. An on-chain model in a `beforeSwap` hook can score incoming swaps in real time and block the ones that match toxic patterns. No oracle latency. No off-chain dependency. The protection runs at the speed of the EVM.
+
+**Anti-Money Laundering at the Protocol Layer**
+Today, compliance happens at the application layer (frontend blocks) or through centralized services (Chainalysis, TRM). An on-chain model moves risk assessment into the protocol itself. A swap that scores as suspicious gets reverted at the smart contract level — no frontend can bypass it, no API can be circumvented. The compliance logic is auditable, deterministic, and immutable.
+
+**Cross-Chain Risk Policy**
+A model deployed identically on multiple chains (proven by matching bytecode hashes) with policy synced via LayerZero creates a unified risk layer. Block an address on Hedera → the policy propagates to Sepolia → the hook enforces it. One risk brain, multiple enforcement points, no central server.
+
+**Dynamic Pool Parameterization**
+Beyond binary allow/reject, an on-chain model could output continuous values that tune pool parameters — adjusting fees, tick ranges, or concentration based on real-time market conditions. The hook becomes an adaptive controller, not just a gate.
+
+**Autonomous Agent Risk Guardrails**
+As autonomous agents get wallets and start executing DeFi strategies, on-chain guardrails become critical. An agent can have hard limits enforced at the contract level — spend limits, risk thresholds, human-approval requirements for large moves — that the agent literally cannot override because they're in the EVM, not in the agent's code.
+
+**Credit Scoring & Under-Collateralized Lending**
+An on-chain model that scores wallet behavior could enable risk-adjusted collateral requirements. High-score wallets get better rates or lower collateral requirements, enforced at the lending protocol level. The model's weights are on-chain and auditable — borrowers can verify exactly how they're being scored.
+
+**Insurance Pricing**
+DeFi insurance protocols could use on-chain models to price risk in real time. The same BNN architecture could score protocol risk, adjust premiums dynamically, and trigger payouts — all without an oracle or off-chain computation.
+
+### Why On-Chain Matters
+
+The key property isn't that the model is "decentralized" — it's that it's **verifiable, deterministic, and atomic**.
+
+- **Verifiable:** Anyone can read the weights from the data contract, replay the inference, and confirm the result. No black box.
+- **Deterministic:** Pure integer math (XNOR + popcount) means the same input always produces the same output on any EVM chain. No floating-point nondeterminism.
+- **Atomic:** The model runs inside the transaction it's guarding. A revert in the model rolls back the entire operation. No gap between "assess" and "enforce."
+
+These properties don't exist in any off-chain ML system. This BNN is a proof of concept, but the architecture — compile a model to integer-only Solidity, deploy the weights as a data contract, call it from a hook — scales to any model that can be expressed in fixed-point or binary arithmetic.
+
+---
+
 ## How It Works
 
 ### The On-Chain BNN
