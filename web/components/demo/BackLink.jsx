@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /** Standard demo back link — consistent across every demo page. */
-export default function BackLink({ href = "/demos", label = "Demos" }) {
+export default function BackLink({ href = "/demos", label = "Try" }) {
   return (
     <Link href={href} className="io-back">
       <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">

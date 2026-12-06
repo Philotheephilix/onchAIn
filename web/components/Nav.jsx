@@ -9,13 +9,21 @@ const LINKS = [
   { label: "Overview", href: "/#top" },
   { label: "How it works", href: "/#how" },
   { label: "Surfaces", href: "/#start" },
-  { label: "Demos", href: "/demos" },
+  { label: "Try", href: "/demos" },
   { label: "Audit", href: "/#more" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -31,7 +39,7 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className={styles.wrap}>
+    <header className={`${styles.wrap} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar}>
         <a className={styles.logo} href="/" aria-label="onchAIn — home">
           <Pinwheel size={24} />

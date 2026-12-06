@@ -3,7 +3,13 @@
   top: 0;
   z-index: 100;
   padding: 14px 0;
-  /* subtle paper tint so sticky bar separates from content on scroll */
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background .3s var(--ease);
+}
+
+.wrap.scrolled {
   background: rgba(247, 246, 243, .82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -183,5 +189,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wrap { transition: none; }
   .link, .signin, .logo, .burger, .burgerLine, .burgerLine::before, .burgerLine::after, .sheet, .sheetInner a { transition: none; }
 }

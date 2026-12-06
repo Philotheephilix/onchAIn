@@ -6,9 +6,9 @@ import { DEMOS } from "@/lib/config";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Demos — onchAIn",
+  title: "Try — onchAIn",
   description:
-    "Six surfaces of onchAIn — live demos calling real contracts and animated previews of upcoming deployments.",
+    "Six surfaces of onchAIn — live experiences calling real contracts and animated previews of upcoming deployments.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -423,7 +423,7 @@ export default function DemosHub() {
 
             {/* header */}
             <div className={`${styles.header} io-reveal`}>
-              <span className="io-eyebrow">Live demos</span>
+              <span className="io-eyebrow">Try it live</span>
               <h1>See it run <em>on-chain</em>.</h1>
               <p className={`io-lead ${styles.lead}`}>
                 Six surfaces of onchAIn — the live ones call real contracts;
