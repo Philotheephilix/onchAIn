@@ -40,10 +40,30 @@ const REVERT_ERRORS = {
   "0x6fdfe141": "Hook called by unauthorized router (config bug).",
   "0xb53bbacc": "Bad sqrtPriceLimit.",
   "0x80207868": "A swap is already in progress.",
+  "0x90bfb865": "WrappedError — see inner reason.",
+  "0xd964f528": "Partial fill — pool liquidity may be exhausted.",
+  "0x0b54ac26": "Invalid delta — settlement mismatch.",
 };
 
 function decodeRevertReason(errorStr) {
   if (!errorStr) return null;
+  // Uniswap v4 WrappedError(address, bytes4, bytes, bytes) — unwrap and decode the inner selector
+  if (errorStr.includes("0x90bfb865") || errorStr.includes("WrappedError")) {
+    // The inner bytes4 selector is the second ABI-encoded param (offset 36-40 in the data)
+    // Try to find any known inner selector in the full error string
+    for (const [selector, msg] of Object.entries(REVERT_ERRORS)) {
+      if (selector === "0x90bfb865") continue; // skip the wrapper itself
+      // Count occurrences — the inner selector appears in the reason/details portion
+      if (errorStr.indexOf(selector.slice(2)) > errorStr.indexOf("90bfb865") + 8) {
+        return msg;
+      }
+    }
+    // Check by name too
+    if (errorStr.includes("RiskDenied")) return REVERT_ERRORS["0xa5bf61a7"];
+    if (errorStr.includes("InvalidContext")) return REVERT_ERRORS["0x271a26f1"];
+    if (errorStr.includes("InvalidPolicy")) return REVERT_ERRORS["0xd06b96b1"];
+    return "Hook reverted (WrappedError) — the inner reason could not be decoded.";
+  }
   for (const [selector, msg] of Object.entries(REVERT_ERRORS)) {
     if (errorStr.includes(selector)) return msg;
   }
