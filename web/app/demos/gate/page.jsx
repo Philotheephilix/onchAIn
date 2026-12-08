@@ -609,34 +609,42 @@ export default function GateDemoPage() {
 
       setCurrentStep(5);
 
-      // 1. Register risk context first (fast server call, ~1-2s).
-      //    If this fails, the user never sees a MetaMask popup — no wasted gas.
-      addLog("pending", `Registering ${key} context on ContextRegistry...`);
-      const admitResp = await fetch("/api/gate/admit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ actor: address, fixture: key }),
-      });
-      const admitData = await admitResp.json();
-      if (!admitResp.ok) throw new Error(admitData.error || `Admit HTTP ${admitResp.status}`);
-      if (admitData.derived) {
-        addLog("done", `Context derived: amount=${admitData.derived.tx_amount_usd}, age=${admitData.derived.account_age_days}d, last_tx=${admitData.derived.minutes_since_last_tx}m`);
-      }
-      addLog("done", `Context registered — id: ${truncateHash(admitData.contextId)}`);
+      // Run context registration and ERC-20 approval in parallel —
+      // admit is a server API call, approve is a wallet tx, no dependency between them.
+      addLog("pending", `Registering context + approving tokens (parallel)...`);
+
+      const [admitData, approveHash] = await Promise.all([
+        // 1. Register risk context via server API
+        (async () => {
+          const resp = await fetch("/api/gate/admit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ actor: address, fixture: key }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || `Admit HTTP ${resp.status}`);
+          if (data.derived) {
+            addLog("done", `Context derived: amount=${data.derived.tx_amount_usd}, age=${data.derived.account_age_days}d, last_tx=${data.derived.minutes_since_last_tx}m`);
+          }
+          addLog("done", `Context registered — id: ${truncateHash(data.contextId)}`);
+          return data;
+        })(),
+        // 2. ERC-20 approve (wallet tx, fires at the same time)
+        (async () => {
+          const hash = await walletClient.writeContract({
+            account: address,
+            address: TOKEN_A_ADDR,
+            abi: ERC20_ABI,
+            functionName: "approve",
+            args: [routerAddr, 1_000_000_000_000_000_000n],
+          });
+          addLog("done", `Approval tx: ${truncateHash(hash)}`);
+          await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+          return hash;
+        })(),
+      ]);
 
       const contextId = admitData.contextId;
-
-      // 2. ERC-20 approve (wallet tx) — only after admit succeeds.
-      addLog("pending", "Requesting TokenA approval signature...");
-      const approveHash = await walletClient.writeContract({
-        account: address,
-        address: TOKEN_A_ADDR,
-        abi: ERC20_ABI,
-        functionName: "approve",
-        args: [routerAddr, 1_000_000_000_000_000_000n],
-      });
-      addLog("done", `Approval tx: ${truncateHash(approveHash)}`);
-      await publicClient.waitForTransactionReceipt({ hash: approveHash, confirmations: 1 });
 
       addLog("pending", "Simulating swap via eth_call...");
       let simulated = null;
