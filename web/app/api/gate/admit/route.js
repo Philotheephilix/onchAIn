@@ -151,9 +151,6 @@ function deriveWords(actor, amountIn, fixture) {
   };
 }
 
-const RATE_LIMIT_MS = 5 * 60 * 1000; // 5 minutes
-const rateLimits = new Map();
-
 // ContextRegistry ABI — register takes a tuple struct
 const contextRegistryAbi = [
   {
@@ -209,17 +206,6 @@ export async function POST(request) {
     return Response.json(
       { error: `Invalid fixture. Must be one of: ${Object.keys(FIXTURE_WORDS).join(", ")}` },
       { status: 400 }
-    );
-  }
-
-  // Rate limiting
-  const now = Date.now();
-  const lastAdmit = rateLimits.get(actor.toLowerCase());
-  if (lastAdmit && now - lastAdmit < RATE_LIMIT_MS) {
-    const retryIn = Math.ceil((RATE_LIMIT_MS - (now - lastAdmit)) / 1000);
-    return Response.json(
-      { error: `Rate limited. Try again in ${retryIn}s.` },
-      { status: 429 }
     );
   }
 
@@ -285,8 +271,6 @@ export async function POST(request) {
       });
       return { txHash: hash };
     });
-
-    rateLimits.set(actor.toLowerCase(), Date.now());
 
     return Response.json({
       contextId,
