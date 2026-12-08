@@ -46,6 +46,22 @@ export const BNN_FEATURE_FIELDS = [
   "unique_recipients_30d", "recipient_age_days", "prior_pair_count_30d", "minutes_since_last_tx",
 ];
 
+// Per-feature slider bounds — keeps inputs within the range the on-chain BNN handles without reverting.
+// Wider than the fixture values to allow exploration, clamped well within uint16 to avoid overflow.
+export const BNN_FEATURE_BOUNDS = [
+  { min: 1,  max: 4096  },  // account_age_days
+  { min: 1,  max: 65535 },  // tx_amount_usd
+  { min: 1,  max: 1024  },  // historical_avg_usd
+  { min: 1,  max: 50    },  // tx_count_24h
+  { min: 1,  max: 200   },  // tx_count_30d
+  { min: 1,  max: 2048  },  // historical_total_usd_24h
+  { min: 1,  max: 16384 },  // balance_usd_before
+  { min: 1,  max: 50    },  // unique_recipients_30d
+  { min: 1,  max: 4096  },  // recipient_age_days
+  { min: 1,  max: 50    },  // prior_pair_count_30d
+  { min: 1,  max: 4096  },  // minutes_since_last_tx
+];
+
 // Verified live fixtures (tested on Hedera RiskGuardV1). Each carries the real token pair
 // (synthetic address(1..8)) that resolves to an admitted category, so predict() returns valid=true.
 export const BNN_FIXTURES = [

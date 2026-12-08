@@ -1,8 +1,3 @@
-/**
- * Brand mark — onchAIn network glyph.
- * Strokes use currentColor so the mark adapts to light/dark contexts;
- * the core node stays the brand accent.
- */
 export default function Pinwheel({ size = 48, className, title }) {
   const decorative = !title;
   return (
@@ -18,22 +13,13 @@ export default function Pinwheel({ size = 48, className, title }) {
       focusable="false"
     >
       {title ? <title>{title}</title> : null}
-      <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M 35 13.8 L 51 23 L 51 41.5" />
-        <path d="M 48 46.8 L 32 56 L 16 46.8" />
-        <path d="M 13 41.5 L 13 23 L 29 13.8" />
-      </g>
-      <g stroke="currentColor" strokeWidth="2.5">
-        <circle cx="32" cy="12" r="3.5" />
-        <circle cx="51" cy="45" r="3.5" />
-        <circle cx="13" cy="45" r="3.5" />
-      </g>
-      <g stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3 5">
-        <line x1="13" y1="23" x2="22.5" y2="28.5" />
-        <line x1="51" y1="23" x2="41.5" y2="28.5" />
-        <line x1="32" y1="56" x2="32" y2="45" />
-      </g>
-      <circle cx="32" cy="34" r="6" fill="var(--accent)" />
+      <polygon points="32,8 37,10.9 16.2,22.9 11.2,20" fill="#52525B" />
+      <polygon points="11.2,20 16.2,22.9 16.2,46.9 11.2,44" fill="#18181B" />
+      <polygon points="39.9,12.6 44.9,15.4 24.1,27.4 19.1,24.6" fill="#52525B" />
+      <polygon points="19.1,24.6 24.1,27.4 24.1,51.4 19.1,48.6" fill="#18181B" />
+      <polygon points="47.8,17.1 52.8,20 32,32 27,29.1" fill="#FF7048" />
+      <polygon points="27,29.1 32,32 32,56 27,53.1" fill="#C73812" />
+      <polygon points="52.8,20 52.8,44 32,56 32,32" fill="#F04E23" />
     </svg>
   );
 }

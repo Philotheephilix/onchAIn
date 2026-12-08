@@ -1,908 +1,436 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Pinwheel from "@/components/Pinwheel";
 import styles from "./page.module.css";
 
-const TOTAL_SLIDES = 5;
-const SLIDE_TITLES = ["onchAIn", "Why on-chain ML?", "How the BNN works", "Use cases", "Message flow"];
+const SLIDE_TITLES = ["onchAIn", "Put intelligence inside the transaction", "How the BNN works", "Use cases in DeFi", "Execution flow", "Thank you"];
+const TOTAL_SLIDES = SLIDE_TITLES.length;
+const LAYERS = [
+  { title: "Input", total: "192 bits", detail: "176 numeric + 16 one-hot", packing: "Packed into 3 uint64", kind: "input", count: 3 },
+  { title: "Hidden 1", total: "256 neurons", detail: "XNOR + popcount", packing: "4 uint64 · 256 activation bits", kind: "hiddenOne", count: 7 },
+  { title: "Hidden 2", total: "96 neurons", detail: "XNOR + popcount", packing: "2 uint64 · 64 + 32 bits", kind: "hiddenTwo", count: 5 },
+  { title: "Output", total: "1 score", detail: "Integer score 0–1000", packing: "margin → clamped score", kind: "output", count: 1 },
+];
 
-/* ------------------------------------------------------------------ */
-/*  Slide 1 — Intro                                                    */
-/* ------------------------------------------------------------------ */
 function SlideIntro() {
   return (
-    <section className={`${styles.slide} ${styles.slide1}`}>
-      <Pinwheel size={80} className={styles.heroPinwheel} />
-      <h1 className={styles.heroTitle}>
-        onch<em>AI</em>n
-      </h1>
-      <p className={styles.heroTagline}>Run ML models on-chain</p>
-      <span className={styles.heroUrl}>getonchain.tech</span>
+    <section className={`${styles.slide} ${styles.slide1}`} aria-labelledby="intro-title">
+      <div className={styles.heroCopy}>
+        <h1 id="intro-title" className={styles.heroTitle}>onch<em>AI</em>n</h1>
+        <p className={styles.heroTagline}>Run AI models on-chain</p>
+        <a className={styles.heroUrl} href="https://getonchain.tech">getonchain.tech <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18L18 6M6 6H18V18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+      </div>
+      <div className={styles.heroArtwork} aria-hidden="true">
+        <div className={styles.heroOrbit} />
+        <div className={styles.heroMark}><Pinwheel size={460} /></div>
+        <div className={styles.heroBits}>1 0 1 1 0 1<br />0 1 0 1 1 0</div>
+      </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Slide 2 — Why On-Chain ML                                         */
-/* ------------------------------------------------------------------ */
-
-function TimingGapSVG() {
+function TransactionPath({ local }) {
   return (
-    <svg
-      className={styles.whyIcon}
-      viewBox="0 0 280 180"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Blockchain block on the left */}
-      <rect x="10" y="55" width="58" height="58" rx="10" fill="var(--il-lav)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Chain links on the block */}
-      <ellipse cx="25" cy="84" rx="6" ry="9" fill="none" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx="39" cy="84" rx="6" ry="9" fill="none" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="31" y1="84" x2="33" y2="84" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" />
-      {/* Small block hash lines */}
-      <line x1="49" y1="68" x2="60" y2="68" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
-      <line x1="49" y1="74" x2="57" y2="74" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
-      <line x1="49" y1="96" x2="60" y2="96" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
-
-      {/* Arrow from block to server */}
-      <line x1="74" y1="84" x2="102" y2="84" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="97,79 102,84 97,89" fill="none" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-
-      {/* Server box */}
-      <rect x="108" y="45" width="68" height="78" rx="10" fill="var(--il-kraft)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Server rack lines */}
-      <line x1="118" y1="62" x2="166" y2="62" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      <line x1="118" y1="78" x2="166" y2="78" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      <line x1="118" y1="94" x2="166" y2="94" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      {/* Blinking lights */}
-      <circle cx="162" cy="70" r="3" fill="var(--il-salmon)" opacity="0.8" />
-      <circle cx="162" cy="86" r="3" fill="var(--il-mint)" opacity="0.8" />
-
-      {/* Clock face overlaid on server */}
-      <circle cx="142" cy="38" r="18" fill="var(--il-paper)" stroke="var(--il-salmon)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Clock ticks */}
-      <line x1="142" y1="23" x2="142" y2="26" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="157" y1="38" x2="154" y2="38" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="142" y1="53" x2="142" y2="50" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="127" y1="38" x2="130" y2="38" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-      {/* Clock hands — minute */}
-      <line x1="142" y1="38" x2="142" y2="27" stroke="var(--il-salmon)" strokeWidth="2" strokeLinecap="round" />
-      {/* Clock hands — hour */}
-      <line x1="142" y1="38" x2="151" y2="44" stroke="var(--il-salmon)" strokeWidth="2.5" strokeLinecap="round" />
-      {/* Clock center dot */}
-      <circle cx="142" cy="38" r="2" fill="var(--il-salmon)" />
-
-      {/* Dashed arrow from server to response — with visible GAP */}
-      <line x1="182" y1="84" x2="208" y2="84" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 3" />
-      {/* Broken continuation after the gap, in --bad color */}
-      <line x1="226" y1="84" x2="248" y2="84" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 3" opacity="0.7" />
-      <polyline points="243,79 248,84 243,89" fill="none" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
-
-      {/* Gap indicator */}
-      <text x="217" y="78" fontSize="16" textAnchor="middle" fill="var(--bad)" fontFamily="sans-serif">&#x26A1;</text>
-
-      {/* Response box — faded to show it arrives late */}
-      <rect x="252" y="62" width="20" height="44" rx="5" fill="none" stroke="var(--bad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 3" opacity="0.5" />
-      <text x="262" y="88" fontSize="8" textAnchor="middle" fill="var(--bad)" opacity="0.6" fontFamily="sans-serif">?</text>
-
-      {/* Bottom label: latency window bracket */}
-      <line x1="182" y1="140" x2="182" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="182" y1="150" x2="248" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="3 2" />
-      <line x1="248" y1="140" x2="248" y2="150" stroke="var(--bad)" strokeWidth="1.2" strokeLinecap="round" />
-      <text x="215" y="166" fontSize="10" textAnchor="middle" fill="var(--bad)" fontFamily="var(--mono), monospace" fontWeight="500">latency window</text>
-    </svg>
-  );
-}
-
-function TrustFailSVG() {
-  return (
-    <svg
-      className={styles.whyIcon}
-      viewBox="0 0 280 180"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Server box — center top */}
-      <rect x="100" y="16" width="80" height="68" rx="10" fill="var(--il-kraft)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Server rack lines */}
-      <line x1="112" y1="34" x2="168" y2="34" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      <line x1="112" y1="50" x2="168" y2="50" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      <line x1="112" y1="66" x2="168" y2="66" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-      {/* Server status lights — both red (offline) */}
-      <circle cx="163" cy="42" r="3" fill="var(--bad)" opacity="0.7" />
-      <circle cx="163" cy="58" r="3" fill="var(--bad)" opacity="0.7" />
-
-      {/* Large X overlay on server */}
-      <line x1="112" y1="26" x2="168" y2="74" stroke="var(--bad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="168" y1="26" x2="112" y2="74" stroke="var(--bad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-
-      {/* Connection lines from server to clients — disconnected/fading */}
-      {/* Left client line */}
-      <line x1="130" y1="84" x2="80" y2="110" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
-      <line x1="80" y1="110" x2="60" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
-
-      {/* Center client line */}
-      <line x1="140" y1="84" x2="140" y2="108" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
-      <line x1="140" y1="108" x2="140" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
-
-      {/* Right client line */}
-      <line x1="150" y1="84" x2="200" y2="110" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="5 4" opacity="0.5" />
-      <line x1="200" y1="110" x2="220" y2="125" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="3 6" opacity="0.2" />
-
-      {/* Client 1 — wallet/user node */}
-      <rect x="38" y="130" width="44" height="34" rx="8" fill="var(--il-mint)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="60" cy="143" r="6" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-      <line x1="57" y1="145" x2="63" y2="145" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-      <line x1="60" y1="148" x2="60" y2="156" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-
-      {/* Client 2 — DeFi protocol (chain link icon) */}
-      <rect x="118" y="130" width="44" height="34" rx="8" fill="var(--il-lav)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Chain link inside */}
-      <ellipse cx="133" cy="147" rx="6" ry="8" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx="147" cy="147" rx="6" ry="8" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="139" y1="147" x2="141" y2="147" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-
-      {/* Client 3 — another protocol node */}
-      <rect x="198" y="130" width="44" height="34" rx="8" fill="var(--il-salmon)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Grid icon inside */}
-      <rect x="211" y="139" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-      <rect x="222" y="139" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-      <rect x="211" y="150" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-      <rect x="222" y="150" width="8" height="8" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1" strokeLinecap="round" />
-
-      {/* OFFLINE indicator bar */}
-      <rect x="98" y="2" width="84" height="14" rx="4" fill="var(--bad)" opacity="0.12" />
-      <text x="140" y="12" fontSize="8" textAnchor="middle" fill="var(--bad)" fontFamily="var(--mono), monospace" fontWeight="700" letterSpacing="0.1em">OFFLINE</text>
-    </svg>
+    <div className={`${styles.transactionPath} ${local ? styles.localPath : styles.remotePath}`} aria-label={local ? "Local model inference and contract decision share one transaction" : "A remote model supplies an answer separately from contract execution"}>
+      <div className={styles.pathNode}>{local ? "Input" : "Remote model"}</div>
+      <div className={styles.pathConnector} aria-hidden="true"><span /></div>
+      <div className={styles.pathNode}>{local ? "Model" : "Answer"}</div>
+      <div className={styles.pathConnector} aria-hidden="true"><span /></div>
+      <div className={styles.pathNode}>Contract</div>
+      <span className={styles.pathCaption}>{local ? "one transaction" : "separate execution"}</span>
+    </div>
   );
 }
 
 function SlideWhy() {
   return (
-    <section className={`${styles.slide} ${styles.slide2}`}>
-      <h2 className={styles.slide2heading}>Why <em>on-chain</em> ML?</h2>
+    <section className={styles.slide} aria-labelledby="why-title">
+      <h2 id="why-title" className={styles.heading}>Put intelligence<br />inside the <em>transaction.</em></h2>
       <div className={styles.whyGrid}>
-        {/* Card 1: Timing Gap */}
-        <div className={styles.whyCard}>
-          <TimingGapSVG />
-          <span className={styles.whyLabel}>The timing gap</span>
-          <h3 className={styles.whyTitle}>Off-chain servers can&apos;t keep up</h3>
-          <p className={styles.whyBody}>
-            Risk assessment that lives on a server introduces latency between block state
-            and evaluation. <span className={styles.whyHighlight}>Mango Markets (Oct 2022): oracle price manipulation
-            enabled off-chain/on-chain coordination gap to be exploited — $114M drained.</span>
-          </p>
+        <div className={styles.whyRemote}>
+          <h3>Off-chain</h3>
+          <TransactionPath local={false} />
+          <div className={styles.whyDrawbacks}><span>Timing gap</span><span>Trust assumption</span></div>
         </div>
-        {/* Card 2: Trust/Availability */}
-        <div className={styles.whyCard}>
-          <TrustFailSVG />
-          <span className={styles.whyLabel}>The trust assumption</span>
-          <h3 className={styles.whyTitle}>When you need it most, it&apos;s offline</h3>
-          <p className={styles.whyBody}>
-            Off-chain ML is an invisible trusted intermediary. <span className={styles.whyHighlight}>LUNA collapse (May 2022):
-            extreme gas spikes degraded off-chain bot execution. Risk scoring was least reliable
-            when it mattered most.</span>
-          </p>
+        <div className={styles.whyLocal}>
+          <h3>On-chain</h3>
+          <TransactionPath local />
+          <div className={styles.whyAdvantage}><span>One atomic transaction</span></div>
         </div>
-      </div>
-      <div className={styles.whyBottom}>
-        <p className={styles.whyPunch}>
-          On-chain inference executes in the <strong>same transaction</strong> — no stale data, no extra latency, no off-chain trust assumption.
-        </p>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Slide 3 — How the BNN Works                                       */
-/* ------------------------------------------------------------------ */
-
-function BNNDiagramSVG() {
-  /* Layer node positions */
-  const inputNodes = [
-    { x: 100, y: 120 },
-    { x: 100, y: 200 },
-    { x: 100, y: 280 },
+function NeuralSchematic() {
+  const positions = [
+    [{ x: 100, y: 66 }, { x: 100, y: 130 }, { x: 100, y: 194 }],
+    Array.from({ length: 7 }, (_, i) => ({ x: 430, y: 28 + i * 34 })),
+    Array.from({ length: 5 }, (_, i) => ({ x: 760, y: 44 + i * 43 })),
+    [{ x: 1090, y: 130 }],
   ];
-  const hidden1Nodes = [
-    { x: 300, y: 80 },
-    { x: 300, y: 120 },
-    { x: 300, y: 160 },
-    { x: 300, y: 200 },
-    { x: 300, y: 240 },
-    { x: 300, y: 280 },
-    { x: 300, y: 320 },
-  ];
-  const hidden2Nodes = [
-    { x: 530, y: 100 },
-    { x: 530, y: 150 },
-    { x: 530, y: 200 },
-    { x: 530, y: 250 },
-    { x: 530, y: 300 },
-  ];
-  const outputNode = { x: 720, y: 200 };
-
-  /* Active path: input[1] -> hidden1[3] -> hidden2[2] -> output */
-  const activePath = [
-    { from: inputNodes[1], to: hidden1Nodes[3] },
-    { from: hidden1Nodes[3], to: hidden2Nodes[2] },
-    { from: hidden2Nodes[2], to: outputNode },
-  ];
-  const activeNodeSet = new Set([
-    `${inputNodes[1].x},${inputNodes[1].y}`,
-    `${hidden1Nodes[3].x},${hidden1Nodes[3].y}`,
-    `${hidden2Nodes[2].x},${hidden2Nodes[2].y}`,
-    `${outputNode.x},${outputNode.y}`,
-  ]);
-
-  /* Connection subsets (not all-to-all, visually clean) */
-  const input2hidden1 = [
-    { from: 0, to: 0 }, { from: 0, to: 1 }, { from: 0, to: 2 },
-    { from: 1, to: 2 }, { from: 1, to: 3 }, { from: 1, to: 4 },
-    { from: 2, to: 4 }, { from: 2, to: 5 }, { from: 2, to: 6 },
-    { from: 0, to: 4 }, { from: 1, to: 1 }, { from: 2, to: 3 },
-  ];
-  const hidden1to2 = [
-    { from: 0, to: 0 }, { from: 1, to: 0 }, { from: 1, to: 1 },
-    { from: 2, to: 1 }, { from: 3, to: 2 }, { from: 4, to: 2 },
-    { from: 4, to: 3 }, { from: 5, to: 3 }, { from: 5, to: 4 },
-    { from: 6, to: 4 }, { from: 3, to: 1 }, { from: 2, to: 3 },
-  ];
-
-  function isActive(from, to) {
-    return activePath.some(
-      (seg) =>
-        seg.from.x === from.x &&
-        seg.from.y === from.y &&
-        seg.to.x === to.x &&
-        seg.to.y === to.y
-    );
-  }
-
-  function isActiveNode(x, y) {
-    return activeNodeSet.has(`${x},${y}`);
-  }
-
   return (
-    <svg
-      className={styles.nnSvg}
-      viewBox="0 0 800 400"
-      preserveAspectRatio="xMidYMid meet"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Binary Neural Network architecture: 192-bit input through 256 and 96 binary neuron hidden layers producing a single risk score"
-    >
-      <defs>
-        <filter id="nodeShadow">
-          <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="rgba(60,48,30,0.15)" />
-        </filter>
-      </defs>
-
-      {/* ---- Background connections: Input -> Hidden 1 ---- */}
-      {input2hidden1.map(({ from, to }, i) => {
-        const src = inputNodes[from];
-        const dst = hidden1Nodes[to];
-        if (isActive(src, dst)) return null;
-        return (
-          <line
-            key={`ih1-${i}`}
-            x1={src.x} y1={src.y} x2={dst.x} y2={dst.y}
-            stroke="var(--il-lav)" strokeWidth="0.8"
-            opacity={0.15 + (i % 3) * 0.05}
-            strokeLinecap="round" strokeLinejoin="round"
-          />
-        );
-      })}
-
-      {/* ---- Background connections: Hidden 1 -> Hidden 2 ---- */}
-      {hidden1to2.map(({ from, to }, i) => {
-        const src = hidden1Nodes[from];
-        const dst = hidden2Nodes[to];
-        if (isActive(src, dst)) return null;
-        return (
-          <line
-            key={`h12-${i}`}
-            x1={src.x} y1={src.y} x2={dst.x} y2={dst.y}
-            stroke="var(--il-mint)" strokeWidth="0.8"
-            opacity={0.15 + (i % 3) * 0.05}
-            strokeLinecap="round" strokeLinejoin="round"
-          />
-        );
-      })}
-
-      {/* ---- Background connections: Hidden 2 -> Output ---- */}
-      {hidden2Nodes.map((node, i) => {
-        if (isActive(node, outputNode)) return null;
-        return (
-          <line
-            key={`h2o-${i}`}
-            x1={node.x} y1={node.y} x2={outputNode.x} y2={outputNode.y}
-            stroke="var(--il-salmon)" strokeWidth="1.2"
-            opacity={0.3 + i * 0.04}
-            strokeLinecap="round" strokeLinejoin="round"
-          />
-        );
-      })}
-
-      {/* ---- Active signal path (animated) ---- */}
-      {activePath.map((seg, i) => (
-        <line
-          key={`active-${i}`}
-          x1={seg.from.x} y1={seg.from.y} x2={seg.to.x} y2={seg.to.y}
-          stroke="var(--accent)" strokeWidth="2.5"
-          strokeDasharray="10 10"
-          strokeLinecap="round" strokeLinejoin="round"
-          className={styles.activeFlow}
-        />
-      ))}
-
-      {/* ---- Layer labels ---- */}
-      <text x="100" y="58" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Input</text>
-      <text x="300" y="50" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Hidden</text>
-      <text x="530" y="68" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Hidden</text>
-      <text x="720" y="140" fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif">Output</text>
-
-      {/* ---- Input layer nodes ---- */}
-      {inputNodes.map((node, i) => {
-        const active = isActiveNode(node.x, node.y);
-        return (
-          <g key={`in-${i}`} filter="url(#nodeShadow)">
-            <circle
-              cx={node.x} cy={node.y} r={18}
-              fill="var(--il-kraft)"
-              stroke="var(--il-stroke)" strokeWidth="1.3"
-              opacity={active ? 1 : 0.85}
-              className={active ? styles.activeNode : undefined}
-            />
-            <text
-              x={node.x} y={node.y + 4} fontSize="9" textAnchor="middle"
-              fill="var(--il-stroke)" fontFamily="var(--mono), monospace"
-            >uint64</text>
-          </g>
-        );
-      })}
-
-      {/* ---- Hidden layer 1 nodes ---- */}
-      {hidden1Nodes.map((node, i) => {
-        const active = isActiveNode(node.x, node.y);
-        /* Place ellipsis in the middle gap */
-        if (i === 3) {
-          return (
-            <g key={`h1-${i}`} filter="url(#nodeShadow)">
-              <circle
-                cx={node.x} cy={node.y} r={10}
-                fill="var(--il-lav)"
-                opacity={active ? 1 : 0.6}
-                className={active ? styles.activeNodeDelay1 : undefined}
-              />
-            </g>
-          );
-        }
-        return (
-          <g key={`h1-${i}`} filter="url(#nodeShadow)">
-            <circle
-              cx={node.x} cy={node.y} r={10}
-              fill="var(--il-lav)"
-              opacity={0.6}
-            />
-          </g>
-        );
-      })}
-      {/* Ellipsis to indicate 256 total */}
-      <text x="324" y="204" fontSize="16" textAnchor="start" fill="var(--ink-3)" fontFamily="var(--sans), sans-serif">&#x22EF;</text>
-
-      {/* Hidden 1 labels below */}
-      <text x="300" y="352" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--sans), sans-serif">256 neurons</text>
-      <text x="300" y="368" fontSize="10" textAnchor="middle" fill="var(--accent)" fontFamily="var(--mono), monospace">XNOR + popcount</text>
-
-      {/* ---- Hidden layer 2 nodes ---- */}
-      {hidden2Nodes.map((node, i) => {
-        const active = isActiveNode(node.x, node.y);
-        return (
-          <g key={`h2-${i}`} filter="url(#nodeShadow)">
-            <circle
-              cx={node.x} cy={node.y} r={10}
-              fill="var(--il-mint)"
-              opacity={active ? 1 : 0.6}
-              className={active ? styles.activeNodeDelay2 : undefined}
-            />
-          </g>
-        );
-      })}
-      {/* Hidden 2 labels below */}
-      <text x="530" y="336" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--sans), sans-serif">96 neurons</text>
-
-      {/* ---- Output node ---- */}
-      <g filter="url(#nodeShadow)">
-        <circle
-          cx={outputNode.x} cy={outputNode.y} r={24}
-          fill="var(--accent)" fillOpacity="0.15"
-          stroke="var(--accent)" strokeWidth="2"
-          className={styles.activeNodeDelay3}
-        />
-        <text
-          x={outputNode.x} y={outputNode.y + 4} fontSize="11" textAnchor="middle"
-          fill="var(--ink)" fontFamily="var(--serif), serif"
-        >Score</text>
-      </g>
-      <text x="720" y="236" fontSize="11" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace">0 – 1000</text>
+    <svg className={styles.nnSvg} viewBox="0 0 1190 260" fill="none" role="img" aria-label="Representative connections in a 192 to 256 to 96 to 1 binary neural network. Three packed input words feed binary hidden neurons and one output score.">
+      {positions.slice(0, -1).flatMap((layer, layerIndex) => layer.flatMap((from, fromIndex) => positions[layerIndex + 1].map((to, toIndex) => (
+        <line key={`${layerIndex}-${fromIndex}-${toIndex}`} x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="var(--ink)" strokeWidth="1.1" opacity="0.13" />
+      ))))}
+      <path d="M100 130H430L760 130H1090" stroke="var(--accent)" strokeWidth="3" className={styles.activeFlow} strokeDasharray="9 7" />
+      {positions.map((layer, layerIndex) => layer.map((node, i) => (
+        <g key={`node-${layerIndex}-${i}`}>
+          {layerIndex === 0 ? <rect x={node.x - 61} y={node.y - 22} width="122" height="44" rx="8" fill="var(--il-kraft)" stroke="var(--ink)" strokeWidth="1.5" /> : layerIndex === 3 ? <rect x={node.x - 39} y={node.y - 39} width="78" height="78" rx="19" fill="var(--il-salmon)" stroke="var(--ink)" strokeWidth="2" /> : <circle cx={node.x} cy={node.y} r="13" fill={layerIndex === 1 ? "var(--il-lav)" : "var(--il-mint)"} stroke="var(--ink)" strokeWidth="1.5" />}
+          {layerIndex === 0 && <text x={node.x} y={node.y + 7} textAnchor="middle" fontSize="22" fill="var(--ink)" fontFamily="var(--mono)">{["101…011", "010…101", "110…010"][i]}</text>}
+          {layerIndex === 3 && <text x={node.x} y={node.y + 9} textAnchor="middle" fontSize="30" fill="var(--ink)" fontFamily="var(--serif)">s</text>}
+        </g>
+      )))}
+      <text x="466" y="137" fontSize="30" fill="var(--ink)">⋮</text>
+      <text x="794" y="137" fontSize="30" fill="var(--ink)">⋮</text>
+      <path d="M348 254V237H417V224M678 254V239H747V230" stroke="var(--ink)" strokeWidth="1.5" />
+      <text x="278" y="257" fontSize="22" fill="var(--ink)" fontFamily="var(--mono)">weights</text>
+      <text x="606" y="257" fontSize="22" fill="var(--ink)" fontFamily="var(--mono)">weights</text>
     </svg>
+  );
+}
+
+function MobileNeurons({ layer }) {
+  return (
+    <div className={`${styles.mobileNeurons} ${styles[layer.kind]}`} aria-hidden="true">
+      {Array.from({ length: layer.count }, (_, i) => <span key={i}>{layer.kind === "input" ? ["101…011", "010…101", "110…010"][i] : layer.kind === "output" ? "s" : ""}</span>)}
+      {layer.kind.startsWith("hidden") && <b>…</b>}
+    </div>
   );
 }
 
 function SlideHow() {
   return (
-    <section className={`${styles.slide} ${styles.slide3}`}>
-      <h2 className={styles.nnLabel}>
-        How the <em>BNN</em> Works
-      </h2>
-      <p className={styles.nnArch}>192 → 256 → 96 → 1</p>
-      <div className={styles.nnContainer}>
-        <BNNDiagramSVG />
+    <section className={`${styles.slide} ${styles.slide3}`} aria-labelledby="how-title">
+      <h2 id="how-title" className={styles.heading}>How the <em>BNN</em> works</h2>
+      <div className={styles.network}>
+        <div className={styles.layerLabels}>
+          {LAYERS.map((layer) => <div key={layer.title} className={`${styles.layer} ${styles[layer.kind]}`}>
+            <h3>{layer.title}</h3><strong>{layer.total}</strong>
+            <MobileNeurons layer={layer} />
+            <p>{layer.detail}</p><span>{layer.packing}</span>
+          </div>)}
+        </div>
+        <NeuralSchematic />
+        <div className={styles.scoreBands} aria-label="Classifier bands, not hook cutoff">
+          <span>Allow <code>≤ 488</code></span><span>Defer <code>489–551</code></span><span>Risk <code>≥ 552</code></span><small>Classifier bands ≠ hook cutoff</small>
+        </div>
       </div>
-      <div className={styles.nnAnnotations}>
-        <span className={styles.nnChip}>9.7 KB weights as EVM bytecode</span>
-        <span className={styles.nnChip}>EXTCODECOPY loads payload</span>
-        <span className={styles.nnChip}>~200 gas per neuron</span>
-        <span className={styles.nnChip}>View via eth_call — zero caller gas</span>
+      <div className={styles.modelNotes}>
+        <p>9,938 B · weights + thresholds</p>
+        <p>Synthetic prototype · not validated risk prediction</p>
       </div>
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/*  Slide 4 — Use Cases                                               */
-/* ------------------------------------------------------------------ */
-
-function ShieldCheckMotif() {
-  return (
-    <svg
-      className={styles.useCaseMotif}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Shield shape */}
-      <path
-        d="M24 4L6 12V24C6 34 14 42 24 44C34 42 42 34 42 24V12L24 4Z"
-        fill="var(--il-mint)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-      />
-      {/* Checkmark */}
-      <polyline
-        points="16,24 22,30 32,18"
-        fill="none"
-        stroke="var(--il-stroke)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ChainLinksMotif() {
-  return (
-    <svg
-      className={styles.useCaseMotif}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Left chain link */}
-      <rect
-        x="4" y="14" width="20" height="20" rx="10"
-        fill="var(--il-lav)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-      />
-      {/* Right chain link */}
-      <rect
-        x="24" y="14" width="20" height="20" rx="10"
-        fill="var(--il-lav)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-      />
-      {/* Equals sign between links */}
-      <line x1="21" y1="22" x2="27" y2="22" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="21" y1="26" x2="27" y2="26" stroke="var(--il-stroke)" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function ChatBubbleMotif() {
-  return (
-    <svg
-      className={styles.useCaseMotif}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Chat bubble */}
-      <path
-        d="M6 10C6 7.8 7.8 6 10 6H38C40.2 6 42 7.8 42 10V30C42 32.2 40.2 34 38 34H16L8 42V34H10C7.8 34 6 32.2 6 30V10Z"
-        fill="var(--il-salmon)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-      />
-      {/* Typing indicator dots */}
-      <circle cx="17" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
-      <circle cx="24" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
-      <circle cx="31" cy="20" r="2.5" fill="var(--il-stroke)" opacity="0.7" />
-    </svg>
-  );
-}
-
-function FolderRegistryMotif() {
-  return (
-    <svg
-      className={styles.useCaseMotif}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Folder body */}
-      <path
-        d="M4 14H44V40C44 41.1 43.1 42 42 42H6C4.9 42 4 41.1 4 40V14Z"
-        fill="var(--il-kraft)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-      />
-      {/* Folder tab */}
-      <path
-        d="M4 14V10C4 8.9 4.9 8 6 8H18L22 14H4Z"
-        fill="var(--il-kraft)"
-        stroke="var(--il-stroke)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.7"
-      />
-      {/* Document 1 inside */}
-      <rect x="12" y="22" width="10" height="13" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="14" y1="26" x2="20" y2="26" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
-      <line x1="14" y1="29" x2="18" y2="29" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
-      {/* Document 2 inside */}
-      <rect x="26" y="22" width="10" height="13" rx="1.5" fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="28" y1="26" x2="34" y2="26" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
-      <line x1="28" y1="29" x2="32" y2="29" stroke="var(--il-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
-    </svg>
-  );
-}
-
-const USE_CASES = [
-  {
-    title: "Swap Gating",
-    body: "Atomic risk check in the same tx as the swap. Contract reverts if score exceeds threshold — evaluated on-chain via eth_call.",
-    Motif: ShieldCheckMotif,
-  },
-  {
-    title: "Risk Scoring",
-    body: "Deterministic inference — same calldata produces identical output on Hedera and Sepolia testnets.",
-    Motif: ChainLinksMotif,
-  },
-  {
-    title: "On-chain Chatbot",
-    body: "INT8 transformer, 384 vocab, 2-layer attention. Full forward pass via eth_call.",
-    Motif: ChatBubbleMotif,
-  },
-  {
-    title: "ENS Model Registry",
-    body: "Models discoverable via ENS subdomains. Weights, schemas, addresses — all on-chain.",
-    Motif: FolderRegistryMotif,
-  },
-];
 
 function SlideUseCases() {
   return (
-    <section className={`${styles.slide} ${styles.slide4}`}>
-      <h2 className={styles.slide4heading}>Use <em>cases</em></h2>
-      <div className={styles.useCaseGrid}>
-        {USE_CASES.map((uc) => (
-          <div key={uc.title} className={styles.useCaseCard}>
-            <uc.Motif />
-            <h3 className={styles.useCaseTitle}>{uc.title}</h3>
-            <p className={styles.useCaseBody}>{uc.body}</p>
-          </div>
-        ))}
+    <section className={`${styles.slide} ${styles.slide4}`} aria-labelledby="uses-title">
+      <div className={styles.useHeadingRow}>
+        <h2 id="uses-title" className={styles.heading}>Use cases in <em>DeFi</em></h2>
+      </div>
+      <div className={styles.protocolExamples} role="group" aria-label="DeFi ecosystem examples, not integrations or partnerships">
+          <span className={styles.srOnly}>Contextual examples, not integrations or partnerships.</span>
+          <span className={styles.protocolLogo}><img src="/brand/protocols/aave.png" alt="Aave" width="84" height="84" /></span>
+          <span className={styles.protocolLogo}><img src="/brand/protocols/morpho.svg" alt="Morpho" width="74" height="69" /></span>
+          <span className={styles.protocolLogo}><img src="/brand/protocols/uniswap.svg" alt="Uniswap" width="96" height="96" /></span>
+          <span className={styles.protocolLogo}><img src="/brand/protocols/1inch.svg" alt="1inch" width="512" height="512" /></span>
+          <span className={styles.protocolLogo}><img src="/brand/protocols/axal.png" alt="AXAL" width="180" height="180" /></span>
+      </div>
+      <div className={styles.useCases}>
+        <article className={styles.useCard} data-use-case="swap">
+          <header><h3>Swap gating</h3></header>
+          <svg className={styles.useIllustration} viewBox="0 0 480 180" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="A swap goes through a model and policy gate, then passes or is blocked." focusable="false">
+            <path d="M92 90H176M304 90H334V42H386M334 90V138H386M168 84L176 90L168 96M378 36L386 42L378 48M378 132L386 138L378 144" />
+            <circle cx="58" cy="90" r="34" fill="var(--il-lav)" />
+            <path d="M41 83H75L68 76M75 97H41L48 104" />
+            <path d="M192 32H288V109C288 135 264 151 240 158C216 151 192 135 192 109Z" fill="var(--il-kraft)" />
+            <path d="M220 87L235 102L261 74" />
+            <circle cx="414" cy="42" r="26" fill="var(--il-mint)" /><path d="M402 42L411 51L427 33" />
+            <circle cx="414" cy="138" r="26" fill="var(--il-salmon)" /><path d="M405 129L423 147M423 129L405 147" />
+            <g className={styles.useSvgLabels} stroke="none"><text x="115" y="70">swap</text><text x="324" y="29">pass</text><text x="319" y="168">block</text></g>
+          </svg>
+        </article>
+        <article className={styles.useCard} data-use-case="depeg">
+          <header><h3>Detect depegs</h3><small>Potential application</small></header>
+          <svg className={styles.useIllustration} viewBox="0 0 480 180" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Potential application: a coin displaced from its peg. Conceptual illustration, not validated depeg prediction." focusable="false">
+            <path d="M54 104H426" strokeDasharray="7 7" />
+            <circle cx="144" cy="104" r="36" fill="var(--paper)" strokeDasharray="7 7" />
+            <path d="M144 104C210 104 216 48 282 48M274 42L282 48L274 54" />
+            <circle cx="330" cy="48" r="36" fill="var(--il-lav)" /><circle cx="330" cy="48" r="25" />
+            <path d="M323 37H337M330 37V59M323 59H337" />
+            <path d="M330 104V84M323 98L330 104L337 98" />
+            <g className={styles.useSvgLabels} stroke="none"><text x="54" y="151">peg</text><text x="288" y="151">deviation</text></g>
+          </svg>
+        </article>
+        <article className={styles.useCard} data-use-case="arbitrage">
+          <header><h3>Arbitrage prevention</h3><small>Potential application</small></header>
+          <svg className={styles.useIllustration} viewBox="0 0 480 180" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Potential application: a flagged trade is stopped before execution, not validated arbitrage prediction." focusable="false">
+            <path d="M116 104H368M360 98L368 104L360 110" />
+            <rect x="30" y="68" width="86" height="72" rx="16" fill="var(--il-lav)" />
+            <path d="M48 96H90M82 88L90 96L82 104M90 114H48M56 106L48 114L56 122" />
+            <path d="M208 126V32L270 44L208 60" fill="var(--il-salmon)" />
+            <path d="M248 90V124M242 118L248 124L254 118" />
+            <path d="M386 34V146M398 34V146" />
+            <circle cx="392" cy="104" r="29" fill="var(--il-salmon)" /><path d="M381 93L403 115M403 93L381 115" />
+            <g className={styles.useSvgLabels} stroke="none"><text x="143" y="163">flagged trade</text><text x="350" y="20">block</text></g>
+          </svg>
+        </article>
+        <article className={styles.useCard} data-use-case="spending">
+          <header><h3>Bound agent spending</h3></header>
+          <svg className={styles.useIllustration} viewBox="0 0 480 180" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="An agent action stays inside a policy boundary and cannot cross the spending limit." focusable="false">
+            <rect x="30" y="50" width="360" height="102" rx="22" fill="var(--il-kraft)" />
+            <rect x="58" y="70" width="68" height="60" rx="14" fill="var(--paper)" />
+            <circle cx="80" cy="96" r="4" /><circle cx="104" cy="96" r="4" /><path d="M80 114H104M92 70V58" />
+            <path d="M126 104H208M200 98L208 104L200 110M284 104H350M342 98L350 104L342 110" />
+            <circle cx="246" cy="104" r="36" fill="var(--il-mint)" /><path d="M233 104L243 114L260 94" />
+            <path d="M366 40V162M378 40V162M366 40H378M366 162H378" />
+            <g className={styles.useSvgLabels} stroke="none"><text x="32" y="30">agent action</text><text x="438" y="30" textAnchor="end">spending limit</text></g>
+          </svg>
+        </article>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Slide 5 — Message Flow                                            */
-/* ------------------------------------------------------------------ */
+const FLOW_DESCRIPTION = "A WETH to USDC swap triggers the pre-hook. The hook sends the swap context cross-chain via LayerZero to Hedera, where the on-chain BNN evaluates risk and returns a score. Below cutoff the swap proceeds; above cutoff it reverts atomically.";
 
 function MessageFlowSVG() {
-  const nodeY = 150;
+  const Y = 150;
   const nodes = [
-    { x: 80,  label: "Uniswap\nSwap",     color: "var(--il-lav)" },
-    { x: 250, label: "beforeSwap\nHook",   color: "var(--il-salmon)" },
-    { x: 420, label: "LayerZero",          color: "var(--il-kraft)" },
-    { x: 590, label: "Hedera\nBNN",        color: "var(--il-mint)" },
-    { x: 760, label: "Result",             color: "var(--accent)" },
+    { x: 80,  lines: ["Swap","WETH → USDC"], color: "var(--il-lav)" },
+    { x: 260, lines: ["Pre-hook"],            color: "var(--il-salmon)" },
+    { x: 440, lines: ["LayerZero"],            color: "var(--il-kraft)" },
+    { x: 620, lines: ["Hedera","BNN"],         color: "var(--il-mint)" },
+    { x: 790, lines: ["Result"],               color: "var(--accent)" },
   ];
-
   return (
-    <svg
-      className={styles.flowSvg}
-      viewBox="0 0 840 300"
-      preserveAspectRatio="xMidYMid meet"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Message flow: Uniswap swap triggers beforeSwap hook, crosses LayerZero to Hedera BNN, result determines allow or revert"
-    >
+    <svg className={styles.flowSvg} data-flow="desktop" viewBox="0 0 900 260" fill="none" role="img" aria-labelledby="message-flow-title" aria-describedby="message-flow-description" focusable="false">
+      <title id="message-flow-title">Execution flow: cross-chain BNN inference via LayerZero</title>
+      <desc id="message-flow-description">{FLOW_DESCRIPTION}</desc>
       <defs>
-        <marker id="flowArrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-auto">
-          <path d="M0 0L10 4L0 8Z" fill="var(--ink-3)" />
-        </marker>
-        <marker id="flowArrowReturn" viewBox="0 0 10 8" refX="1" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-auto">
-          <path d="M10 0L0 4L10 8Z" fill="var(--accent)" />
-        </marker>
+        <marker id="message-flow-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="var(--ink-3)" /></marker>
       </defs>
 
-      {/* ---- Forward arrows (top path) ---- */}
-      <line x1="118" y1={nodeY - 8} x2="210" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
-      <line x1="288" y1={nodeY - 8} x2="380" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
-      <line x1="458" y1={nodeY - 8} x2="550" y2={nodeY - 8} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#flowArrow)" strokeLinecap="round" />
+      {/* Forward arrows — centered on Y */}
+      {[[122,218],[302,398],[482,578]].map(([x1,x2],i) => (
+        <line key={i} x1={x1} y1={Y} x2={x2} y2={Y} stroke="var(--ink-3)" strokeWidth="1.5" markerEnd="url(#message-flow-arrow)" strokeLinecap="round" />
+      ))}
 
-      {/* ---- Return path (bottom, dashed) ---- */}
-      <path
-        d={`M${nodes[3].x} ${nodeY + 40} Q${nodes[3].x} ${nodeY + 70} ${(nodes[3].x + nodes[4].x) / 2} ${nodeY + 70} Q${nodes[4].x} ${nodeY + 70} ${nodes[4].x} ${nodeY + 40}`}
-        stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="6 4" strokeLinecap="round" fill="none"
-      />
-      <text x={(nodes[3].x + nodes[4].x) / 2} y={nodeY + 86} fontSize="10" textAnchor="middle" fill="var(--accent)" fontFamily="var(--mono), monospace" fontWeight="500">score</text>
+      {/* Step labels above arrows */}
+      <text x="170" y={Y-18} fontSize="10" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono)" fontWeight="500">1. trigger</text>
+      <text x="350" y={Y-18} fontSize="10" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono)" fontWeight="500">2. cross-chain</text>
+      <text x="530" y={Y-18} fontSize="10" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono)" fontWeight="500">3. inference</text>
 
-      {/* ---- Nodes ---- */}
-      {nodes.map((node, i) => {
+      {/* Return path (dashed arc from Hedera to Result) */}
+      <path d={`M620 ${Y+40} Q620 ${Y+72} 705 ${Y+72} Q790 ${Y+72} 790 ${Y+40}`} stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="6 4" strokeLinecap="round" fill="none" />
+      <text x="705" y={Y+88} fontSize="10" textAnchor="middle" fill="var(--accent)" fontFamily="var(--mono)" fontWeight="500">score 0–1000</text>
+
+      {/* Nodes */}
+      {nodes.map((n, i) => {
         const isLast = i === nodes.length - 1;
-        const lines = node.label.split("\n");
         return (
-          <g key={node.label}>
-            <rect
-              x={node.x - 38} y={nodeY - 32} width="76" height="64" rx="12"
-              fill={node.color}
-              stroke="var(--il-stroke)" strokeWidth="1.5"
-              opacity={isLast ? 0.3 : 0.5}
-              strokeLinecap="round" strokeLinejoin="round"
-            />
-            {lines.length === 1 ? (
-              <text x={node.x} y={nodeY + 5} fontSize="12" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif" fontWeight="600">
-                {lines[0]}
-              </text>
-            ) : (
-              <>
-                <text x={node.x} y={nodeY - 2} fontSize="12" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans), sans-serif" fontWeight="600">
-                  {lines[0]}
-                </text>
-                <text x={node.x} y={nodeY + 14} fontSize="11" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="500">
-                  {lines[1]}
-                </text>
-              </>
-            )}
+          <g key={i}>
+            <rect x={n.x-42} y={Y-36} width="84" height="72" rx="14" fill={n.color} stroke="var(--il-stroke)" strokeWidth="1.5" opacity={isLast ? .3 : .5} />
+            {n.lines.length === 1
+              ? <text x={n.x} y={Y+6} fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans)" fontWeight="600">{n.lines[0]}</text>
+              : <>
+                  <text x={n.x} y={Y-4} fontSize="13" textAnchor="middle" fill="var(--ink)" fontFamily="var(--sans)" fontWeight="600">{n.lines[0]}</text>
+                  <text x={n.x} y={Y+14} fontSize="11" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono)" fontWeight="500">{n.lines[1]}</text>
+                </>
+            }
           </g>
         );
       })}
 
-      {/* ---- Step labels above arrows ---- */}
-      <text x="164" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">1. trigger</text>
-      <text x="334" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">2. cross-chain</text>
-      <text x="504" y={nodeY - 24} fontSize="9" textAnchor="middle" fill="var(--ink-3)" fontFamily="var(--mono), monospace">3. invoke</text>
+      {/* Decision fork from Result */}
+      <line x1={nodes[4].x-16} y1={Y+36} x2={nodes[4].x-38} y2={Y+74} stroke="var(--green,#16a34a)" strokeWidth="2" strokeLinecap="round" />
+      <text x={nodes[4].x-42} y={Y+90} fontSize="12" textAnchor="middle" fill="var(--green,#16a34a)" fontFamily="var(--sans)" fontWeight="700">Allow</text>
+      <polyline points={`${nodes[4].x-50},${Y+96} ${nodes[4].x-42},${Y+104} ${nodes[4].x-32},${Y+92}`} fill="none" stroke="var(--green,#16a34a)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
-      {/* ---- Decision fork from Result node ---- */}
-      {/* Allow branch (down-left, green) */}
-      <line x1={nodes[4].x - 16} y1={nodeY + 32} x2={nodes[4].x - 36} y2={nodeY + 70} stroke="var(--green)" strokeWidth="2" strokeLinecap="round" />
-      <text x={nodes[4].x - 40} y={nodeY + 86} fontSize="11" textAnchor="middle" fill="var(--green)" fontFamily="var(--sans), sans-serif" fontWeight="700">Allow</text>
-      {/* Checkmark */}
-      <polyline points={`${nodes[4].x - 47},${nodeY + 94} ${nodes[4].x - 40},${nodeY + 101} ${nodes[4].x - 30},${nodeY + 89}`} fill="none" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-
-      {/* Revert branch (down-right, red) */}
-      <line x1={nodes[4].x + 16} y1={nodeY + 32} x2={nodes[4].x + 36} y2={nodeY + 70} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
-      <text x={nodes[4].x + 40} y={nodeY + 86} fontSize="11" textAnchor="middle" fill="var(--bad)" fontFamily="var(--sans), sans-serif" fontWeight="700">Revert</text>
-      {/* X mark */}
-      <line x1={nodes[4].x + 33} y1={nodeY + 90} x2={nodes[4].x + 47} y2={nodeY + 104} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
-      <line x1={nodes[4].x + 47} y1={nodeY + 90} x2={nodes[4].x + 33} y2={nodeY + 104} stroke="var(--bad)" strokeWidth="2" strokeLinecap="round" />
-
-      {/* ---- Chain labels at bottom ---- */}
-      <rect x="40" y="258" width="156" height="24" rx="6" fill="var(--il-lav)" opacity="0.2" />
-      <text x="118" y="274" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="600">Sepolia (Ethereum)</text>
-
-      <rect x="380" y="258" width="156" height="24" rx="6" fill="var(--il-mint)" opacity="0.2" />
-      <text x="458" y="274" fontSize="10" textAnchor="middle" fill="var(--ink-2)" fontFamily="var(--mono), monospace" fontWeight="600">Hedera Testnet</text>
-
-      {/* Dashed boundary between chains */}
-      <line x1="335" y1="100" x2="335" y2="250" stroke="var(--line)" strokeWidth="1" strokeDasharray="6 4" opacity="0.6" />
+      <line x1={nodes[4].x+16} y1={Y+36} x2={nodes[4].x+38} y2={Y+74} stroke="var(--bad,#dc2626)" strokeWidth="2" strokeLinecap="round" />
+      <text x={nodes[4].x+42} y={Y+90} fontSize="12" textAnchor="middle" fill="var(--bad,#dc2626)" fontFamily="var(--sans)" fontWeight="700">Revert</text>
+      <line x1={nodes[4].x+34} y1={Y+94} x2={nodes[4].x+50} y2={Y+108} stroke="var(--bad,#dc2626)" strokeWidth="2" strokeLinecap="round" />
+      <line x1={nodes[4].x+50} y1={Y+94} x2={nodes[4].x+34} y2={Y+108} stroke="var(--bad,#dc2626)" strokeWidth="2" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function MobileMessageFlow() {
+  return (
+    <div className={styles.mobileFlow} data-flow="mobile" role="img" aria-label={FLOW_DESCRIPTION}>
+      <div className={styles.mobileTransaction}>
+        <span className={styles.transactionLabel}>WETH → USDC</span>
+        <div className={styles.mobileFlowNodes}>
+          <div data-flow-node>Swap → Pre-hook</div>
+          <div data-flow-node>LayerZero → Hedera BNN</div>
+          <div data-flow-node>Score → Allow / Revert</div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 function SlideMessageFlow() {
   return (
-    <section className={`${styles.slide} ${styles.slide5}`}>
-      <h2 className={styles.slide5heading}>
-        Message <em>flow</em>
-      </h2>
-      <p className={styles.flowLead}>
-        A single swap triggers the full cross-chain inference loop — all atomic.
-      </p>
-      <div className={styles.flowContainer}>
+    <section className={`${styles.slide} ${styles.slide5}`} aria-labelledby="flow-title">
+      <h2 id="flow-title" className={styles.heading}>Execution <em>flow</em></h2>
+      <div className={styles.flowDiagram}>
         <MessageFlowSVG />
+        <MobileMessageFlow />
       </div>
-      <div className={styles.flowSteps}>
-        <div className={styles.flowStep}>
-          <span className={styles.flowStepNum}>1</span>
-          <p>User submits swap on Uniswap v4. The <code>beforeSwap</code> hook fires before any token movement.</p>
+    </section>
+  );
+}
+
+function SlideThanks() {
+  return (
+    <section className={`${styles.slide} ${styles.slide6}`} aria-labelledby="thanks-title">
+      <h2 id="thanks-title" className={styles.thanksTitle}>Thank <em>you</em></h2>
+      <div className={styles.thanksBody}>
+        <div className={styles.qrBlock}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/authors-qr.svg" alt="QR code linking to getonchain.tech/authors" width="240" height="240" className={styles.qrImg} />
+          <span className={styles.qrCaption}>getonchain.tech/authors</span>
         </div>
-        <div className={styles.flowStep}>
-          <span className={styles.flowStepNum}>2</span>
-          <p>Hook sends the swap context cross-chain via LayerZero to Hedera, where the BNN model lives.</p>
-        </div>
-        <div className={styles.flowStep}>
-          <span className={styles.flowStepNum}>3</span>
-          <p>BNN evaluates risk (0–1000). Score returns. Below cutoff → swap proceeds. Above → atomic revert.</p>
+        <div className={styles.authorsList}>
+          <div className={styles.authorCard}>
+            <strong>Philo Sanjay Chamberline</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/philotheephilix" target="_blank" rel="noopener noreferrer">𝕏 philotheephilix</a>
+              <a href="https://instagram.com/philotheephilix" target="_blank" rel="noopener noreferrer">IG philotheephilix</a>
+            </div>
+          </div>
+          <div className={styles.authorCard}>
+            <strong>Freedan Jeremiah</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/FreedanJeremiah" target="_blank" rel="noopener noreferrer">𝕏 FreedanJeremiah</a>
+              <a href="https://instagram.com/freedanjeremiah" target="_blank" rel="noopener noreferrer">IG freedanjeremiah</a>
+            </div>
+          </div>
+          <div className={styles.authorCard}>
+            <strong>Jayasurya R</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/_jayasurya_r" target="_blank" rel="noopener noreferrer">𝕏 _jayasurya_r</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* ------------------------------------------------------------------ */
+const SLIDES = [SlideIntro, SlideWhy, SlideHow, SlideUseCases, SlideMessageFlow, SlideThanks];
+
 export default function PitchDeck() {
   const [slide, setSlide] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const slideRefs = useRef([]);
+  const deckRef = useRef(null);
+  const go = useCallback((delta) => setSlide((previous) => Math.max(0, Math.min(TOTAL_SLIDES - 1, previous + delta))), []);
 
-  const go = useCallback((delta) => {
-    setSlide((prev) => Math.max(0, Math.min(TOTAL_SLIDES - 1, prev + delta)));
+  useEffect(() => {
+    function onFsChange() { setIsFullscreen(!!document.fullscreenElement); }
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
-  /* keyboard navigation */
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      deckRef.current?.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+
   useEffect(() => {
-    function onKeyDown(e) {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        e.preventDefault();
-        go(1);
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        e.preventDefault();
-        go(-1);
+    function onKeyDown(event) {
+      const target = event.target;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target?.isContentEditable || target?.closest?.("input, textarea, select, button, a, [role='button'], [contenteditable]:not([contenteditable='false'])")) return;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(event.key === "ArrowRight" ? 1 : -1);
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        setSlide(event.key === "Home" ? 0 : TOTAL_SLIDES - 1);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [go]);
 
-  /* touch swipe navigation */
   useEffect(() => {
-    let startX = 0;
-    let startY = 0;
-    function onTouchStart(e) {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
+    let gesture = null;
+    function onTouchStart(event) {
+      if (event.touches.length !== 1) { gesture = null; return; }
+      const touch = event.touches[0];
+      gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
     }
-    function onTouchEnd(e) {
-      const dx = startX - e.changedTouches[0].clientX;
-      const dy = startY - e.changedTouches[0].clientY;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        go(dx > 0 ? 1 : -1);
-      }
+    function onTouchMove(event) {
+      if (event.touches.length !== 1) gesture = null;
     }
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    function onTouchEnd(event) {
+      const start = gesture;
+      gesture = null;
+      if (!start || event.touches.length !== 0 || event.changedTouches.length !== 1) return;
+      const touch = event.changedTouches[0];
+      if (touch.identifier !== start.id) return;
+      const dx = start.x - touch.clientX;
+      const dy = start.y - touch.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx > 0 ? 1 : -1);
+    }
+    function onTouchCancel() { gesture = null; }
+    const deck = deckRef.current;
+    deck.addEventListener("touchstart", onTouchStart, { passive: true });
+    deck.addEventListener("touchmove", onTouchMove, { passive: true });
+    deck.addEventListener("touchend", onTouchEnd, { passive: true });
+    deck.addEventListener("touchcancel", onTouchCancel, { passive: true });
     return () => {
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchend", onTouchEnd);
+      deck.removeEventListener("touchstart", onTouchStart);
+      deck.removeEventListener("touchmove", onTouchMove);
+      deck.removeEventListener("touchend", onTouchEnd);
+      deck.removeEventListener("touchcancel", onTouchCancel);
     };
   }, [go]);
 
-  /* document title */
   useEffect(() => {
+    if (slideRefs.current[slide]) slideRefs.current[slide].scrollTop = 0;
     document.title = "onchAIn — Pitch";
-  }, []);
-
-  const SLIDES = [SlideIntro, SlideWhy, SlideHow, SlideUseCases, SlideMessageFlow];
+  }, [slide]);
 
   return (
-    <div className={styles.deck} role="region" aria-roledescription="slide deck" aria-label="onchAIn Pitch">
-      <div
-        className={styles.track}
-        style={{ transform: `translateX(-${slide * 100}vw)` }}
-      >
-        {SLIDES.map((SlideComponent, i) => (
-          <div key={i} className={styles.slideWrap} aria-hidden={i !== slide ? "true" : undefined} {...(i !== slide ? { inert: "" } : {})}>
-            <SlideComponent />
-          </div>
-        ))}
+    <div ref={deckRef} className={styles.deck} role="region" aria-roledescription="slide deck" aria-label="onchAIn Pitch">
+      <div className={styles.viewport}>
+        <div className={styles.track} style={{ transform: `translateX(-${slide * 100}vw)` }}>
+          {SLIDES.map((SlideComponent, i) => (
+            <div key={SLIDE_TITLES[i]} ref={(element) => { slideRefs.current[i] = element; }} className={styles.slideWrap} aria-hidden={i !== slide ? "true" : undefined} {...(i !== slide ? { inert: "" } : {})}>
+              <SlideComponent />
+            </div>
+          ))}
+        </div>
       </div>
-
-      {/* Live region for screen reader announcements */}
-      <div className={styles.srOnly} aria-live="polite" aria-atomic="true">
-        Slide {slide + 1} of {TOTAL_SLIDES}: {SLIDE_TITLES[slide]}
-      </div>
-
-      {/* Left arrow */}
-      <button
-        className={`${styles.arrowBtn} ${styles.arrowLeft} ${slide === 0 ? styles.arrowHidden : ""}`}
-        onClick={() => go(-1)}
-        aria-label="Previous slide"
-        tabIndex={slide === 0 ? -1 : 0}
-        disabled={slide === 0}
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path
-            d="M15 6L9 12L15 18"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-
-      {/* Right arrow */}
-      <button
-        className={`${styles.arrowBtn} ${styles.arrowRight} ${slide === TOTAL_SLIDES - 1 ? styles.arrowHidden : ""}`}
-        onClick={() => go(1)}
-        aria-label="Next slide"
-        tabIndex={slide === TOTAL_SLIDES - 1 ? -1 : 0}
-        disabled={slide === TOTAL_SLIDES - 1}
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path
-            d="M9 6L15 12L9 18"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-
-      {/* Dot indicators */}
-      <nav className={styles.dots} aria-label="Slide navigation">
-        {Array.from({ length: TOTAL_SLIDES }, (_, i) => (
-          <button
-            key={i}
-            className={`${styles.dot} ${i === slide ? styles.dotActive : ""}`}
-            onClick={() => setSlide(i)}
-            aria-label={`Go to slide ${i + 1}: ${SLIDE_TITLES[i]}`}
-            aria-current={i === slide ? "true" : undefined}
-          />
-        ))}
-      </nav>
+      <div className={styles.srOnly} aria-live="polite" aria-atomic="true">Slide {slide + 1} of {TOTAL_SLIDES}: {SLIDE_TITLES[slide]}</div>
+      <footer className={styles.footer}>
+        <button className={styles.arrowBtn} onClick={() => go(-1)} aria-label="Previous slide" disabled={slide === 0}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <nav className={styles.dots} aria-label="Slide navigation">
+          {SLIDE_TITLES.map((title, i) => <button key={title} className={`${styles.dot} ${i === slide ? styles.dotActive : ""}`} onClick={() => setSlide(i)} aria-label={`Go to slide ${i + 1}: ${title}`} aria-current={i === slide ? "true" : undefined}><span /></button>)}
+        </nav>
+        <span className={styles.counter} aria-hidden="true">{slide + 1} / {TOTAL_SLIDES}</span>
+        <button className={styles.arrowBtn} onClick={() => go(1)} aria-label="Next slide" disabled={slide === TOTAL_SLIDES - 1}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button className={`${styles.arrowBtn} ${styles.fsBtn}`} onClick={toggleFullscreen} aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}>
+          {isFullscreen
+            ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18-5h-3a2 2 0 00-2 2v3m0 8v3a2 2 0 002 2h3M3 16v3a2 2 0 002 2h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          }
+        </button>
+      </footer>
     </div>
   );
 }

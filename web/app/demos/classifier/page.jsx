@@ -8,6 +8,7 @@ import AddressRef from "@/components/demo/AddressRef";
 import { predict, zone, evaluateTwin } from "@/lib/bnn";
 import {
   BNN_FEATURE_FIELDS,
+  BNN_FEATURE_BOUNDS,
   BNN_FIXTURES,
   BNN_CUTOFFS,
   DECISION_LABEL,
@@ -210,8 +211,12 @@ export default function ClassifierPage() {
   }, []);
 
   /* ---- feature update ---- */
-  const updateFeature = useCallback((idx, value) => {
-    const v = Math.max(0, Math.min(65535, Number(value) || 0));
+  const updateFeature = useCallback((idx, raw) => {
+    const bounds = BNN_FEATURE_BOUNDS[idx] || { min: 0, max: 65535 };
+    const parsed = parseInt(raw, 10);
+    const v = Number.isNaN(parsed)
+      ? bounds.min
+      : Math.max(bounds.min, Math.min(bounds.max, parsed));
     setNumeric((prev) => {
       const next = [...prev];
       next[idx] = v;
@@ -337,6 +342,8 @@ export default function ClassifierPage() {
           <div className={s.fields} role="group" aria-label="BNN feature inputs">
             {BNN_FEATURE_FIELDS.map((name, i) => {
               const fieldId = `${id}-f-${i}`;
+              const bounds = BNN_FEATURE_BOUNDS[i] || { min: 0, max: 65535 };
+              const step = bounds.max <= 50 ? 1 : Math.max(1, Math.round((bounds.max - bounds.min) / 500));
               return (
                 <div className={s.field} key={name}>
                   <label className={s.fieldLabel} htmlFor={fieldId}>
@@ -346,16 +353,18 @@ export default function ClassifierPage() {
                     id={fieldId}
                     className={s.fieldInput}
                     type="number"
-                    min={0}
-                    max={65535}
+                    min={bounds.min}
+                    max={bounds.max}
+                    step={step}
                     value={numeric[i]}
                     onChange={(e) => updateFeature(i, e.target.value)}
                   />
                   <input
                     type="range"
                     className={s.slider}
-                    min={0}
-                    max={65535}
+                    min={bounds.min}
+                    max={bounds.max}
+                    step={step}
                     value={numeric[i]}
                     onChange={(e) => updateFeature(i, e.target.value)}
                     aria-label={`${name} slider`}

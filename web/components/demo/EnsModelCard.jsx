@@ -259,7 +259,9 @@ export default function EnsModelCard({ modelSubname, style }) {
       ))}
       <div style={rowStyle}>
         <span style={keyStyle}>model-hash</span>
-        <span style={hashStyle}>{model.hash}</span>
+        <span style={hashStyle}>
+          {model.hash && !/^0x0+$/.test(model.hash) ? model.hash : "pending publication"}
+        </span>
       </div>
       {model.textRecords.version && (
         <div style={rowStyle}>

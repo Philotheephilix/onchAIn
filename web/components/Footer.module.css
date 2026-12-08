@@ -207,8 +207,8 @@
 }
 
 .wordmarkPinwheel {
-  color: var(--accent);
-  opacity: .9;
+  background: var(--paper);
+  border-radius: 8px;
   /* scale proportionally to the wordmark text */
   width: clamp(28px, 5.5vw, 64px);
   height: clamp(28px, 5.5vw, 64px);
