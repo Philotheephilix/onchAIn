@@ -3,7 +3,7 @@
 
 export const RPC = {
   hedera: "https://testnet.hashio.io/api",
-  sepolia: "https://ethereum-sepolia-rpc.publicnode.com",
+  sepolia: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
 };
 
 export const CHAIN_ID = { hedera: 296, sepolia: 11155111 };

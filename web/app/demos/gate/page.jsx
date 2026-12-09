@@ -11,10 +11,12 @@ import {
   createPublicClient,
   createWalletClient,
   custom,
+  http,
   parseAbi,
   formatEther,
 } from "viem";
 import { sepolia } from "viem/chains";
+import { RPC } from "@/lib/config";
 import s from "./page.module.css";
 
 /* ------------------------------------------------------------------ */
@@ -28,6 +30,9 @@ const ERC20_ABI = parseAbi([
 ]);
 const SWAP_ABI = parseAbi([
   "function swapExactInput(bytes32 id, uint160 limit) external returns (uint256 amountOut)",
+]);
+const CONTEXT_ABI = parseAbi([
+  "function getContext(bytes32 contextId) view returns ((uint256 chainId, address actor, address adapter, bytes32 venueId, bool zeroForOne, uint256 amountIn, uint256 minAmountOut, uint64 expiresAt, uint64 nonce, uint64[3] words, bytes32 modelHash, bytes32 schemaHash))",
 ]);
 
 const REVERT_ERRORS = {
@@ -43,6 +48,8 @@ const REVERT_ERRORS = {
   "0x90bfb865": "WrappedError — see inner reason.",
   "0xd964f528": "Partial fill — pool liquidity may be exhausted.",
   "0x0b54ac26": "Invalid delta — settlement mismatch.",
+  "0x8dfe9519": "Context not found on-chain. The registration may still be propagating — retry.",
+  "0x292b5444": "Context unavailable (expired, revoked, or already consumed).",
 };
 
 function decodeRevertReason(errorStr) {
@@ -615,9 +622,13 @@ export default function GateDemoPage() {
         transport: custom(window.ethereum),
       });
 
+      // Use the same public RPC for reads/simulations as the server uses for
+      // context registration — MetaMask's RPC can lag behind, causing the
+      // simulation to see a stale state where the just-registered context
+      // doesn't exist yet (UnknownContext revert).
       const publicClient = createPublicClient({
         chain: sepolia,
-        transport: custom(window.ethereum),
+        transport: http(RPC.sepolia),
       });
 
       const ethBalance = await publicClient.getBalance({ address });
@@ -666,6 +677,25 @@ export default function GateDemoPage() {
 
       const contextId = admitData.contextId;
 
+      // Wait until the registered context is visible on the RPC node used for
+      // simulation. The server registers via its own RPC and waits for 1 confirmation,
+      // but the read node may lag by a block or two.
+      addLog("pending", "Confirming context on-chain...");
+      for (let attempt = 0; attempt < 10; attempt++) {
+        try {
+          await publicClient.readContract({
+            address: CONTRACTS.contextRegistry.address,
+            abi: CONTEXT_ABI,
+            functionName: "getContext",
+            args: [contextId],
+          });
+          break;
+        } catch {
+          if (attempt === 9) throw new Error("Context not visible after registration — RPC may be lagging. Please retry.");
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+
       addLog("pending", "Simulating swap via eth_call...");
       let simulated = null;
       try {
@@ -711,8 +741,9 @@ export default function GateDemoPage() {
         });
       } else {
         const friendly = decodeRevertReason(simulated.error);
+        const isRiskDenied = friendly && friendly.includes("risky");
         setCurrentStep(6);
-        addLog("error", friendly || "BNN denied the swap");
+        addLog("error", friendly || "Swap simulation reverted");
         setLiveResult({
           success: false,
           txHash: null,
@@ -721,7 +752,8 @@ export default function GateDemoPage() {
           contextId,
           scenario: key,
           score: admitData.score,
-          revertReason: friendly || "RiskDenied",
+          revertReason: friendly || simulated.error,
+          revertType: isRiskDenied ? "RiskDenied" : "Error",
           simError: simulated.error,
           chain: "sepolia",
           derived: admitData.derived || null,
@@ -882,7 +914,9 @@ export default function GateDemoPage() {
                 )}
                 {liveResult.success
                   ? (liveResult.chain === "hedera" ? "BNN: safe — trade would proceed" : "Swap succeeded")
-                  : `RiskDenied — swap reverted (score ${liveResult.score})`
+                  : liveResult.revertType === "RiskDenied"
+                    ? `RiskDenied — swap reverted (score ${liveResult.score})`
+                    : liveResult.revertReason || "Swap reverted"
                 }
               </p>
               <div className={s.resultGrid}>
