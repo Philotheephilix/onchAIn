@@ -59,12 +59,6 @@ const AUTHORS = [
       { platform: "x", handle: "_jayasurya_r", url: "https://x.com/_jayasurya_r" },
     ],
   },
-  {
-    name: "onchAIn",
-    links: [
-      { platform: "x", handle: "0xgetonchAIn", url: "https://x.com/0xgetonchAIn" },
-    ],
-  },
 ];
 
 export default function AuthorsPage() {

@@ -296,7 +296,28 @@ function SlideThanks() {
           <img src="/brand/authors-qr.svg" alt="QR code linking to getonchain.tech/authors" width="240" height="240" className={styles.qrImg} />
           <span className={styles.qrCaption}>getonchain.tech/authors</span>
         </div>
-        <a className={styles.thanksDomain} href="https://getonchain.tech" target="_blank" rel="noopener noreferrer">getonchain.tech</a>
+        <div className={styles.authorsList}>
+          <div className={styles.authorCard}>
+            <strong>Philo Sanjay Chamberline</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/philotheephilix" target="_blank" rel="noopener noreferrer">𝕏 philotheephilix</a>
+              <a href="https://instagram.com/philotheephilix" target="_blank" rel="noopener noreferrer">IG philotheephilix</a>
+            </div>
+          </div>
+          <div className={styles.authorCard}>
+            <strong>Freedan Jeremiah</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/FreedanJeremiah" target="_blank" rel="noopener noreferrer">𝕏 FreedanJeremiah</a>
+              <a href="https://instagram.com/freedanjeremiah" target="_blank" rel="noopener noreferrer">IG freedanjeremiah</a>
+            </div>
+          </div>
+          <div className={styles.authorCard}>
+            <strong>Jayasurya R</strong>
+            <div className={styles.authorLinks}>
+              <a href="https://x.com/_jayasurya_r" target="_blank" rel="noopener noreferrer">𝕏 _jayasurya_r</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,21 +1,21 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
-import { CHAIN_ID, RPC } from "./config";
+import { CHAIN_ID } from "./config";
 
 const CHAINS = {
   [CHAIN_ID.hedera]: {
     chainId: `0x${CHAIN_ID.hedera.toString(16)}`,
     chainName: "Hedera Testnet",
     nativeCurrency: { name: "HBAR", symbol: "HBAR", decimals: 18 },
-    rpcUrls: [RPC.hedera],
+    rpcUrls: ["https://testnet.hashio.io/api"],
     blockExplorerUrls: ["https://hashscan.io/testnet"],
   },
   [CHAIN_ID.sepolia]: {
     chainId: `0x${CHAIN_ID.sepolia.toString(16)}`,
     chainName: "Sepolia",
     nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-    rpcUrls: [RPC.sepolia],
+    rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
     blockExplorerUrls: ["https://sepolia.etherscan.io"],
   },
 };
