@@ -2,7 +2,7 @@
 // not-yet-deployed pieces are null and render as "awaiting deploy" stubs until peers send addresses.
 
 export const RPC = {
-  hedera: "https://testnet.hashio.io/api",
+  hedera: process.env.NEXT_PUBLIC_HEDERA_RPC_URL || "https://testnet.hashio.io/api",
   sepolia: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
 };
 
