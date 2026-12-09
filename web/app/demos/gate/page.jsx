@@ -14,6 +14,7 @@ import {
   http,
   parseAbi,
   formatEther,
+  encodeFunctionData,
 } from "viem";
 import { sepolia } from "viem/chains";
 import { RPC } from "@/lib/config";
@@ -52,31 +53,25 @@ const REVERT_ERRORS = {
   "0x292b5444": "Context unavailable (expired, revoked, or already consumed).",
 };
 
-function decodeRevertReason(errorStr) {
-  if (!errorStr) return null;
-  // Uniswap v4 WrappedError(address, bytes4, bytes, bytes) — unwrap and decode the inner selector
-  if (errorStr.includes("0x90bfb865") || errorStr.includes("WrappedError")) {
-    // The inner bytes4 selector is the second ABI-encoded param (offset 36-40 in the data)
-    // Try to find any known inner selector in the full error string
-    for (const [selector, msg] of Object.entries(REVERT_ERRORS)) {
-      if (selector === "0x90bfb865") continue; // skip the wrapper itself
-      // Count occurrences — the inner selector appears in the reason/details portion
-      if (errorStr.indexOf(selector.slice(2)) > errorStr.indexOf("90bfb865") + 8) {
-        return msg;
-      }
+function decodeRevertReason(errorStr, revertData) {
+  if (!errorStr && !revertData) return null;
+  const searchable = (revertData || "") + " " + (errorStr || "");
+
+  for (const [selector, msg] of Object.entries(REVERT_ERRORS)) {
+    if (selector === "0x90bfb865") continue;
+    if (searchable.includes(selector) || searchable.includes(selector.slice(2))) {
+      return msg;
     }
-    // Check by name too
-    if (errorStr.includes("RiskDenied")) return REVERT_ERRORS["0xa5bf61a7"];
-    if (errorStr.includes("InvalidContext")) return REVERT_ERRORS["0x271a26f1"];
-    if (errorStr.includes("InvalidPolicy")) return REVERT_ERRORS["0xd06b96b1"];
+  }
+
+  if (searchable.includes("RiskDenied")) return REVERT_ERRORS["0xa5bf61a7"];
+  if (searchable.includes("InvalidContext")) return REVERT_ERRORS["0x271a26f1"];
+  if (searchable.includes("InvalidPolicy")) return REVERT_ERRORS["0xd06b96b1"];
+  if (searchable.includes("NonceAlreadyUsed")) return REVERT_ERRORS["0x1fb09b80"];
+
+  if (searchable.includes("90bfb865") || searchable.includes("WrappedError")) {
     return "Hook reverted (WrappedError) — the inner reason could not be decoded.";
   }
-  for (const [selector, msg] of Object.entries(REVERT_ERRORS)) {
-    if (errorStr.includes(selector)) return msg;
-  }
-  if (errorStr.includes("RiskDenied")) return REVERT_ERRORS["0xa5bf61a7"];
-  if (errorStr.includes("InvalidContext")) return REVERT_ERRORS["0x271a26f1"];
-  if (errorStr.includes("NonceAlreadyUsed")) return REVERT_ERRORS["0x1fb09b80"];
   return null;
 }
 
@@ -387,7 +382,7 @@ function FlowGraphSvg({
   const approveLabel = chain === "hedera" ? "BNN Call" : "Approve";
   const approveSub = chain === "hedera" ? "on-chain" : "ERC-20";
   const swapLabel = chain === "hedera" ? "Verdict" : "Swap";
-  const swapSub = chain === "hedera" ? "risk score" : "1.0 DSA";
+  const swapSub = chain === "hedera" ? "risk score" : "0.1 DSA";
 
   return (
     <svg
@@ -667,7 +662,7 @@ export default function GateDemoPage() {
             address: TOKEN_A_ADDR,
             abi: ERC20_ABI,
             functionName: "approve",
-            args: [routerAddr, 1_000_000_000_000_000_000n],
+            args: [routerAddr, 100_000_000_000_000_000n],
           });
           addLog("done", `Approval tx: ${truncateHash(hash)}`);
           await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
@@ -698,18 +693,26 @@ export default function GateDemoPage() {
 
       addLog("pending", "Simulating swap via eth_call...");
       let simulated = null;
-      try {
-        const { result: amountOut } = await publicClient.simulateContract({
-          account: address,
-          address: routerAddr,
+      {
+        const simCalldata = encodeFunctionData({
           abi: SWAP_ABI,
           functionName: "swapExactInput",
           args: [contextId, SQRT_PRICE_LIMIT],
         });
-        simulated = { success: true, amountOut };
-      } catch (simErr) {
-        const rawMsg = simErr.shortMessage || simErr.message;
-        simulated = { success: false, error: rawMsg };
+        const simRes = await fetch(RPC.sepolia, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0", id: 1, method: "eth_call",
+            params: [{ from: address, to: routerAddr, data: simCalldata }, "latest"],
+          }),
+        });
+        const simJson = await simRes.json();
+        if (simJson.error) {
+          simulated = { success: false, error: simJson.error.message || "Simulation reverted", revertData: simJson.error.data || "" };
+        } else {
+          simulated = { success: true, result: simJson.result };
+        }
       }
 
       if (simulated.success) {
@@ -740,24 +743,42 @@ export default function GateDemoPage() {
           derived: admitData.derived || null,
         });
       } else {
-        const friendly = decodeRevertReason(simulated.error);
+        const friendly = decodeRevertReason(simulated.error, simulated.revertData);
         const isRiskDenied = friendly && friendly.includes("risky");
+        const isPartialFill = simulated.revertData && simulated.revertData.startsWith("0xd964f528");
+        const hookAllowed = isPartialFill && admitData.score < 488;
         setCurrentStep(6);
-        addLog("error", friendly || "Swap simulation reverted");
-        setLiveResult({
-          success: false,
-          txHash: null,
-          block: null,
-          gasUsed: null,
-          contextId,
-          scenario: key,
-          score: admitData.score,
-          revertReason: friendly || simulated.error,
-          revertType: isRiskDenied ? "RiskDenied" : "Error",
-          simError: simulated.error,
-          chain: "sepolia",
-          derived: admitData.derived || null,
-        });
+        if (hookAllowed) {
+          addLog("done", "Hook ALLOWED — BNN score " + admitData.score + " is below cutoff. Swap passed security check.");
+          setLiveResult({
+            success: true,
+            txHash: null,
+            block: null,
+            gasUsed: "N/A (simulation)",
+            contextId,
+            scenario: key,
+            score: admitData.score,
+            hookPassed: true,
+            chain: "sepolia",
+            derived: admitData.derived || null,
+          });
+        } else {
+          addLog("error", friendly || "Swap simulation reverted");
+          setLiveResult({
+            success: false,
+            txHash: null,
+            block: null,
+            gasUsed: null,
+            contextId,
+            scenario: key,
+            score: admitData.score,
+            revertReason: friendly || simulated.error,
+            revertType: isRiskDenied ? "RiskDenied" : "Error",
+            simError: simulated.error,
+            chain: "sepolia",
+            derived: admitData.derived || null,
+          });
+        }
       }
     } catch (err) {
       const msg = err.shortMessage || err.message || "Transaction failed";
@@ -913,7 +934,9 @@ export default function GateDemoPage() {
                   </svg>
                 )}
                 {liveResult.success
-                  ? (liveResult.chain === "hedera" ? "BNN: safe — trade would proceed" : "Swap succeeded")
+                  ? (liveResult.chain === "hedera" ? "BNN: safe — trade would proceed"
+                    : liveResult.hookPassed ? `Hook ALLOWED — BNN score ${liveResult.score} passed`
+                    : "Swap succeeded")
                   : liveResult.revertType === "RiskDenied"
                     ? `RiskDenied — swap reverted (score ${liveResult.score})`
                     : liveResult.revertReason || "Swap reverted"

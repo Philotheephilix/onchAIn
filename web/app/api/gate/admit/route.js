@@ -55,7 +55,7 @@ const TOKEN_B = "0xFB4b7352a8dD8034370FF1387a34fdEE6bdD764b";
 const MODEL_HASH = "0xc7c92cb7c604bada8a091dd056c2f2318978772aadc6238ce4a3e27891feb001";
 const SCHEMA_HASH = "0xe87ed8db951b06aa9e63a5454c1511d32fb2973e89d64ec99f8cb92e623b4693";
 
-const AMOUNT_IN = 1_000_000_000_000_000_000n; // 1e18
+const AMOUNT_IN = 100_000_000_000_000_000n; // 0.1e18
 
 // Compute venueId = keccak256(abi.encode(PoolKey))
 // PoolKey = (currency0, currency1, fee, tickSpacing, hooks)
