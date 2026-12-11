@@ -31,9 +31,8 @@ export default function TermsPage() {
         <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 32, fontFamily: "var(--sans)", fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)" }}>
           <Section title="Testnet only">
             Every transaction the site asks you to sign is on Hedera testnet or Ethereum
-            Sepolia. The site also reads model names from Ethereum mainnet, but it never
-            sends mainnet transactions. Tokens in the examples are test tokens with no
-            monetary value.
+            Sepolia. The site never sends mainnet transactions. Tokens in the examples
+            are test tokens with no monetary value.
           </Section>
 
           <Section title="No guarantees">

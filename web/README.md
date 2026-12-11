@@ -1,16 +1,16 @@
 # web -- getonchain.tech
 
-The onchAIn product site, live at **[getonchain.tech](https://getonchain.tech)**. onchAIn lets developers run their own models on-chain: upload a model, compile it to integer-only contract code, register it under ENS, and serve inference any chain can verify, with every decision written to a Hedera audit log.
+The onchAIn product site, live at **[getonchain.tech](https://getonchain.tech)**. onchAIn lets developers run their own models on-chain: upload a model, compile it to integer-only contract code, and serve inference any chain can verify.
 
 Self-serve upload is **coming soon**. The home page presents it that way and collects interest through a MongoDB-backed waitlist (see [`docs/waitlist-plan.md`](../docs/waitlist-plan.md)). Everything the upload flow builds on already runs in the live examples below.
 
 onchAIn was announced as an ETHGlobal Agentic Markets 2026 finalist; the home page embeds the closing-ceremony moment. The wording lives in [`lib/site.js`](lib/site.js).
 
-> Repo: [github.com/Philotheephilix/onchAIn](https://github.com/Philotheephilix/onchAIn) | ENS: `klarityy.eth` (Ethereum mainnet, ENSv2)
+> Repo: [github.com/Philotheephilix/onchAIn](https://github.com/Philotheephilix/onchAIn)
 
 ## Home page
 
-Kept short on purpose: hero with a Solidity example (`components/Hero.jsx`), three reasons to use it (`components/ValueProps.jsx`), the four-step developer flow (`components/BuildFlow.jsx`), the ETHGlobal video (`components/Recognition.jsx`), the waitlist (`components/Waitlist.jsx` + `app/api/waitlist/route.js`) and an FAQ. Technical depth lives in the live examples and the root README.
+Kept short on purpose: hero (`components/Hero.jsx`), a Solidity example of calling a model (`components/CodeSample.jsx`), three reasons to use it (`components/ValueProps.jsx`), the three-step developer flow (`components/BuildFlow.jsx`), the ETHGlobal video (`components/Recognition.jsx`), the waitlist (`components/Waitlist.jsx` + `app/api/waitlist/route.js`) and an FAQ. Technical depth lives in the live examples and the root README.
 
 ## Live examples (`/demos`)
 
@@ -20,7 +20,7 @@ Reference models running on onchAIn today. Each page calls real contracts on-cha
 
 An on-chain INT8 transformer generates text entirely inside a Solidity contract on Hedera testnet -- one token per `eth_call`. The page sends a prompt to the ByteChat V15 contract (`0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c`), streams tokens back one at a time, and renders the reply as it arrives. Each token is the output of a full forward pass (attention + feedforward + argmax) running in pure integer math on the EVM. No server, no API, no GPU in the loop.
 
-The webapp currently drives V15 with a BPE-268 tokenizer. V20 (`0x25AbC2998595DE6C465934fd315D57bD89077891`) is deployed and ENS-registered but awaits a BPE-384 tokenizer upgrade in the frontend.
+The webapp currently drives V15 with a BPE-268 tokenizer. V20 (`0x25AbC2998595DE6C465934fd315D57bD89077891`) is deployed but awaits a BPE-384 tokenizer upgrade in the frontend.
 
 ### BNN Risk Classifier (`/demos/classifier`)
 
@@ -36,23 +36,11 @@ The page also demonstrates the Hedera side: the risk executor (`0x0511A5E40caf14
 
 A step-by-step walkthrough of the agent's decide-then-act loop: observe a market signal, run the on-chain BNN risk check, enforce guardrails (spending caps, allowlisted routes, nonce checks), and execute a protective trade. The page visualizes each stage of the pipeline so you can follow the agent's reasoning from observation through execution.
 
-## ENS Resolution (no hard-coded addresses)
-
-The core design principle of the web app is that **model discovery happens entirely through ENS**. The app does not contain hard-coded model addresses or ABIs in its AI path. Instead:
-
-1. Resolve `klarityy.eth` on Ethereum mainnet via the Universal Resolver.
-2. Parse the `agent-context` text record to get the model directory (v2 JSON listing model subnames and task routes).
-3. For each model subname, resolve its `task`, `model-hash`, `input-schema`, `output-schema`, and per-chain `addr` records.
-4. Use the resolved addresses to call inference on the target chain.
-
-This is implemented in [`web/lib/ens-directory.js`](https://github.com/Philotheephilix/onchAIn/blob/98818007f5cfc7b163c3a6a06b50d88ba5b553ed/web/lib/ens-directory.js#L124-L206). The `resolveDirectory` function reads the root name; `resolveModel` reads a specific model's full record set; `callInference` routes an on-chain call to the resolved address. Chain infrastructure config (RPC URLs, explorer links) is the only static input.
-
 ## Tech Stack
 
 - **Framework:** Next.js (App Router)
-- **Chain interaction:** viem (ENS resolution, contract calls, wallet integration)
-- **ENS:** Ethereum mainnet Universal Resolver, ENSv2 PermissionedResolver, wildcard resolution
-- **Chains called:** Ethereum mainnet (ENS), Ethereum Sepolia (BNN + Uniswap v4 hook), Hedera testnet (BNN + ByteChat + risk executor + HCS)
+- **Chain interaction:** viem (contract calls, wallet integration)
+- **Chains called:** Ethereum Sepolia (BNN + Uniswap v4 hook), Hedera testnet (BNN + ByteChat + risk executor + HCS)
 - **No backend AI server.** Every inference call goes directly to an on-chain contract via `eth_call`.
 - **Waitlist:** MongoDB via the official Node driver, in a Next.js route handler.
 

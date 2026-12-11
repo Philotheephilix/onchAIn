@@ -1,0 +1,85 @@
+/* CodeSample — how to call a model from Solidity, in a terminal-style window */
+
+.sec { position: relative; }
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (min-width: 980px) { .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+.copy h2 { margin: 6px 0 16px; }
+.copy :global(.io-lead) { max-width: 40ch; }
+
+.points {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+.points li { display: flex; gap: 10px; align-items: baseline; }
+.points li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.term {
+  margin: 0;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #17161A;
+  box-shadow: var(--lift-3), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #201F24;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  font: 500 12.5px/1 var(--mono);
+  color: #A8A49B;
+}
+.dots { display: inline-flex; gap: 7px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; }
+.dots i:nth-child(1) { background: #FF5F57; }
+.dots i:nth-child(2) { background: #FEBC2E; }
+.dots i:nth-child(3) { background: #28C840; }
+.file {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+  color: #EDEAE3;
+}
+.lang { margin-left: auto; color: #7E7A72; }
+
+.pre {
+  margin: 0;
+  padding: 18px 0 20px;
+  overflow-x: auto;
+  font: 400 13.5px/1.75 var(--mono);
+  color: #E6E2DA;
+  tab-size: 4;
+}
+.pre code { display: block; min-width: max-content; }
+.line { display: grid; grid-template-columns: 3.2em 1fr; padding-right: 22px; }
+.ln { text-align: right; padding-right: 1.2em; color: #4E4B47; user-select: none; }
+
+.kw   { color: #FF8A5C; }
+.type { color: #6EC6E6; }
+.fn   { color: #F2D57E; }
+.num  { color: #C3A6FF; }
+.str  { color: #9FD8A6; }
+.com  { color: #7E7A72; font-style: italic; }

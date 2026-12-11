@@ -5,8 +5,8 @@ Status: form and API are built in `web/`. It stores nothing until
 
 ## Why a waitlist
 
-Self-serve model upload (upload, compile to integer-only code, deploy, register
-under ENS) is not built yet. The site presents it as coming soon and collects
+Self-serve model upload (upload, compile to integer-only code, deploy) is not
+built yet. The site presents it as coming soon and collects
 interest so we can onboard teams whose models fit the integer-only runtime first.
 
 The waitlist is for small ML models (classifiers, risk and fraud scorers,
