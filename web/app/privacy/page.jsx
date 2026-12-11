@@ -2,6 +2,17 @@ import Link from "next/link";
 
 export const metadata = { title: "Privacy — onchAIn" };
 
+const H2 = { fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 };
+
+function Section({ title, children }) {
+  return (
+    <div>
+      <h2 style={H2}>{title}</h2>
+      <p>{children}</p>
+    </div>
+  );
+}
+
 export default function PrivacyPage() {
   return (
     <section className="io-section">
@@ -12,103 +23,75 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p className="io-lead" style={{ marginTop: 16, maxWidth: "55ch" }}>
-          onchAIn collects as little as it can. Inference runs on-chain, from your
-          browser, with no intermediary. The only personal data we keep is the
-          email you give us if you join the waitlist.
+          onchAIn collects as little as it can. Inference runs on-chain, called from
+          your browser. The only personal data we keep is what you give us when you
+          join the waitlist.
         </p>
+        <p style={{ marginTop: 12, fontSize: 13, color: "var(--ink-3)" }}>Last updated December 11, 2026</p>
 
         <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 32, fontFamily: "var(--sans)", fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)" }}>
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              No cookies
-            </h2>
-            <p>
-              This site sets no cookies — not for analytics, not for sessions, not
-              for anything. There is no cookie banner because there are no cookies.
-            </p>
-          </div>
+          <Section title="No cookies">
+            This site sets no cookies, for analytics, sessions or anything else, so
+            there is no cookie banner. The one thing it saves in your browser is a
+            small setting in local storage that remembers you connected a wallet in
+            the guarded swap example, so it can reconnect next time. Clearing this
+            site&rsquo;s data in your browser removes it.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              No analytics or tracking
-            </h2>
-            <p>
-              No Google Analytics, no Mixpanel, no Plausible, no pixel tags, no
-              fingerprinting. We do not know who visits this site or what they do on it.
-            </p>
-          </div>
+          <Section title="No analytics or tracking">
+            We use no analytics, pixels or fingerprinting, and we don&rsquo;t track what
+            you do on the site. Like any website, our hosting provider keeps standard
+            request logs, such as IP addresses, for a limited time to run and secure
+            the service.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              No server-side logging
-            </h2>
-            <p>
-              Chat prompts and classifier inputs are never sent to our servers. Every
-              contract call is a direct JSON-RPC request from your browser to the
-              public blockchain node. The guarded swap example is the one exception:
-              its test-token faucet and admission step send your testnet wallet
-              address to our server so it can fund and register the swap.
-            </p>
-          </div>
+          <Section title="What reaches our server">
+            Chat prompts and classifier inputs never reach our server. Those contract
+            calls go straight from your browser to a public blockchain node. Two things
+            do reach our server: the waitlist form, described below, and the guarded
+            swap example&rsquo;s test-token faucet and admission step, which send your
+            testnet wallet address so we can fund and register the swap. We don&rsquo;t
+            keep those addresses, beyond the transactions themselves, which are public
+            on the testnet.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              Waitlist
-            </h2>
-            <p>
-              If you join the waitlist we store your email, the optional role and model
-              description you enter, the time you signed up, and a one-way hash of your
-              IP address used only to limit spam. We use it only to contact you about
-              onchAIn access and never sell or share it. To be removed, reply to any
-              email we send you.
-            </p>
-          </div>
+          <Section title="Waitlist">
+            If you join the waitlist, we store your email, the role and model
+            description you choose to enter, the time you signed up, and a one-way hash
+            of your IP address that we use only to limit spam. We use it only to contact
+            you about onchAIn access. We don&rsquo;t sell it, and we don&rsquo;t share it
+            with anyone except the database service that stores it. To be removed,
+            reply to any email we send you.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              Embedded video
-            </h2>
-            <p>
-              The ETHGlobal video on the home page is embedded from YouTube in
-              privacy-enhanced mode (youtube-nocookie.com). YouTube may store data in your
-              browser once you press play, under Google&rsquo;s own policies.
-            </p>
-          </div>
+          <Section title="Embedded video">
+            The ETHGlobal video on the home page is embedded from YouTube in its
+            privacy-enhanced mode (youtube-nocookie.com). YouTube may store data in your
+            browser when the player loads or when you press play, under Google&rsquo;s
+            own policies.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              Wallet data
-            </h2>
-            <p>
-              When you connect a wallet, it communicates with the chain directly via
-              your browser&rsquo;s injected provider. The site never sees or stores your
-              private key. Your wallet address is held in browser memory only for the
-              duration of the session and is discarded on page close.
-            </p>
-          </div>
+          <Section title="Wallet data">
+            When you connect a wallet, it talks to the chain directly through your
+            browser&rsquo;s wallet extension. The site never sees your private key, and
+            every transaction is signed in your wallet after you approve it. Your
+            wallet address is held in browser memory while the page is open. Anything
+            you do on-chain, like a test swap, is public on that chain and can&rsquo;t
+            be deleted.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              On-chain transparency
-            </h2>
-            <p>
-              All model weights, contract code, and inference results are publicly
-              verifiable on-chain. The ENS model registry resolves live records. Every
-              decision receipt is logged to Hedera Consensus Service. Nothing is opaque.
-            </p>
-          </div>
+          <Section title="On-chain transparency">
+            Model weights, contract code and inference results live on public chains,
+            so anyone can check them.
+          </Section>
 
-          <div>
-            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
-              Third-party RPC nodes
-            </h2>
-            <p>
-              Browser requests go through public RPC endpoints (Hashio, ThirdWeb,
-              PublicNode). These providers may log IP addresses per their own policies.
-              We have no control over that, but we chose providers that do not require
-              API keys or authentication.
-            </p>
-          </div>
+          <Section title="Third-party RPC nodes">
+            Your browser reads the chains through public RPC endpoints (Hashio,
+            thirdweb and PublicNode), including read-only lookups of model names on
+            Ethereum mainnet. These providers may log IP addresses under their own
+            policies. We don&rsquo;t control that, but we chose providers that need no
+            API keys or accounts.
+          </Section>
         </div>
       </div>
     </section>
