@@ -1,8 +1,8 @@
 import Parallax from "@/components/Parallax";
 import styles from "./BuildFlow.module.css";
 
-/* The developer flow. Upload and compile are not self-serve yet, so they are
-   marked "coming soon"; discovery and audit are live today in the examples. */
+/* The developer flow. Upload, compile and naming are not self-serve yet, so
+   they are marked "coming soon"; on-chain calls are live in the examples. */
 const STEPS = [
   {
     n: "01",
@@ -20,17 +20,15 @@ const STEPS = [
     n: "03",
     title: <>Get an <em>ENS</em> name</>,
     desc: "Each model is listed under ENS with its task, input and output schema, version and per-chain addresses. Apps find it by name, not by a hard-coded address.",
-    status: "live",
-    href: "/demos/discovery",
-    cta: "See ENS discovery",
+    status: "soon",
   },
   {
     n: "04",
-    title: <>Call it and <em>audit</em> it</>,
-    desc: "Contracts and apps call inference directly with eth_call. Every decision can be written to a hash-chained log on Hedera Consensus Service.",
+    title: <>Call it from <em>any chain</em></>,
+    desc: "Contracts and apps call inference directly with eth_call. The same bytes give the same answer on every chain, so anyone can check a result.",
     status: "live",
-    href: "/demos/ledger",
-    cta: "See the audit log",
+    href: "/demos/classifier",
+    cta: "See the determinism check",
   },
 ];
 
@@ -44,8 +42,8 @@ export default function BuildFlow() {
             From weights to a <em>verifiable</em> endpoint.
           </h2>
           <p className="io-lead io-center io-reveal io-reveal-3">
-            Self-serve model upload is in development. The discovery and audit
-            layers it builds on are already running on mainnet ENS and Hedera.
+            Self-serve model upload is in development. The on-chain inference
+            it builds on already runs today on Ethereum and Hedera testnets.
           </p>
         </div>
 

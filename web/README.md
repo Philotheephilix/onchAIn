@@ -32,16 +32,6 @@ A live Uniswap v4 `beforeSwap` hook demo on Sepolia. The page connects a wallet,
 
 The page also demonstrates the Hedera side: the risk executor (`0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd`) runs the same on-chain BNN and routes a protective SaucerSwap v2 trade.
 
-### ENS Discovery (`/demos/discovery`)
-
-The ENS model directory, resolved live from Ethereum mainnet. The page calls the Universal Resolver (`0xce01f8eee7E479C928F8919abD53E553a36CeF67`) to resolve `klarityy.eth`, reads the `agent-context` JSON (a v2 model-directory listing two models), then resolves each model subname (`risk-bnn.klarityy.eth`, `davinci.klarityy.eth`) to retrieve its task, schema, frozen model-hash, version, and per-chain contract addresses. The resolution flow is animated step by step so you can watch the ENS records being read from chain in real time.
-
-This page proves the ENS integration is load-bearing: the app does not know the model addresses ahead of time -- it discovers them by resolving ENS, then uses those addresses to call inference. The [`resolveModel`](https://github.com/Philotheephilix/onchAIn/blob/98818007f5cfc7b163c3a6a06b50d88ba5b553ed/web/lib/ens-directory.js#L124-L206) function handles the full resolution pipeline.
-
-### HCS Audit Ledger (`/demos/ledger`)
-
-A live feed of the agent's Hedera Consensus Service audit trail. The page reads HCS topic `0.0.11760170` from the Hedera Mirror Node and displays every decision, action result, and cost entry as a scrolling ledger. Each record is SHA-256 hash-chained (`recordHash` / `prevRecordHash`), so tampering with any entry breaks the chain. Records include decision verdicts, protective-trade receipts, and x402 input-cost accounting entries.
-
 ### Agent Simulation (`/demos/agent`)
 
 A step-by-step walkthrough of the agent's decide-then-act loop: observe a market signal, run the on-chain BNN risk check, enforce guardrails (spending caps, allowlisted routes, nonce checks), and execute a protective trade. The page visualizes each stage of the pipeline so you can follow the agent's reasoning from observation through execution.

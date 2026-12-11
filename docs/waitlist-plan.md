@@ -12,7 +12,7 @@ interest so we can onboard teams whose models fit the integer-only runtime first
 ## Where it sits
 
 - Home page section `#waitlist` (`web/components/Waitlist.jsx`), linked from the
-  hero's primary button, the nav, the footer, and the two "coming soon" steps in
+  hero's primary button, the nav, the footer, and the "coming soon" steps in
   the developer flow (`web/components/BuildFlow.jsx`).
 - Fields: email (required), role (optional select), "what model would you deploy"
   (optional, 280 chars). No checkbox; a line under the button explains how the

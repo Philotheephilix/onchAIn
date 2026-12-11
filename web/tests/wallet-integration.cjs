@@ -10,8 +10,6 @@ const DEMO_PAGES = [
   "/demos/classifier",
   "/demos/gate",
   "/demos/agent",
-  "/demos/discovery",
-  "/demos/ledger",
 ];
 
 (async () => {

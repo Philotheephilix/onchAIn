@@ -15,8 +15,7 @@ const columns = [
   {
     heading: "Live examples",
     links: [
-      { label: "ENS discovery", href: "/demos/discovery" },
-      { label: "Hedera audit log", href: "/demos/ledger" },
+      { label: "Determinism check", href: "/demos/classifier" },
       { label: "Guarded swap", href: "/demos/gate" },
       { label: "On-chain chatbot", href: "/demos/chatbot" },
     ],

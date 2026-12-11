@@ -648,8 +648,8 @@ const cards = [
       </>
     ),
     desc: "Every decision, receipt, and cost is written to Hedera Consensus Service — ordered and tamper-evident, with receipt links, not claims.",
-    cta: "The ledger",
-    ctaHref: "/demos/ledger",
+    cta: "See an agent decision",
+    ctaHref: "/demos/agent",
   },
   {
     key: "interview",

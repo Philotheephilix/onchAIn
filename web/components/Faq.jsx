@@ -7,7 +7,7 @@ import styles from "./Faq.module.css";
 const ITEMS = [
   {
     q: "Can I deploy my own model today?",
-    a: "Not yet. Self-serve upload is in development. Join the waitlist and we will reach out as we open access. In the meantime, every layer it builds on (on-chain inference, ENS discovery and the Hedera audit log) is live in the examples.",
+    a: "Not yet. Self-serve upload is in development. Join the waitlist and we will reach out as we open access. In the meantime, you can try reference models running on-chain in the live examples.",
   },
   {
     q: "What kinds of models fit?",

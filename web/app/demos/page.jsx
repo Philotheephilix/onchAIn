@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 export const metadata = {
   title: "Live examples — onchAIn",
   description:
-    "Reference models running on onchAIn today: ENS model discovery, a Hedera audit log, a guarded swap, an on-chain chatbot and a cross-chain determinism check.",
+    "Reference models running on onchAIn today: a guarded swap, an on-chain chatbot and a cross-chain determinism check.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -156,140 +156,10 @@ function MotifGate() {
   );
 }
 
-/** Discovery (D) — ENS-style address resolution chain */
-function MotifDiscovery() {
-  return (
-    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="dm-tealG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#9BC3C5" />
-          <stop offset="100%" stopColor="#6E9B9D" />
-        </linearGradient>
-      </defs>
-      {/* bg panel */}
-      <rect x="8" y="6" width="104" height="68" rx="12"
-        fill="url(#dm-tealG)" stroke="var(--il-stroke)"
-        strokeWidth="1.4" strokeOpacity=".5" />
-      {/* name label */}
-      <rect x="16" y="16" width="56" height="18" rx="9"
-        fill="var(--il-paper)" fillOpacity=".85"
-        stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".3" />
-      <text x="44" y="29" textAnchor="middle"
-        fontFamily="var(--mono)" fontSize="8" fontWeight="700"
-        fill="var(--il-stroke)" fillOpacity=".55">.eth</text>
-      {/* resolution arrow */}
-      <line x1="76" y1="25" x2="96" y2="25"
-        stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".3" strokeLinecap="round"
-        strokeDasharray="3 2">
-        <animate attributeName="strokeDashoffset" values="0;-5" dur="1.2s" repeatCount="indefinite" />
-      </line>
-      <polyline points="92,21 96,25 92,29"
-        fill="none" stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".3" strokeLinecap="round" strokeLinejoin="round" />
-      {/* resolved contract node */}
-      <rect x="80" y="14" width="22" height="22" rx="6"
-        fill="var(--il-paper)" fillOpacity=".85"
-        stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".3" />
-      <text x="91" y="29" textAnchor="middle"
-        fontFamily="var(--mono)" fontSize="7" fontWeight="600"
-        fill="var(--accent)" fillOpacity=".7">0x</text>
-      {/* chain of three connected dots */}
-      <circle cx="28" cy="55" r="6" fill="var(--il-paper)" stroke="var(--il-stroke)"
-        strokeWidth="1.2" strokeOpacity=".45" />
-      <line x1="34" y1="55" x2="52" y2="55"
-        stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".25" strokeLinecap="round" />
-      <circle cx="58" cy="55" r="6" fill="var(--il-paper)" stroke="var(--il-stroke)"
-        strokeWidth="1.2" strokeOpacity=".45" />
-      <line x1="64" y1="55" x2="82" y2="55"
-        stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".25" strokeLinecap="round" />
-      <circle cx="88" cy="55" r="6" fill="var(--accent)" opacity=".6">
-        <animate attributeName="opacity" values=".6;.9;.6" dur="2.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="88" cy="55" r="6" fill="none" stroke="var(--il-stroke)"
-        strokeWidth="1.2" strokeOpacity=".45" />
-      {/* traveling dot */}
-      <circle r="2" fill="var(--accent)" opacity=".5">
-        <animate attributeName="cx" values="28;58;88" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="cy" values="55;55;55" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".3;.6;.3" dur="2s" repeatCount="indefinite" />
-      </circle>
-    </svg>
-  );
-}
-
-/** Ledger (E) — scrolling receipt tape */
-function MotifLedger() {
-  return (
-    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="dm-paperG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FCFBF8" />
-          <stop offset="100%" stopColor="#F2F0EA" />
-        </linearGradient>
-      </defs>
-      {/* tape bg */}
-      <rect x="20" y="2" width="80" height="76" rx="4"
-        fill="url(#dm-paperG)" stroke="var(--il-stroke)"
-        strokeWidth="1.4" strokeOpacity=".4" />
-      {/* perforated top edge */}
-      {[30, 40, 50, 60, 70, 80, 90].map((x) => (
-        <circle key={`perf-${x}`} cx={x} cy="4" r="1.2"
-          fill="var(--paper)" stroke="var(--il-stroke)"
-          strokeWidth=".5" strokeOpacity=".2" />
-      ))}
-      {/* receipt rows scrolling up */}
-      <g>
-        <animateTransform attributeName="transform" type="translate"
-          values="0,0;0,-12" dur="3s" repeatCount="indefinite" />
-        {/* row 1 */}
-        <line x1="28" y1="18" x2="56" y2="18"
-          stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".2" strokeLinecap="round" />
-        <rect x="74" y="14" width="18" height="8" rx="4"
-          fill="var(--green)" fillOpacity=".15" />
-        <circle cx="80" cy="18" r="1.5" fill="var(--green)" opacity=".6" />
-        {/* row 2 */}
-        <line x1="28" y1="32" x2="62" y2="32"
-          stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".2" strokeLinecap="round" />
-        <rect x="74" y="28" width="18" height="8" rx="4"
-          fill="var(--accent)" fillOpacity=".12" />
-        <circle cx="80" cy="32" r="1.5" fill="var(--accent)" opacity=".5" />
-        {/* row 3 */}
-        <line x1="28" y1="46" x2="50" y2="46"
-          stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".2" strokeLinecap="round" />
-        <rect x="74" y="42" width="18" height="8" rx="4"
-          fill="var(--green)" fillOpacity=".15" />
-        <circle cx="80" cy="46" r="1.5" fill="var(--green)" opacity=".6" />
-        {/* row 4 */}
-        <line x1="28" y1="60" x2="58" y2="60"
-          stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".2" strokeLinecap="round" />
-        <rect x="74" y="56" width="18" height="8" rx="4"
-          fill="var(--blue)" fillOpacity=".12" />
-        <circle cx="80" cy="60" r="1.5" fill="var(--blue)" opacity=".5" />
-        {/* row 5 */}
-        <line x1="28" y1="74" x2="54" y2="74"
-          stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".2" strokeLinecap="round" />
-        <rect x="74" y="70" width="18" height="8" rx="4"
-          fill="var(--green)" fillOpacity=".15" />
-        <circle cx="80" cy="74" r="1.5" fill="var(--green)" opacity=".6" />
-      </g>
-      {/* fade mask edges */}
-      <rect x="20" y="2" width="80" height="12" rx="4"
-        fill="var(--paper-2)" fillOpacity=".8" />
-      <rect x="20" y="66" width="80" height="12" rx="4"
-        fill="var(--paper-2)" fillOpacity=".8" />
-      {/* timestamp column line */}
-      <line x1="68" y1="12" x2="68" y2="68"
-        stroke="var(--il-stroke)" strokeWidth=".5" strokeOpacity=".1"
-        strokeDasharray="2 3" />
-    </svg>
-  );
-}
-
 const MOTIFS = {
   chatbot: MotifChatbot,
   classifier: MotifClassifier,
   gate: MotifGate,
-  discovery: MotifDiscovery,
-  ledger: MotifLedger,
 };
 
 /* ------------------------------------------------------------------ */
