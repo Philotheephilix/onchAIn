@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Parallax from "@/components/Parallax";
+import { MODEL_TYPE_OPTIONS, MODEL_SIZE_OPTIONS } from "@/lib/form-options";
 import styles from "./Waitlist.module.css";
 
 const ROLE_OPTIONS = [
@@ -12,25 +13,8 @@ const ROLE_OPTIONS = [
   { value: "curious", label: "Just curious" },
 ];
 
-/* Keep these values in step with MODEL_TYPES and MODEL_SIZES in lib/waitlist.js. */
-const MODEL_TYPE_OPTIONS = [
-  { value: "", label: "What kind of model? (optional)" },
-  { value: "classifier", label: "Classifier (fraud, spam, risk)" },
-  { value: "scorer", label: "Scoring or regression model" },
-  { value: "anomaly", label: "Anomaly detector" },
-  { value: "ranking", label: "Ranking or recommendation" },
-  { value: "tiny-sequence", label: "Tiny sequence or text model" },
-  { value: "other", label: "Something else" },
-];
-
-const MODEL_SIZE_OPTIONS = [
-  { value: "", label: "Roughly how many weights? (optional)" },
-  { value: "under-10k", label: "Under 10,000" },
-  { value: "10k-100k", label: "10,000 to 100,000" },
-  { value: "100k-1m", label: "100,000 to 1 million" },
-  { value: "over-1m", label: "Over 1 million" },
-  { value: "unsure", label: "Not sure" },
-];
+const MODEL_TYPES = [{ value: "", label: "What kind of model? (optional)" }, ...MODEL_TYPE_OPTIONS];
+const MODEL_SIZES = [{ value: "", label: "Roughly how many weights? (optional)" }, ...MODEL_SIZE_OPTIONS];
 
 export default function Waitlist() {
   const [state, setState] = useState("idle"); // idle | sending | done | error
@@ -83,6 +67,9 @@ export default function Waitlist() {
               upload is coming soon, and we&apos;ll reach out first to teams whose
               models fit the integer-only runtime.
             </p>
+            <p className={styles.aside}>
+              No model of your own yet? <a href="/request">Request one</a>.
+            </p>
           </div>
 
           {state === "done" ? (
@@ -110,7 +97,7 @@ export default function Waitlist() {
 
               <label className={styles.srOnly} htmlFor="wl-model-type">What kind of model?</label>
               <select id="wl-model-type" name="modelType" className={styles.input} defaultValue="">
-                {MODEL_TYPE_OPTIONS.map((o) => (
+                {MODEL_TYPES.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
@@ -123,7 +110,7 @@ export default function Waitlist() {
                 defaultValue=""
                 aria-describedby="wl-size-hint"
               >
-                {MODEL_SIZE_OPTIONS.map((o) => (
+                {MODEL_SIZES.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>

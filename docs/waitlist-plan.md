@@ -1,4 +1,4 @@
-# Waitlist plan (MongoDB)
+# Waitlist and model requests plan (MongoDB)
 
 Status: form and API are built in `web/`. It stores nothing until
 `MONGODB_URI` is set; until then the form answers "The waitlist isn't open yet."
@@ -115,8 +115,44 @@ settings (or `web/.env.local` for local dev). Never commit them.
 4. Add the three env vars in the hosting provider, redeploy.
 5. Submit the form once and check the `waitlist` collection.
 
+## Model requests
+
+A page at `/request` (`web/app/request/page.jsx`, form in
+`web/components/ModelRequestForm.jsx`) lets anyone describe a model they'd
+like to call from a contract. It is linked from the waitlist section and the
+footer. Requests help decide which reference models to build next.
+
+`POST /api/model-requests` (`web/app/api/model-requests/route.js`) uses the
+same origin, size, honeypot and rate-limit checks as the waitlist
+(`web/lib/api-guards.js`, limit key `req:<ipHash>`, 5 per hour). Validation is
+in `web/lib/model-requests.js`: `idea` is required (10 to 600 characters),
+`inputs` is optional (280), `modelType` and `chain` must be known values,
+and `email` is optional but must look valid if given. Answers: 200 saved, 400
+invalid, 403 cross-origin, 413 too large, 429 rate limited, 503 no database.
+
+`model_requests`
+```
+{
+  _id: ObjectId,
+  idea: string,
+  inputs: string | null,
+  modelType: "classifier" | "scorer" | "anomaly" | "ranking" | "tiny-sequence"
+           | "other" | null,
+  chain: "ethereum" | "hedera" | "l2" | "other" | "any" | null,
+  email: string | null,
+  source: "web",
+  status: "new",          // later: "reviewed" | "planned" | "built" | "declined"
+  ipHash: string,
+  createdAt: Date
+}
+```
+Index: `{ createdAt: -1 }`. Every request is a new document, so the same
+person can send several ideas.
+
 ## Later
 
+- Review requests in Atlas, group similar ideas, and reply to those with an
+  email when a matching model ships.
 - Export: a small script or Atlas query to export `email, role, modelType, modelSize, model, updates, createdAt`
   for invites.
 - Invite order: start with `modelSize` under 100k and a known `modelType`;

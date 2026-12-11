@@ -3,11 +3,11 @@
 
 import "server-only"; // build fails if a client component ever imports this file
 import { createHash } from "crypto";
+import { MODEL_TYPE_OPTIONS, MODEL_SIZE_OPTIONS, values } from "@/lib/form-options";
 
 export const ROLES = ["app-builder", "model-author", "protocol", "curious"];
-/* Keep in step with the options in components/Waitlist.jsx. */
-export const MODEL_TYPES = ["classifier", "scorer", "anomaly", "ranking", "tiny-sequence", "other"];
-export const MODEL_SIZES = ["under-10k", "10k-100k", "100k-1m", "over-1m", "unsure"];
+export const MODEL_TYPES = values(MODEL_TYPE_OPTIONS);
+export const MODEL_SIZES = values(MODEL_SIZE_OPTIONS);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_EMAIL = 254;
@@ -58,6 +58,7 @@ export async function getDb() {
         db.collection("waitlist").createIndex({ email: 1 }, { unique: true }),
         db.collection("waitlist").createIndex({ createdAt: -1 }),
         db.collection("waitlist_rate").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+        db.collection("model_requests").createIndex({ createdAt: -1 }),
       ]);
       return db;
     });
