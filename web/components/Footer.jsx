@@ -21,6 +21,7 @@ const columns = [
       { label: "Determinism check", href: "/demos/classifier" },
       { label: "Guarded swap", href: "/demos/gate" },
       { label: "On-chain chatbot", href: "/demos/chatbot" },
+      { label: "Spam filter", href: "/demos/spam" },
     ],
   },
 ];

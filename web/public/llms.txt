@@ -19,6 +19,7 @@ onchAIn was created by Philo Sanjay Chamberline (https://philotheephilix.in), a 
 - [Guarded swap](https://getonchain.tech/demos/gate): an on-chain risk model decides whether a swap goes through, live on Sepolia
 - [Determinism check](https://getonchain.tech/demos/classifier): the integer risk classifier on Hedera testnet gives the same verdict from the same bytes
 - [On-chain chatbot](https://getonchain.tech/demos/chatbot): a tiny INT8 transformer that generates every reply inside a smart contract
+- [Spam filter](https://getonchain.tech/demos/spam): a Hugging Face BERT spam classifier, quantized to int8, that runs its whole forward pass in one eth_call on Sepolia
 - [Risk-gated agent](https://getonchain.tech/demos/agent): an off-chain agent that trades only when the on-chain risk model allows it
 
 ## About

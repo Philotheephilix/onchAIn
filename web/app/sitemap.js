@@ -8,6 +8,7 @@ export default function sitemap() {
     { path: "/demos/gate", priority: 0.7, changeFrequency: "monthly" },
     { path: "/demos/classifier", priority: 0.7, changeFrequency: "monthly" },
     { path: "/demos/chatbot", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/demos/spam", priority: 0.7, changeFrequency: "monthly" },
     { path: "/demos/agent", priority: 0.6, changeFrequency: "monthly" },
     { path: "/request", priority: 0.6, changeFrequency: "monthly" },
     { path: "/authors", priority: 0.5, changeFrequency: "yearly" },
