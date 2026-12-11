@@ -1,4 +1,5 @@
 import Pinwheel from "@/components/Pinwheel";
+import PixelWordmark from "@/components/PixelWordmark";
 import styles from "./Footer.module.css";
 import { AUTHOR } from "@/lib/seo";
 
@@ -60,17 +61,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ---- bottom: deep dark band with giant wordmark ---- */}
+      {/* ---- bottom: dark band with the animated pixel-art wordmark ---- */}
       <div className={styles.deepBand}>
         <div className={styles.deepInner}>
-          <div className={styles.wordmarkRow}>
-            <span className={styles.wordmark}>
-              onch<em>AI</em>n
-            </span>
-            <span className={styles.wordmarkPin}>
-              <Pinwheel className={styles.wordmarkPinwheel} />
-            </span>
-          </div>
+          <PixelWordmark />
 
           <div className={`io-container ${styles.legalRow}`}>
             <span className={styles.legalItem}>&copy; 2026 onchAIn</span>

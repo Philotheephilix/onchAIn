@@ -142,56 +142,17 @@
   }
 }
 
-/* ==== DEEP BAND: dark surface with giant wordmark ==== */
+/* ==== DEEP BAND: dark surface with the pixel-art wordmark ==== */
 .deepBand {
   background: #1E2230;
   overflow: hidden;
 }
 
 .deepInner {
-  padding-block: clamp(48px, 7vw, 80px) clamp(28px, 3.5vw, 40px);
-}
-
-/* ---- giant wordmark ---- */
-.wordmarkRow {
+  padding-block: clamp(28px, 4vw, 48px) clamp(28px, 3.5vw, 40px);
   display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: clamp(10px, 1.6vw, 20px);
-  padding-inline: 24px;
-  margin-bottom: clamp(28px, 4.5vw, 56px);
-  user-select: none;
-  overflow: hidden;
-}
-
-.wordmark {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(64px, 16vw, 220px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: rgba(255, 255, 255, .92);
-  white-space: nowrap;
-}
-
-.wordmark em {
-  font-style: italic;
-}
-
-.wordmarkPin {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  /* align visually with the x-height of the wordmark */
-  align-self: center;
-}
-
-.wordmarkPinwheel {
-  background: var(--paper);
-  border-radius: 8px;
-  /* scale proportionally to the wordmark text */
-  width: clamp(28px, 5.5vw, 64px);
-  height: clamp(28px, 5.5vw, 64px);
+  flex-direction: column;
+  gap: clamp(20px, 3.5vw, 40px);
 }
 
 /* ---- legal row ---- */
