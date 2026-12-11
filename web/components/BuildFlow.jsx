@@ -7,7 +7,7 @@ const STEPS = [
   {
     n: "01",
     title: <>Upload your <em>model</em></>,
-    desc: "Bring a small model trained in the tools you already use. onchAIn checks that it fits the integer-only runtime before anything is deployed.",
+    desc: "Bring a small ML model, like a classifier or risk scorer, trained in the tools you already use. onchAIn checks that it fits the integer-only runtime before anything is deployed.",
     status: "soon",
   },
   {

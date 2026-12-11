@@ -9,6 +9,7 @@ const columns = [
       { label: "How it works", href: "/#how" },
       { label: "ETHGlobal", href: "/#recognition" },
       { label: "Join the waitlist", href: "/#waitlist" },
+      { label: "Request a model", href: "/request" },
       { label: "FAQ", href: "/#faq" },
     ],
   },

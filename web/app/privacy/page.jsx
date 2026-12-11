@@ -47,8 +47,9 @@ export default function PrivacyPage() {
 
           <Section title="What reaches our server">
             Chat prompts and classifier inputs never reach our server. Those contract
-            calls go straight from your browser to a public blockchain node. Two things
-            do reach our server: the waitlist form, described below, and the guarded
+            calls go straight from your browser to a public blockchain node. Three things
+            do reach our server: the waitlist and model request forms, described
+            below, and the guarded
             swap example&rsquo;s test-token faucet and admission step, which send your
             testnet wallet address so we can fund and register the swap. We don&rsquo;t
             keep those addresses, beyond the transactions themselves, which are public
@@ -56,12 +57,20 @@ export default function PrivacyPage() {
           </Section>
 
           <Section title="Waitlist">
-            If you join the waitlist, we store your email, the role and model
-            description you choose to enter, the time you signed up, and a one-way hash
-            of your IP address that we use only to limit spam. We use it only to contact
-            you about onchAIn access. We don&rsquo;t sell it, and we don&rsquo;t share it
+            If you join the waitlist, we store your email, the role, model type,
+            model size and description you choose to enter, the time you signed up, and a one-way hash
+            of your IP address that we use only to limit spam. We use it to contact you
+            about onchAIn access, and to send product updates only if you tick
+            that box. We don&rsquo;t sell it, and we don&rsquo;t share it
             with anyone except the database service that stores it. To be removed,
             reply to any email we send you.
+          </Section>
+
+          <Section title="Model requests">
+            If you request a model, we store what you write, the options you pick,
+            the time, the same one-way IP hash used to limit spam, and your email
+            only if you give one. We use it to decide which models to build and, if
+            you left an email, to reply about your request.
           </Section>
 
           <Section title="Embedded video">

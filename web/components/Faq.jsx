@@ -10,8 +10,12 @@ const ITEMS = [
     a: "Not yet. Self-serve upload is in development. Join the waitlist and we will reach out as we open access. In the meantime, you can try reference models running on-chain in the live examples.",
   },
   {
+    q: "Can I deploy an LLM?",
+    a: "No. Large language models have billions of weights, which is gigabytes of data, and running one takes far more computation than a contract call allows. onchAIn is for small ML models. The largest model running today is the on-chain chatbot, a tiny 2-layer transformer with a 64 KB INT8 weight payload and a 96-token context.",
+  },
+  {
     q: "What kinds of models fit?",
-    a: "Small models that can run on integer math: binarized networks like the risk classifier, and compact INT8 transformers like the on-chain chatbot. Large models will not fit in a contract call, and we will tell you up front if yours doesn't.",
+    a: "Small models that run on integer math: classifiers, risk and fraud scorers, anomaly detectors and other compact networks. Binary (1-bit) and INT8 networks work today. The live risk classifier is a binary network with about 74,000 one-bit weights. If yours doesn't fit, we'll tell you before anything is deployed.",
   },
   {
     q: "Does the model really run on-chain?",

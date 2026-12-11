@@ -1,0 +1,21 @@
+.page { padding-top: clamp(32px, 5vw, 64px); }
+
+.back { display: inline-flex; gap: 6px; color: var(--ink-3); font-size: 14px; }
+.back:hover { color: var(--ink); }
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  margin-top: 24px;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift-3);
+}
+@media (min-width: 900px) { .panel { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.copy h1 { margin: 12px 0 16px; font-family: var(--serif); font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; }
+
+.list { margin: 20px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.7; }

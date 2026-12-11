@@ -3,14 +3,14 @@ import Providers from "@/components/Providers";
 import { RECOGNITION_LABEL } from "@/lib/site";
 
 export const metadata = {
-  title: "onchAIn — run your model on-chain",
+  title: "onchAIn — run your ML model on-chain",
   description:
-    "Upload a model, compile it to integer-only contract code, and serve inference any chain can verify. Self-serve upload is coming soon; join the waitlist.",
+    "Upload a small ML model, like a classifier or risk scorer, compile it to integer-only contract code, and serve inference any chain can verify. Self-serve upload is coming soon; join the waitlist.",
   metadataBase: new URL("https://getonchain.tech"),
   openGraph: {
-    title: "onchAIn — run your model on-chain",
+    title: "onchAIn — run your ML model on-chain",
     description:
-      `Verifiable on-chain inference for your own models. ${RECOGNITION_LABEL}. Join the waitlist.`,
+      `Verifiable on-chain inference for your own small ML models. ${RECOGNITION_LABEL}. Join the waitlist.`,
     type: "website",
     siteName: "onchAIn",
   },
