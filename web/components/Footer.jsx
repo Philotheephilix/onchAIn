@@ -6,9 +6,9 @@ const columns = [
   {
     heading: "Product",
     links: [
+      { label: "Why onchAIn", href: "/#why" },
       { label: "How it works", href: "/#how" },
-      { label: "Inference engine", href: "/#inference" },
-      { label: "Live today", href: "/#start" },
+      { label: "ETHGlobal", href: "/#recognition" },
       { label: "Join the waitlist", href: "/#waitlist" },
     ],
   },

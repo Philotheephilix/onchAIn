@@ -22,10 +22,6 @@ const ITEMS = [
     a: "There is one: an off-chain agent handles scheduling, transaction signing, feature preparation, quotes, and HCS submissions. The inference itself runs on-chain.",
   },
   {
-    q: "What happens on a risky swap?",
-    a: "On Sepolia the Uniswap v4 hook reverts the entire swap atomically when the verdict isn’t allow. On Hedera the agent simply doesn’t execute the action.",
-  },
-  {
     q: "Are the reference models production risk engines?",
     a: "No. Inputs are synthetic and admitted on-chain; it’s a deterministic prototype on testnet, not a trained real-market oracle.",
   },

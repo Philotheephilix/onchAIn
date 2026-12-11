@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 
 const BASE = "http://localhost:3777";
 
-// Pages that include Nav (and should show wallet button)
+// Pages that include Nav (and should show the waitlist button)
 const NAV_PAGES = ["/", "/demos"];
 // Demo pages (no Nav, but should load without errors)
 const DEMO_PAGES = [
@@ -17,7 +17,7 @@ const DEMO_PAGES = [
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   let failures = 0;
 
-  // Test Nav pages — expect wallet button
+  // Test Nav pages — expect waitlist button (wallet connect lives in the demos)
   for (const path of NAV_PAGES) {
     const page = await ctx.newPage();
     const url = `${BASE}${path}`;
@@ -27,11 +27,11 @@ const DEMO_PAGES = [
       console.log(`  Status: ${res?.status()}`);
       await page.waitForTimeout(1500);
 
-      const connectBtn = await page.$('button:has-text("Connect")');
-      if (connectBtn && await connectBtn.isVisible()) {
-        console.log(`  Wallet Connect button: VISIBLE`);
+      const waitlistBtn = await page.$('header a:has-text("Join the waitlist")');
+      if (waitlistBtn && await waitlistBtn.isVisible()) {
+        console.log(`  Waitlist button: VISIBLE`);
       } else {
-        console.log(`  FAIL: Wallet Connect button not visible`);
+        console.log(`  FAIL: Waitlist button not visible`);
         failures++;
       }
 

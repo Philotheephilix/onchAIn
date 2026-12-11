@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Pinwheel from "@/components/Pinwheel";
-import WalletButton from "@/components/WalletButton";
 import { GITHUB_URL } from "@/lib/site";
 import styles from "./Nav.module.css";
 
@@ -11,7 +10,6 @@ const LINKS = [
   { label: "Live examples", href: "/demos" },
   { label: "ETHGlobal", href: "/#recognition" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Waitlist", href: "/#waitlist" },
 ];
 
 export default function Nav() {
@@ -54,7 +52,7 @@ export default function Nav() {
 
         <div className={styles.actions}>
           <a className={styles.signin} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Docs</a>
-          <WalletButton />
+          <a className="io-btn io-btn--primary" href="/#waitlist">Join the waitlist</a>
         </div>
 
         <button
@@ -74,7 +72,7 @@ export default function Nav() {
           ))}
           <div className={styles.sheetDivide} />
           <a className={styles.sheetSignin} href={GITHUB_URL} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Docs</a>
-          <WalletButton variant="mobile" />
+          <a className="io-btn io-btn--primary" href="/#waitlist" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Join the waitlist</a>
         </div>
       </nav>
     </header>

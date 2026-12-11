@@ -10,7 +10,7 @@ onchAIn was announced as an ETHGlobal Agentic Markets 2026 finalist; the home pa
 
 ## Home page
 
-Hero, developer flow (`components/BuildFlow.jsx`), ETHGlobal recognition video (`components/Recognition.jsx`), reference models live today, how inference works, guardrails and scope, waitlist (`components/Waitlist.jsx` + `app/api/waitlist/route.js`), FAQ.
+Kept short on purpose: hero with a Solidity example (`components/Hero.jsx`), three reasons to use it (`components/ValueProps.jsx`), the four-step developer flow (`components/BuildFlow.jsx`), the ETHGlobal video (`components/Recognition.jsx`), the waitlist (`components/Waitlist.jsx` + `app/api/waitlist/route.js`) and an FAQ. Technical depth lives in the live examples and the root README.
 
 ## Live examples (`/demos`)
 

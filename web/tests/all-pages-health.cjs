@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 
 const BASE = "http://localhost:3777";
 const PAGES = [
-  { path: "/", name: "Landing", expect: ["onchAIn", "BNN"] },
+  { path: "/", name: "Landing", expect: ["onchAIn", "Join the waitlist"] },
   { path: "/demos", name: "Live examples", expect: ["Live examples", "classifier"] },
   { path: "/demos/classifier", name: "BNN Classifier", expect: ["classifier", "RiskGuard"] },
   { path: "/demos/gate", name: "Uniswap Gate", expect: ["RiskGuard", "swap"] },
