@@ -1,10 +1,13 @@
 import styles from "./page.module.css";
 import Pinwheel from "@/components/Pinwheel";
+import { pageMetadata, AUTHOR } from "@/lib/seo";
 
-export const metadata = {
-  title: "Authors · onchAIn",
-  description: "Meet the team behind onchAIn — on-chain AI inference.",
-};
+export const metadata = pageMetadata({
+  path: "/authors",
+  title: "Authors — onchAIn",
+  description:
+    "onchAIn is built by Philo Sanjay Chamberline, a full-stack builder at the intersection of Web3 and AI, with Freedan Jeremiah and Jayasurya R.",
+});
 
 /* -- Platform icons (inline SVG, no extra deps) -- */
 function XIcon() {
@@ -33,7 +36,17 @@ function ArrowIcon() {
   );
 }
 
+function GlobeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </svg>
+  );
+}
+
 const PLATFORM_ICON = {
+  web: GlobeIcon,
   x: XIcon,
   instagram: InstagramIcon,
 };
@@ -41,7 +54,10 @@ const PLATFORM_ICON = {
 const AUTHORS = [
   {
     name: "Philo Sanjay Chamberline",
+    site: AUTHOR.url,
+    role: "Creator of onchAIn. " + AUTHOR.description,
     links: [
+      { platform: "web", handle: "philotheephilix.in", url: AUTHOR.url, label: "philotheephilix.in" },
       { platform: "x", handle: "philotheephilix", url: "https://x.com/philotheephilix" },
       { platform: "instagram", handle: "philotheephilix", url: "https://instagram.com/philotheephilix" },
     ],
@@ -79,7 +95,12 @@ export default function AuthorsPage() {
         <div className={styles.list}>
           {AUTHORS.map((author) => (
             <div key={author.name} className={styles.author}>
-              <h2 className={styles.authorName}>{author.name}</h2>
+              <h2 className={styles.authorName}>
+                {author.site ? (
+                  <a href={author.site} rel="author" className={styles.authorNameLink}>{author.name}</a>
+                ) : author.name}
+              </h2>
+              {author.role && <p className={styles.authorRole}>{author.role}</p>}
               <div className={styles.links}>
                 {author.links.map((link) => {
                   const Icon = PLATFORM_ICON[link.platform];
@@ -88,12 +109,12 @@ export default function AuthorsPage() {
                       key={link.url}
                       href={link.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={link.platform === "web" ? "author noopener" : "noopener noreferrer"}
                       className={styles.link}
-                      aria-label={`${link.platform} — @${link.handle}`}
+                      aria-label={link.label ? `Website — ${link.label}` : `${link.platform} — @${link.handle}`}
                     >
                       {Icon && <Icon />}
-                      <span className={styles.linkHandle}>@{link.handle}</span>
+                      <span className={styles.linkHandle}>{link.label ?? `@${link.handle}`}</span>
                       <ArrowIcon />
                     </a>
                   );

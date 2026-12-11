@@ -3,12 +3,14 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ModelRequestForm from "@/components/ModelRequestForm";
 import styles from "./page.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/request",
   title: "Request a model — onchAIn",
   description:
     "Tell us which small ML model you'd like to call from a smart contract, like a fraud classifier or risk scorer.",
-};
+});
 
 export default function RequestPage() {
   return (

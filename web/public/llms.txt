@@ -1,0 +1,33 @@
+# onchAIn
+
+> onchAIn runs small machine learning models, such as classifiers and risk scorers, inside smart contracts. A model is compiled to integer-only contract code (1-bit and INT8 networks, no floating point), so any contract can call it in a single view call and anyone can reproduce the result. The same input gives the same output on every EVM chain. onchAIn was an ETHGlobal Agentic Markets 2026 finalist. Self-serve model upload is in development; developers can join the waitlist today.
+
+onchAIn is for small models only. Large language models do not fit: they have billions of weights and need far more computation than a contract call allows. The largest model running today is a tiny 2-layer INT8 transformer with a 64 KB weight payload and a 96-token context. All live examples run on testnets (Ethereum Sepolia and Hedera testnet).
+
+onchAIn was created by Philo Sanjay Chamberline (https://philotheephilix.in), a full-stack builder at the intersection of Web3 and AI, with Freedan Jeremiah and Jayasurya R.
+
+## Product
+
+- [Home](https://getonchain.tech/): what onchAIn does, how it works, a Solidity example and the waitlist
+- [Join the waitlist](https://getonchain.tech/#waitlist): early access to self-serve model upload
+- [Request a model](https://getonchain.tech/request): suggest a small ML model you would like to call from a smart contract
+- [FAQ](https://getonchain.tech/#faq): which models fit, what runs on-chain and where decisions can be verified
+
+## Live examples
+
+- [All live examples](https://getonchain.tech/demos): reference models running on-chain today
+- [Guarded swap](https://getonchain.tech/demos/gate): an on-chain risk model decides whether a swap goes through, live on Sepolia
+- [Determinism check](https://getonchain.tech/demos/classifier): the integer risk classifier on Hedera testnet gives the same verdict from the same bytes
+- [On-chain chatbot](https://getonchain.tech/demos/chatbot): a tiny INT8 transformer that generates every reply inside a smart contract
+- [Risk-gated agent](https://getonchain.tech/demos/agent): an off-chain agent that trades only when the on-chain risk model allows it
+
+## About
+
+- [Authors](https://getonchain.tech/authors): the team behind onchAIn
+- [Philo Sanjay Chamberline](https://philotheephilix.in): creator of onchAIn
+- [onchAIn on X](https://x.com/0xgetonchAIn)
+
+## Optional
+
+- [Privacy](https://getonchain.tech/privacy)
+- [Terms of Use](https://getonchain.tech/terms)

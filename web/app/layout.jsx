@@ -1,18 +1,49 @@
 import "./globals.css";
 import Providers from "@/components/Providers";
+import JsonLd from "@/components/JsonLd";
 import { RECOGNITION_LABEL } from "@/lib/site";
+import {
+  SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_X, AUTHOR, KEYWORDS, siteGraph,
+} from "@/lib/seo";
+
+const TITLE = "onchAIn — run your ML model on-chain";
 
 export const metadata = {
-  title: "onchAIn — run your ML model on-chain",
-  description:
-    "Upload a small ML model, like a classifier or risk scorer, compile it to integer-only contract code, and serve inference any chain can verify. Self-serve upload is coming soon; join the waitlist.",
-  metadataBase: new URL("https://getonchain.tech"),
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  publisher: SITE_NAME,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "onchAIn — run your ML model on-chain",
+    title: TITLE,
     description:
       `Verifiable on-chain inference for your own small ML models. ${RECOGNITION_LABEL}. Join the waitlist.`,
     type: "website",
-    siteName: "onchAIn",
+    siteName: SITE_NAME,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: SITE_X,
+    creator: AUTHOR.x,
+    title: TITLE,
+    description:
+      `Verifiable on-chain inference for your own small ML models. ${RECOGNITION_LABEL}. Join the waitlist.`,
   },
   icons: {
     icon: "/brand/logo/favicon.svg",
@@ -29,7 +60,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light">
-      <body><Providers>{children}</Providers></body>
+      <body>
+        <JsonLd graph={siteGraph()} />
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

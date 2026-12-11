@@ -4,12 +4,14 @@ import Footer from "@/components/Footer";
 import Parallax from "@/components/Parallax";
 import { DEMOS } from "@/lib/config";
 import styles from "./page.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/demos",
   title: "Live examples — onchAIn",
   description:
     "Reference models running on onchAIn today: a guarded swap, an on-chain chatbot and a cross-chain determinism check.",
-};
+});
 
 /* ------------------------------------------------------------------ */
 /*  Per-demo animated SVG motifs — each one is unique original artwork */

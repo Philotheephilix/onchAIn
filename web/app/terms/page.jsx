@@ -1,6 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Terms of Use — onchAIn" };
+export const metadata = pageMetadata({
+  path: "/terms",
+  title: "Terms of Use — onchAIn",
+  description:
+    "The terms for using the onchAIn website, its live examples on testnets and the waitlist.",
+});
 
 const H2 = { fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 };
 
