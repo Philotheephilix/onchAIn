@@ -31,7 +31,7 @@ export default function RequestPage() {
                 <ul className={styles.list}>
                   <li>Small ML models fit: classifiers, scorers, anomaly detectors.</li>
                   <li>LLMs and other large models don&apos;t fit in a contract call.</li>
-                  <li>Leave an email if you&apos;d like to hear when it&apos;s live.</li>
+                  <li>No email or sign-up needed.</li>
                 </ul>
               </div>
               <ModelRequestForm />

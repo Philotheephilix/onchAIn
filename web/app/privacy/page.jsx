@@ -68,9 +68,8 @@ export default function PrivacyPage() {
 
           <Section title="Model requests">
             If you request a model, we store what you write, the options you pick,
-            the time, the same one-way IP hash used to limit spam, and your email
-            only if you give one. We use it to decide which models to build and, if
-            you left an email, to reply about your request.
+            the time and the same one-way IP hash used to limit spam. We don&rsquo;t
+            ask for your email. We use requests to decide which models to build.
           </Section>
 
           <Section title="Embedded video">
