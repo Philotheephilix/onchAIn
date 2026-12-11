@@ -26,11 +26,13 @@ const GLYPH_W = 5;
 const GLYPH_H = 7;
 const GAP = 1;
 const WORD_COLS = WORD.length * GLYPH_W + (WORD.length - 1) * GAP; // 41
-const ROWS = GLYPH_H + 6; // 3 rows of margin above and below
+const ROWS = GLYPH_H + 4; // 2 rows of margin above and below, for the glow
 
-const INK = "247,246,243";
+/* Colors for the light page background. */
+const INK = "29,28,26";
 const ORANGE = "255,90,31";
 const GLOW = "255,158,100";
+const BIT = 0.045; // resting opacity of a background pixel
 
 function wordMask() {
   const cells = [];
@@ -59,7 +61,7 @@ export default function PixelWordmark() {
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduce = reduceQuery.matches;
 
-    let W = 0, H = 0, cell = 0, cols = 0, gap = 1, offX = 0, offY = 3;
+    let W = 0, H = 0, cell = 0, cols = 0, gap = 1, offX = 0, offY = 2;
     let kind = new Int8Array(0); // 0 background, 1 letter, 2 accent letter
     let seed = new Float32Array(0);
     let born = new Float32Array(0);
@@ -148,19 +150,19 @@ export default function PixelWordmark() {
 
           if (k === 0) {
             // background bit: faint, a few flicker
-            let a = 0.055;
-            if (!still && s > 0.9) a += ((Math.sin(t * (0.0015 + s * 0.002) + s * 40) + 1) / 2) * 0.16;
+            let a = BIT;
+            if (!still && s > 0.9) a += ((Math.sin(t * (0.0015 + s * 0.002) + s * 40) + 1) / 2) * 0.12;
             ctx.fillStyle = `rgba(${INK},${a})`;
             ctx.fillRect(gx, gy, size, size);
             if (glow > 0.02) {
-              ctx.fillStyle = `rgba(${GLOW},${glow * 0.55})`;
+              ctx.fillStyle = `rgba(${GLOW},${glow * 0.6})`;
               ctx.fillRect(gx, gy, size, size);
             }
           } else {
             // letter pixel: fades in during the intro, then holds
             const p = Math.min(1, Math.max(0, (t - born[i]) / 240));
             if (p <= 0) {
-              ctx.fillStyle = `rgba(${INK},0.055)`;
+              ctx.fillStyle = `rgba(${INK},${BIT})`;
               ctx.fillRect(gx, gy, size, size);
               continue;
             }
@@ -170,7 +172,7 @@ export default function PixelWordmark() {
             ctx.fillRect(gx, gy, size, size);
             const g = Math.max(glow, flash);
             if (g > 0.02) {
-              ctx.fillStyle = `rgba(${k === 2 ? INK : GLOW},${g * 0.75})`;
+              ctx.fillStyle = `rgba(${k === 2 ? GLOW : ORANGE},${g * 0.8})`;
               ctx.fillRect(gx, gy, size, size);
             }
           }

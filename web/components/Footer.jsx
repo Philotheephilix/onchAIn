@@ -1,82 +1,21 @@
-import Pinwheel from "@/components/Pinwheel";
 import PixelWordmark from "@/components/PixelWordmark";
 import styles from "./Footer.module.css";
 import { AUTHOR } from "@/lib/seo";
 
-const columns = [
-  {
-    heading: "Product",
-    links: [
-      { label: "Why onchAIn", href: "/#why" },
-      { label: "How it works", href: "/#how" },
-      { label: "ETHGlobal", href: "/#recognition" },
-      { label: "Join the waitlist", href: "/#waitlist" },
-      { label: "Request a model", href: "/request" },
-      { label: "FAQ", href: "/#faq" },
-    ],
-  },
-  {
-    heading: "Live examples",
-    links: [
-      { label: "Determinism check", href: "/demos/classifier" },
-      { label: "Guarded swap", href: "/demos/gate" },
-      { label: "On-chain chatbot", href: "/demos/chatbot" },
-      { label: "Spam filter", href: "/demos/spam" },
-    ],
-  },
-];
-
+/* The footer is just the pixel-art wordmark on the page background,
+   with one quiet line for the legal pages and the author credit. */
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      {/* ---- top: paper band with link columns ---- */}
-      <div className={styles.topBand}>
-        <div className={`io-container ${styles.topInner}`}>
-          <div className={styles.grid}>
-            {/* brand blurb */}
-            <div className={styles.brandCol}>
-              <a href="/" className={styles.brand}>
-                <Pinwheel size={26} />
-                <span className={styles.brandName}>onch<em>AI</em>n</span>
-              </a>
-              <p className={styles.tagline}>Verifiable inference for your own models.</p>
-            </div>
-
-            {/* link columns */}
-            {columns.map((col) => (
-              <div key={col.heading} className={styles.linkCol}>
-                <p className={styles.colHeading}>{col.heading}</p>
-                <ul className={styles.colList}>
-                  {col.links.map((l) => (
-                    <li key={l.label}>
-                      <a href={l.href} className={styles.colLink}
-                        {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ---- bottom: dark band with the animated pixel-art wordmark ---- */}
-      <div className={styles.deepBand}>
-        <div className={styles.deepInner}>
-          <PixelWordmark />
-
-          <div className={`io-container ${styles.legalRow}`}>
-            <span className={styles.legalItem}>&copy; 2026 onchAIn</span>
-            <span className={styles.legalItem}>
-              Built by{" "}
-              <a href={AUTHOR.url} rel="author" className={styles.legalLink}>{AUTHOR.name}</a>
-            </span>
-            <a href="/terms" className={styles.legalLink}>Terms</a>
-            <a href="/privacy" className={styles.legalLink}>Privacy</a>
-          </div>
-        </div>
+      <PixelWordmark />
+      <div className={`io-container ${styles.legalRow}`}>
+        <span className={styles.legalItem}>&copy; 2026 onchAIn</span>
+        <span className={styles.legalItem}>
+          Built by{" "}
+          <a href={AUTHOR.url} rel="author" className={styles.legalLink}>{AUTHOR.name}</a>
+        </span>
+        <a href="/terms" className={styles.legalLink}>Terms</a>
+        <a href="/privacy" className={styles.legalLink}>Privacy</a>
       </div>
     </footer>
   );

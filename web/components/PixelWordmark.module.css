@@ -1,8 +1,8 @@
-/* Height sets the pixel size (13 rows), so the canvas never shifts the layout. */
+/* Height sets the pixel size (11 rows), so the canvas never shifts the layout. */
 .wrap {
   position: relative;
   width: 100%;
-  height: clamp(78px, 24vw, 330px);
+  height: clamp(66px, 20.5vw, 286px);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
