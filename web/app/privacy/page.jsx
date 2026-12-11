@@ -58,8 +58,9 @@ export default function PrivacyPage() {
           <Section title="Waitlist">
             If you join the waitlist, we store your email, the role, model type,
             model size and description you choose to enter, the time you signed up, and a one-way hash
-            of your IP address that we use only to limit spam. We use it only to contact
-            you about onchAIn access. We don&rsquo;t sell it, and we don&rsquo;t share it
+            of your IP address that we use only to limit spam. We use it to contact you
+            about onchAIn access, and to send product updates only if you tick
+            that box. We don&rsquo;t sell it, and we don&rsquo;t share it
             with anyone except the database service that stores it. To be removed,
             reply to any email we send you.
           </Section>

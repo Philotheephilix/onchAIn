@@ -52,6 +52,7 @@ export default function Waitlist() {
           modelType: form.get("modelType"),
           modelSize: form.get("modelSize"),
           model: form.get("model"),
+          updates: form.get("updates") === "on",
           website: form.get("website"),
         }),
       });
@@ -141,6 +142,11 @@ export default function Waitlist() {
                 className={styles.input}
               />
 
+              <label className={styles.check}>
+                <input type="checkbox" name="updates" />
+                <span>Email me product updates and launch news</span>
+              </label>
+
               {/* honeypot: hidden from people, filled by bots */}
               <div className={styles.hp} aria-hidden="true">
                 <label htmlFor="wl-website">Website</label>
@@ -152,7 +158,8 @@ export default function Waitlist() {
               </button>
 
               <p className={styles.fine}>
-                We only use your email to contact you about onchAIn access.{" "}
+                We use your email to contact you about onchAIn access, and for
+                product updates only if you tick the box.{" "}
                 <a href="/privacy">Privacy</a>
               </p>
               {state === "error" && <p className={styles.error} role="alert">{message}</p>}

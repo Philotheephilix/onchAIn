@@ -35,7 +35,9 @@ export function validateSignup(body) {
   let model = typeof body.model === "string" ? body.model.trim() : "";
   if (model.length > MAX_MODEL) model = model.slice(0, MAX_MODEL);
 
-  return { ok: true, value: { email, role, modelType, modelSize, model: model || null } };
+  const updates = body.updates === true; // opt-in only; anything else means no
+
+  return { ok: true, value: { email, role, modelType, modelSize, model: model || null, updates } };
 }
 
 export function hashIp(ip, salt) {

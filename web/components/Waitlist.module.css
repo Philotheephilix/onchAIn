@@ -71,3 +71,23 @@
   line-height: 1.5;
   color: var(--ink-3);
 }
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  cursor: pointer;
+  margin: 2px 2px 0;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

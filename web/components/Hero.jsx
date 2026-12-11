@@ -17,13 +17,13 @@ export default function Hero() {
           </a>
 
           <h1 className={`${styles.headline} io-reveal io-reveal-2`}>
-            Run your <span className="io-doto">ML model</span> <em>on&#8209;chain</em>
+            Run <span className="io-doto">ML models</span> <em>on&#8209;chain</em>
           </h1>
 
           <p className={`io-lead io-center io-reveal io-reveal-3 ${styles.sub}`}>
-            Upload a small ML model, like a classifier or risk scorer, and get
-            inference that any smart contract can call and anyone can verify.
-            No GPU server, no oracle.
+            onchAIn turns small ML models, like classifiers and risk scorers,
+            into contract code that any smart contract can call and anyone can
+            verify. No GPU server, no oracle.
           </p>
 
           <div className={`${styles.ctas} io-reveal io-reveal-4`}>
@@ -38,9 +38,9 @@ export default function Hero() {
           <figure className={`${styles.code} io-reveal io-reveal-4`}>
             <figcaption className={styles.codeBar}>
               <span className={styles.dots} aria-hidden="true"><i /><i /><i /></span>
-              <span>Calling a model from Solidity</span>
+              <span>Calling an ML model from Solidity</span>
             </figcaption>
-            <pre><code>{`// The model runs inside this call: integer math, same answer on every chain
+            <pre><code>{`// The ML model runs inside this call: integer math, same answer on every chain
 (, uint16 score) = riskModel.evaluate(features); // features: uint64[3]
 
 require(score <= 488, "risky swap blocked");`}</code></pre>

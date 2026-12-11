@@ -64,12 +64,16 @@ export async function POST(request) {
     }
 
     const now = new Date();
-    const { email, role, modelType, modelSize, model } = check.value;
+    const { email, role, modelType, modelSize, model, updates } = check.value;
     await db.collection("waitlist").updateOne(
       { email },
       {
         $setOnInsert: { email, createdAt: now, source: "web", status: "waiting", ipHash },
-        $set: { role, modelType, modelSize, model, updatedAt: now },
+        $set: {
+          role, modelType, modelSize, model, updates, updatedAt: now,
+          // When they last ticked the product-updates box: a record of consent.
+          ...(updates ? { updatesConsentAt: now } : {}),
+        },
       },
       { upsert: true }
     );

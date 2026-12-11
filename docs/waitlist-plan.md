@@ -24,14 +24,15 @@ and rough size so we can see who fits before inviting anyone.
   the developer flow (`web/components/BuildFlow.jsx`).
 - Fields: email (required); role, model type and rough weight count (optional
   selects, with a hint that LLMs won't fit); a short model description
-  (optional, 280 chars). No checkbox; a line under the button explains how the
+  (optional, 280 chars); an unticked "Email me product updates and launch
+  news" checkbox. No checkbox; a line under the button explains how the
   email is used and links to `/privacy`.
 
 ## API
 
 `POST /api/waitlist` (`web/app/api/waitlist/route.js`, Node runtime, never cached)
 
-Request JSON: `{ email, role?, modelType?, modelSize?, model?, website? }` (`website` is the honeypot).
+Request JSON: `{ email, role?, modelType?, modelSize?, model?, updates?, website? }` (`website` is the honeypot).
 
 | Case | Status | Body |
 | --- | --- | --- |
@@ -46,7 +47,8 @@ Request JSON: `{ email, role?, modelType?, modelSize?, model?, website? }` (`web
 Validation lives in `web/lib/waitlist.js` (`validateSignup`): trims and
 lower-cases the email, checks shape and length (254), accepts only known
 `role`, `modelType` and `modelSize` values (anything else is stored as null),
-and truncates `model` to 280 characters. The file imports `server-only`, so the
+truncates `model` to 280 characters, and treats `updates` as opted in only when
+it is exactly `true`. The file imports `server-only`, so the
 build fails if a client component ever imports it. The browser only talks to
 `/api/waitlist`; MongoDB is reached from server code alone.
 
@@ -64,6 +66,8 @@ Database `MONGODB_DB` (default `onchain`).
            | "other" | null,
   modelSize: "under-10k" | "10k-100k" | "100k-1m" | "over-1m" | "unsure" | null,
   model: string | null,   // free-text description
+  updates: boolean,       // ticked "Email me product updates"
+  updatesConsentAt: Date, // set each time they sign up with the box ticked
   source: "web",
   status: "waiting",      // later: "invited" | "onboarded" | "removed"
   ipHash: string,         // sha256(WAITLIST_IP_SALT:ip), first 32 hex chars
@@ -113,10 +117,12 @@ settings (or `web/.env.local` for local dev). Never commit them.
 
 ## Later
 
-- Export: a small script or Atlas query to export `email, role, modelType, modelSize, model, createdAt`
+- Export: a small script or Atlas query to export `email, role, modelType, modelSize, model, updates, createdAt`
   for invites.
 - Invite order: start with `modelSize` under 100k and a known `modelType`;
   follow up with `over-1m` signups to explain the limits.
+- Product updates: send only to `updates: true`, with an unsubscribe link in
+  every email (needs an email provider).
 - Double opt-in confirmation email before inviting (needs an email provider).
 - Admin view behind auth to mark `status` as invited/onboarded.
 - Deletion requests: delete by email; the privacy page says people can reply to
