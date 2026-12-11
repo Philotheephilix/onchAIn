@@ -126,8 +126,9 @@ footer. Requests help decide which reference models to build next.
 same origin, size, honeypot and rate-limit checks as the waitlist
 (`web/lib/api-guards.js`, limit key `req:<ipHash>`, 5 per hour). Validation is
 in `web/lib/model-requests.js`: `idea` is required (10 to 600 characters),
-`inputs` is optional (280), `modelType` and `chain` must be known values,
-and `email` is optional but must look valid if given. Answers: 200 saved, 400
+`inputs` is optional (280), and `modelType` and `chain` must be known values.
+Requests are separate from the waitlist and carry no contact details: no email is asked for
+or stored, and any `email` field sent is ignored. Answers: 200 saved, 400
 invalid, 403 cross-origin, 413 too large, 429 rate limited, 503 no database.
 
 `model_requests`
@@ -139,7 +140,6 @@ invalid, 403 cross-origin, 413 too large, 429 rate limited, 503 no database.
   modelType: "classifier" | "scorer" | "anomaly" | "ranking" | "tiny-sequence"
            | "other" | null,
   chain: "ethereum" | "hedera" | "l2" | "other" | "any" | null,
-  email: string | null,
   source: "web",
   status: "new",          // later: "reviewed" | "planned" | "built" | "declined"
   ipHash: string,
@@ -151,8 +151,8 @@ person can send several ideas.
 
 ## Later
 
-- Review requests in Atlas, group similar ideas, and reply to those with an
-  email when a matching model ships.
+- Review requests in Atlas and group similar ideas to pick the next
+  reference models.
 - Export: a small script or Atlas query to export `email, role, modelType, modelSize, model, updates, createdAt`
   for invites.
 - Invite order: start with `modelSize` under 100k and a known `modelType`;

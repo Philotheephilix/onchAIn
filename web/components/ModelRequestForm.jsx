@@ -26,7 +26,6 @@ export default function ModelRequestForm() {
           inputs: form.get("inputs"),
           modelType: form.get("modelType"),
           chain: form.get("chain"),
-          email: form.get("email"),
           website: form.get("website"),
         }),
       });
@@ -86,17 +85,6 @@ export default function ModelRequestForm() {
         ))}
       </select>
 
-      <label className={styles.srOnly} htmlFor="mr-email">Email</label>
-      <input
-        id="mr-email"
-        name="email"
-        type="email"
-        maxLength={254}
-        autoComplete="email"
-        placeholder="Email, if you'd like to hear back (optional)"
-        className={styles.input}
-      />
-
       {/* honeypot: hidden from people, filled by bots */}
       <div className={styles.hp} aria-hidden="true">
         <label htmlFor="mr-website">Website</label>
@@ -108,7 +96,7 @@ export default function ModelRequestForm() {
       </button>
 
       <p className={styles.fine}>
-        We only use your email to reply about this request.{" "}
+        No email needed, just the idea.{" "}
         <a href="/privacy">Privacy</a>
       </p>
       {state === "error" && <p className={styles.error} role="alert">{message}</p>}

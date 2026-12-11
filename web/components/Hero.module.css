@@ -1,17 +1,18 @@
-/* Hero — centered product hero */
+/* ============================================================
+   Hero — illustration-led centered hero (enriched + interactive)
+   ============================================================ */
 
-.hero { padding-top: clamp(40px, 6vw, 88px); }
-
-.inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  text-align: center;
+.hero {
+  overflow: hidden;
+  padding-top: clamp(32px, 5vw, 72px);
 }
-.inner > *:not(:global(.io-glow)) { position: relative; z-index: 1; }
 
+/* ---- parallax / glow wrapper ---- */
+.heroInner {
+  position: relative;
+}
+
+/* ---- recognition badge ---- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -35,20 +36,318 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-.headline {
-  max-width: 13ch;
-  font-size: clamp(46px, 8vw, 96px);
+/* ---- 3-column row ---- */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 }
 
-.sub { max-width: 44ch; }
+/* ---- center text block ---- */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  flex: 0 1 520px;
+  min-width: 0;
+  z-index: 2;
+}
 
+.headline {
+  color: var(--ink);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 46ch;
+}
+
+/* ---- CTA row ---- */
 .ctas {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  padding-top: 4px;
+  gap: 20px;
+  padding-top: 8px;
 }
-.ctaMain { height: 54px; padding-inline: 32px; font-size: 17px; }
-.ctas a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+.ctaMain {
+  height: 56px;
+  padding-inline: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+/* ---- focus-visible for all interactive elements ---- */
+.ctas a:focus-visible,
+.ctas button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* ---- side illustrations ---- */
+.sideIllus {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.illusSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .35s var(--ease);
+}
+
+.leftIllus {
+  transform: translateX(14px);
+}
+
+.rightIllus {
+  transform: translateX(-14px);
+}
+
+/* ---- parallax drift layers ---- */
+.driftBg {
+  transform: translate3d(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -3px), 0);
+  transition: transform .3s var(--ease);
+}
+.driftMid {
+  transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 5px), 0);
+  transition: transform .3s var(--ease);
+}
+.driftFg {
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 10px), 0);
+  transition: transform .3s var(--ease);
+}
+.driftTop {
+  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 14px), 0);
+  transition: transform .3s var(--ease);
+}
+
+/* ---- cluster hover lift ---- */
+.clusterWrap {
+  transition: filter .35s var(--ease);
+}
+.clusterWrap:hover {
+  filter: drop-shadow(0 28px 48px rgba(60, 48, 30, .22)) drop-shadow(0 8px 16px rgba(60, 48, 30, .10));
+}
+.clusterWrap:hover .illusSvg {
+  transform: scale(1.03) translateY(-3px);
+}
+
+/* ---- idle animations ---- */
+@keyframes hxFloatLeft {
+  0%, 100% { transform: translateX(14px) translateY(0); }
+  50%      { transform: translateX(14px) translateY(-7px); }
+}
+@keyframes hxFloatRight {
+  0%, 100% { transform: translateX(-14px) translateY(0); }
+  50%      { transform: translateX(-14px) translateY(-7px); }
+}
+@keyframes hxSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes hxDialTick {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  90%           { transform: rotate(6deg); }
+  95%           { transform: rotate(-2deg); }
+}
+@keyframes hxSheen {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.leftFloat {
+  animation: hxFloatLeft 8s var(--ease) infinite;
+}
+.rightFloat {
+  animation: hxFloatRight 7s var(--ease) infinite;
+}
+.pinwheelSpin {
+  animation: hxSpin 10s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.dialHand {
+  animation: hxDialTick 6s var(--ease) infinite;
+  transform-origin: 75px 82px;
+  transform-box: view-box;
+}
+.sheenBar {
+  animation: hxSheen 5s var(--ease) infinite;
+  animation-delay: 1.5s;
+}
+
+/* ---- accent brighten on hover ---- */
+.clusterWrap:hover .accentNode {
+  filter: brightness(1.2) drop-shadow(0 0 6px var(--accent));
+}
+
+/* ---- mobile-only illustration ---- */
+.mobileIllus {
+  display: none;
+  max-width: 260px;
+  margin: 0 auto 28px;
+}
+
+/* ==============================================================
+   RESPONSIVE
+   ============================================================== */
+
+/* < 900 px — mobile / small tablets: single column, centered text */
+@media (max-width: 899px) {
+  .hero {
+    padding-top: clamp(24px, 4vw, 48px);
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .sideIllus {
+    display: none;
+  }
+
+  .mobileIllus {
+    display: block;
+  }
+
+  .center {
+    flex: 1 1 auto;
+    gap: 20px;
+  }
+
+  .headline {
+    font-size: clamp(32px, 8.5vw, 56px);
+  }
+
+  /* reduce parallax strength */
+  .driftBg  { transform: translate3d(calc(var(--mx, 0) * -1px), calc(var(--my, 0) * -1px), 0); }
+  .driftMid { transform: translate3d(calc(var(--mx, 0) * 2px), calc(var(--my, 0) * 1px), 0); }
+  .driftFg  { transform: translate3d(calc(var(--mx, 0) * 3px), calc(var(--my, 0) * 2px), 0); }
+  .driftTop { transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0); }
+}
+
+/* 900 – 1039 px — show side illustrations, but smaller */
+@media (min-width: 900px) and (max-width: 1039px) {
+  .sideIllus {
+    flex: 0 1 220px;
+  }
+
+  .leftIllus {
+    transform: translateX(8px);
+  }
+
+  .rightIllus {
+    transform: translateX(-8px);
+  }
+
+  .center {
+    flex: 0 1 440px;
+  }
+
+  .headline {
+    font-size: clamp(36px, 5vw, 52px);
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  /* smaller parallax */
+  .driftBg  { transform: translate3d(calc(var(--mx, 0) * -2px), calc(var(--my, 0) * -2px), 0); }
+  .driftMid { transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 3px), 0); }
+  .driftFg  { transform: translate3d(calc(var(--mx, 0) * 7px), calc(var(--my, 0) * 6px), 0); }
+  .driftTop { transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px), 0); }
+
+  @keyframes hxFloatLeft {
+    0%, 100% { transform: translateX(8px) translateY(0); }
+    50%      { transform: translateX(8px) translateY(-5px); }
+  }
+  @keyframes hxFloatRight {
+    0%, 100% { transform: translateX(-8px) translateY(0); }
+    50%      { transform: translateX(-8px) translateY(-5px); }
+  }
+}
+
+/* >= 1040 px — full 3-column layout */
+@media (min-width: 1040px) {
+  .row {
+    gap: 12px;
+  }
+
+  .sideIllus {
+    flex: 0 1 320px;
+  }
+
+  .center {
+    flex: 0 1 520px;
+    gap: 28px;
+  }
+}
+
+/* >= 1200 px — a little more breathing room */
+@media (min-width: 1200px) {
+  .row {
+    gap: 24px;
+  }
+
+  .sideIllus {
+    flex: 0 1 340px;
+  }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .leftIllus,
+  .rightIllus {
+    transform: none;
+  }
+
+  .leftFloat,
+  .rightFloat {
+    animation: none;
+  }
+
+  .pinwheelSpin {
+    animation: none;
+  }
+
+  .dialHand {
+    animation: none;
+  }
+
+  .sheenBar {
+    animation: none;
+  }
+
+  .driftBg,
+  .driftMid,
+  .driftFg,
+  .driftTop {
+    transform: none;
+    transition: none;
+  }
+
+  .clusterWrap {
+    transition: none;
+  }
+  .clusterWrap:hover {
+    filter: none;
+  }
+  .clusterWrap:hover .illusSvg {
+    transform: none;
+  }
+  .illusSvg {
+    transition: none;
+  }
+}
