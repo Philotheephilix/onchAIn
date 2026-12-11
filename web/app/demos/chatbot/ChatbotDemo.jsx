@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { streamReply, MAX_Q_TOKENS, MAX_REPLY_TOKENS } from "@/lib/bytechat";
-import { CONTRACTS, EXPLORER } from "@/lib/config";
+import { CONTRACTS, EXPLORER, DEMOS } from "@/lib/config";
 import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import AddressRef from "@/components/demo/AddressRef";
@@ -11,6 +11,11 @@ import s from "./page.module.css";
 
 const CONTRACT = CONTRACTS.byteChat.address;
 const EXPLORER_URL = EXPLORER.hedera + "/contract/" + CONTRACT;
+
+/* While Davinci AI is inactive, free-text prompts are off and only the
+   example prompts below can be sent. Set its status back to "live" in
+   lib/config.js to turn typing on again. */
+const INACTIVE = DEMOS.find((d) => d.slug === "chatbot")?.status === "inactive";
 
 const PRESETS = ["hello", "what is eip20?", "what is eip721?", "what is eip1559?", "what is eip4844?", "what is eip7702?"];
 
@@ -306,6 +311,7 @@ export default function ChatbotDemo() {
   const handleSend = useCallback(async (prompt) => {
     const text = (prompt ?? input).trim();
     if (!text || streaming) return;
+    if (INACTIVE && !PRESETS.includes(text)) return;
     setInput("");
     setError(null);
     setRetryPrompt(null);
@@ -426,7 +432,7 @@ export default function ChatbotDemo() {
           <div className={s.headerTop}>
             <p className="io-eyebrow">On-chain transformer</p>
             <NetworkBadge
-              status="live"
+              status={INACTIVE ? "inactive" : "live"}
               chain="Hedera testnet"
             />
           </div>
@@ -439,6 +445,12 @@ export default function ChatbotDemo() {
               View contract on HashScan
             </a>
           </p>
+          {INACTIVE && (
+            <p className={s.inactiveNote} role="note">
+              Davinci AI is inactive for now, so typing your own prompt is turned off.
+              The example prompts below still run on-chain.
+            </p>
+          )}
         </header>
 
         {/* two-column layout */}
@@ -461,7 +473,7 @@ export default function ChatbotDemo() {
                     <circle cx="18" cy="17" r="1.5" fill="currentColor" />
                     <circle cx="24" cy="17" r="1.5" fill="currentColor" />
                   </svg>
-                  <span className={s.emptyLabel}>Pick a prompt or type your own</span>
+                  <span className={s.emptyLabel}>{INACTIVE ? "Pick an example prompt" : "Pick a prompt or type your own"}</span>
                   {/* Chips inside empty state so there's no dead space */}
                   <div className={s.emptyChips}>
                     {PRESETS.map((p) => (
@@ -544,11 +556,11 @@ export default function ChatbotDemo() {
                 ref={inputRef}
                 type="text"
                 className={s.input}
-                placeholder="Type a short prompt..."
+                placeholder={INACTIVE ? "Typing is off while Davinci AI is inactive" : "Type a short prompt..."}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                disabled={streaming}
+                disabled={streaming || INACTIVE}
                 maxLength={MAX_Q_TOKENS * 6}
                 aria-label="Chat prompt"
               />
@@ -562,7 +574,7 @@ export default function ChatbotDemo() {
               ) : (
                 <button
                   className={s.sendBtn}
-                  disabled={!input.trim()}
+                  disabled={INACTIVE || !input.trim()}
                   onClick={() => handleSend()}
                   aria-label="Send message"
                 >

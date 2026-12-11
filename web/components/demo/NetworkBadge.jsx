@@ -1,17 +1,19 @@
 /**
  * NetworkBadge — consistent live / simulation / preview status pill for demos.
- * status: "live" (green, dot) · "sim" (dashed accent) · "preview" (muted).
+ * status: "live" (green, dot) · "sim" (dashed accent) · "inactive" / "preview" (muted).
  */
 export default function NetworkBadge({ status = "live", chain, href }) {
   const label =
     status === "live" ? (chain ? `Live · ${chain}` : "Live")
     : status === "sim" ? "Simulation"
+    : status === "inactive" ? (chain ? `Inactive · ${chain}` : "Inactive")
     : "Preview";
 
   const p = {
     live: { color: "var(--green)", bg: "color-mix(in srgb, var(--green) 12%, transparent)", ring: "color-mix(in srgb, var(--green) 38%, transparent)", dashed: false },
     sim: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 10%, transparent)", ring: "color-mix(in srgb, var(--accent) 45%, transparent)", dashed: true },
     preview: { color: "var(--ink-3)", bg: "var(--card-2)", ring: "var(--line)", dashed: false },
+    inactive: { color: "var(--ink-3)", bg: "var(--card-2)", ring: "var(--line)", dashed: false },
   }[status] || {};
 
   const style = {

@@ -249,6 +249,8 @@ function DemoCard({ demo, index }) {
               <span className={styles.liveIndicator} />
               live
             </span>
+          ) : demo.status === "inactive" ? (
+            <span className={styles.statusSoon}>inactive</span>
           ) : (
             <span className={styles.statusSoon}>soon</span>
           )}

@@ -118,7 +118,7 @@ const SCREENSHOT_DIR = "/tmp";
     const liveCount = liveBadges.length;
     const soonCount = soonBadges.length;
 
-    console.log(`  Live badges: ${liveCount} (expect 3: chatbot, classifier, gate)`);
+    console.log(`  Live badges: ${liveCount} (expect 3: classifier, gate, spam)`);
     console.log(`  Soon badges: ${soonCount} (expect 1: agent)`);
 
     if (liveCount === 3) pass("Exactly 3 live badges on hub");
