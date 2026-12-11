@@ -351,3 +351,29 @@
     transition: none;
   }
 }
+
+/* ---- signal flowing through the network and into the gauge ---- */
+@keyframes hxSignal {
+  0%   { stroke-dashoffset: 180; opacity: 0; }
+  15%  { opacity: 1; }
+  70%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.signal {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: hxSignal 3.6s var(--ease) infinite;
+}
+.signalLate { animation-delay: 1.6s; }
+@media (prefers-reduced-motion: reduce) {
+  .signal { animation: none; stroke-dashoffset: 0; }
+}
+
+@keyframes hxFlow { to { stroke-dashoffset: -14; } }
+.flow {
+  stroke-dasharray: 3 4;
+  animation: hxFlow 1.1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow { animation: none; }
+}

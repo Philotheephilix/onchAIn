@@ -1,12 +1,8 @@
-import PitchDeck from "./PitchDeck";
+import { notFound } from "next/navigation";
 
-export const metadata = {
-  title: "Pitch — onchAIn",
-  description: "The onchAIn pitch: verifiable ML inference that runs inside smart contracts.",
-};
-
-/* Server-rendered page. The interactive parts live in the client component,
-   which is still rendered to HTML on the server and then hydrated. */
+/* The pitch deck is not public. /pitch returns the site's 404 page.
+   The deck itself is kept in PitchDeck.jsx; to show it again, render
+   <PitchDeck /> here instead of calling notFound(). */
 export default function Page() {
-  return <PitchDeck />;
+  notFound();
 }

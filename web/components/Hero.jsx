@@ -173,130 +173,131 @@ function arc(cx, cy, r, from, to) {
   return `M${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)}`;
 }
 
-/* A card's base: body, grain, top bevel and a paper tab. */
-function CardBase({ fill, tabX, tabW = 44, bevel = 0.2 }) {
+/* A card's base: body, grain, top bevel, a paper tab and an edge shadow. */
+function CardBase({ x = 46, y, w = 228, h = 196, fill, tabX, tabW = 44, bevel = 0.2 }) {
   return (
     <>
-      <rect x="58" y="48" width="196" height="244" rx="18"
+      <rect x={x + 2} y={y + 4} width={w} height={h} rx="18" fill="var(--il-stroke)" opacity="0.06" />
+      <rect x={x} y={y} width={w} height={h} rx="18"
         fill={fill} stroke="var(--il-stroke)" strokeWidth="1.6" strokeOpacity=".85" />
-      <rect x="58" y="48" width="196" height="244" rx="18" fill="url(#hx-grainPat)" />
-      <rect x="60" y="49" width="192" height="4" rx="2" fill="#fff" opacity={bevel} />
-      <rect x={tabX} y="48" width={tabW} height="14" rx="5"
+      <rect x={x} y={y} width={w} height={h} rx="18" fill="url(#hx-grainPat)" />
+      <rect x={x + 2} y={y + 1} width={w - 4} height="4" rx="2" fill="#fff" opacity={bevel} />
+      <rect x={tabX} y={y} width={tabW} height="12" rx="5"
         fill="var(--il-paper)" stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".3" />
-      <rect x="62" y="284" width="188" height="4" rx="2" fill="var(--il-stroke)" opacity="0.06" />
     </>
   );
 }
 
-function CardLabel({ x = 84, y = 88, children }) {
+function CardLabel({ x = 66, y, children }) {
   return (
-    <text x={x} y={y} fontFamily="var(--mono)" fontSize="8.5" fontWeight="600"
-      letterSpacing=".08em" fill="var(--il-stroke)" fillOpacity=".5">{children}</text>
+    <text x={x} y={y} fontFamily="var(--mono)" fontSize="9" fontWeight="700"
+      letterSpacing=".08em" fill="var(--il-stroke)" fillOpacity=".55">{children}</text>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  Left illustration – the model: weights, quantized to integers,     */
-/*  as a small network, ready to upload, compile and deploy            */
+/*  Left illustration – a stack of cards that reads top to bottom:     */
+/*  1-bit weights, quantized to integers, compiled into a small        */
+/*  network, on a tray of upload / compile / deploy                    */
 /* ------------------------------------------------------------------ */
 function ModelCards() {
-  /* quantization card: a smooth float curve and its integer steps */
-  const stepXs = [84, 100, 116, 132, 148, 164, 180, 196, 212];
-  const stepYs = [214, 214, 198, 182, 166, 150, 150, 134, 134];
-  const steps = stepXs.slice(0, -1).map((x, i) =>
-    `${i === 0 ? "M" : "L"}${x},${stepYs[i]} L${stepXs[i + 1]},${stepYs[i]}`).join(" ");
+  /* quantization strip: a smooth float curve and its integer steps */
+  const qx = [166, 178, 190, 202, 214, 226, 238, 250];
+  const qy = [80, 80, 74, 68, 62, 62, 56, 56];
+  const steps = qx.slice(0, -1).map((x, i) =>
+    `${i === 0 ? "M" : "L"}${x},${qy[i]} L${qx[i + 1]},${qy[i]}`).join(" ");
 
-  /* network card: 3 inputs, 4 hidden units, 1 output */
-  const inputs = [[100, 124], [100, 162], [100, 200]];
-  const hidden = [[156, 108], [156, 144], [156, 180], [156, 216]];
-  const out = [212, 162];
+  /* network: 3 inputs, 4 hidden units, 1 output */
+  const inputs = [[98, 150], [98, 186], [98, 222]];
+  const hidden = [[158, 136], [158, 166], [158, 196], [158, 226]];
+  const out = [220, 181];
 
   return (
     <div className={`io-illus ${styles.sideIllus} ${styles.leftIllus} ${styles.leftFloat} ${styles.clusterWrap}`}>
       <svg viewBox="0 0 320 370" width="100%" aria-hidden="true" focusable="false" className={styles.illusSvg}>
         <HeroDefs />
 
-        {/* === BACKGROUND: card 3 (mint) — 1-bit weight grid === */}
-        <g className={styles.driftBg} transform="rotate(-8 160 180)">
-          <CardBase fill="url(#hx-mintGrad)" tabX={62} tabW={40} />
-          <CardLabel>WEIGHTS · 1-BIT</CardLabel>
-          {WEIGHT_BITS.map((row, r) =>
+        {/* === BACK: weights (mint) === */}
+        <g className={styles.driftBg} transform="rotate(-3 160 112)">
+          <CardBase y={14} fill="url(#hx-mintGrad)" tabX={52} tabW={40} />
+          <CardLabel y={42}>WEIGHTS · 1-BIT</CardLabel>
+          {WEIGHT_BITS.slice(0, 2).map((row, r) =>
             row.split("").map((b, c) => {
-              const accent = (r === 3 && c === 5) || (r === 6 && c === 2);
+              const accent = r === 1 && c === 5;
               return (
-                <rect key={`w-${r}-${c}`} x={94 + c * 16} y={100 + r * 16} width="12" height="12" rx="2.5"
+                <rect key={`w-${r}-${c}`} x={170 + c * 11} y={26 + r * 11} width="8.5" height="8.5" rx="2"
                   fill={accent ? "var(--accent)" : b === "1" ? "var(--il-stroke)" : "var(--il-paper)"}
-                  fillOpacity={accent ? 0.7 : b === "1" ? 0.38 : 0.55}
-                  stroke="var(--il-stroke)" strokeWidth="0.6" strokeOpacity=".2" />
+                  fillOpacity={accent ? 0.75 : b === "1" ? 0.4 : 0.7}
+                  stroke="var(--il-stroke)" strokeWidth="0.5" strokeOpacity=".25" />
               );
             }))}
         </g>
 
-        {/* === MID: card 2 (lavender) — float curve quantized to integers === */}
-        <g className={styles.driftMid} transform="rotate(3 160 180)">
-          <CardBase fill="url(#hx-lavGrad)" tabX={120} bevel={0.18} />
-          <CardLabel x={84} y={118}>FLOAT → INT8</CardLabel>
-          {[134, 150, 166, 182, 198, 214].map((y, i) => (
-            <line key={`q-${i}`} x1="82" y1={y} x2="214" y2={y}
-              stroke="var(--il-stroke)" strokeWidth="0.5" strokeOpacity=".14" strokeDasharray="2 4" />
+        {/* === MIDDLE: quantization (lavender) === */}
+        <g className={styles.driftMid} transform="rotate(2 160 150)">
+          <CardBase y={50} fill="url(#hx-lavGrad)" tabX={112} bevel={0.18} />
+          <CardLabel y={76}>FLOAT → INT8</CardLabel>
+          {[56, 62, 68, 74, 80].map((y) => (
+            <line key={`q-${y}`} x1="164" y1={y} x2="254" y2={y}
+              stroke="var(--il-stroke)" strokeWidth="0.4" strokeOpacity=".14" strokeDasharray="2 3" />
           ))}
-          <path d="M84,216 C122,214 134,140 212,134" fill="none"
-            stroke="var(--il-stroke)" strokeWidth="1.4" strokeOpacity=".35" strokeDasharray="4 4" strokeLinecap="round" />
-          <path d={steps} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeOpacity=".8"
+          <path d="M166,82 C190,81 196,58 254,55" fill="none"
+            stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".35" strokeDasharray="3 3" strokeLinecap="round" />
+          <path d={steps} fill="none" stroke="var(--accent)" strokeWidth="2" strokeOpacity=".85"
             strokeLinecap="round" strokeLinejoin="round" />
-          {stepXs.slice(0, -1).map((x, i) => (
-            <circle key={`qd-${i}`} cx={x} cy={stepYs[i]} r="2.4"
-              fill="var(--il-paper)" stroke="var(--il-stroke)" strokeWidth="1" strokeOpacity=".45" />
-          ))}
-          <line x1="82" y1="228" x2="214" y2="228" stroke="var(--il-stroke)" strokeWidth="1.3" strokeOpacity=".35" strokeLinecap="round" />
         </g>
 
-        {/* === FOREGROUND: card 1 (salmon) — the network === */}
-        <g className={styles.driftFg} transform="rotate(-2 160 180)">
-          <CardBase fill="url(#hx-salmonGrad)" tabX={192} bevel={0.22} />
-          <CardLabel>MODEL</CardLabel>
+        {/* === FRONT: the compiled network (salmon) === */}
+        <g className={styles.driftFg} transform="rotate(-1.5 160 186)">
+          <CardBase y={88} fill="url(#hx-salmonGrad)" tabX={200} bevel={0.22} />
+          <CardLabel y={116}>MODEL</CardLabel>
+          <g transform="translate(196, 105)">
+            <rect x="0" y="0" width="58" height="16" rx="8" fill="var(--il-paper)" fillOpacity=".85"
+              stroke="var(--il-stroke)" strokeWidth="0.8" strokeOpacity=".3" />
+            <circle cx="10" cy="8" r="3" fill="var(--green)" fillOpacity=".8" />
+            <text x="17" y="11.2" fontFamily="var(--mono)" fontSize="8" fontWeight="600"
+              fill="var(--il-stroke)" fillOpacity=".65">on-chain</text>
+          </g>
 
           {inputs.flatMap(([ix, iy], i) => hidden.map(([hx, hy], h) => (
             <line key={`e-${i}-${h}`} x1={ix} y1={iy} x2={hx} y2={hy}
-              stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".22" strokeLinecap="round" />
+              stroke="var(--il-stroke)" strokeWidth="1.1" strokeOpacity=".2" strokeLinecap="round" />
           )))}
           {hidden.map(([hx, hy], h) => (
             <line key={`o-${h}`} x1={hx} y1={hy} x2={out[0]} y2={out[1]}
               stroke="var(--il-stroke)" strokeWidth="1.4" strokeOpacity=".3" strokeLinecap="round" />
           ))}
 
-          {/* signal moving through the network */}
-          <circle cx="128" cy="134" r="1.8" fill="var(--accent)" opacity="0.5">
-            <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="184" cy="153" r="1.8" fill="var(--accent)" opacity="0.4">
-            <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="128" cy="190" r="1.5" fill="var(--accent)" opacity="0.35">
-            <animate attributeName="opacity" values="0.35;0.85;0.35" dur="3s" repeatCount="indefinite" />
-          </circle>
+          {/* a signal moving through the network */}
+          <path d={`M${inputs[0][0]},${inputs[0][1]} L${hidden[1][0]},${hidden[1][1]} L${out[0]},${out[1]}`}
+            fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeOpacity=".7"
+            strokeLinecap="round" strokeLinejoin="round" className={styles.signal} />
+          <path d={`M${inputs[2][0]},${inputs[2][1]} L${hidden[2][0]},${hidden[2][1]} L${out[0]},${out[1]}`}
+            fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeOpacity=".45"
+            strokeLinecap="round" strokeLinejoin="round" className={`${styles.signal} ${styles.signalLate}`} />
 
           {inputs.map(([x, y], i) => (
             <g key={`in-${i}`}>
               <circle cx={x} cy={y} r="8" fill="var(--il-lav)" stroke="var(--il-stroke)" strokeWidth="1.3" strokeOpacity=".5" />
-              <ellipse cx={x - 2} cy={y - 2} rx="3.5" ry="2" fill="#fff" opacity="0.25" />
+              <ellipse cx={x - 2} cy={y - 2.5} rx="3.5" ry="2" fill="#fff" opacity="0.3" />
             </g>
           ))}
           {hidden.map(([x, y], i) => (
             <g key={`h-${i}`}>
               <circle cx={x} cy={y} r="9" fill="var(--il-paper)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeOpacity=".6" />
-              <ellipse cx={x - 2} cy={y - 3} rx="4" ry="2.5" fill="#fff" opacity="0.3" />
+              <ellipse cx={x - 2} cy={y - 3} rx="4" ry="2.5" fill="#fff" opacity="0.35" />
             </g>
           ))}
           <circle cx={out[0]} cy={out[1]} r="12" fill="var(--accent)" filter="url(#hx-glowNode)" className={styles.accentNode} />
           <circle cx={out[0]} cy={out[1]} r="12" stroke="var(--il-stroke)" strokeWidth="1.5" strokeOpacity=".5" fill="none" />
-          <ellipse cx={out[0] - 2} cy={out[1] - 3} rx="5" ry="3" fill="#fff" opacity="0.35" />
+          <ellipse cx={out[0] - 2} cy={out[1] - 3.5} rx="5" ry="3" fill="#fff" opacity="0.38" />
 
-          <text x="100" y="242" textAnchor="middle" fontFamily="var(--mono)" fontSize="8" fill="var(--il-stroke)" fillOpacity=".45">in</text>
-          <text x="212" y="190" textAnchor="middle" fontFamily="var(--mono)" fontSize="8" fill="var(--il-stroke)" fillOpacity=".45">out</text>
+          <text x={inputs[0][0]} y="250" textAnchor="middle" fontFamily="var(--mono)" fontSize="8" fill="var(--il-stroke)" fillOpacity=".5">in</text>
+          <text x={hidden[0][0]} y="250" textAnchor="middle" fontFamily="var(--mono)" fontSize="8" fill="var(--il-stroke)" fillOpacity=".5">hidden</text>
+          <text x={out[0]} y="210" textAnchor="middle" fontFamily="var(--mono)" fontSize="8" fill="var(--il-stroke)" fillOpacity=".5">score</text>
         </g>
 
-        {/* === TOP: kraft tray — upload, compile, deploy === */}
+        {/* === TRAY: upload, compile, deploy === */}
         <g className={styles.driftTop} transform="translate(52, 298)">
           <rect x="0" y="0" width="210" height="50" rx="12"
             fill="url(#hx-kraftGrad)" stroke="var(--il-stroke)" strokeWidth="1.5" strokeOpacity=".6" />
@@ -304,17 +305,20 @@ function ModelCards() {
           <line x1="10" y1="25" x2="200" y2="25" stroke="var(--il-stroke)" strokeWidth="0.7" strokeOpacity=".15"
             strokeDasharray="6 3" strokeLinecap="round" />
           <rect x="4" y="2" width="202" height="8" rx="4" fill="var(--il-stroke)" opacity="0.05" />
-
           {[
             { x: 14, w: 56, y: -14, h: 26, fill: "var(--il-paper)", label: "upload" },
             { x: 78, w: 60, y: -16, h: 28, fill: "var(--card-2)", label: "compile" },
             { x: 146, w: 52, y: -12, h: 24, fill: "var(--il-mint)", label: "deploy" },
-          ].map((t) => (
+          ].map((t, i) => (
             <g key={t.label}>
               <rect x={t.x} y={t.y} width={t.w} height={t.h} rx="7"
                 fill={t.fill} stroke="var(--il-stroke)" strokeWidth="1.2" strokeOpacity=".45" />
               <text x={t.x + t.w / 2} y={t.y + t.h / 2 + 3} textAnchor="middle"
                 fontFamily="var(--mono)" fontSize="8.5" fontWeight="600" fill="var(--il-stroke)" fillOpacity=".6">{t.label}</text>
+              {i < 2 && (
+                <path d={`M${t.x + t.w + 1},${t.y + t.h / 2} l5,0`} stroke="var(--il-stroke)"
+                  strokeWidth="1" strokeOpacity=".35" strokeLinecap="round" />
+              )}
             </g>
           ))}
           <ellipse cx="105" cy="56" rx="90" ry="6" fill="var(--il-stroke)" opacity="0.06" />
@@ -397,6 +401,17 @@ function InferencePanel() {
           ))}
         </g>
 
+        {/* === MID: the call — input bits go in, a score comes out === */}
+        <g className={styles.driftMid}>
+          <path d="M128,150 L110,150" fill="none" stroke="var(--accent)" strokeWidth="1.4"
+            strokeOpacity=".7" strokeLinecap="round" className={styles.flow} />
+          <path d="M76,140 L76,119" fill="none" stroke="var(--accent)" strokeWidth="1.4"
+            strokeOpacity=".7" strokeLinecap="round" className={styles.flow} />
+          <rect x="44" y="140" width="66" height="20" rx="10" fill="var(--il-stroke)" fillOpacity=".86" />
+          <text x="77" y="153.5" textAnchor="middle" fontFamily="var(--mono)" fontSize="8.5" fontWeight="600"
+            fill="#F7F6F3">eth_call</text>
+        </g>
+
         {/* === MID: input bits read by the contract === */}
         <g className={styles.driftMid} transform="translate(130, 128)">
           <text x="0" y="6" fontFamily="var(--mono)" fontSize="7.5" fontWeight="600"
@@ -435,6 +450,10 @@ function InferencePanel() {
           <g clipPath="url(#hx-passClip)">
             <rect className={styles.sheenBar} x="-40" y="-5" width="40" height="130" rx="4" fill="url(#hx-sheenGrad)" opacity="0.6" />
           </g>
+
+          <text x="24" y="24" fontFamily="var(--mono)" fontSize="7.5" fontWeight="700"
+            letterSpacing=".1em" fill="var(--il-stroke)" fillOpacity=".5">VERDICT</text>
+          <circle cx="150" cy="21" r="3.2" fill="var(--green)" fillOpacity=".8" />
 
           {/* verdict flip tile */}
           <rect x="24" y="30" width="104" height="52" rx="8"
