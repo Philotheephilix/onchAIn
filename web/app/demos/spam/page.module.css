@@ -1,0 +1,569 @@
+/* ============================================================
+   On-chain spam filter demo — layout, verdict card and evidence
+   Tokens & shared classes from globals.css; nothing imported.
+   ============================================================ */
+
+/* ---- page shell ---- */
+.page {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: var(--section-y);
+}
+
+/* ---- header ---- */
+.header {
+  max-width: 640px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header h2 {
+  margin-top: 10px;
+}
+.lead {
+  margin-top: 16px;
+}
+.honest {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+
+/* ---- two-column layout ---- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .layout {
+    grid-template-columns: 380px 1fr;
+    gap: 40px;
+  }
+}
+
+/* ---- controls panel ---- */
+.controls {
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.presetBtn {
+  height: 36px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: 600 13.5px/1 var(--sans);
+  letter-spacing: .01em;
+  color: var(--ink);
+  transition: background .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+}
+.presetBtn:hover {
+  background: var(--paper-2);
+  border-color: var(--ink-3);
+}
+.presetBtn:active {
+  transform: translateY(1px);
+}
+.presetBtnActive {
+  composes: presetBtn;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.presetBtnActive:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.fieldLabel {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---- message input ---- */
+.textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font: 400 15px/1.55 var(--sans);
+  color: var(--ink);
+  resize: vertical;
+  transition: border-color .18s var(--ease);
+}
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.tokenInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+.warn {
+  color: var(--bad);
+}
+
+.classifyRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.classifyBtn {
+  composes: io-btn io-btn--accent from global;
+  flex: 1;
+  min-width: 0;
+}
+.classifyBtn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+.cancelBtn {
+  composes: io-btn io-btn--ghost from global;
+  padding-inline: 14px;
+  flex-shrink: 0;
+}
+
+/* ---- loading spinner ---- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- error ---- */
+.error {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
+  font: 500 13px/1.45 var(--mono);
+  color: var(--bad);
+  word-break: break-word;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.retryBtn {
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 600 12px/1 var(--sans);
+  color: var(--bad);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .18s var(--ease);
+}
+.retryBtn:hover {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+}
+
+/* ============================================================
+   RESULTS PANEL
+   ============================================================ */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 420px;
+}
+
+/* ---- elapsed loading bar ---- */
+.elapsedBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  font: 500 13px/1.3 var(--mono);
+  color: var(--accent);
+  letter-spacing: .02em;
+}
+.elapsedBar .spinner {
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  border-top-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---- verdict label ---- */
+.verdictLabel {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  text-transform: capitalize;
+}
+
+/* ---- meta facts row ---- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.fact {
+  text-align: center;
+}
+.factValue {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.factLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---- on-chain evidence ---- */
+.evidence {
+  composes: io-card from global;
+  padding: 24px 22px;
+}
+.evidenceTitle {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+.evidenceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.evidenceRow:last-child {
+  margin-bottom: 0;
+}
+.evidenceKey {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.evidenceVal {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  word-break: break-all;
+  line-height: 1.5;
+  min-width: 0;
+}
+.evidenceLink {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.evidenceLink:hover {
+  color: var(--accent);
+}
+.expandBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: 500 12px/1 var(--mono);
+  color: var(--blue);
+  cursor: pointer;
+  letter-spacing: .02em;
+}
+.expandBtn:hover {
+  color: var(--accent);
+}
+
+/* ---- hex row: collapsed snippet + action buttons ---- */
+.hexRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.hexSnippet {
+  font-family: var(--mono);
+  font-size: 13px;
+  word-break: break-all;
+  line-height: 1.5;
+  min-width: 0;
+  flex: 1;
+}
+.hexActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color .15s var(--ease), border-color .15s var(--ease);
+}
+.copyBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+/* ---- placeholder (no result yet) ---- */
+.placeholder {
+  composes: io-card from global;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 28px;
+  text-align: center;
+}
+.placeholderIcon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  opacity: .35;
+}
+.placeholderText {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: .02em;
+}
+
+/* ---- "What just happened?" explainer ---- */
+.explainer {
+  composes: io-card from global;
+  padding: 0;
+  overflow: hidden;
+}
+.explainerSummary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 22px;
+  font: 600 14px/1.3 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: background .18s var(--ease);
+}
+.explainerSummary::-webkit-details-marker { display: none; }
+.explainerSummary::before {
+  content: "\25B6";
+  font-size: 10px;
+  color: var(--ink-3);
+  transition: transform .2s var(--ease);
+}
+.explainer[open] > .explainerSummary::before {
+  transform: rotate(90deg);
+}
+.explainerSummary:hover {
+  background: rgba(29, 28, 26, .03);
+}
+.explainerBody {
+  padding: 0 22px 18px;
+  font: 400 14px/1.6 var(--sans);
+  color: var(--ink-2);
+}
+.explainerBody p {
+  margin-bottom: 10px;
+}
+.explainerBody p:last-child {
+  margin-bottom: 0;
+}
+.explainerBody code {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+
+/* ============================================================
+   DETERMINISM PANEL
+   ============================================================ */
+
+/* ---- verdict card ---- */
+.verdictCard {
+  padding: 26px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.verdictTop {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.verdictSpam { color: var(--bad); }
+.verdictHam  { color: var(--green); }
+.verdictSub {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---- probability meter ---- */
+.meter {
+  margin-top: 18px;
+}
+.meterTrack {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(29, 28, 26, .08);
+  overflow: hidden;
+}
+.meterFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width .5s var(--ease), background .3s var(--ease);
+}
+.meterFill[data-spam="true"] {
+  background: var(--bad);
+}
+.meterMid {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 2px;
+  background: var(--ink);
+  opacity: .25;
+}
+.meterScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+
+/* ---- token pieces ---- */
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+.piece,
+.pieceSpecial {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font: 500 12px/1.3 var(--mono);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.pieceSpecial {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+/* ---- model card ---- */
+.modelCard {
+  margin-top: 24px;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.modelList {
+  margin: 0;
+}
+.modelList > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.modelList > div:last-child {
+  border-bottom: 0;
+}
+.modelList dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.modelList dd {
+  margin: 0;
+  color: var(--ink-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modelList a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hash {
+  font-family: var(--mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+@media (max-width: 480px) {
+  .modelList > div { grid-template-columns: 1fr; gap: 2px; }
+}

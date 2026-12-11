@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/demos",
   title: "Live examples — onchAIn",
   description:
-    "Reference models running on onchAIn today: a guarded swap, an on-chain chatbot and a cross-chain determinism check.",
+    "Reference models running on onchAIn today: a guarded swap, an on-chain chatbot, a Hugging Face BERT spam filter and a cross-chain determinism check.",
 });
 
 /* ------------------------------------------------------------------ */
@@ -158,10 +158,52 @@ function MotifGate() {
   );
 }
 
+/** Spam filter (S) — message envelope passing a filter, tagged ham or spam */
+function MotifSpam() {
+  return (
+    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="dm-sandG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#EADFC2" />
+          <stop offset="100%" stopColor="#D2C39C" />
+        </linearGradient>
+      </defs>
+      {/* bg panel */}
+      <rect x="8" y="6" width="104" height="68" rx="12"
+        fill="url(#dm-sandG)" stroke="var(--il-stroke)"
+        strokeWidth="1.4" strokeOpacity=".5" />
+      {/* envelope sliding toward the filter */}
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="-6 0;6 0;-6 0" dur="3.2s" repeatCount="indefinite" />
+        <rect x="18" y="26" width="34" height="24" rx="4"
+          fill="var(--il-paper)" fillOpacity=".9"
+          stroke="var(--il-stroke)" strokeWidth="1.3" strokeOpacity=".5" />
+        <polyline points="18,28 35,40 52,28"
+          fill="none" stroke="var(--il-stroke)" strokeWidth="1.3" strokeOpacity=".45" strokeLinejoin="round" />
+      </g>
+      {/* filter bars */}
+      {[0, 1, 2, 3].map((i) => (
+        <line key={i} x1={68} y1={20 + i * 12} x2={68} y2={28 + i * 12}
+          stroke="var(--il-stroke)" strokeWidth="2.2" strokeOpacity=".35" strokeLinecap="round" />
+      ))}
+      {/* verdict pills */}
+      <rect x="78" y="22" width="26" height="13" rx="6.5" fill="var(--green)" fillOpacity=".8">
+        <animate attributeName="fill-opacity" values=".8;.25;.8" dur="3.2s" repeatCount="indefinite" />
+      </rect>
+      <rect x="78" y="45" width="26" height="13" rx="6.5" fill="var(--bad)" fillOpacity=".25">
+        <animate attributeName="fill-opacity" values=".25;.8;.25" dur="3.2s" repeatCount="indefinite" />
+      </rect>
+      <line x1="84" y1="28.5" x2="98" y2="28.5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+      <line x1="84" y1="51.5" x2="98" y2="51.5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 const MOTIFS = {
   chatbot: MotifChatbot,
   classifier: MotifClassifier,
   gate: MotifGate,
+  spam: MotifSpam,
 };
 
 /* ------------------------------------------------------------------ */

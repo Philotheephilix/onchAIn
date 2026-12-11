@@ -7,6 +7,7 @@ const PAGES = [
   { path: "/demos/classifier", name: "BNN Classifier", expect: ["classifier", "RiskGuard"] },
   { path: "/demos/gate", name: "Uniswap Gate", expect: ["RiskGuard", "swap"] },
   { path: "/demos/chatbot", name: "ByteChat", expect: ["ByteChat"] },
+  { path: "/demos/spam", name: "Spam filter", expect: ["spam", "bert-tiny-finetuned-sms-spam-detection"] },
   { path: "/demos/agent", name: "Agent Loop", expect: ["agent", "loop"] },
 ];
 

@@ -137,6 +137,8 @@ export const DEMOS = [
     blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
   { slug: "gate", tag: "B", kicker: "BNN-gated swap", title: "Guarded swap", chain: "Sepolia · Hedera", status: "live",
     blurb: "The same BNN model gates swaps on two chains — Uniswap v4 on Sepolia (live) and SaucerSwap on Hedera (simulated)." },
+  { slug: "spam", tag: "S", kicker: "Hugging Face BERT", title: "Spam filter", chain: "Sepolia", status: "live",
+    blurb: "A BERT spam classifier from Hugging Face, quantized to int8 and run in one eth_call. Type a message, get ham or spam." },
 ];
 
 export const isLive = (c) => Boolean(c && c.live && c.address);

@@ -32,6 +32,12 @@ A live Uniswap v4 `beforeSwap` hook demo on Sepolia. The page connects a wallet,
 
 The page also demonstrates the Hedera side: the risk executor (`0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd`) runs the same on-chain BNN and routes a protective SaucerSwap v2 trade.
 
+### Spam filter (`/demos/spam`)
+
+A Hugging Face model, [`mrm8488/bert-tiny-finetuned-sms-spam-detection`](https://huggingface.co/mrm8488/bert-tiny-finetuned-sms-spam-detection), running on Sepolia. Its 4.4M parameters were quantized to int8 and stored in 190 data contracts. The OnchainBert contract (`0xd7AEDdd4bD0A583E0f3b85ffCD6340232FEc728e`) runs the full BERT forward pass (embeddings, 2 attention layers, pooler, classifier) inside one `eth_call` and returns the ham and spam logits.
+
+The page tokenizes the message in the browser with the model's own WordPiece vocab, loaded from Hugging Face at a pinned revision, then calls `classify(uint16[])`. One query costs about 58M gas at 16 tokens and 538M at 92 tokens. That needs a Sepolia RPC that allows large `eth_call`s: set `NEXT_PUBLIC_SEPOLIA_RPC_URL` (the site uses Alchemy, which caps `eth_call` at 550M gas). The page limits input to 92 tokens to stay under that cap.
+
 ### Agent Simulation (`/demos/agent`)
 
 A step-by-step walkthrough of the agent's decide-then-act loop: observe a market signal, run the on-chain BNN risk check, enforce guardrails (spending caps, allowlisted routes, nonce checks), and execute a protective trade. The page visualizes each stage of the pipeline so you can follow the agent's reasoning from observation through execution.
