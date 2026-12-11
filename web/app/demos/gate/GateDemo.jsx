@@ -458,7 +458,7 @@ function FlowGraphSvg({
 /* ------------------------------------------------------------------ */
 /*  Main page                                                          */
 /* ------------------------------------------------------------------ */
-export default function GateDemoPage() {
+export default function GateDemo() {
   const { address, connected, chainId, connect, connecting, switchChain } = useWallet();
 
   const [chain, setChain] = useState(null);

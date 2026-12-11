@@ -184,7 +184,7 @@ function useElapsed(running) {
   return elapsed;
 }
 
-export default function ClassifierPage() {
+export default function ClassifierDemo() {
   const id = useId();
   const abortRef = useRef(null);
 
