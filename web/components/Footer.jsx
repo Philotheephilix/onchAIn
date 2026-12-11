@@ -1,5 +1,6 @@
 import Pinwheel from "@/components/Pinwheel";
 import styles from "./Footer.module.css";
+import { AUTHOR } from "@/lib/seo";
 
 const columns = [
   {
@@ -73,6 +74,10 @@ export default function Footer() {
 
           <div className={`io-container ${styles.legalRow}`}>
             <span className={styles.legalItem}>&copy; 2026 onchAIn</span>
+            <span className={styles.legalItem}>
+              Built by{" "}
+              <a href={AUTHOR.url} rel="author" className={styles.legalLink}>{AUTHOR.name}</a>
+            </span>
             <a href="/terms" className={styles.legalLink}>Terms</a>
             <a href="/privacy" className={styles.legalLink}>Privacy</a>
           </div>

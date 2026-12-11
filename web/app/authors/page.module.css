@@ -57,6 +57,25 @@
   margin-bottom: 12px;
 }
 
+.authorNameLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.authorNameLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.authorRole {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin: -6px 0 12px;
+}
+
 .links {
   display: flex;
   flex-direction: column;

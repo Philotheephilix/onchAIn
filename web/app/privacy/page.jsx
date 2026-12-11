@@ -1,6 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Privacy — onchAIn" };
+export const metadata = pageMetadata({
+  path: "/privacy",
+  title: "Privacy — onchAIn",
+  description:
+    "What onchAIn collects when you join the waitlist or request a model, how it is used and how to have it removed.",
+});
 
 const H2 = { fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 };
 
