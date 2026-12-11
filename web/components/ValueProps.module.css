@@ -1,0 +1,19 @@
+/* ValueProps — three short reasons */
+
+.sec { position: relative; }
+
+.title { max-width: 18ch; margin: 0 auto clamp(36px, 5vw, 56px); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 40px);
+}
+@media (min-width: 860px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.item {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.item h3 { margin-bottom: 10px; }
+.item p { color: var(--ink-2); font-size: 16px; line-height: 1.6; }

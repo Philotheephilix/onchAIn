@@ -43,7 +43,7 @@ const delay = (ms, signal) =>
 
 /* ------------------------------------------------------------------ */
 /*  Latest trade from the Hedera audit log (HCS via Mirror Node)       */
-/*  Same topic + decoding as /demos/ledger.                            */
+/*  HCS topic + record decoding.                                       */
 /* ------------------------------------------------------------------ */
 
 const TOPIC_ID = CONTRACTS.hcsTopicId ?? "0.0.11760170";

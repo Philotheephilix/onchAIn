@@ -1,24 +1,23 @@
 import Pinwheel from "@/components/Pinwheel";
+import { GITHUB_URL as GH } from "@/lib/site";
 import styles from "./Footer.module.css";
-
-const GH = "https://github.com/Philotheephilix/onchAIn";
 
 const columns = [
   {
-    heading: "Protocol",
+    heading: "Product",
     links: [
-      { label: "Overview", href: "/#top" },
+      { label: "Why onchAIn", href: "/#why" },
       { label: "How it works", href: "/#how" },
-      { label: "Surfaces", href: "/#start" },
-      { label: "Audit", href: "/#more" },
+      { label: "ETHGlobal", href: "/#recognition" },
+      { label: "Join the waitlist", href: "/#waitlist" },
     ],
   },
   {
-    heading: "Chains",
+    heading: "Live examples",
     links: [
-      { label: "Ethereum Sepolia", href: "/demos/gate" },
-      { label: "Hedera", href: "/demos/classifier" },
-      { label: "ENS discovery", href: "/demos/discovery" },
+      { label: "Determinism check", href: "/demos/classifier" },
+      { label: "Guarded swap", href: "/demos/gate" },
+      { label: "On-chain chatbot", href: "/demos/chatbot" },
     ],
   },
   {
@@ -44,7 +43,7 @@ export default function Footer() {
                 <Pinwheel size={26} />
                 <span className={styles.brandName}>onch<em>AI</em>n</span>
               </a>
-              <p className={styles.tagline}>Models that run on-chain.</p>
+              <p className={styles.tagline}>Verifiable inference for your own models.</p>
               <a href={`${GH}#readme`} target="_blank" rel="noopener noreferrer" className={styles.email}>Read the spec</a>
             </div>
 

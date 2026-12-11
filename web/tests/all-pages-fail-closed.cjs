@@ -119,29 +119,13 @@ const SCREENSHOT_DIR = "/tmp";
     const soonCount = soonBadges.length;
 
     console.log(`  Live badges: ${liveCount} (expect 3: chatbot, classifier, gate)`);
-    console.log(`  Soon badges: ${soonCount} (expect 3: agent, discovery, ledger)`);
+    console.log(`  Soon badges: ${soonCount} (expect 1: agent)`);
 
     if (liveCount === 3) pass("Exactly 3 live badges on hub");
     else fail("Exactly 3 live badges on hub", `found ${liveCount}`);
 
     if (soonCount === 3) pass("Exactly 3 soon badges on hub");
     else fail("Exactly 3 soon badges on hub", `found ${soonCount}`);
-
-    // Fail-closed: Discovery must NOT show "live" (ENS not complete)
-    // We check by getting each card's text and status.
-    // The cards link to /demos/{slug}. Find the discovery and agent card text.
-    const discoveryCard = await page.$('a[href="/demos/discovery"]');
-    if (discoveryCard) {
-      const discoveryText = await discoveryCard.textContent();
-      const discoveryHasLive = /statusLive/.test(await discoveryCard.evaluate((el) =>
-        el.querySelector('[class*="statusLive"]')?.className || ""
-      ));
-      if (!discoveryHasLive) pass("Discovery card does NOT show live badge");
-      else fail("Discovery card shows live badge", "should be 'soon'");
-    } else {
-      // Fallback: check by link text
-      console.log("  INFO: Discovery card not found by href, checking via text");
-    }
 
     // Fail-closed: Agent must NOT show "live" (executor paused)
     const agentCard = await page.$('a[href="/demos/agent"]');
@@ -452,104 +436,6 @@ const SCREENSHOT_DIR = "/tmp";
 
     checkCriticalErrors(errors, "Agent");
     await screenshot(page, "agent");
-    await page.close();
-  }
-
-  // ================================================================
-  // 7. DISCOVERY /demos/discovery
-  // ================================================================
-  console.log("\n=== 7. DISCOVERY /demos/discovery ===");
-  {
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-
-    const res = await page.goto(`${BASE}/demos/discovery`, {
-      waitUntil: "domcontentloaded",
-      timeout: 30000,
-    });
-    const status = res?.status() ?? 0;
-    if (status === 200) pass("Discovery loads 200");
-    else fail("Discovery loads 200", `status=${status}`);
-
-    await page.waitForTimeout(3000);
-
-    const bodyText = await page.textContent("body");
-
-    // Must NOT show "Live" badge — ENS not complete
-    const liveBadgeEl = await page.$$('text=Live');
-    let hasLiveBadge = false;
-    for (const el of liveBadgeEl) {
-      const text = (await el.textContent()).trim();
-      if (text === "Live" || text.startsWith("Live ·")) {
-        hasLiveBadge = true;
-        break;
-      }
-    }
-    if (!hasLiveBadge) pass('Discovery page does NOT show "Live" badge (correct — ENS not complete)');
-    else fail('Discovery page shows "Live" badge', "should NOT be live — ENS not complete");
-
-    // Should show "Preview" (the status="preview" badge renders this)
-    if (bodyText.includes("Preview")) pass('Discovery page shows "Preview" status');
-    else {
-      if (bodyText.includes("Simulation") || bodyText.includes("soon")) {
-        pass("Discovery page shows non-live status");
-      } else {
-        fail("Discovery page shows non-live status", "no Preview/Simulation/soon found");
-      }
-    }
-
-    checkCriticalErrors(errors, "Discovery");
-    await screenshot(page, "discovery");
-    await page.close();
-  }
-
-  // ================================================================
-  // 8. LEDGER /demos/ledger
-  // ================================================================
-  console.log("\n=== 8. LEDGER /demos/ledger ===");
-  {
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-
-    const res = await page.goto(`${BASE}/demos/ledger`, {
-      waitUntil: "domcontentloaded",
-      timeout: 30000,
-    });
-    const status = res?.status() ?? 0;
-    if (status === 200) pass("Ledger loads 200");
-    else fail("Ledger loads 200", `status=${status}`);
-
-    await page.waitForTimeout(3000);
-
-    const bodyText = await page.textContent("body");
-
-    // Must NOT show "Live" badge — HCS not live
-    const liveBadgeEl = await page.$$('text=Live');
-    let hasLiveBadge = false;
-    for (const el of liveBadgeEl) {
-      const text = (await el.textContent()).trim();
-      if (text === "Live" || text.startsWith("Live ·")) {
-        hasLiveBadge = true;
-        break;
-      }
-    }
-    if (!hasLiveBadge) pass('Ledger page does NOT show "Live" badge (correct — HCS not live)');
-    else fail('Ledger page shows "Live" badge', "should NOT be live — HCS not live");
-
-    // Should show "Preview" (the status="preview" badge renders this)
-    if (bodyText.includes("Preview")) pass('Ledger page shows "Preview" status');
-    else {
-      if (bodyText.includes("Simulation") || bodyText.includes("soon")) {
-        pass("Ledger page shows non-live status");
-      } else {
-        fail("Ledger page shows non-live status", "no Preview/Simulation/soon found");
-      }
-    }
-
-    checkCriticalErrors(errors, "Ledger");
-    await screenshot(page, "ledger");
     await page.close();
   }
 

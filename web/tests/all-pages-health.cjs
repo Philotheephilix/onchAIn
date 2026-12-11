@@ -2,14 +2,12 @@ const { chromium } = require("playwright");
 
 const BASE = "http://localhost:3777";
 const PAGES = [
-  { path: "/", name: "Landing", expect: ["onchAIn", "BNN"] },
-  { path: "/demos", name: "Try Hub", expect: ["Try it live", "classifier"] },
-  { path: "/demos/discovery", name: "ENS Discovery", expect: ["onchainai.eth", "Universal Resolver"] },
+  { path: "/", name: "Landing", expect: ["onchAIn", "Join the waitlist"] },
+  { path: "/demos", name: "Live examples", expect: ["Live examples", "classifier"] },
   { path: "/demos/classifier", name: "BNN Classifier", expect: ["classifier", "RiskGuard"] },
   { path: "/demos/gate", name: "Uniswap Gate", expect: ["RiskGuard", "swap"] },
   { path: "/demos/chatbot", name: "ByteChat", expect: ["ByteChat"] },
   { path: "/demos/agent", name: "Agent Loop", expect: ["agent", "loop"] },
-  { path: "/demos/ledger", name: "HCS Ledger", expect: ["ledger", "simulated"] },
 ];
 
 (async () => {

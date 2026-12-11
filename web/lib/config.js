@@ -138,10 +138,6 @@ export const DEMOS = [
     blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
   { slug: "gate", tag: "B", kicker: "BNN-gated swap", title: "Guarded swap", chain: "Sepolia · Hedera", status: "live",
     blurb: "The same BNN model gates swaps on two chains — Uniswap v4 on Sepolia (live) and SaucerSwap on Hedera (simulated)." },
-  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Mainnet", status: "live",
-    blurb: "ENS resolves the live model + contract records at runtime — nothing hardcoded." },
-  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "live",
-    blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
 ];
 
 export const isLive = (c) => Boolean(c && c.live && c.address);

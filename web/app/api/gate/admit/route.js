@@ -28,7 +28,7 @@ function rootEnv() {
   ];
   for (const p of candidates) {
     try {
-      const content = readFileSync(p, "utf8");
+      const content = readFileSync(/*turbopackIgnore: true*/ p, "utf8");
       const vars = {};
       for (const line of content.split("\n")) {
         const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.+)$/);

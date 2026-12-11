@@ -6,6 +6,14 @@ import styles from "./Faq.module.css";
 
 const ITEMS = [
   {
+    q: "Can I deploy my own model today?",
+    a: "Not yet. Self-serve upload is in development. Join the waitlist and we will reach out as we open access. In the meantime, you can try reference models running on-chain in the live examples.",
+  },
+  {
+    q: "What kinds of models fit?",
+    a: "Small models that can run on integer math: binarized networks like the risk classifier, and compact INT8 transformers like the on-chain chatbot. Large models will not fit in a contract call, and we will tell you up front if yours doesn't.",
+  },
+  {
     q: "Does the model really run on-chain?",
     a: "Yes. The classifier is integer-only and evaluates packed inputs inside the contract, reading authenticated model bytes stored on-chain. No server or floating point is needed to reproduce a verdict.",
   },
@@ -14,11 +22,7 @@ const ITEMS = [
     a: "There is one: an off-chain agent handles scheduling, transaction signing, feature preparation, quotes, and HCS submissions. The inference itself runs on-chain.",
   },
   {
-    q: "What happens on a risky swap?",
-    a: "On Sepolia the Uniswap v4 hook reverts the entire swap atomically when the verdict isn’t allow. On Hedera the agent simply doesn’t execute the action.",
-  },
-  {
-    q: "Is this detecting real-world fraud?",
+    q: "Are the reference models production risk engines?",
     a: "No. Inputs are synthetic and admitted on-chain; it’s a deterministic prototype on testnet, not a trained real-market oracle.",
   },
   {

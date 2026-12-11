@@ -95,7 +95,7 @@ const BASE = "http://localhost:3777";
 
   // ---- Test 4: All demo pages load without errors ----
   console.log("\n=== ALL DEMO PAGES ===");
-  for (const path of ["/demos/chatbot", "/demos/classifier", "/demos/agent", "/demos/discovery", "/demos/ledger"]) {
+  for (const path of ["/demos/chatbot", "/demos/classifier", "/demos/agent"]) {
     const page = await ctx.newPage();
     const pageErrors = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
