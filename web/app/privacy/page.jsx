@@ -12,8 +12,9 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p className="io-lead" style={{ marginTop: 16, maxWidth: "55ch" }}>
-          onchAIn collects nothing. Everything runs on-chain, from your browser,
-          with no intermediary.
+          onchAIn collects as little as it can. Inference runs on-chain, from your
+          browser, with no intermediary. The only personal data we keep is the
+          email you give us if you join the waitlist.
         </p>
 
         <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 32, fontFamily: "var(--sans)", fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)" }}>
@@ -42,10 +43,35 @@ export default function PrivacyPage() {
               No server-side logging
             </h2>
             <p>
-              Chat prompts, classifier inputs, and wallet addresses are never sent to
-              our servers. Every contract call is a direct JSON-RPC request from your
-              browser to the public blockchain node. We have no backend that could
-              log them.
+              Chat prompts and classifier inputs are never sent to our servers. Every
+              contract call is a direct JSON-RPC request from your browser to the
+              public blockchain node. The guarded swap example is the one exception:
+              its test-token faucet and admission step send your testnet wallet
+              address to our server so it can fund and register the swap.
+            </p>
+          </div>
+
+          <div>
+            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
+              Waitlist
+            </h2>
+            <p>
+              If you join the waitlist we store your email, the optional role and model
+              description you enter, the time you signed up, and a one-way hash of your
+              IP address used only to limit spam. We use it only to contact you about
+              onchAIn access and never sell or share it. To be removed, reply to any
+              email we send you.
+            </p>
+          </div>
+
+          <div>
+            <h2 style={{ fontFamily: "var(--mono)", fontSize: 12, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8 }}>
+              Embedded video
+            </h2>
+            <p>
+              The ETHGlobal video on the home page is embedded from YouTube in
+              privacy-enhanced mode (youtube-nocookie.com). YouTube may store data in your
+              browser once you press play, under Google&rsquo;s own policies.
             </p>
           </div>
 

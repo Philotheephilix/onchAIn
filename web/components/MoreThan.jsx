@@ -661,7 +661,7 @@ const cards = [
         Synthetic <em>scope</em>
       </>
     ),
-    desc: "Inputs are synthetic and admitted on-chain. This is a testnet prototype, not a trained real-market oracle.",
+    desc: "Inputs are synthetic and admitted on-chain. The reference models run on testnet and are not trained real-market oracles.",
     cta: "What this isn’t",
     ctaHref: "#faq",
   },

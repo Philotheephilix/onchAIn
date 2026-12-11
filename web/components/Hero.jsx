@@ -1,5 +1,6 @@
 import Parallax from "@/components/Parallax";
 import styles from "./Hero.module.css";
+import { RECOGNITION_LABEL } from "@/lib/site";
 
 /* ------------------------------------------------------------------ */
 /*  SVG Defs — shared gradients, filters, patterns (all hx- prefixed) */
@@ -775,25 +776,30 @@ export default function Hero() {
 
             {/* Center text block */}
             <div className={styles.center}>
-              <span className={`io-eyebrow io-reveal ${styles.eyebrow}`}>
-                Integer-only BNN &middot; on-chain inference
-              </span>
+              <a href="#recognition" className={`io-reveal ${styles.badge}`}>
+                <span className={styles.badgeDot} aria-hidden="true" />
+                {RECOGNITION_LABEL}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
 
               <h1 className={`${styles.headline} io-reveal io-reveal-2`}>
-                Run the <span className="io-doto">model</span>
+                Run your <span className="io-doto">model</span>
                 <br />
                 <em>on&#8209;chain</em>
               </h1>
 
               <p className={`io-lead io-center io-reveal io-reveal-3 ${styles.sub}`}>
-                onchAIn runs a binary neural network inside the contract.
-                The same verdict gates a Uniswap&nbsp;v4 swap on Sepolia and a
-                risk-gated agent action on Hedera.
+                Upload a model, compile it to integer-only contract code, and
+                serve inference that any chain can verify. No GPU server, no
+                oracle, the same answer everywhere.
               </p>
 
               <div className={`${styles.ctas} io-reveal io-reveal-4`}>
-                <a className={`io-btn io-btn--primary ${styles.ctaMain}`} href="/demos">
-                  Try now
+                <a className={`io-btn io-btn--primary ${styles.ctaMain}`} href="#waitlist">
+                  Join the waitlist
+                </a>
+                <a className="io-btn io-btn--ghost" href="/demos">
+                  See it running live
                 </a>
               </div>
             </div>

@@ -17,6 +17,31 @@
   margin-bottom: 4px;
 }
 
+/* ---- recognition badge above the headline ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 7px 14px 8px;
+  border-radius: 999px;
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: .01em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .65);
+  box-shadow: inset 0 0 0 1px var(--line), var(--lift-1);
+  transition: box-shadow .18s var(--ease), transform .18s var(--ease);
+}
+.badge:hover { box-shadow: inset 0 0 0 1px var(--line), var(--lift-2); transform: translateY(-1px); }
+.badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
 /* ---- 3-column row ---- */
 .row {
   display: flex;

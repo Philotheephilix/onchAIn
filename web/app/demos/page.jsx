@@ -6,9 +6,9 @@ import { DEMOS } from "@/lib/config";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Try — onchAIn",
+  title: "Live examples — onchAIn",
   description:
-    "Five surfaces of onchAIn — live experiences calling real contracts on-chain.",
+    "Reference models running on onchAIn today: ENS model discovery, a Hedera audit log, a guarded swap, an on-chain chatbot and a cross-chain determinism check.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -369,10 +369,11 @@ export default function DemosHub() {
 
             {/* header */}
             <div className={`${styles.header} io-reveal`}>
-              <span className="io-eyebrow">Try it live</span>
+              <span className="io-eyebrow">Live examples</span>
               <h1>See it run <em>on-chain</em>.</h1>
               <p className={`io-lead ${styles.lead}`}>
-                Five surfaces of onchAIn — each one calls real contracts on-chain.
+                Reference models we run on onchAIn today. Each page calls real
+                contracts, so what you see is what the chain returns.
               </p>
             </div>
 

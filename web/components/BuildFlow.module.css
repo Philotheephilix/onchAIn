@@ -1,0 +1,79 @@
+/* BuildFlow — the four-step developer flow */
+
+.sec { position: relative; }
+
+.header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+}
+.header h2 { margin-top: 12px; margin-bottom: 16px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  counter-reset: none;
+}
+@media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1080px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift-2);
+  transition: box-shadow .32s var(--ease), transform .32s var(--ease);
+}
+.card:hover { box-shadow: var(--lift-3); transform: translateY(-3px); }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.num {
+  font-family: var(--dot);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px/1.2 var(--sans);
+  color: var(--green);
+}
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.desc {
+  flex: 1;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.cta {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  transition: color .18s var(--ease);
+}
+.cta:hover { color: var(--accent); }
+.cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }

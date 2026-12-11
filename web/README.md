@@ -1,12 +1,20 @@
-# web -- Live Demo at getonchain.tech
+# web -- getonchain.tech
 
-The onchAIn web application, live at **[getonchain.tech](https://getonchain.tech)**. A Next.js app that calls real on-chain contracts and resolves `klarityy.eth` live from Ethereum mainnet -- no hard-coded addresses anywhere in the AI path. Every model address, task, schema, and frozen model-hash is discovered at runtime by resolving ENS records through the mainnet Universal Resolver.
+The onchAIn product site, live at **[getonchain.tech](https://getonchain.tech)**. onchAIn lets developers run their own models on-chain: upload a model, compile it to integer-only contract code, register it under ENS, and serve inference any chain can verify, with every decision written to a Hedera audit log.
+
+Self-serve upload is **coming soon**. The home page presents it that way and collects interest through a MongoDB-backed waitlist (see [`docs/waitlist-plan.md`](../docs/waitlist-plan.md)). Everything the upload flow builds on already runs in the live examples below.
+
+onchAIn was announced as an ETHGlobal Agentic Markets 2026 finalist; the home page embeds the closing-ceremony moment. The wording lives in [`lib/site.js`](lib/site.js).
 
 > Repo: [github.com/Philotheephilix/onchAIn](https://github.com/Philotheephilix/onchAIn) | ENS: `klarityy.eth` (Ethereum mainnet, ENSv2)
 
-## Demo Pages
+## Home page
 
-The app surfaces five live demos, each calling real contracts on-chain. All are accessible from the `/demos` hub.
+Hero, developer flow (`components/BuildFlow.jsx`), ETHGlobal recognition video (`components/Recognition.jsx`), reference models live today, how inference works, guardrails and scope, waitlist (`components/Waitlist.jsx` + `app/api/waitlist/route.js`), FAQ.
+
+## Live examples (`/demos`)
+
+Reference models running on onchAIn today. Each page calls real contracts on-chain.
 
 ### Davinci AI (`/demos/chatbot`)
 
@@ -26,7 +34,7 @@ The page also demonstrates the Hedera side: the risk executor (`0x0511A5E40caf14
 
 ### ENS Discovery (`/demos/discovery`)
 
-The ENS model directory, resolved live from Ethereum mainnet. The page calls the Universal Resolver (`0xce01f8eee7E479C928F8919abD53E553a36CeF67`) to resolve `klarityy.eth`, reads the `agent-context` JSON (a v2 model-directory listing two models), then resolves each model subname (`risk-bnn.klarityy.eth`, `davinci.klarityy.eth`) to retrieve its task, schema, frozen model-hash, version, and per-chain contract addresses. The resolution flow is animated step by step so judges can watch the ENS records being read from chain in real time.
+The ENS model directory, resolved live from Ethereum mainnet. The page calls the Universal Resolver (`0xce01f8eee7E479C928F8919abD53E553a36CeF67`) to resolve `klarityy.eth`, reads the `agent-context` JSON (a v2 model-directory listing two models), then resolves each model subname (`risk-bnn.klarityy.eth`, `davinci.klarityy.eth`) to retrieve its task, schema, frozen model-hash, version, and per-chain contract addresses. The resolution flow is animated step by step so you can watch the ENS records being read from chain in real time.
 
 This page proves the ENS integration is load-bearing: the app does not know the model addresses ahead of time -- it discovers them by resolving ENS, then uses those addresses to call inference. The [`resolveModel`](https://github.com/Philotheephilix/onchAIn/blob/98818007f5cfc7b163c3a6a06b50d88ba5b553ed/web/lib/ens-directory.js#L124-L206) function handles the full resolution pipeline.
 
@@ -36,7 +44,7 @@ A live feed of the agent's Hedera Consensus Service audit trail. The page reads 
 
 ### Agent Simulation (`/demos/agent`)
 
-A step-by-step walkthrough of the agent's decide-then-act loop: observe a market signal, run the on-chain BNN risk check, enforce guardrails (spending caps, allowlisted routes, nonce checks), and execute a protective trade. The page visualizes each stage of the pipeline so judges can follow the agent's reasoning from observation through execution.
+A step-by-step walkthrough of the agent's decide-then-act loop: observe a market signal, run the on-chain BNN risk check, enforce guardrails (spending caps, allowlisted routes, nonce checks), and execute a protective trade. The page visualizes each stage of the pipeline so you can follow the agent's reasoning from observation through execution.
 
 ## ENS Resolution (no hard-coded addresses)
 
@@ -56,6 +64,7 @@ This is implemented in [`web/lib/ens-directory.js`](https://github.com/Philothee
 - **ENS:** Ethereum mainnet Universal Resolver, ENSv2 PermissionedResolver, wildcard resolution
 - **Chains called:** Ethereum mainnet (ENS), Ethereum Sepolia (BNN + Uniswap v4 hook), Hedera testnet (BNN + ByteChat + risk executor + HCS)
 - **No backend AI server.** Every inference call goes directly to an on-chain contract via `eth_call`.
+- **Waitlist:** MongoDB via the official Node driver, in a Next.js route handler.
 
 ## Running Locally
 
@@ -64,4 +73,4 @@ npm install
 npm run dev
 ```
 
-The app reads from public RPC endpoints (Hedera HashIO, Sepolia public node, Ethereum public node) and requires no API keys or environment variables for the core demo flows.
+The app reads from public RPC endpoints (Hedera HashIO, Sepolia public node, Ethereum public node) and requires no API keys or environment variables for the read-only examples. The waitlist needs `MONGODB_URI` (see `.env.example`); without it the form shows "not open yet" and stores nothing.

@@ -1,15 +1,16 @@
 import "./globals.css";
 import Providers from "@/components/Providers";
+import { RECOGNITION_LABEL } from "@/lib/site";
 
 export const metadata = {
-  title: "onchAIn — run the model on-chain",
+  title: "onchAIn — run your model on-chain",
   description:
-    "onchAIn runs an integer-only binary neural network inside the contract, reading authenticated model bytes from chain. The same verdict gates a Uniswap v4 swap on Sepolia and a risk-gated agent action on Hedera. Testnet prototype.",
+    "Upload a model, compile it to integer-only contract code, and serve inference any chain can verify. ENS discovery and a Hedera audit log built in. Self-serve upload is coming soon; join the waitlist.",
   metadataBase: new URL("https://getonchain.tech"),
   openGraph: {
-    title: "onchAIn — run the model on-chain",
+    title: "onchAIn — run your model on-chain",
     description:
-      "An integer-only neural network that runs inside the contract. Same verdict gates a Uniswap v4 swap and a risk-gated Hedera agent. Testnet prototype, synthetic inputs.",
+      `Verifiable on-chain inference for your own models, with ENS discovery and a Hedera audit log. ${RECOGNITION_LABEL}. Join the waitlist.`,
     type: "website",
     siteName: "onchAIn",
   },

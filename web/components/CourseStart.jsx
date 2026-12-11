@@ -598,9 +598,9 @@ const subjects = [
     ),
     face: "var(--ai-face)",
     desc: "A Uniswap v4 beforeSwap hook calls the local BNN. Only an allow verdict passes; risk or defer reverts the whole swap atomically.",
-    cta: "How the gate works",
-    ctaLabel: "How the gate works",
-    href: "#how",
+    cta: "Try the guarded swap",
+    ctaLabel: "Try the guarded swap",
+    href: "/demos/gate",
     Illustration: AIIllustration,
     revealClass: "io-reveal",
   },
@@ -615,7 +615,7 @@ const subjects = [
     desc: "An off-chain agent, gated by the same integer BNN, executes a bounded SaucerSwap action — with spend caps, allowlisted routes, and operator approval.",
     cta: "Agent guardrails",
     ctaLabel: "Agent guardrails",
-    href: "#more",
+    href: "/demos/agent",
     Illustration: QuantIllustration,
     revealClass: "io-reveal io-reveal-2",
   },
@@ -628,9 +628,9 @@ const subjects = [
     ),
     face: "var(--sec-face)",
     desc: "ENS records resolve the live contracts and endpoints; HCS records every decision, receipt, and cost. Discovery drives the app — nothing hardcoded.",
-    cta: "Discovery & audit",
-    ctaLabel: "Discovery and audit",
-    href: "#more",
+    cta: "Open ENS discovery",
+    ctaLabel: "Open ENS discovery",
+    href: "/demos/discovery",
     Illustration: SecurityIllustration,
     testnet: true,
     revealClass: "io-reveal io-reveal-3",
@@ -643,12 +643,12 @@ export default function CourseStart() {
       <div className="io-container">
         <Parallax className={styles.headerWrap}>
           <div className={styles.header}>
-            <p className="io-eyebrow io-reveal">Where it runs</p>
+            <p className="io-eyebrow io-reveal">Live today</p>
             <h2 className="io-center io-reveal io-reveal-2">
-              Three surfaces, one <em>verdict</em>.
+              Reference models, already <em>on-chain</em>.
             </h2>
             <p className="io-lead io-center io-reveal io-reveal-3">
-              The same admitted packed input evaluates to the same margin and score everywhere&thinsp;&mdash;&thinsp;no backend, no floating point, no feature oracle.
+              Before opening uploads, we run our own models on the same stack. One risk model gives byte-identical answers on Ethereum and Hedera, with no backend, no floating point and no feature oracle.
             </p>
           </div>
         </Parallax>

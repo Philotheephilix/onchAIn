@@ -1,5 +1,8 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Recognition from "@/components/Recognition";
+import BuildFlow from "@/components/BuildFlow";
+import Waitlist from "@/components/Waitlist";
 import CourseStart from "@/components/CourseStart";
 import LessonPreview from "@/components/LessonPreview";
 import MoreThan from "@/components/MoreThan";
@@ -14,10 +17,13 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <BuildFlow />
+        <Recognition />
         <CourseStart />
         <LessonPreview />
         <MoreThan />
         <TrustedBy />
+        <Waitlist />
         <Faq />
       </main>
       <Footer />

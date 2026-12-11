@@ -1,0 +1,66 @@
+/* Waitlist — early-access signup */
+
+.sec { position: relative; }
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift-3);
+}
+@media (min-width: 900px) { .panel { grid-template-columns: 1.05fr 1fr; } }
+
+.copy h2 { margin: 12px 0 16px; }
+
+.form { display: flex; flex-direction: column; gap: 12px; }
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.2 var(--sans);
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.input::placeholder { color: var(--ink-3); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+.submit { height: 52px; margin-top: 4px; }
+.submit:disabled { opacity: .7; cursor: progress; }
+.submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.fine { font-size: 13.5px; color: var(--ink-3); }
+.fine a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+.error { font-size: 14.5px; color: var(--bad); }
+
+.done {
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 30%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

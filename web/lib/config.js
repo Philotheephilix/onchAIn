@@ -132,16 +132,16 @@ export const BNN_RUNTIME_HASH = "0x2dbf9d8eeaef38bc4d62a579ba1a680e71b5e015d0383
 
 // Demo registry — drives the hub + per-demo pages.
 export const DEMOS = [
+  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Mainnet", status: "live",
+    blurb: "ENS resolves each model's task, schema, hash and contract addresses at runtime. Nothing is hard-coded." },
+  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "live",
+    blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
   { slug: "chatbot", tag: "F", kicker: "On-chain transformer", title: "Davinci AI", chain: "Hedera", status: "live",
     blurb: "An INT8 transformer that generates text entirely in a Solidity contract — one token per eth_call." },
   { slug: "classifier", tag: "A", kicker: "Determinism proof", title: "BNN risk classifier", chain: "Hedera", status: "live",
     blurb: "Integer XNOR+popcount inference on-chain; the same input yields the same verdict on every chain." },
   { slug: "gate", tag: "B", kicker: "BNN-gated swap", title: "Guarded swap", chain: "Sepolia · Hedera", status: "live",
     blurb: "The same BNN model gates swaps on two chains — Uniswap v4 on Sepolia (live) and SaucerSwap on Hedera (simulated)." },
-  { slug: "discovery", tag: "D", kicker: "model directory", title: "ENS discovery", chain: "Mainnet", status: "live",
-    blurb: "ENS resolves the live model + contract records at runtime — nothing hardcoded." },
-  { slug: "ledger", tag: "E", kicker: "Mirror Node", title: "HCS audit ledger", chain: "Hedera", status: "live",
-    blurb: "Every decision, receipt, and cost is recorded on Hedera Consensus Service." },
 ];
 
 export const isLive = (c) => Boolean(c && c.live && c.address);

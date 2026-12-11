@@ -3,7 +3,7 @@ import styles from "./LessonPreview.module.css";
 
 export default function LessonPreview() {
   return (
-    <section id="how" className={`io-section ${styles.sec}`}>
+    <section id="inference" className={`io-section ${styles.sec}`}>
       <div className="io-container">
         <Parallax className={styles.parallaxRoot}>
           {/* header */}
