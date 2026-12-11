@@ -1,5 +1,4 @@
 import Pinwheel from "@/components/Pinwheel";
-import { GITHUB_URL as GH } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -10,6 +9,7 @@ const columns = [
       { label: "How it works", href: "/#how" },
       { label: "ETHGlobal", href: "/#recognition" },
       { label: "Join the waitlist", href: "/#waitlist" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
@@ -18,14 +18,6 @@ const columns = [
       { label: "Determinism check", href: "/demos/classifier" },
       { label: "Guarded swap", href: "/demos/gate" },
       { label: "On-chain chatbot", href: "/demos/chatbot" },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
-      { label: "The spec", href: `${GH}#readme`, external: true },
-      { label: "FAQ", href: "/#faq" },
-      { label: "GitHub", href: GH, external: true },
     ],
   },
 ];
@@ -44,7 +36,6 @@ export default function Footer() {
                 <span className={styles.brandName}>onch<em>AI</em>n</span>
               </a>
               <p className={styles.tagline}>Verifiable inference for your own models.</p>
-              <a href={`${GH}#readme`} target="_blank" rel="noopener noreferrer" className={styles.email}>Read the spec</a>
             </div>
 
             {/* link columns */}

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Pinwheel from "@/components/Pinwheel";
-import { GITHUB_URL } from "@/lib/site";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -51,7 +50,6 @@ export default function Nav() {
         </nav>
 
         <div className={styles.actions}>
-          <a className={styles.signin} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Docs</a>
           <a className="io-btn io-btn--primary" href="/#waitlist">Join the waitlist</a>
         </div>
 
@@ -71,7 +69,6 @@ export default function Nav() {
             <a key={l.href} href={l.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{l.label}</a>
           ))}
           <div className={styles.sheetDivide} />
-          <a className={styles.sheetSignin} href={GITHUB_URL} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Docs</a>
           <a className="io-btn io-btn--primary" href="/#waitlist" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Join the waitlist</a>
         </div>
       </nav>

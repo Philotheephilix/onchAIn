@@ -83,19 +83,6 @@
   gap: 10px;
   flex-shrink: 0;
 }
-.signin {
-  color: var(--ink);
-  font-weight: 500;
-  font-size: 15px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  transition: color 0.18s var(--ease);
-}
-.signin:hover { color: var(--ink-2); }
-.signin:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
 .actions :global(.io-btn) { height: 44px; padding-inline: 20px; }
 
 /* hamburger */
@@ -177,7 +164,6 @@
 }
 .sheetInner :global(.io-btn) { margin-top: 6px; justify-content: center; }
 .sheetDivide { height: 1px; background: var(--line); margin: 6px 4px; }
-.sheetSignin { color: var(--ink-2) !important; }
 
 @media (max-width: 960px) {
   .pill { display: none; }
@@ -190,5 +176,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wrap { transition: none; }
-  .link, .signin, .logo, .burger, .burgerLine, .burgerLine::before, .burgerLine::after, .sheet, .sheetInner a { transition: none; }
+  .link, .logo, .burger, .burgerLine, .burgerLine::before, .burgerLine::after, .sheet, .sheetInner a { transition: none; }
 }

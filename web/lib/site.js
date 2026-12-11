@@ -1,7 +1,5 @@
 /* Site-wide product copy and links that more than one component uses. */
 
-export const GITHUB_URL = "https://github.com/Philotheephilix/onchAIn";
-
 /* ETHGlobal recognition.
    Change RECOGNITION_ROLE here if the wording needs updating
    (for example "finalist" vs a prize name); every badge follows it. */
