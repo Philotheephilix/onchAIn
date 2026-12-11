@@ -17,12 +17,13 @@ export default function Hero() {
           </a>
 
           <h1 className={`${styles.headline} io-reveal io-reveal-2`}>
-            Run your <span className="io-doto">model</span> <em>on&#8209;chain</em>
+            Run your <span className="io-doto">ML model</span> <em>on&#8209;chain</em>
           </h1>
 
           <p className={`io-lead io-center io-reveal io-reveal-3 ${styles.sub}`}>
-            Upload a model and get inference that any smart contract can call
-            and anyone can verify. No GPU server, no oracle.
+            Upload a small ML model, like a classifier or risk scorer, and get
+            inference that any smart contract can call and anyone can verify.
+            No GPU server, no oracle.
           </p>
 
           <div className={`${styles.ctas} io-reveal io-reveal-4`}>

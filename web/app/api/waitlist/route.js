@@ -64,12 +64,12 @@ export async function POST(request) {
     }
 
     const now = new Date();
-    const { email, role, model } = check.value;
+    const { email, role, modelType, modelSize, model } = check.value;
     await db.collection("waitlist").updateOne(
       { email },
       {
         $setOnInsert: { email, createdAt: now, source: "web", status: "waiting", ipHash },
-        $set: { role, model, updatedAt: now },
+        $set: { role, modelType, modelSize, model, updatedAt: now },
       },
       { upsert: true }
     );

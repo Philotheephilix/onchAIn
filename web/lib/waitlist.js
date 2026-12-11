@@ -1,9 +1,13 @@
 /* Waitlist validation and storage helpers. Server-only: imported by
    app/api/waitlist/route.js. See docs/waitlist-plan.md for the design. */
 
+import "server-only"; // build fails if a client component ever imports this file
 import { createHash } from "crypto";
 
 export const ROLES = ["app-builder", "model-author", "protocol", "curious"];
+/* Keep in step with the options in components/Waitlist.jsx. */
+export const MODEL_TYPES = ["classifier", "scorer", "anomaly", "ranking", "tiny-sequence", "other"];
+export const MODEL_SIZES = ["under-10k", "10k-100k", "100k-1m", "over-1m", "unsure"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_EMAIL = 254;
@@ -23,12 +27,15 @@ export function validateSignup(body) {
     return { ok: false, error: "Please enter a valid email address." };
   }
 
-  const role = typeof body.role === "string" && ROLES.includes(body.role) ? body.role : null;
+  const pick = (v, allowed) => (typeof v === "string" && allowed.includes(v) ? v : null);
+  const role = pick(body.role, ROLES);
+  const modelType = pick(body.modelType, MODEL_TYPES);
+  const modelSize = pick(body.modelSize, MODEL_SIZES);
 
   let model = typeof body.model === "string" ? body.model.trim() : "";
   if (model.length > MAX_MODEL) model = model.slice(0, MAX_MODEL);
 
-  return { ok: true, value: { email, role, model: model || null } };
+  return { ok: true, value: { email, role, modelType, modelSize, model: model || null } };
 }
 
 export function hashIp(ip, salt) {

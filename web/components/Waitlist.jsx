@@ -12,6 +12,26 @@ const ROLE_OPTIONS = [
   { value: "curious", label: "Just curious" },
 ];
 
+/* Keep these values in step with MODEL_TYPES and MODEL_SIZES in lib/waitlist.js. */
+const MODEL_TYPE_OPTIONS = [
+  { value: "", label: "What kind of model? (optional)" },
+  { value: "classifier", label: "Classifier (fraud, spam, risk)" },
+  { value: "scorer", label: "Scoring or regression model" },
+  { value: "anomaly", label: "Anomaly detector" },
+  { value: "ranking", label: "Ranking or recommendation" },
+  { value: "tiny-sequence", label: "Tiny sequence or text model" },
+  { value: "other", label: "Something else" },
+];
+
+const MODEL_SIZE_OPTIONS = [
+  { value: "", label: "Roughly how many weights? (optional)" },
+  { value: "under-10k", label: "Under 10,000" },
+  { value: "10k-100k", label: "10,000 to 100,000" },
+  { value: "100k-1m", label: "100,000 to 1 million" },
+  { value: "over-1m", label: "Over 1 million" },
+  { value: "unsure", label: "Not sure" },
+];
+
 export default function Waitlist() {
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const [message, setMessage] = useState("");
@@ -29,6 +49,8 @@ export default function Waitlist() {
         body: JSON.stringify({
           email: form.get("email"),
           role: form.get("role"),
+          modelType: form.get("modelType"),
+          modelSize: form.get("modelSize"),
           model: form.get("model"),
           website: form.get("website"),
         }),
@@ -53,11 +75,12 @@ export default function Waitlist() {
         <div className={`${styles.panel} io-reveal`}>
           <div className={styles.copy}>
             <p className="io-eyebrow">Early access</p>
-            <h2>Bring your <em>model</em>.</h2>
+            <h2>Bring your <em>ML model</em>.</h2>
             <p className="io-lead">
-              Self-serve upload is coming soon. Join the waitlist and we&apos;ll
-              reach out as we open access, starting with teams whose models fit
-              the integer-only runtime.
+              onchAIn is built for compact ML models, like classifiers, risk
+              scorers and anomaly detectors. It doesn&apos;t run LLMs. Self-serve
+              upload is coming soon, and we&apos;ll reach out first to teams whose
+              models fit the integer-only runtime.
             </p>
           </div>
 
@@ -84,13 +107,37 @@ export default function Waitlist() {
                 ))}
               </select>
 
-              <label className={styles.srOnly} htmlFor="wl-model">What model would you deploy?</label>
+              <label className={styles.srOnly} htmlFor="wl-model-type">What kind of model?</label>
+              <select id="wl-model-type" name="modelType" className={styles.input} defaultValue="">
+                {MODEL_TYPE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+
+              <label className={styles.srOnly} htmlFor="wl-model-size">Roughly how many weights?</label>
+              <select
+                id="wl-model-size"
+                name="modelSize"
+                className={styles.input}
+                defaultValue=""
+                aria-describedby="wl-size-hint"
+              >
+                {MODEL_SIZE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+              <p id="wl-size-hint" className={styles.hint}>
+                Today&apos;s live models have up to about 75,000 weights. Models with
+                millions or billions of weights, including LLMs, won&apos;t fit.
+              </p>
+
+              <label className={styles.srOnly} htmlFor="wl-model">Describe your model</label>
               <input
                 id="wl-model"
                 name="model"
                 type="text"
                 maxLength={280}
-                placeholder="What model would you deploy? (optional)"
+                placeholder="Describe it, e.g. a fraud classifier on 20 features (optional)"
                 className={styles.input}
               />
 
