@@ -87,7 +87,7 @@ const BASE = "http://localhost:3777";
 
     // Count live badges
     const livePills = await page.$$('text=live');
-    console.log(`  Live pills on hub: ${livePills.length} (expect 3: chatbot, classifier, gate)`);
+    console.log(`  Live pills on hub: ${livePills.length} (expect 3: classifier, gate, spam)`);
 
     await page.screenshot({ path: "/tmp/demos-hub-live.png", fullPage: true });
     await page.close();

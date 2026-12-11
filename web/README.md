@@ -20,6 +20,8 @@ Reference models running on onchAIn today. Each page calls real contracts on-cha
 
 An on-chain INT8 transformer generates text entirely inside a Solidity contract on Hedera testnet -- one token per `eth_call`. The page sends a prompt to the ByteChat V15 contract (`0x946543ffAE2ba099E2bB1f4e73a704fD2Caff28c`), streams tokens back one at a time, and renders the reply as it arrives. Each token is the output of a full forward pass (attention + feedforward + argmax) running in pure integer math on the EVM. No server, no API, no GPU in the loop.
 
+**Inactive for now:** the demo is listed last on the live examples page, and typing a custom prompt is turned off; only the preset example prompts can be sent. Set its `status` back to `"live"` in `lib/config.js` to turn typing on again.
+
 The webapp currently drives V15 with a BPE-268 tokenizer. V20 (`0x25AbC2998595DE6C465934fd315D57bD89077891`) is deployed but awaits a BPE-384 tokenizer upgrade in the frontend.
 
 ### BNN Risk Classifier (`/demos/classifier`)
