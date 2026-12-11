@@ -2,7 +2,7 @@ import Parallax from "@/components/Parallax";
 import { RECOGNITION_LABEL } from "@/lib/site";
 import styles from "./Hero.module.css";
 
-/* Product hero: one message, two actions, one example of what using it looks like. */
+/* Product hero: one message, two actions. The Solidity example lives in CodeSample. */
 export default function Hero() {
   return (
     <section id="top" className={`io-section ${styles.hero}`}>
@@ -34,17 +34,6 @@ export default function Hero() {
               See it running live
             </a>
           </div>
-
-          <figure className={`${styles.code} io-reveal io-reveal-4`}>
-            <figcaption className={styles.codeBar}>
-              <span className={styles.dots} aria-hidden="true"><i /><i /><i /></span>
-              <span>Calling an ML model from Solidity</span>
-            </figcaption>
-            <pre><code>{`// The ML model runs inside this call: integer math, same answer on every chain
-(, uint16 score) = riskModel.evaluate(features); // features: uint64[3]
-
-require(score <= 488, "risky swap blocked");`}</code></pre>
-          </figure>
         </Parallax>
       </div>
     </section>

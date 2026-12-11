@@ -19,7 +19,6 @@ import {
   EVALUATE_FIXTURES,
   BNN_RUNTIME_HASH,
 } from "@/lib/config";
-import EnsModelCard from "@/components/demo/EnsModelCard";
 import s from "./page.module.css";
 
 /* -----------------------------------------------------------
@@ -693,12 +692,6 @@ export default function ClassifierDemo() {
             )}
           </div>
         </div>
-
-        {/* ENS model record — resolved live from klarityy.eth */}
-        <EnsModelCard
-          modelSubname="risk-bnn.klarityy.eth"
-          style={{ marginTop: "24px" }}
-        />
       </div>
     </Parallax>
   );

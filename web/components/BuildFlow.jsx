@@ -1,7 +1,7 @@
 import Parallax from "@/components/Parallax";
 import styles from "./BuildFlow.module.css";
 
-/* The developer flow. Upload, compile and naming are not self-serve yet, so
+/* The developer flow. Upload and compile are not self-serve yet, so
    they are marked "coming soon"; on-chain calls are live in the examples. */
 const STEPS = [
   {
@@ -18,12 +18,6 @@ const STEPS = [
   },
   {
     n: "03",
-    title: <>Get an <em>ENS</em> name</>,
-    desc: "Each model is listed under ENS with its task, input and output schema, version and per-chain addresses. Apps find it by name, not by a hard-coded address.",
-    status: "soon",
-  },
-  {
-    n: "04",
     title: <>Call it from <em>any chain</em></>,
     desc: "Contracts and apps call inference directly with eth_call. The same bytes give the same answer on every chain, so anyone can check a result.",
     status: "live",

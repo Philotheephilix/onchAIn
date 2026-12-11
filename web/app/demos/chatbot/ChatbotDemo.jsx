@@ -6,7 +6,6 @@ import { CONTRACTS, EXPLORER } from "@/lib/config";
 import BackLink from "@/components/demo/BackLink";
 import NetworkBadge from "@/components/demo/NetworkBadge";
 import AddressRef from "@/components/demo/AddressRef";
-import EnsModelCard from "@/components/demo/EnsModelCard";
 import Parallax from "@/components/Parallax";
 import s from "./page.module.css";
 
@@ -581,12 +580,6 @@ export default function ChatbotDemo() {
             elapsed={elapsed}
           />
         </div>
-
-        {/* ENS model record — resolved live from klarityy.eth */}
-        <EnsModelCard
-          modelSubname="davinci.klarityy.eth"
-          style={{ marginTop: "24px" }}
-        />
 
       </div>
     </Parallax>

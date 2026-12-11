@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import CodeSample from "@/components/CodeSample";
 import ValueProps from "@/components/ValueProps";
 import BuildFlow from "@/components/BuildFlow";
 import Recognition from "@/components/Recognition";
@@ -14,6 +15,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <CodeSample />
         <ValueProps />
         <BuildFlow />
         <Recognition />

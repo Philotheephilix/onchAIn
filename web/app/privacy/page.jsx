@@ -96,8 +96,7 @@ export default function PrivacyPage() {
 
           <Section title="Third-party RPC nodes">
             Your browser reads the chains through public RPC endpoints (Hashio,
-            thirdweb and PublicNode), including read-only lookups of model names on
-            Ethereum mainnet. These providers may log IP addresses under their own
+            thirdweb and PublicNode). These providers may log IP addresses under their own
             policies. We don&rsquo;t control that, but we chose providers that need no
             API keys or accounts.
           </Section>

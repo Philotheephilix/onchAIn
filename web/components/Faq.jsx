@@ -30,10 +30,6 @@ const ITEMS = [
     a: "No. Inputs are synthetic and admitted on-chain; it’s a deterministic prototype on testnet, not a trained real-market oracle.",
   },
   {
-    q: "What is ENS used for?",
-    a: "Live discovery. ENS records resolve the current contracts, chain-specific addresses, and endpoints — the app reads them at runtime instead of hardcoding.",
-  },
-  {
     q: "Where can I verify decisions?",
     a: "On Hedera Consensus Service: decisions, receipts, and costs are recorded with explorer links.",
   },

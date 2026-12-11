@@ -34,7 +34,6 @@ export const CONTRACTS = {
   hederaRiskExecutor: { address: "0x0511A5E40caf14CFF839b5469f5a0Dd1F40d2Abd", chain: "hedera", live: true },
   saucerSwapV2Router: "0.0.1414040",
   hcsTopicId: "0.0.11760170",
-  ensName: "klarityy.eth",
 };
 
 // BNN score zones (model manifest cutoffs). score<=lower Allow(safe); score>=upper Risk(risky); else Defer.
