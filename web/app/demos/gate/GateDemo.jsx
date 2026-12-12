@@ -515,7 +515,11 @@ export default function GateDemo() {
       if (!resp.ok) {
         throw new Error(data.error || `HTTP ${resp.status}`);
       }
-      addLog("done", `Received 2.0 DSA — tx: ${data.txHash}`);
+      if (data.skipped) {
+        addLog("done", "Your wallet already has enough test tokens, so no new ones were sent.");
+      } else {
+        addLog("done", `Received 2.0 DSA — tx: ${data.txHash}`);
+      }
       setCurrentStep(2);
     } catch (err) {
       setError(err.message);
