@@ -59,6 +59,7 @@ export async function getDb() {
         db.collection("waitlist").createIndex({ createdAt: -1 }),
         db.collection("waitlist_rate").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
         db.collection("model_requests").createIndex({ createdAt: -1 }),
+        db.collection("api_rate").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
       ]);
       return db;
     });

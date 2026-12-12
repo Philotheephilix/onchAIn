@@ -57,9 +57,11 @@ export default function PrivacyPage() {
             do reach our server: the waitlist and model request forms, described
             below, and the guarded
             swap example&rsquo;s test-token faucet and admission step, which send your
-            testnet wallet address so we can fund and register the swap. We don&rsquo;t
-            keep those addresses, beyond the transactions themselves, which are public
-            on the testnet.
+            testnet wallet address so we can fund and register the swap. To stop the
+            demo from being drained, we count requests per wallet address and per
+            one-way hash of your IP address, and delete those counts within a day.
+            We don&rsquo;t otherwise keep those addresses, beyond the transactions
+            themselves, which are public on the testnet.
           </Section>
 
           <Section title="Waitlist">

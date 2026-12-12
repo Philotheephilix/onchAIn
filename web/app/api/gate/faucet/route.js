@@ -7,6 +7,10 @@ import { createWalletClient, createPublicClient, http, parseAbi, isAddress } fro
 import { sepolia } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { withTxLock } from "@/lib/tx-lock";
+import { readGateBody, gateRateLimit, gatePaused, pausedResponse } from "@/lib/gate-guard";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 /* ------------------------------------------------------------------ */
 /*  Load secrets from project-root .env (never browser-exposed)        */
@@ -40,30 +44,27 @@ function rootEnv() {
 
 const TOKEN_A = "0xC04f6190345e1Bf74f357cb5623D1D7A4E378861";
 const DRIP_AMOUNT = 2_000_000_000_000_000_000n; // 2e18
+// A wallet that already holds this much skips the drip (each swap uses 0.1).
+const ENOUGH_BALANCE = 1_000_000_000_000_000_000n; // 1e18
 
 const erc20Abi = parseAbi([
   "function transfer(address to, uint256 amount) returns (bool)",
+  "function balanceOf(address owner) view returns (uint256)",
 ]);
 
 export async function POST(request) {
-  if (ROUTE_PAUSED) {
-    return Response.json(
-      { error: "Faucet temporarily paused for deployment coordination. Read-only demos remain available." },
-      { status: 503 }
-    );
-  }
+  if (ROUTE_PAUSED || gatePaused()) return pausedResponse("The test-token faucet");
 
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
+  const { body, response } = await readGateBody(request);
+  if (response) return response;
 
-  const { address } = body;
-  if (!address || !isAddress(address)) {
+  const address = body?.address;
+  if (typeof address !== "string" || !isAddress(address)) {
     return Response.json({ error: "Invalid Ethereum address" }, { status: 400 });
   }
+
+  const limited = await gateRateLimit(request, "faucet", address);
+  if (limited) return limited;
 
   try {
     const env = rootEnv();
@@ -85,6 +86,16 @@ export async function POST(request) {
       chain: sepolia,
       transport: http(env.SEPOLIA_RPC_URL),
     });
+
+    const balance = await publicClient.readContract({
+      address: TOKEN_A,
+      abi: erc20Abi,
+      functionName: "balanceOf",
+      args: [address],
+    });
+    if (balance >= ENOUGH_BALANCE) {
+      return Response.json({ txHash: null, amount: "0", skipped: true, balance: balance.toString() });
+    }
 
     const { txHash } = await withTxLock(async () => {
       const hash = await walletClient.writeContract({

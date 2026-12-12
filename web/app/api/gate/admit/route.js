@@ -15,6 +15,10 @@ import {
 import { sepolia } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { withTxLock } from "@/lib/tx-lock";
+import { readGateBody, gateRateLimit, gatePaused, pausedResponse } from "@/lib/gate-guard";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 /* ------------------------------------------------------------------ */
 /*  Load secrets from project-root .env (never browser-exposed)        */
@@ -172,32 +176,26 @@ const contextRegistryAbi = [
 ];
 
 export async function POST(request) {
-  if (ROUTE_PAUSED) {
-    return Response.json(
-      { error: "Context admission temporarily paused for deployment coordination. Read-only demos remain available." },
-      { status: 503 }
-    );
-  }
+  if (ROUTE_PAUSED || gatePaused()) return pausedResponse("Swap admission");
 
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
+  const { body, response } = await readGateBody(request);
+  if (response) return response;
 
-  const { actor, fixture } = body;
+  const { actor, fixture } = body || {};
 
-  if (!actor || !isAddress(actor)) {
+  if (typeof actor !== "string" || !isAddress(actor)) {
     return Response.json({ error: "Invalid actor address" }, { status: 400 });
   }
 
-  if (!fixture || !FIXTURE_WORDS[fixture]) {
+  if (typeof fixture !== "string" || !Object.hasOwn(FIXTURE_WORDS, fixture)) {
     return Response.json(
       { error: `Invalid fixture. Must be one of: ${Object.keys(FIXTURE_WORDS).join(", ")}` },
       { status: 400 }
     );
   }
+
+  const limited = await gateRateLimit(request, "admit", actor);
+  if (limited) return limited;
 
   try {
     const env = rootEnv();
