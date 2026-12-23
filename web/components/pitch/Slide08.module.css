@@ -1,0 +1,43 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); gap: 28px; color: var(--ink); }
+.explorer { min-width: 0; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.label { font: 500 10px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.select { min-height: 44px; min-width: 150px; padding: 10px 32px 10px 12px; border: 1px solid var(--ink-2); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 13px/1.4 var(--sans); cursor: pointer; }
+.select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.diagram { display: block; width: 100%; height: auto; margin: 12px 0; max-height: 244px; overflow: visible; }
+.coreBox { fill: var(--il-kraft); stroke: var(--il-stroke); stroke-width: 1; }
+.paidBox { fill: var(--il-salmon); stroke: var(--il-stroke); stroke-width: 1; }
+.layerBox { fill: var(--il-paper); stroke: var(--il-stroke); stroke-width: .7; }
+.svgLabel { fill: var(--ink); font: 500 10px var(--mono); letter-spacing: .5px; }
+.svgHeading { fill: var(--ink); font: 400 21px var(--serif); }
+.svgBody { fill: var(--ink); font: 400 13px var(--sans); }
+.svgNote { fill: var(--ink-2); font: 400 11px var(--mono); }
+.bridge { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 5; animation: travel 2.5s linear infinite; }
+.arrow { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.valueStack { animation: arrive 300ms ease-out both; }
+.buyingJob { border-top: 1px solid var(--line); padding-top: 12px; }
+.buyingJob p { margin: 6px 0; font: 400 17px/1.35 var(--sans); text-wrap: pretty; }
+.focus { color: var(--ink-2); font: 400 12px/1.4 var(--sans); }
+.strategy { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.offer h3 { margin: 7px 0 12px; font: 400 clamp(25px, 2.4vw, 34px)/1.12 var(--serif); letter-spacing: -.02em; }
+.offer p, .validation p { margin: 8px 0 0; color: var(--ink-2); font: 400 14px/1.45 var(--sans); text-wrap: pretty; }
+.validation { border-top: 1px solid var(--line); padding-top: 14px; }
+.validationHeading { display: flex; align-items: center; gap: 15px; margin-top: 6px; }
+.validationHeading strong { color: var(--ink); font: 400 42px/1.1 var(--serif); letter-spacing: -.04em; }
+.validationHeading span { color: var(--ink-2); font: 400 12px/1.4 var(--mono); }
+@keyframes travel { to { stroke-dashoffset: -36; } }
+@keyframes arrive { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; }
+  .explorer { padding: 14px; }
+  .diagram { margin: 14px 0; max-height: none; }
+  .strategy { gap: 18px; }
+  .offer h3 { font-size: 29px; }
+}
+@media (max-width: 420px) {
+  .toolbar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .select { width: 100%; }
+  .diagram { width: calc(100% + 12px); margin-left: -6px; }
+  .buyingJob p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bridge, .valueStack { animation: none; } }

@@ -1,0 +1,48 @@
+.layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 28px; align-items: stretch; }
+.dossier { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper-2); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.kicker { font: 500 10px/1.5 var(--mono); color: var(--ink-2); letter-spacing: .09em; }
+.art { display: block; width: 100%; height: auto; max-height: 260px; }
+.folder { fill: var(--il-kraft); stroke: var(--il-stroke); stroke-width: 1.5; }
+.sheet { fill: var(--card); stroke: var(--il-stroke); stroke-width: 1.5; }
+.rule { stroke: var(--line); }
+.check { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tag { fill: var(--il-mint); stroke: var(--il-stroke); stroke-width: 1.5; }
+.svgLabel { fill: var(--ink); font: 500 10px var(--mono); letter-spacing: .06em; }
+.svgText { fill: var(--ink); font: 500 12px var(--mono); }
+.svgSmall { fill: var(--ink-2); font: 500 8px var(--mono); }
+.receipt { animation: settle 6s ease-in-out infinite; }
+.dossier figcaption { color: var(--ink-2); font: 400 14px/1.5 var(--sans); }
+.dossier strong { color: var(--ink); font-weight: 500; }
+.review { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.switcher { display: flex; gap: 8px; }
+.switcher button { flex: 1; min-height: 44px; padding: 9px 12px; border: 1px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 12px/1.4 var(--mono); cursor: pointer; }
+.switcher button[aria-pressed="true"] { background: var(--il-kraft); }
+.switcher button:hover { background: var(--paper-2); }
+.switcher button[aria-pressed="true"]:hover { background: var(--il-kraft); }
+.panel { min-height: 275px; }
+.panel h3 { margin: 2px 0 10px; font: 400 26px/1.15 var(--serif); letter-spacing: -.02em; }
+.proofList { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.proofList li { display: flex; gap: 10px; }
+.proofList li > span { color: var(--ink); font: 500 16px/1.5 var(--mono); }
+.proofList a { font: 500 14px/1.45 var(--sans); }
+.proofList p { margin: 2px 0 0; color: var(--ink-2); font: 400 12px/1.5 var(--sans); }
+.panel a { text-decoration: underline; text-underline-offset: 3px; }
+.proofList strong { font: 500 14px/1.45 var(--sans); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.actions a { font-size: 12px; }
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover { background: var(--ink-2); }
+.review a:focus-visible, .review button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@keyframes settle { 50% { transform: translateY(-3px); } }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 18px; }
+  .dossier { padding: 16px; }
+  .art { max-height: 230px; }
+  .panel { min-height: 0; }
+  .proofList { gap: 14px; }
+  .proofList a { font-size: 15px; }
+  .proofList p { font-size: 14px; }
+  .switcher button { padding: 10px 8px; }
+  .actions a { flex: 1; padding: 10px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .receipt { animation: none; } }

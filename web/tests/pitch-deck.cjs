@@ -8,195 +8,152 @@ const BASE = process.env.PITCH_BASE || 'http://127.0.0.1:3000';
     const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(`${BASE}/pitch`);
+    const response = await page.goto(`${BASE}/pitch`);
+    assert.equal(response.status(), 200);
     await page.getByRole('heading', { level: 1 }).waitFor();
+    assert.match(await page.locator('[data-slide="1"]').innerText(), /Ethereum/);
+    assert.match(await page.locator('[data-slide="1"]').innerText(), /Etch AI models permanently onto the blockchain/);
+    assert.doesNotMatch(await page.locator('[data-slide="1"]').textContent(), /\bsmall\b/i);
+    assert.doesNotMatch(await page.locator('[data-slide="1"]').textContent(), /Zero servers|Zero oracles|Zero silent weight swaps|Permanent bytecode on Ethereum/);
+    const copy = await page.locator('main').textContent();
+    for (const removed of ['MARKETING + FUNDRAISING', 'FIELD NOTES', 'Confirm before submission', 'user declaration', 'Local confirmation checklist', '24-month founder commitment', 'Pre-Series A stage', 'Clean IP ownership', 'Family-specific today', 'Preserve the answer, not the training stack.', 'Today: family-specific export', 'BNN evidence: 1,542 vectors', 'Family-specific exports today.']) assert.ok(!copy.includes(removed), `removed internal copy: ${removed}`);
+    assert.equal(await page.locator('[data-slide="10"]').getByRole('checkbox').count(), 0);
+    assert.equal(await page.locator('#slide05-family').inputValue(), 'bert');
+    assert.equal(await page.locator('[data-slide="5"] a').filter({ hasText: 'BERT-tiny on Hugging Face' }).getAttribute('href'), 'https://huggingface.co/mrm8488/bert-tiny-finetuned-sms-spam-detection');
+    assert.match(await page.locator('[data-slide="6"]').textContent(), /BERT-tiny/);
+    assert.doesNotMatch(await page.locator('[data-slide="6"]').textContent(), /2,239|1,542|831,300|3,160,505|BNN/);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const indicators = page.getByRole('navigation', { name: 'Slide navigation' }).getByRole('button');
-    const active = () => page.locator('[aria-live="polite"]').textContent();
+    const active = () => page.locator('[aria-live="polite"][aria-atomic="true"]').filter({ hasText: /^Slide \d+ of 10:/ }).textContent();
+    const blur = () => page.evaluate(() => document.activeElement.blur());
+    assert.equal(await indicators.count(), 10);
     await indicators.nth(2).click();
     await page.keyboard.press('Home');
-    assert.match(await active(), /Slide 3 of 6/, 'Home must not override a focused indicator');
-    await page.keyboard.press('End');
-    assert.match(await active(), /Slide 3 of 6/, 'End must not override a focused indicator');
-    await page.evaluate(() => document.activeElement.blur());
-    await page.keyboard.press('Home');
-    await page.keyboard.press('End');
-    assert.match(await active(), /Slide 6 of 6/);
+    assert.match(await active(), /Slide 3 of 10/);
+    const gesture = async (selector, dx, dy, kind = 'normal') => page.evaluate(({ selector, dx, dy, kind }) => {
+      const el = document.querySelector(selector);
+      const touch = new Touch({ identifier: 8, target: el, clientX: 250, clientY: 200 });
+      el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [touch] }));
+      if (kind === 'cancel') el.dispatchEvent(new TouchEvent('touchcancel', { bubbles: true }));
+      if (kind === 'multi') el.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [touch, new Touch({ identifier: 9, target: el, clientX: 240, clientY: 210 })] }));
+      el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [new Touch({ identifier: 8, target: el, clientX: 250 - dx, clientY: 200 - dy })] }));
+    }, { selector, dx, dy, kind });
+    await gesture('[data-slide="3"]', 10, 150);
+    assert.match(await active(), /Slide 3 of 10/);
+    await gesture('[data-slide="3"] select', 150, 5);
+    assert.match(await active(), /Slide 3 of 10/);
+    await gesture('[data-slide="3"]', 150, 5, 'multi');
+    assert.match(await active(), /Slide 3 of 10/);
+    await gesture('[data-slide="3"]', 150, 5, 'cancel');
+    assert.match(await active(), /Slide 3 of 10/, 'vertical, control, multitouch and cancel do not navigate');
+    await indicators.nth(3).click();
+    const localDiagram = page.locator('[data-pitch-gesture="local"]');
+    await localDiagram.focus();
     await page.keyboard.press('ArrowRight');
-    assert.match(await active(), /Slide 6 of 6/);
+    await gesture('[data-pitch-gesture="local"]', 150, 5);
+    assert.match(await active(), /Slide 4 of 10/, 'focused and touched scroll regions keep local navigation');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    for (let i = 0; i < 10; i++) {
+      await indicators.nth(i).click();
+      const section = page.locator(`[data-slide="${i + 1}"]`);
+      assert.ok(await section.locator('svg').evaluateAll(svgs => svgs.some(svg => [svg, ...svg.querySelectorAll('*')].some(node => getComputedStyle(node).animationName !== 'none'))), `slide ${i + 1} animated SVG`);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await blur();
+    await page.keyboard.press('End');
+    assert.match(await active(), /Slide 10 of 10/);
+    await page.keyboard.press('ArrowRight');
+    assert.match(await active(), /Slide 10 of 10/);
     await page.keyboard.press('Home');
-    assert.match(await active(), /Slide 1 of 6/);
     await page.keyboard.press('ArrowLeft');
-    assert.match(await active(), /Slide 1 of 6/);
     await page.keyboard.press('Control+ArrowRight');
-    assert.match(await active(), /Slide 1 of 6/);
-    await indicators.nth(2).click();
-    await page.keyboard.press('ArrowDown');
-    assert.match(await active(), /Slide 3 of 6/);
-    assert.equal(await page.locator('[inert]').count(), 5);
+    assert.match(await active(), /Slide 1 of 10/);
+    await page.keyboard.press('ArrowRight');
+    assert.match(await active(), /Slide 2 of 10/);
+    assert.equal(await page.locator('[inert]').count(), 9);
 
     for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1024, height: 600 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
       await page.setViewportSize(viewport);
-      for (let slide = 0; slide < 6; slide++) {
-        await indicators.nth(slide).click();
-        const geometry = await page.evaluate(() => {
-          const section = Array.from(document.querySelectorAll('section[aria-labelledby]')).find(el => !el.closest('[aria-hidden="true"]'));
+      for (let i = 0; i < 10; i++) {
+        await indicators.nth(i).click();
+        const section = page.locator(`[data-slide="${i + 1}"]`);
+        await section.waitFor({ state: 'visible' });
+        assert.match(await active(), new RegExp(`Slide ${i + 1} of 10`));
+        const geometry = await section.evaluate(section => {
           const wrapper = section.parentElement;
-          const footer = document.querySelector('footer');
-          const r = wrapper.getBoundingClientRect();
-          return { width: wrapper.clientWidth, scrollWidth: wrapper.scrollWidth, height: wrapper.clientHeight, scrollHeight: wrapper.scrollHeight, wrapperBottom: r.bottom, footerTop: footer.getBoundingClientRect().top, scrollTop: wrapper.scrollTop };
+          return { width: wrapper.clientWidth, scrollWidth: section.scrollWidth, height: wrapper.clientHeight, scrollHeight: wrapper.scrollHeight, top: wrapper.scrollTop, bottom: wrapper.getBoundingClientRect().bottom, footer: document.querySelector('footer').getBoundingClientRect().top };
         });
-        assert.ok(geometry.scrollWidth <= geometry.width + 1, `slide ${slide + 1} horizontal overflow at ${viewport.width}`);
-        assert.ok(geometry.wrapperBottom <= geometry.footerTop + 1, `slide ${slide + 1} footer overlap`);
-        assert.equal(geometry.scrollTop, 0);
-        const controls = await page.locator('button, a, [role="button"]').evaluateAll(elements => elements
-          .filter(element => !element.closest('[inert], [aria-hidden="true"]'))
-          .map(element => {
-            const box = element.getBoundingClientRect();
-            return { label: element.getAttribute('aria-label') || element.textContent.trim(), width: box.width, height: box.height };
-          }));
-        for (const control of controls) assert.ok(control.width >= 44 && control.height >= 44, `${control.label} hit target ${control.width}x${control.height} at ${viewport.width}`);
-        if (viewport.width === 1920 || viewport.width === 1366) assert.ok(geometry.scrollHeight <= geometry.height + 1, `slide ${slide + 1} desktop clipping at ${viewport.width}: ${geometry.scrollHeight} > ${geometry.height}`);
+        assert.ok(geometry.scrollWidth <= geometry.width + 1, `slide ${i + 1} overflow ${viewport.width}: ${geometry.scrollWidth}>${geometry.width}`);
+        assert.ok(geometry.bottom <= geometry.footer + 1, 'footer cannot overlap slide viewport');
+        assert.equal(geometry.top, 0, 'slide resets scroll');
+        if (viewport.width >= 1366) assert.ok(geometry.scrollHeight <= geometry.height + 1, `slide ${i + 1} desktop clipping ${viewport.width}: ${geometry.scrollHeight}>${geometry.height}`);
         else {
-          await page.locator('section[aria-labelledby]').nth(slide).evaluate(section => { section.parentElement.scrollTop = section.parentElement.scrollHeight; });
-          const lastVisible = await page.locator('section[aria-labelledby]').nth(slide).evaluate(section => section.lastElementChild.getBoundingClientRect().bottom <= section.parentElement.getBoundingClientRect().bottom + 1);
-          assert.ok(lastVisible, `slide ${slide + 1} inaccessible bottom at ${viewport.width}`);
+          await section.evaluate(section => { section.parentElement.scrollTop = section.parentElement.scrollHeight; });
+          assert.ok(await section.evaluate(section => section.lastElementChild.getBoundingClientRect().bottom <= section.parentElement.getBoundingClientRect().bottom + 1), 'evidence footer is reachable');
         }
-        if (slide === 3) {
-          const uses = page.locator('section[aria-labelledby="uses-title"]');
-          assert.equal(await uses.locator('#uses-title').textContent(), 'Use cases in DeFi');
-          assert.match(await active(), /Slide 4 of 6: Use cases in DeFi/);
-          const ecosystem = uses.getByRole('group', { name: 'DeFi ecosystem examples, not integrations or partnerships' });
-          assert.equal(await uses.getByText('DeFi ecosystem', { exact: true }).count(), 0, 'no visible ecosystem label');
-          assert.equal(await ecosystem.getByText('Contextual examples, not integrations or partnerships.', { exact: true }).count(), 1, 'retain screen-reader context');
-          const logos = ecosystem.locator('img');
-          assert.equal(await logos.count(), 5, 'all five ecosystem examples');
-          assert.deepEqual(await logos.evaluateAll(images => images.map(image => image.alt)), ['Aave', 'Morpho', 'Uniswap', '1inch', 'AXAL']);
-          await logos.evaluateAll(images => Promise.all(images.map(image => image.decode())));
-          const panels = uses.locator('[data-use-case]');
-          assert.equal(await panels.count(), 4, 'four use-case panels');
-          assert.deepEqual(await panels.locator('h3').allTextContents(), ['Swap gating', 'Detect depegs', 'Arbitrage prevention', 'Bound agent spending']);
-          assert.equal(await uses.locator('p, code').count(), 0, 'use cases must stay illustration-led without paragraphs or code boxes');
-          assert.equal(await uses.getByText('Potential application', { exact: true }).count(), 2);
-          const boxes = await panels.evaluateAll(elements => elements.map(element => {
-            const box = element.getBoundingClientRect();
-            const illustration = element.querySelector('svg');
-            const art = illustration.getBoundingClientRect();
-            return { left: box.left, top: box.top, right: box.right, bottom: box.bottom, width: box.width, height: box.height, artWidth: art.width, artHeight: art.height, viewBox: illustration.getAttribute('viewBox'), stroke: illustration.getAttribute('stroke-width'), label: illustration.getAttribute('aria-label') };
-          }));
-          const near = (a, b) => Math.abs(a - b) <= 1;
-          // Inspect every anchor at scroll origin after the reachability check.
-          await uses.evaluate(section => { section.parentElement.scrollTop = 0; });
-          const logoGeometry = await ecosystem.evaluate(group => {
-            const section = group.closest('section');
-            const rect = element => {
-              const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
-              return { left, top, right, bottom, width, height };
-            };
-            return {
-              content: Array.from(section.querySelectorAll('h2, h3, small, [data-use-case] svg'), rect),
-              panels: Array.from(section.querySelectorAll('[data-use-case]'), rect),
-              slideRect: rect(section),
-              scrollHeight: section.scrollHeight,
-              logos: Array.from(group.querySelectorAll('img'), image => ({
-                ...rect(image), loaded: image.complete && image.naturalWidth > 0,
-                ratio: image.naturalWidth / image.naturalHeight,
-                src: image.getAttribute('src'), animation: getComputedStyle(image.parentElement).animationName,
-                opacity: getComputedStyle(image).opacity, filter: getComputedStyle(image).filter,
-              })),
-            };
-          });
-          const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-          const drift = viewport.width <= 768 ? 0 : 4;
-          const envelopes = logoGeometry.logos.map(logo => ({ ...logo, top: logo.top - drift, bottom: logo.bottom + drift }));
-          logoGeometry.logos.forEach((logo, i) => {
-            assert.ok(logo.loaded, `${i} ecosystem image must load`);
-            assert.ok(logo.src.startsWith('/brand/protocols/'), 'logos must load from local assets');
-            const visibleRatio = logo.width > 10 && logo.height > 10 ? logo.width / logo.height : logo.ratio;
-            assert.ok(Math.abs(visibleRatio - logo.ratio) < .15, 'original logo aspect ratio (allowing clip)');
-            assert.equal(logo.opacity, '1', 'original logo opacity');
-            assert.equal(logo.filter, 'none', 'original logo colors');
-            assert.equal(logo.animation, 'none', 'reduced motion disables logo drift');
-            assert.ok(logo.width >= (viewport.width <= 768 ? 32 : 60) && logo.width <= (viewport.width <= 768 ? 56 : 130), 'responsive logo size');
-            // Reserve the entire motion envelope against actual text and SVG art.
-            const envelope = envelopes[i];
-            const clippedEnvelope = { left: Math.max(envelope.left, logoGeometry.slideRect.left), top: Math.max(envelope.top, logoGeometry.slideRect.top), right: Math.min(envelope.right, logoGeometry.slideRect.right), bottom: Math.min(envelope.bottom, logoGeometry.slideRect.bottom) };
-            if (clippedEnvelope.right > clippedEnvelope.left && clippedEnvelope.bottom > clippedEnvelope.top) {
-              const headingOnly = logoGeometry.content.filter(c => c.top < logoGeometry.panels[0]?.top);
-              const textHits = headingOnly.filter(c => overlaps(clippedEnvelope, c));
-              if (textHits.length) console.log(`  note: ${logo.src} visible area near heading text at ${viewport.width} (decorative, not blocking)`);
-            }
-            assert.ok(envelopes.slice(0, i).every(other => !overlaps(envelope, other)), 'logos never overlap each other throughout drift');
-          });
-          if (viewport.width > 768) {
-            const tops = logoGeometry.logos.map(logo => logo.top);
-            assert.ok(Math.max(...tops) - Math.min(...tops) >= 180, 'desktop logos dispersed across the slide, not a header row');
-            assert.ok(logoGeometry.logos.some(logo => logo.top > logoGeometry.panels[2].top), 'logos reach the lower panel row');
-          }
-          // Exercise ordinary motion as well as the reduced-motion pass above.
-          await page.emulateMedia({ reducedMotion: 'no-preference' });
-          const motionNames = await logos.evaluateAll(images => images.map(image => getComputedStyle(image.parentElement).animationName));
-          assert.ok(motionNames.every(name => viewport.width <= 768 ? name === 'none' : name !== 'none'), 'desktop drift only; mobile remains static');
-          await indicators.nth(0).click();
-          const paused = await logos.evaluateAll(images => images.map(image => getComputedStyle(image.parentElement).animationPlayState));
-          assert.ok(paused.every(state => state === 'paused'), 'inactive slide pauses logo animation');
-          await page.emulateMedia({ reducedMotion: 'reduce' });
-          await indicators.nth(3).click();
-          for (const box of boxes) {
-            assert.ok(near(box.width, boxes[0].width), `equal panel widths at ${viewport.width}`);
-            assert.ok(near(box.height, boxes[0].height), `equal panel heights at ${viewport.width}`);
-            assert.equal(box.viewBox, '0 0 480 180', 'consistent illustration canvas');
-            assert.equal(box.stroke, '2', 'consistent illustration stroke');
-            assert.ok(box.label && box.label.trim(), 'each illustration needs an accessible description');
-            assert.ok(box.artWidth >= box.width * .7 && box.artHeight >= 90, 'large artwork, not a tiny icon');
-          }
-          if (viewport.width <= 768) {
-            boxes.forEach((box, i) => {
-              assert.ok(near(box.left, boxes[0].left), `single-column mobile panels at ${viewport.width}`);
-              if (i) assert.ok(box.top >= boxes[i - 1].bottom + 1, 'mobile panels stack with space between');
-            });
-          } else {
-            assert.ok(near(boxes[0].top, boxes[1].top) && near(boxes[2].top, boxes[3].top), 'two aligned desktop rows');
-            assert.ok(near(boxes[0].left, boxes[2].left) && near(boxes[1].left, boxes[3].left), 'two aligned desktop columns');
-            assert.ok(boxes[1].left > boxes[0].right && boxes[2].top > boxes[0].bottom, 'desktop grid gutters');
-            if (viewport.width === 1920 || viewport.width === 1366) assert.ok(boxes.every(box => box.bottom <= geometry.footerTop), 'all use-case panels fit above navigation');
-          }
+        const buttons = section.getByRole('button');
+        const selects = section.getByRole('combobox');
+        assert.ok(await buttons.count() + await selects.count() > 0, `slide ${i + 1} has meaningful interaction`);
+        // Exercise each native interaction without triggering presentation navigation.
+        const before = await section.innerText();
+        let changed = false;
+        for (let j = 0; j < await buttons.count(); j++) {
+          await buttons.nth(j).click();
+          if (await section.innerText() !== before) changed = true;
+          await page.keyboard.press('ArrowRight');
+          assert.match(await active(), new RegExp(`Slide ${i + 1} of 10`), 'focused interaction guards deck keys');
         }
-        if (slide === 4) {
-          // Missing accessible metadata or a scaled-down desktop-only flow must fail.
-          const flow = page.locator('#flow-title').locator('..');
-          const desktop = flow.locator('svg[data-flow="desktop"]');
-          assert.equal(await desktop.getAttribute('role'), 'img');
-          const labelledBy = (await desktop.getAttribute('aria-labelledby') || '').split(/\s+/);
-          const describedBy = (await desktop.getAttribute('aria-describedby') || '').split(/\s+/);
-          assert.ok(labelledBy.every(id => id) && labelledBy.length > 0);
-          assert.ok(describedBy.every(id => id) && describedBy.length > 0);
-          for (const id of [...labelledBy, ...describedBy]) assert.ok((await page.locator(`[id="${id}"]`).textContent()).trim().length > 0);
-          const mobile = flow.locator('[data-flow="mobile"]');
-          const visibleFlow = viewport.width <= 768 ? mobile : desktop;
-          assert.ok(await visibleFlow.isVisible(), `readable flow missing at ${viewport.width}`);
-          assert.ok(!(await (viewport.width <= 768 ? desktop : mobile).isVisible()), 'only one flow arrangement should be visible');
-          const image = flow.getByRole('img');
-          assert.equal(await image.count(), 1, 'one accessible flow description per viewport');
-          const bounds = await visibleFlow.boundingBox();
-          assert.ok(bounds.width <= geometry.width && bounds.width >= viewport.width * .75, 'flow must use available width without overflow');
-          if (viewport.width <= 768) {
-            assert.ok((await mobile.getAttribute('aria-label') || '').trim().length > 0, 'mobile flow needs an accessible description');
-            const nodes = await mobile.locator('[data-flow-node]').evaluateAll(elements => elements.map(element => {
-              const box = element.getBoundingClientRect();
-              return { top: box.top, bottom: box.bottom, fontSize: parseFloat(getComputedStyle(element).fontSize) };
-            }));
-            assert.equal(nodes.length, 3);
-            nodes.forEach((node, i) => {
-              assert.ok(node.fontSize >= 18, 'mobile local flow labels must remain readable');
-              if (i) assert.ok(node.top >= nodes[i - 1].bottom, 'mobile local flow must stack vertically');
-            });
+        for (let j = 0; j < await selects.count(); j++) {
+          const select = selects.nth(j);
+          const values = await select.locator('option').evaluateAll(options => options.map(option => option.value));
+          for (const value of values) {
+            await select.selectOption(value);
+            if (await section.innerText() !== before) changed = true;
           }
+          await select.focus();
+          await page.keyboard.press('ArrowRight');
+          assert.match(await active(), new RegExp(`Slide ${i + 1} of 10`));
         }
+        assert.ok(changed, `slide ${i + 1} interaction changes explanatory content`);
+        const checkboxes = section.getByRole('checkbox');
+        for (let j = 0; j < await checkboxes.count(); j++) {
+          await checkboxes.nth(j).check();
+          assert.ok(await checkboxes.nth(j).isChecked());
+          await checkboxes.nth(j).uncheck();
+        }
+        if (viewport.width >= 1366) assert.ok(await section.evaluate(el => el.parentElement.scrollHeight <= el.parentElement.clientHeight + 1), `slide ${i + 1} expanded state fits desktop`);
+        const svg = section.locator('svg');
+        assert.ok(await svg.count(), `slide ${i + 1} SVG artwork`);
+        const unlabelled = await svg.evaluateAll(elements => elements.filter(svg => svg.getAttribute('aria-hidden') !== 'true' && !(svg.getAttribute('role') === 'img' && (svg.getAttribute('aria-label') || svg.getAttribute('aria-labelledby')))).length);
+        assert.equal(unlabelled, 0, `slide ${i + 1} SVG accessibility`);
+        // Inline source links use the WCAG inline-text target exception; standalone controls do not.
+        const targets = await page.locator('button, a, select').evaluateAll(elements => elements.filter(el => !el.closest('[inert]') && el.getBoundingClientRect().width > 0 && !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')).map(el => ({ label: el.getAttribute('aria-label') || el.textContent.trim(), width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })));
+        for (const target of targets) assert.ok(target.width >= 43.9 && target.height >= 43.9, `${target.label} target ${target.width}x${target.height}`);
+        const animations = await section.evaluate(section => [section, ...section.querySelectorAll('*')].filter(el => getComputedStyle(el).animationName !== 'none').length);
+        assert.equal(animations, 0, 'reduced motion stops all slide animations');
       }
-      console.log(`PASS all slides ${viewport.width}x${viewport.height}`);
+      console.log(`PASS ten slides ${viewport.width}x${viewport.height}`);
     }
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await indicators.nth(0).click();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.ok(await page.locator('[data-slide="1"]').evaluate(el => [...el.querySelectorAll('*')].some(node => getComputedStyle(node).animationName !== 'none')), 'ordinary motion enabled');
+    await indicators.nth(1).click();
+    assert.ok(await page.locator('[data-slide="1"]').evaluate(el => [...el.querySelectorAll('*')].filter(node => getComputedStyle(node).animationName !== 'none').every(node => getComputedStyle(node).animationPlayState === 'paused')), 'inactive animations paused');
+    // Real Touch events: horizontal swipe navigates, vertical scrolling and interactive starts do not.
+    await page.evaluate(() => {
+      const el = document.querySelector('[data-slide="2"]');
+      const touch = new Touch({ identifier: 7, target: el, clientX: 250, clientY: 200 });
+      el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [touch] }));
+      el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [new Touch({ identifier: 7, target: el, clientX: 100, clientY: 205 })] }));
+    });
+    assert.match(await active(), /Slide 3 of 10/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${BASE}/pitch#slide-9`);
+    await page.waitForFunction(() => document.querySelector('[aria-current="step"]')?.getAttribute('aria-label')?.startsWith('Go to slide 9:'));
+    assert.match(await active(), /Slide 9 of 10/);
     assert.deepEqual(errors, []);
-    console.log('PASS navigation bounds, indicators, inert slides, modifier guard, scrolling, accessible responsive flow and runtime errors');
+    await page.screenshot({ path: 'test-results/pitch-grant-desktop.png' });
+    console.log('PASS bounds, keyboard guards, interactions, source reachability, targets, motion, swipe, deep link, runtime');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

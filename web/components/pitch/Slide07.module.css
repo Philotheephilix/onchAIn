@@ -1,0 +1,22 @@
+.layout { display: flex; flex-direction: column; gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.marketButton { position: relative; display: flex; justify-content: flex-start; gap: 16px; width: 100%; min-height: 133px; padding: 17px 34px 17px 16px; text-align: left; border-color: var(--line); border-radius: 16px; white-space: normal; transition: background .18s ease, border-color .18s ease; }
+.marketButton[aria-pressed='true'] { border-color: var(--ink); background: var(--il-kraft); }
+.marketButton:hover { border-color: var(--ink); }
+.marketButton:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.art { width: 108px; height: 81px; flex: 0 0 108px; }
+.art > g { animation: breathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes breathe { 50% { transform: translateY(-2px); } }
+.cardCopy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.number, .label { color: var(--ink-2); font: 500 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.cardTitle { color: var(--ink); font: 400 clamp(21px, 2vw, 28px)/1.1 var(--serif); letter-spacing: -.02em; }
+.example { color: var(--ink-2); font: 400 13px/1.4 var(--sans); }
+.selection { position: absolute; right: 14px; top: 14px; color: var(--ink); font: 400 15px/1 var(--mono); }
+.detail { display: grid; grid-template-columns: .75fr 1.2fr 1.45fr; gap: 22px; min-height: 130px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.label { display: block; margin-bottom: 7px; }
+.detail p { margin: 0; color: var(--ink); font: 400 13px/1.5 var(--sans); }
+.buyer strong { display: block; color: var(--ink); font: 400 21px/1.2 var(--serif); }
+@media (max-width: 1000px) { .marketButton { gap: 10px; padding-left: 12px; }.art { width: 80px; height: 66px; flex-basis: 80px; }.detail { gap: 16px; } }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; }.marketButton { min-height: 116px; padding: 16px 34px 16px 14px; gap: 16px; }.art { width: 90px; height: 75px; flex-basis: 90px; }.cardTitle { font-size: 25px; }.detail { grid-template-columns: 1fr; gap: 16px; min-height: 0; }.detail p { font-size: 14px; } }
+@media (max-width: 380px) { .art { width: 66px; height: 60px; flex-basis: 66px; }.cardTitle { font-size: 22px; }.marketButton { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .marketButton { transition: none; }.art > g { animation: none; } }
