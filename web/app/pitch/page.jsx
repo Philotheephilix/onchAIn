@@ -39,7 +39,7 @@ export default function PitchDeck() {
     onHash();
     window.addEventListener("hashchange", onHash);
     const oldTitle = document.title;
-    document.title = "onchAIn — Marketing & Fundraising Pitch";
+    document.title = "onchAIn";
     setFullscreenAvailable(Boolean(document.fullscreenEnabled && deckRef.current?.requestFullscreen));
     const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onChange);

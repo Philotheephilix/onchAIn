@@ -18,10 +18,11 @@ export default function Slide01() {
   const [etched, setEtched] = useState(false);
   const id = useId().replace(/:/g, '');
   return (
-    <SlideFrame number={1} eyebrow="The permanent AI primitive" title={<>onch<em>AI</em>n</>}
+    <SlideFrame number={1} eyebrow="The permanent AI primitive" titleInContent
       evidence={<><span>Live now · </span><a className={styles.demoLink} href="https://getonchain.tech" target="_blank" rel="noopener noreferrer">getonchain.tech ↗<span className={styles.srOnly}> (opens in a new tab)</span></a><span className={styles.evidenceNote}>Explore the live demo.</span></>}>
       <div className={`${shared.split} ${styles.layout}`}>
         <div className={styles.copy}>
+          <h1 id="pitch-slide-1" className={styles.wordmark}>onch<em>AI</em>n</h1>
           <p className={styles.statement}>Etch AI models permanently onto the blockchain.</p>
         </div>
         <div className={styles.hero} data-etched={etched}>
