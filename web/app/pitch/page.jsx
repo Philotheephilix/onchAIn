@@ -97,6 +97,7 @@ export default function PitchDeck() {
   return <main ref={deckRef} className={styles.deck} aria-label="onchAIn marketing and fundraising pitch" aria-roledescription="slide deck">
     <header className={styles.header}>
       <a href="/" className={styles.brand} aria-label="onchAIn home"><Pinwheel size={30} /><span>onchAIn</span></a>
+      <a href="/onchain-pitch.pdf" download="onchain-pitch.pdf" className={styles.download}>Download PDF ↓</a>
       <a href="https://getonchain.tech" className={styles.live}><span aria-hidden="true" /> Explore the app ↗</a>
     </header>
     <div className={styles.viewport}>

@@ -11,6 +11,15 @@ const BASE = process.env.PITCH_BASE || 'http://127.0.0.1:3000';
     const response = await page.goto(`${BASE}/pitch`);
     assert.equal(response.status(), 200);
     await page.getByRole('heading', { level: 1 }).waitFor();
+    const downloadLink = page.getByRole('link', { name: 'Download PDF' });
+    assert.equal(await downloadLink.getAttribute('href'), '/onchain-pitch.pdf');
+    assert.equal(await downloadLink.getAttribute('download'), 'onchain-pitch.pdf');
+    {
+      const pdf = await page.request.get(`${BASE}/onchain-pitch.pdf`);
+      assert.equal(pdf.status(), 200);
+      assert.match(pdf.headers()['content-type'], /application\/pdf/);
+      assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
+    }
     assert.match(await page.locator('[data-slide="1"]').innerText(), /Ethereum/);
     assert.match(await page.locator('[data-slide="1"]').innerText(), /Etch AI models permanently onto the blockchain/);
     assert.doesNotMatch(await page.locator('[data-slide="1"]').textContent(), /\bsmall\b/i);
