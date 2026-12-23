@@ -14,6 +14,7 @@ const BASE = process.env.PITCH_BASE || 'http://127.0.0.1:3000';
     const downloadLink = page.getByRole('link', { name: 'Download PDF' });
     assert.equal(await downloadLink.getAttribute('href'), '/onchain-pitch.pdf');
     assert.equal(await downloadLink.getAttribute('download'), 'onchain-pitch.pdf');
+    assert.equal(await page.getByRole('link', { name: 'Explore the app' }).count(), 0);
     {
       const pdf = await page.request.get(`${BASE}/onchain-pitch.pdf`);
       assert.equal(pdf.status(), 200);

@@ -2,7 +2,7 @@
 .deck::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px); background-size: 26px 26px; opacity: .5; }
 .header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 4vw; border-bottom: 1px solid var(--line); }
 .brand { display: flex; gap: 8px; align-items: center; min-height: 44px; font: 500 22px var(--serif); }
-.download { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); font: 500 12px/1.4 var(--mono); white-space: nowrap; }
+.download { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); font: 500 12px/1.4 var(--mono); white-space: nowrap; }
 .download:hover { background: var(--il-kraft); }
 @media (max-width: 760px) { .header { gap: 8px; flex-wrap: wrap; }.download { padding-inline: 10px; font-size: 11px; } }
 .live { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 500 12px var(--mono); }.live > span { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
