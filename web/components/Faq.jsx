@@ -6,28 +6,28 @@ import styles from "./Faq.module.css";
 
 const ITEMS = [
   {
-    q: "Does the model really run on-chain?",
-    a: "Yes. The classifier is integer-only and evaluates packed inputs inside the contract, reading authenticated model bytes stored on-chain. No server or floating point is needed to reproduce a verdict.",
+    q: "Does the model actually run on-chain?",
+    a: "Yes. The BNN is integer-only — XNOR and popcount over packed weights. It evaluates inside the contract, reading model bytes stored on-chain. No server, no floating point, and anyone can re-run it to get the same result.",
   },
   {
-    q: "So there’s no off-chain component?",
-    a: "There is one: an off-chain agent handles scheduling, transaction signing, feature preparation, quotes, and HCS submissions. The inference itself runs on-chain.",
+    q: "What runs off-chain?",
+    a: "An agent handles scheduling, transaction signing, feature preparation, price quotes, and HCS logging. The inference itself — input packing through verdict — runs entirely on-chain.",
   },
   {
-    q: "What happens on a risky swap?",
-    a: "On Sepolia the Uniswap v4 hook reverts the entire swap atomically when the verdict isn’t allow. On Hedera the agent simply doesn’t execute the action.",
+    q: "What happens when a swap is flagged?",
+    a: "On Sepolia, the Uniswap v4 beforeSwap hook reverts the entire swap atomically. On Hedera, the agent withholds execution. Both are fail-closed: if the BNN doesn’t return allow, nothing happens.",
   },
   {
-    q: "Is this detecting real-world fraud?",
-    a: "No. Inputs are synthetic and admitted on-chain; it’s a deterministic prototype on testnet, not a trained real-market oracle.",
+    q: "Is this a production fraud detector?",
+    a: "No. Inputs are synthetic and admitted on-chain. This is a deterministic prototype on testnet showing that on-chain inference works — not a trained classifier for real markets.",
   },
   {
-    q: "What is ENS used for?",
-    a: "Live discovery. ENS records resolve the current contracts, chain-specific addresses, and endpoints — the app reads them at runtime instead of hardcoding.",
+    q: "How does ENS fit in?",
+    a: "ENS records resolve the live contracts, chain-specific addresses, and agent endpoints at runtime. Nothing is hardcoded — the app discovers its own infrastructure on every load.",
   },
   {
-    q: "Where can I verify decisions?",
-    a: "On Hedera Consensus Service: decisions, receipts, and costs are recorded with explorer links.",
+    q: "Where are decisions logged?",
+    a: "On Hedera Consensus Service. Every verdict, receipt hash, gas cost, and action outcome is recorded with explorer links anyone can audit.",
   },
 ];
 

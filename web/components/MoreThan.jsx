@@ -630,11 +630,11 @@ const cards = [
     revealClass: "io-reveal",
     title: (
       <>
-        Spend <em>caps</em>
+        Bounded <em>agents</em>
       </>
     ),
-    desc: "The Hedera agent is bounded — fixed inventory, per-action and epoch budgets, allowlisted routes, and operator approval for large actions.",
-    cta: "Guardrails",
+    desc: "The Hedera agent can’t overspend. Fixed inventory, per-action caps, epoch budgets, allowlisted routes, and operator approval gate every trade.",
+    cta: "See the guardrails",
     ctaHref: "/demos/agent",
   },
   {
@@ -644,11 +644,11 @@ const cards = [
     revealClass: "io-reveal io-reveal-2",
     title: (
       <>
-        HCS <em>audit</em>
+        Verifiable <em>decisions</em>
       </>
     ),
-    desc: "Every decision, receipt, and cost is written to Hedera Consensus Service — ordered and tamper-evident, with receipt links, not claims.",
-    cta: "The ledger",
+    desc: "Every verdict, receipt, and cost is written to Hedera Consensus Service — ordered, tamper-evident, and linked to block explorers.",
+    cta: "View the ledger",
     ctaHref: "/demos/ledger",
   },
   {
@@ -658,11 +658,11 @@ const cards = [
     revealClass: "io-reveal io-reveal-3",
     title: (
       <>
-        Synthetic <em>scope</em>
+        Honest <em>scope</em>
       </>
     ),
-    desc: "Inputs are synthetic and admitted on-chain. This is a testnet prototype, not a trained real-market oracle.",
-    cta: "What this isn’t",
+    desc: "Inputs are synthetic and admitted on-chain. This is a deterministic prototype on testnet — not a production oracle, and it doesn’t pretend to be.",
+    cta: "Read the FAQ",
     ctaHref: "#faq",
   },
 ];
@@ -679,9 +679,9 @@ export default function MoreThan() {
         <div className={styles.header}>
           <p className="io-eyebrow">By design</p>
           <h2 className="io-center">
-            Guardrails, audit, honest <em>scope</em>.
+            Bounded agents, verifiable <em>decisions</em>.
           </h2>
-          <p className="io-lead io-center">A deterministic verdict isn&apos;t a security proof. onchAIn is explicit about what it does and doesn&apos;t claim.</p>
+          <p className="io-lead io-center">A deterministic verdict isn&apos;t a security proof. onchAIn ships guardrails, audit trails, and honest boundaries about what it does.</p>
         </div>
 
         {/* Cards */}
