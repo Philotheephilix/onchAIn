@@ -1,6 +1,8 @@
 .layout { grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 4vw, 64px); }
-.copy { min-width: 0; }
-.statement { font: 400 clamp(23px, 2.3vw, 34px)/1.22 var(--serif); letter-spacing: -.025em; max-width: 23ch; margin: 0 0 24px; text-wrap: balance; }
+.copy { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.wordmark { font: 400 clamp(58px, 6vw, 100px)/1 var(--serif); letter-spacing: -.04em; }
+.wordmark em { color: var(--accent); }
+.statement { font: 400 clamp(23px, 2.3vw, 34px)/1.3 var(--serif); letter-spacing: -.015em; max-width: 24ch; margin: 0; text-wrap: balance; }
 .promises { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
 .promises li { display: flex; align-items: center; gap: 14px; font: 500 clamp(15px, 1.4vw, 19px)/1.4 var(--sans); }
 .promises li span { color: var(--accent); font: 500 12px/1 var(--mono); border: 1px solid var(--line); border-radius: 5px; padding: 6px; }
@@ -33,7 +35,8 @@
 @keyframes etch { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(166px); } }
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; gap: 20px; }
-  .statement { max-width: 30ch; font-size: 26px; margin-bottom: 17px; }
+  .copy { gap: 16px; }
+  .statement { max-width: 30ch; font-size: 26px; margin: 0; }
   .promises { gap: 8px; }
   .promises li { font-size: 16px; }
   .scope { max-width: 45ch; margin-top: 15px; }
