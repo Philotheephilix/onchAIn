@@ -1,0 +1,25 @@
+.slide { width: min(100%, 1440px); min-height: 100%; margin: auto; padding: clamp(24px, 4vw, 60px); display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.5vh, 28px); }
+.headingRow { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.eyebrow { font: 500 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.title { font: 400 clamp(36px, 4.3vw, 72px)/1.05 var(--serif); letter-spacing: -.035em; max-width: 23ch; text-wrap: balance; }
+.title em { color: var(--accent); }
+.content { min-width: 0; }
+.evidence { display: flex; align-items: baseline; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-2); font: 400 12px/1.5 var(--mono); }
+.evidenceMark { color: var(--accent); font-size: 20px; }
+.evidence a { text-decoration: underline; text-underline-offset: 3px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.lead { font: 400 clamp(18px, 1.7vw, 25px)/1.5 var(--sans); max-width: 55ch; }
+.muted { color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.card h3 { font: 400 26px/1.15 var(--serif); margin-bottom: 12px; }.card p { font-size: 15px; line-height: 1.5; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; min-width: 44px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 10px; color: var(--ink); background: var(--card); font: 500 13px/1.4 var(--mono); }
+.button[aria-pressed="true"], .button:hover { background: var(--il-kraft); }
+.art { width: 100%; height: auto; max-height: 300px; }
+.flow { stroke-dasharray: 8 8; animation: flow 2s linear infinite; }
+.float { animation: float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pulse { animation: pulse 3s ease-in-out infinite; }
+@media (min-width: 761px) and (max-height: 850px) { .slide { padding-block: 14px; gap: 10px; }.title { font-size: clamp(34px, 3.1vw, 48px); max-width: none; }.evidence { padding-top: 10px; } }
+@keyframes flow { to { stroke-dashoffset: -32; } } @keyframes float { 50% { transform: translateY(-6px); } } @keyframes pulse { 50% { opacity: .45; } }
+@media (max-width: 760px) { .split, .grid { grid-template-columns: 1fr; gap: 16px; }.slide { padding: 24px 20px; justify-content: flex-start; }.title { font-size: 38px; }.card { padding: 18px; }.art { max-height: 240px; } }
+@media (prefers-reduced-motion: reduce) { .flow, .float, .pulse { animation: none; } }

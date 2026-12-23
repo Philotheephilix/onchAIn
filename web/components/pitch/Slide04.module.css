@@ -1,0 +1,49 @@
+.product { display: grid; gap: 12px; color: var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stepButton { min-width: 0; min-height: 62px; display: flex; align-items: center; gap: 14px; padding: 10px 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; text-align: left; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.stepButton:hover { border-color: var(--ink-2); }
+.stepButton[aria-pressed='true'] { background: var(--il-kraft); border-color: var(--ink); }
+.stepButton:focus-visible, .diagramScroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.stepNumber { font: 500 12px/1 var(--mono); color: var(--ink-2); }
+.stepButton strong { display: block; font: 400 23px/1.1 var(--serif); }
+.caption { display: block; margin-top: 4px; font: 400 11px/1.4 var(--mono); color: var(--ink-2); }
+.stepArrow { margin-left: auto; color: var(--accent); font-size: 22px; }
+.diagramScroll { overflow-x: auto; border-radius: 14px; }
+.diagram { display: block; width: 100%; height: auto; max-height: 180px; color: var(--ink-2); }
+.stageBox { fill: var(--card); stroke: var(--line); }
+.activeStage .stageBox { fill: var(--il-kraft); stroke: var(--ink); }
+.svgHeading { fill: var(--ink-2); font: 500 11px var(--mono); letter-spacing: 1px; }
+.svgLabel { fill: var(--ink); font: 500 13px var(--sans); }
+.svgSmall { fill: var(--ink-2); font: 400 11px var(--mono); }
+.svgCode { fill: var(--ink); font: 500 11px var(--mono); }
+.network path { stroke: var(--ink-2); stroke-width: 1; opacity: .55; }
+.network circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.activeStage .network circle { fill: var(--accent); }
+.chip, .shard { fill: var(--card); stroke: var(--ink-2); }
+.byteLines { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 3; }
+.connector { stroke: var(--ink-2); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; animation: stream 2s linear infinite; }
+.shortLink { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.packet { fill: var(--accent); animation: travel 2s ease-in-out infinite; }
+.explainer { display: grid; grid-template-columns: .85fr 1.4fr; gap: 24px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 110px; }
+.badge { display: inline-block; font: 500 10px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.explainer h3 { margin: 4px 0 0; font: 400 23px/1.15 var(--serif); max-width: 26ch; }
+.explainer p { margin: 0; font: 400 14px/1.5 var(--sans); }
+.detail { display: block; margin-top: 6px; font: 500 10px/1.5 var(--mono); color: var(--ink-2); }
+.scope { margin: 0; color: var(--ink-2); font: 400 11px/1.5 var(--sans); max-width: 110ch; }
+@keyframes stream { to { stroke-dashoffset: -16; } }
+@keyframes travel { 0% { transform: translateX(-13px); opacity: 0; } 25%, 75% { opacity: 1; } 100% { transform: translateX(20px); opacity: 0; } }
+@media (max-width: 760px) {
+  .product { gap: 14px; }
+  .steps { gap: 6px; }
+  .stepButton { min-height: 74px; padding: 10px 8px; gap: 6px; align-items: flex-start; }
+  .stepNumber { padding-top: 5px; font-size: 10px; }
+  .stepButton strong { font-size: 19px; }
+  .caption { font-size: 10px; }
+  .stepArrow { display: none; }
+  .diagram { min-width: 680px; max-height: none; }
+  .explainer { grid-template-columns: 1fr; gap: 10px; min-height: 0; }
+  .explainer h3 { font-size: 26px; max-width: none; }
+  .explainer p { font-size: 15px; }
+  .scope { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .connector, .packet { animation: none; } .stepButton { transition: none; } }

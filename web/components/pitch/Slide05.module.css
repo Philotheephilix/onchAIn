@@ -1,0 +1,38 @@
+.explorer { display: flex; flex-direction: column; gap: 14px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.label { display: block; color: var(--ink-2); font: 500 10px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.select { display: block; min-height: 44px; width: 320px; max-width: 100%; margin-top: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 36px 9px 12px; background: var(--card); color: var(--ink); font: 500 13px/1.4 var(--mono); cursor: pointer; }
+.select:focus-visible, .source:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.thesis { margin: 0; color: var(--ink); font: 400 19px/1.35 var(--serif); text-align: right; }
+.thesis span { display: block; color: var(--ink-2); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); }
+.canvas { display: flex; flex-direction: column; justify-content: center; padding: 18px 22px; background: color-mix(in srgb, var(--il-kraft) 35%, var(--card)); min-width: 0; }
+.topology { width: 100%; height: 232px; display: block; overflow: visible; color: var(--accent); }
+.topology text { fill: var(--ink); font: 11px var(--mono); }
+.topology .diagramLabel { fill: var(--ink-2); font-size: 10px; letter-spacing: 1px; }
+.synapse { stroke: var(--accent); stroke-width: 1; opacity: .2; }
+.node, .nodeBox { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
+.hotNode, .hotBox { fill: var(--il-kraft); stroke: var(--accent); stroke-width: 2; }
+.hotNode, .hotBox { animation: light 4s ease-in-out infinite; }
+@keyframes light { 50% { fill: var(--il-salmon); } }
+.proposedBox { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.shard { fill: var(--il-kraft); stroke: var(--ink-2); stroke-width: .6; }
+.signal, .proposedFlow { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.signal { stroke-dasharray: 7 5; animation: travel 8s linear infinite; }
+.proposedFlow { stroke: var(--ink-2); stroke-dasharray: 4 4; animation: travel 8s linear infinite; }
+.caption { margin: 0; color: var(--ink-2); font: 400 10px/1.4 var(--mono); }
+.readout { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 24px; border-left: 1px solid var(--line); min-width: 0; }
+.status { color: var(--ink); font: 500 10px/1.5 var(--mono); letter-spacing: .02em; }
+.pending { color: var(--ink-2); }
+.readout h3 { margin: 8px 0 3px; color: var(--ink); font: 400 29px/1.1 var(--serif); letter-spacing: -.02em; }
+.task { margin: 0; color: var(--ink-2); font: 400 12px/1.5 var(--sans); }
+.measure { display: flex; flex-direction: column; gap: 3px; margin-top: 14px; }
+.measure strong { color: var(--ink); font: 500 15px/1.3 var(--mono); }
+.measure span { color: var(--ink-2); font: 400 10px/1.5 var(--mono); }
+.output { margin: 13px 0 7px; color: var(--ink); font: 500 12px/1.5 var(--sans); }
+.note { margin: 0; color: var(--ink-2); font: 400 12px/1.5 var(--sans); }
+.source { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); margin-top: 3px; font: 500 11px/1.4 var(--mono); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.boundary { max-width: 95ch; margin: 0; font: 400 12px/1.5 var(--sans); }
+@keyframes travel { to { stroke-dashoffset: -96; } }
+@media (max-width: 760px) { .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }.select { width: 100%; }.thesis { text-align: left; font-size: 18px; }.thesis span { display: inline; }.stage { grid-template-columns: 1fr; }.canvas { padding: 18px 16px; }.topology { height: auto; max-height: 225px; }.readout { padding: 20px; border-left: 0; border-top: 1px solid var(--line); }.readout h3 { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .signal, .proposedFlow, .hotNode, .hotBox { animation: none; } }
